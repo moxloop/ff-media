@@ -1,0 +1,409 @@
+"""Episode 08 Shorts A, B, C (9:16, 1080x1920) for 'The 1% Fee That Quietly Eats Nearly a Quarter of Your Pension'.
+
+Narration is REUSED from the approved long video (e08/e08_full_from_youtube.mp4): segments are cut at pauses found by
+forced alignment (pocketsphinx) of the script's scene narration; no new voice. Visuals are rebuilt in the house-style kit
+(branch house-style, read-only) - the 16:9 video is never cropped.
+
+Usage:  python3 build_e08_shorts.py figures|audio|check|stills|render [A|B|C]
+Needs: /home/claude/hs/house-style (git archive of origin/house-style), ffmpeg.
+"""
+import os, sys, json, math, subprocess
+os.environ["FF_ORIENT"] = "v"
+HS = os.environ.get("FF_HS", "/home/claude/hs/house-style")
+OUTD = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(os.path.dirname(OUTD), "e08_full_from_youtube.mp4")
+WORK = os.environ.get("FF_WORK", "/home/claude/work/e08s"); os.makedirs(WORK, exist_ok=True)
+
+# =====================================================================================================
+# 1. Figures (asserted; Script: E08 pension fees). £100 at each month end, 6% a year before fees as 0.5% a month,
+#    fee = annual % / 12 charged monthly on the opening balance, 480 months.
+# =====================================================================================================
+def pot(fee):
+    p = f = 0.0
+    for _ in range(480):
+        g = p * .005; c = p * fee / 12; p = p + g - c + 100; f += c
+    return p, f
+P0, _ = pot(0); P025, _ = pot(.0025); P1, FEES1 = pot(.01); P15, _ = pot(.015)
+assert (round(P0), round(P025), round(P1), round(P15)) == (199_149, 186_147, 152_602, 134_115)
+GAP = round(P0) - round(P1); assert GAP == 46_547
+assert round(FEES1) == 20_920
+LOST = GAP - round(FEES1); assert LOST == 25_627 and LOST > GAP / 2          # "more than half is lost growth"
+assert round(100 * GAP / round(P0), 2) == 23.37 and round(100 * GAP / round(P0)) == 23
+assert 100 * 480 == 48_000                                                    # paid in
+assert round(P025) - round(P1) == 33_545
+def gbp0(x): return f"£{x:,}"
+FIG = dict(NOFEE=gbp0(199_149), ONE=gbp0(152_602), GAP=gbp0(GAP), FEES=gbp0(round(FEES1)), LOST=gbp0(LOST), PCT="23%", FEE="1.00%")
+assert FIG == dict(NOFEE="£199,149", ONE="£152,602", GAP="£46,547", FEES="£20,920", LOST="£25,627", PCT="23%", FEE="1.00%")
+
+# =====================================================================================================
+# 2. Narration cuts (long-video seconds; boundaries from forced alignment, padded into the pauses)
+# =====================================================================================================
+CLIPS = {
+ "A": [("a1_s14", 373.90, 378.40), ("a2_s6", 150.05, 154.50), ("a3_s5", 109.55, 119.52), ("a4_s5", 122.08, 126.85),
+       ("a5_s5", 130.85, 134.30), ("a6_s6", 143.65, 149.90), ("a7_s6", 154.58, 158.55), ("a8_s5", 119.56, 122.05)],
+ "B": [("b1_s7", 176.10, 208.45), ("b2_s5", 119.56, 122.05)],
+ "C": [("c1_s13", 325.25, 346.30)],
+}
+XF = 0.10                      # crossfade at each join
+END_GAP, END_DUR = 0.35, 3.4   # pause before the end card, end-card length
+def offsets(k):
+    o, t = [], 0.0
+    for i, (_, a, b) in enumerate(CLIPS[k]):
+        o.append(t); t += (b - a) - XF
+    return o, t + XF
+def st(k, clip, s):
+    """Short time of long-video second s inside clip `clip` (name prefix)."""
+    o, _ = offsets(k)
+    for i, (n, a, b) in enumerate(CLIPS[k]):
+        if n.startswith(clip):
+            assert a - .01 <= s <= b + .01, (k, clip, s); return round(o[i] + s - a, 3)
+    raise KeyError(clip)
+def narr_end(k): return offsets(k)[1]
+def total(k): return round(narr_end(k) + END_GAP + END_DUR, 2)
+
+# Captions: (clip, long-video start, end, text). "per cent" in captions, £ for money. Timed from the alignment.
+CAP = {
+ "A": [("a1", 374.03, 375.75, "One per cent sounds tiny."), ("a1", 376.18, 378.30, "Over 40 years, it isn't."),
+       ("a2", 150.21, 152.16, "That's 23 per cent:"), ("a2", 152.16, 154.40, "nearly a quarter of the pension, gone."),
+       ("a3", 109.75, 112.76, "£100 a month, for 40 years."), ("a3", 113.06, 115.52, "That's £48,000 paid in."),
+       ("a3", 115.95, 117.22, "We'll assume the investments grow"), ("a3", 117.22, 119.45, "at 6 per cent a year before fees."),
+       ("a4", 122.21, 123.61, "With no fee at all,"), ("a4", 123.61, 126.80, "the pot reaches £199,000."),
+       ("a5", 131.00, 134.20, "At one per cent: £153,000."),
+       ("a6", 143.77, 145.22, "Look at the one per cent pot"), ("a6", 145.22, 146.97, "against the no-fee pot."), ("a6", 146.97, 149.85, "£46,500 smaller."),
+       ("a7", 154.65, 156.26, "It's almost as much as everything"), ("a7", 156.26, 158.45, "you paid in over 40 years."),
+       ("a8", 119.64, 122.00, "Not a promise, just a steady example.")],
+ "B": [("b1", 176.26, 178.31, "Add up every fee actually taken"), ("b1", 178.31, 180.64, "from the one per cent pot over 40 years,"),
+       ("b1", 180.82, 183.62, "and it comes to about £21,000."), ("b1", 183.98, 187.14, "But the pot is £46,500 smaller."),
+       ("b1", 187.63, 188.70, "Where did the rest go?"), ("b1", 189.16, 191.15, "It's growth that never happened."),
+       ("b1", 191.57, 193.30, "Every pound taken as a fee"), ("b1", 193.30, 194.67, "is a pound that can't grow"),
+       ("b1", 194.67, 197.53, "for the next 30, 20, 10 years."), ("b1", 197.76, 200.18, "Think of a snowball rolling downhill,"),
+       ("b1", 200.18, 202.50, "with a small scoop taken out every year."), ("b1", 202.95, 204.54, "You don't just lose the scoop."),
+       ("b1", 204.80, 206.57, "You lose all the snow that scoop"), ("b1", 206.57, 208.40, "would have gathered on the way down."),
+       ("b2", 119.64, 122.00, "Not a promise, just a steady example.")],
+ "C": [("c1", 325.39, 326.77, "So, where's the number?"), ("c1", 327.04, 329.09, "On a yearly pension statement,"),
+       ("c1", 329.09, 330.68, "or in the provider's app,"), ("c1", 330.68, 332.42, "look for a line called something like"),
+       ("c1", 332.42, 334.93, "total charges, ongoing charges,"), ("c1", 335.06, 336.88, "or annual management charge."),
+       ("c1", 337.30, 338.80, "It's shown as a percentage,"), ("c1", 338.93, 340.73, "and often in pounds too."),
+       ("c1", 340.73, 342.42, "If there are several, add them up."), ("c1", 342.83, 344.12, "If it can't be found,"),
+       ("c1", 344.12, 346.25, "the provider has to say when asked.")],
+}
+DISCLOSURE = "The narration is an AI-generated voice. General information only, not financial advice."
+LABEL = "Illustration, not real returns"
+for k, caps in CAP.items():
+    for _, _, _, s in caps:
+        for bad in ("%", "ISA", "SIPP", "401", "Moxloop", "?" if False else "\x00"): assert bad not in s, (k, s)
+def captions(k):
+    out = []
+    for clip, a, b, s in CAP[k]:
+        out.append((st(k, clip, a), st(k, clip, b), s))
+    for (a0, b0, _), (a1, _, _) in zip(out, out[1:]): assert b0 <= a1 + .02, (k, b0, a1)
+    return out
+
+def srt(k):
+    def ts(t):
+        ms = int(round(t * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    rows = captions(k) + [(narr_end(k) + END_GAP, total(k) - .05, DISCLOSURE)]
+    return "\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{s}\n" for i, (a, b, s) in enumerate(rows, 1))
+
+if __name__ == "__main__" and (sys.argv[1:] or ["figures"])[0] == "figures":
+    for k in "ABC": print(k, "narration", round(narr_end(k), 2), "s; total", total(k), "s")
+    print("FIGURES PASS", FIG); sys.exit(0)
+
+# =====================================================================================================
+# 3. Audio: cut, crossfade, end-card music tail, loudness (-16 LUFS, <= -1.5 dBTP)
+# =====================================================================================================
+def build_audio(k):
+    full = os.path.join(WORK, "full.wav")
+    if not os.path.exists(full): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", SRC, "-vn", "-c:a", "pcm_s16le", "-ar", "48000", full], check=True)
+    parts = []
+    for n, a, b in CLIPS[k]:
+        p = os.path.join(OUTD, "audio", f"e08_short{k}_{n}.wav"); os.makedirs(os.path.dirname(p), exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", full, "-af", "afade=t=in:d=0.03", "-c:a", "pcm_s16le", p], check=True); parts.append(p)
+    inp = sum([["-i", p] for p in parts], []); fc = ""; last = "[0:a]"
+    for i in range(1, len(parts)):
+        fc += f"{last}[{i}:a]acrossfade=d={XF}:c1=tri:c2=tri[x{i}];"; last = f"[x{i}]"
+    T = total(k); ne = narr_end(k)
+    music = os.path.join(HS, "sfx", "music.mp3"); inp += ["-i", music]; mi = len(parts)
+    fc += f"{last}afade=t=out:st={ne - .25:.2f}:d=0.25,apad=whole_dur={T}[v];"
+    fc += f"[{mi}:a]aresample=48000,atrim=0:{END_GAP + END_DUR + .6},asetpts=PTS-STARTPTS,volume=0.22,afade=t=in:d=0.5,afade=t=out:st={END_GAP + END_DUR - .9:.2f}:d=0.9,adelay={int((ne - .3) * 1000)}|{int((ne - .3) * 1000)}[m];"
+    fc += f"[v][m]amix=inputs=2:duration=first:normalize=0,atrim=0:{T}[o]"
+    raw = os.path.join(WORK, f"short{k}_raw.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inp, "-filter_complex", fc, "-map", "[o]", "-ar", "48000", "-ac", "2", raw], check=True)
+    r = subprocess.run(["ffmpeg", "-i", raw, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
+    out = os.path.join(WORK, f"short{k}_mix.wav")
+    lf = (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+          f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,alimiter=limit=0.83:level=false")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", lf, "-ar", "48000", out], check=True)
+    return out
+
+# =====================================================================================================
+# 4. Visuals (house-style kit, unchanged; Shorts components copied here where an extra cue time was needed)
+# =====================================================================================================
+sys.path.insert(0, os.path.join(HS, "components"))
+import kit
+from kit import *
+import shorts as SH
+from shorts import TB, fig, head, notes, blob, cap, fz, L_, R_, CXS, FILL, FG, INKC
+from PIL import Image, ImageDraw
+import numpy as np, inspect
+
+# Logo: Decisions log (Facebook Shorts logo position) - "a little higher than the current position, but not back to the top".
+# Kit position y=196 -> LOGO_Y. Phone-screenshot check is still owed (Darran); recorded in the hand-off.
+LOGO_Y = 172
+_src = inspect.getsource(kit.hud).replace("(SAFE[0], 196)", "(SAFE[0], LOGO_Y)"); assert "LOGO_Y" in _src
+kit.__dict__["LOGO_Y"] = LOGO_Y; exec(compile(_src, "hud", "exec"), kit.__dict__); kit._HUD = None
+
+# Whole-layout scale so every Short layout sits in stage y 330-1380 -> frame ~360-1330, leaving the caption band clear.
+ZK, CXZ, CYZ = .924, 544, 979
+CAP_BAND = (130, 1352, 850, 1436)          # frame px, inside the Shorts safe area (x 110-870, y 290-1440)
+def camz(lt, dur):
+    k = [(0, 1.03), (1.1, 1.0), (max(1.2, dur - 1.6), 1.0), (dur, 1.02)]
+    z = pw(lt, k) * ZK
+    return CXZ + 5 * math.sin(.6 * lt), CYZ + 3 * math.sin(.43 * lt + 1), z
+
+def labelnote(d, lt, x, ytop, t0, al="l", maxw=420, text=LABEL, size=46):
+    return notes(d, lt, x, ytop, (text,), size, t0, MUTED, al=al, maxw=maxw)
+
+# ---- A1: myth vs reality (copy of shorts.myth_vs_reality with a cue for the highlighter) ----
+def c_myth(base, d, lt, cam, myth="A 1% FEE IS NOTHING", reality_lead="OVER 40 YEARS IT TAKES", figure="23%", figure_sub="OF THE POT",
+           picture="piggybank", role="o", t_cross=3.0, t_hk=4.5, t_lab=-1):
+    blob(base, cam, "blobO", 760, 1150)
+    size = 84; lines = wrap(myth, size, "a", 640)
+    while len(lines) > 3: size -= 4; lines = wrap(myth, size, "a", 640)
+    ct, ch = cap("a", size); oy = (3 - len(lines)) * ch * 1.34
+    box = (L_, 332 + oy, R_, 752); panel(base, lt, box, -1, CARD, seed=14)
+    dim = ease((lt - t_cross - .3) / .5); y = 420 + oy
+    for i, s in enumerate(lines):
+        TB(d, 170, y, s, size, "a", mix(INK, LIGHT, dim * .8), "l", 1, CARD)
+        stroke(d, [(160, y + ch * .56), (170 + tw(s, size, "a") / 2, y + ch * .44), (182 + tw(s, size, "a"), y + ch * .52)],
+               appear(lt, t_cross + i * .16, .3, "marker" if i == 0 else None), RED, 10, 30 + i, 1.6)
+        y += ch * 1.34
+    tag(base, lt, 716, 398 + oy, "MYTH", 60, t_cross + .35, RED, CARD, -7, "a", "pop", (20, 12))
+    tag(base, lt, L_ + tw("REALITY", 56, "a") / 2 + 34, 846, "REALITY", 56, -1, FILL[role], FG[role], 3, "a", None, (24, 14))
+    ls = fz(reality_lead, 76, "a", 700); kline(d, lt, L_, 914 - cap("a", ls)[0], [(reality_lead, -1, INK, None)], ls, "a")
+    fig(d, lt, L_ + 8, 1010, figure, 220, -1, INK, "l", maxw=410, hk=role, t_hk=t_hk, snd=False)
+    TB(d, L_ + 8, 1238, figure_sub, 58, "o", INK, "l", 1, maxw=410)
+    cut(base, lt, picture, 704, 1150, 170, -1, rot=5, disc=(role, 110), sfx=None)
+    labelnote(d, lt, L_ + 8, 1318, t_lab, maxw=560)
+    chime(lt, t_hk + .3)
+
+# ---- versus card (copy of shorts.versus_card: shorter cards, per-card cues, optional ring/tag, label line) ----
+def c_versus(base, d, lt, cam, a_label, a_value, a_sub, a_pic, a_role, b_label, b_value, b_sub, b_pic, b_role,
+             t_a=-1, t_b=-1, t_fa=-1, t_fb=-1, t_vs=-1, t_ring=None, t_tag=None, win_text=None, t_lab=-1):
+    H_ = 415
+    for k, (y0, t0, tf, lab, val, sub, pic, role, sd) in enumerate(((330, t_a, t_fa, a_label, a_value, a_sub, a_pic, a_role, 4),
+                                                                 (835, t_b, t_fb, b_label, b_value, b_sub, b_pic, b_role, 6))):
+        box = (L_, y0, R_, y0 + H_); a = panel(base, lt, box, t0, CARD, seed=sd, frm=((-60, 0) if k == 0 else (60, 0)))
+        if a < .5: continue
+        p = strip(base, lt, (L_, y0, R_, y0 + 88), t0 + .3, FILL[role], .45, sd + 20, None)
+        if p >= .999: TB(d, 164, y0 + 27, lab, 48, "o", FG[role], "l", fa(lt, t0 + .75, .2), FILL[role], maxw=440 if k == 1 and t_tag else 600)
+        cut(base, lt, pic, 262, y0 + 262, 140, t0 + .55, rot=-4 if k == 0 else 4, disc=(role if role in DISC else "k", 92), sfx=None)
+        bx = fig(d, lt, 806, y0 + 150, val, 140, tf, INK, "r", CARD, maxw=380, snd=False)
+        TB(d, 806, y0 + 150 + cap("a", fz(val, 140, "a", 380))[1] + 30, sub, 38, "o", MUTED, "r", fa(lt, t0 + .8), CARD, maxw=380)
+        if k == 1 and t_ring is not None:
+            ring(d, (bx[0] - 22, bx[1] - 24, bx[2] + 14, bx[3] + 26), appear(lt, t_ring, .5, "marker"), ORANGE, 8, 4)
+        if k == 1 and t_tag is not None and p >= .999:
+            tag(base, lt, 812 - tw(win_text, 36, "o") / 2 - 16, y0 + 44, win_text, 36, t_tag, ORANGE, INK, -3, "o", "chime", (16, 9))
+    e = back(clamp((lt - t_vs) / .4))
+    if lt >= t_vs and e > .05:
+        r = 58; rot_paste(base, panel_sprite(int(2 * r * S), int(2 * r * S), INK, 11, True), CXS, 790, 0, e); rec("c", (CXS - r * e, 790 - r * e, CXS + r * e, 790 + r * e), "vs disc")
+        chh = cap("a", 50 * e)[1]; T(d, CXS, 790 + chh / 2, "VS", 50 * e, "a", CREAM, "ms", min(1, e), INK)
+    labelnote(d, lt, CXS, 1290, t_lab, al="m", maxw=640)
+
+# ---- circled figure (copy of shorts.circled_figure: string value pops, cue for ring, label line) ----
+def c_circled(base, d, lt, cam, headline, value, sub, note_lines, picture, role="o", t_head=-1, t_fig=-1, t_ring=1.0, t_sub=-1, t_note=2.0,
+              t_lab=None, lab_text=LABEL):
+    blob(base, cam, "blobO", 220, 1260)
+    head(d, lt, 348, headline, 96, t_head)
+    hy = 348 + len(headline) * 120
+    bx = fig(d, lt, CXS, max(610, hy + 90), value, 230, t_fig, INK, "m", maxw=560, snd=False)
+    ring(d, (bx[0] - 46, bx[1] - 52, bx[2] + 40, bx[3] + 56), appear(lt, t_ring, .6, "marker"), INKC[role], 10, 3)
+    yb = bx[3] + 56 * 1.06 + 40
+    if sub: TB(d, CXS + 60, yb, sub, 54, "o", INK, "m", fa(lt, t_sub), maxw=440)
+    ny = max(1080, yb + 100); nb = notes(d, lt, 150, ny, note_lines, 64, t_note, INK, maxw=380)
+    arrow(d, (236, ny - 22), (212, bx[3] + 80), appear(lt, t_note + .35, .5, "marker"), INK, 6, bend=-.22, seed=8)
+    cut(base, lt, picture, 700, 1196, 150, -1 if t_fig < 0 else t_fig + .4, rot=5, disc=(role if role in DISC else "k", 100), sfx=None)
+    if t_lab is not None: labelnote(d, lt, 150, nb + 14, t_lab, maxw=380, text=lab_text, size=42)
+    chime(lt, t_ring + .5)
+
+# ---- B2: where the £46,547 went (vertical take on the scene 7 waterfall text) ----
+def c_where(base, d, lt, cam, t_fees=.2, t_lost=1.0, t_hl=2.6, t_snow=6.4, t_aside=13.3, t_lab=.4):
+    blob(base, cam, "blobO", 800, 520)
+    head(d, lt, 340, (("WHERE THE", None), (f"{FIG['GAP']} WENT", "o")), 96, -1)
+    box = (L_, 600, R_, 1010); panel(base, lt, box, -1, CARD, seed=31)
+    ruled(d, box, 1.0)
+    TB(d, 170, 640, "FEES TAKEN", 44, "o", MUTED, "l", fa(lt, t_fees), CARD, maxw=380)
+    fig(d, lt, 812, 632, FIG["FEES"], 88, t_fees, INK, "r", CARD, maxw=300, snd=False)
+    TB(d, 170, 772, "GROWTH THOSE FEES WOULD HAVE EARNED", 42, "o", MUTED, "l", fa(lt, t_lost), CARD, maxw=640)
+    fig(d, lt, 812, 850, FIG["LOST"], 100, t_lost, INK, "r", CARD, maxw=340, hk="o", t_hk=t_hl, snd=False)
+    # snowball with a scoop missing, drawn in code
+    a = appear(lt, t_snow, .5, "pop")
+    if a > .02:
+        cx, cy, r = 300, 1170, 92 * (.6 + .4 * back(clamp((lt - t_snow) / .5)))
+        d.ellipse([X(cx - r), X(cy - r), X(cx + r), X(cy + r)], fill=mix(PAPER, (250, 252, 255), a), outline=mix(PAPER, INK, a), width=int(5 * S))
+        sr = r * .42; d.ellipse([X(cx + r * .62 - sr), X(cy - r * .62 - sr), X(cx + r * .62 + sr), X(cy - r * .62 + sr)], fill=mix(PAPER, PAPER, a))
+        for j in range(5):
+            ang = 2.2 + j * .9; d.ellipse([X(cx + r * .5 * math.cos(ang) - 6), X(cy + r * .5 * math.sin(ang) - 6), X(cx + r * .5 * math.cos(ang) + 6), X(cy + r * .5 * math.sin(ang) + 6)], fill=mix(PAPER, GRID2, a))
+        rec("i", (cx - 96, cy - 96, cx + 96, cy + 96), "snowball")
+    notes(d, lt, 450, 1090, ("more than half", "is lost growth"), 62, t_aside, INK, maxw=390)
+    labelnote(d, lt, CXS, 1300, t_lab, al="m", maxw=640)
+
+# ---- C2: what the line can be called (narration's own wording) ----
+def c_line(base, d, lt, cam, t_rows=(.0, .0, .0), t_hl=.4, t_pct=.3, t_add=3.6, t_ask=5.8):
+    blob(base, cam, "blobB", 800, 520)
+    head(d, lt, 340, (("FIND THIS LINE", "o"),), 100, -1)
+    box = (L_, 500, R_, 900); panel(base, lt, box, -1, CARD, seed=33); ruled(d, box, 1.0)
+    rows = ("Total charges", "Ongoing charges", "Annual management charge")
+    for i, (s, t0) in enumerate(zip(rows, t_rows)):
+        y = 548 + i * 112
+        if i == 0:
+            w = min(tw(s, 52, "o"), 470); ch = cap("o", 52)[1]; ph = appear(lt, t_hl, .45, "marker")
+            if ph > .01 and lt >= t0: hl(d, 164, y - ch * .2, 170 + w + 6, y + ch * 1.2, mix(CARD, HLC["o"], .95), ph)
+        TB(d, 170, y, s, 52, "o", INK if i == 0 else MUTED, "l", fa(lt, t0), CARD, maxw=470 if i == 0 else 640)
+        if i == 0:
+            fig(d, lt, 812, y - 8, FIG["FEE"], 72, t_pct, ORANGE, "r", CARD, maxw=200, snd=False)
+    notes(d, lt, 150, 950, ("a percentage, often in £ too",), 56, t_pct, INK, maxw=700)
+    notes(d, lt, 150, 1040, ("several? add them up",), 60, t_add, INK, maxw=520)
+    notes(d, lt, 150, 1130, ("missing? the provider", "has to say when asked"), 60, t_ask, INK, maxw=520)
+    cut(base, lt, "calculator", 730, 1160, 120, t_add, rot=5, disc=("b", 84), sfx=None)
+    labelnote(d, lt, CXS, 1300, -1, al="m", maxw=640, text="example figure")
+
+# ---- end card: AI-voice disclosure (exact wording from the script) ----
+_LOCK = None
+def c_end(base, d, lt, cam):
+    global _LOCK
+    if _LOCK is None:
+        lk = Image.open(os.path.join(HS, "assets", "lockup_horizontal_on-dark.png")).convert("RGBA"); h = int(96 * S)
+        lk = lk.resize((int(lk.size[0] * h / lk.size[1]), h), Image.LANCZOS)
+        a = panel_sprite(lk.size[0] + int(60 * S), h + int(44 * S), INK, 77).copy(); a.alpha_composite(lk, (PAD + int(30 * S), PAD + int(22 * S))); _LOCK = a.rotate(1.5, Image.BICUBIC, expand=True)
+    sc = min(1.0, 680 / (_LOCK.size[0] / S)); bb = rot_paste(base, _LOCK, CXS, 560, 0, sc, 1.0)
+    rec("c", bb, "end logo")
+    box = (L_, 760, R_, 1160); panel(base, lt, box, .1, CARD, seed=41, sfx=None)
+    lines = wrap(DISCLOSURE, 50, "o", 600); y = 800
+    for s in lines:
+        TB(d, CXS, y, s, 50, "o", INK, "m", fa(lt, .3), CARD, maxw=620); y += 72
+    assert " ".join(lines) == DISCLOSURE
+
+# =====================================================================================================
+# 5. Beats per Short (Short seconds; cue times converted from long-video seconds by st())
+# =====================================================================================================
+def beats(k):
+    ne = narr_end(k); E = ne + END_GAP; L = lambda c, s: st(k, c, s)
+    if k == "A":
+        b2, b3 = L("a3", 109.55), L("a6", 143.65)
+        return [
+         (0, b2, c_myth, dict(t_cross=L("a1", 377.57) - .1, t_hk=L("a2", 150.44))),
+         (b2, b3, c_versus, dict(a_label="POT WITH NO FEE", a_value=FIG["NOFEE"], a_sub="£100 A MONTH, 40 YEARS", a_pic="piggybank", a_role="k",
+                                 b_label="POT WITH A 1% FEE", b_value=FIG["ONE"], b_sub="6% A YEAR BEFORE FEES", b_pic="tap", b_role="o",
+                                 t_a=.1, t_fa=L("a4", 124.38) - b2, t_b=L("a5", 130.95) - b2 - .35, t_fb=L("a5", 132.23) - b2, t_vs=L("a5", 130.95) - b2 - .1, t_lab=.6)),
+         (b3, E, c_circled, dict(headline=(("POT WITH A 1% FEE", None), ("SMALLER BY", "o")), value=FIG["GAP"], sub=None,
+                                 note_lines=("almost the £48,000", "paid in"), picture="calculator", t_head=.1, t_fig=L("a6", 146.97) - b3,
+                                 t_ring=L("a6", 149.18) - b3, t_note=L("a7", 155.83) - b3, t_lab=L("a8", 119.64) - b3)),
+         (E, E + END_DUR, c_end, {})], dict(A1=("highlighter on 23%", L("a2", 150.44)), A2=("ring on £46,547", L("a6", 149.18)))
+    if k == "B":
+        b2 = L("b1", 191.57) - .25
+        return [
+         (0, b2, c_versus, dict(a_label="FEES TAKEN", a_value=FIG["FEES"], a_sub="OVER 40 YEARS", a_pic="tap", a_role="o",
+                                b_label="POT SMALLER BY", b_value=FIG["GAP"], b_sub="THAN NO FEE", b_pic="piggybank", b_role="n",
+                                t_ring=L("b1", 186.50), t_tag=L("b1", 189.36), win_text="LOST GROWTH", t_lab=-1)),
+         (b2, E, c_where, dict(t_fees=-1, t_lost=.25, t_hl=L("b1", 193.98) - b2, t_snow=L("b1", 198.28) - b2, t_aside=L("b1", 204.80) - b2, t_lab=-1)),
+         (E, E + END_DUR, c_end, {})], dict(B1=("ring + LOST GROWTH tag on £46,547", L("b1", 186.50)), B2=("highlighter on £25,627", L("b1", 193.98)))
+    if k == "C":
+        b2 = L("c1", 330.68) - .25
+        return [
+         (0, b2, c_circled, dict(headline=(("FIND THIS LINE", "o"),), value=FIG["FEE"], sub=None, note_lines=("total charges",), picture="calculator",
+                                 role="b", t_ring=L("c1", 326.35), t_note=-1, t_lab=-1, lab_text="example figure")),
+         (b2, E, c_line, dict(t_rows=(L("c1", 332.42) - b2, L("c1", 333.81) - b2, L("c1", 335.45) - b2), t_hl=L("c1", 332.42) - b2 + .3,
+                              t_pct=L("c1", 337.47) - b2, t_add=L("c1", 341.02) - b2, t_ask=L("c1", 342.83) - b2)),
+         (E, E + END_DUR, c_end, {})], dict(C1=("ring on 1.00%", L("c1", 326.35)), C2=("highlighter on 'Total charges'", L("c1", 332.72)))
+
+TR = .45   # paper-slide between beats
+def beat_at(k, t):
+    bs, _ = beats(k)
+    for i, (a, b, fn, p) in enumerate(bs):
+        if a <= t < b or i == len(bs) - 1: return i, bs
+def stage_beat(bs, i, t, fit=False):
+    a, b, fn, p = bs[i]; lt = t - a
+    return stage(fn, lt, camz(lt, b - a), p, fit, seed=i + 1)
+
+# caption band drawn in frame px
+_CF = {}
+def cfont(sz):
+    if sz not in _CF: _CF[sz] = font("o", sz)
+    return _CF[sz]
+def draw_caption(out, s, items=None):
+    x0, y0, x1, y1 = CAP_BAND; size = 46
+    while cfont(size).getlength(s) > (x1 - x0) - 40 and size > 30: size -= 2
+    fo = cfont(size); w = fo.getlength(s); bw = w + 40
+    im = Image.fromarray(out); dd = ImageDraw.Draw(im, "RGBA")
+    bx = (CXS - bw / 2, y0 + 6, CXS + bw / 2, y1 - 6); dd.rounded_rectangle(bx, 14, fill=(15, 18, 24, 225))
+    dd.text((CXS, (y0 + y1) / 2), s, font=fo, fill=CREAM, anchor="mm")
+    tb = dd.textbbox((CXS, (y0 + y1) / 2), s, font=fo, anchor="mm")
+    if items is not None: items += [("c", bx, "caption"), ("t", tb, s)]
+    return np.asarray(im)
+
+def frame_at(k, t, fit=False):
+    i, bs = beat_at(k, t); a = bs[i][0]; items = None
+    if i > 0 and t < a + TR and not fit:
+        p = eout((t - a) / TR)
+        old = stage_beat(bs, i - 1, t); new = stage_beat(bs, i, t); sh = int(round(p * W))
+        out = np.concatenate([old[:, sh:], new[:, :sh]], axis=1) if sh > 0 else old
+    else:
+        r = stage_beat(bs, i, t, fit); out, items = r if fit else (r, None)
+    end = i == len(bs) - 1
+    out = finish(np.ascontiguousarray(out), 0.0 if end else 1.0, items)
+    for (c0, c1, s) in captions(k):
+        if c0 <= t < c1: out = draw_caption(out, s, items); break
+    return (out, items) if fit else out
+
+def fit_check(k, step=.2):
+    bad = {}; n = 0; t = 0.0; bs, _ = beats(k)
+    while t < total(k):
+        i, _ = beat_at(k, t)
+        if i > 0 and t < bs[i][0] + TR: t += step; continue
+        _, items = frame_at(k, t, True); n += 1
+        probs = kit.fit_items(items)
+        for kind, b, nm in items:                                         # layout must stay 20 px clear of the caption band
+            if nm not in ("caption", "disclaimer") and kind in "tci" and not (kind == "t" and b[1] >= CAP_BAND[1]) and b[3] > CAP_BAND[1] - 20 and nm != hud()[5]:
+                probs.append((nm or kind, "within 20 px of the caption band"))
+        lb = LOGO_BOX()
+        for kind, b, nm in items:
+            if kind == "t" and nm != hud()[5] and b[0] < lb[2] + 20 and b[1] < lb[3] + 20: probs.append((nm, "within 20 px of the logo"))
+        tx = [(b, nm) for kind, b, nm in items if kind == "t"]
+        for j, (b1, n1) in enumerate(tx):                                 # no text on text
+            for b2_, n2 in tx[j + 1:]:
+                if kit._hit(b1, b2_, -2): probs.append((n1, f"overlaps text {n2!r}"))
+        for s, why in probs: bad.setdefault((s, why), round(t, 2))
+        t += step
+    for (s, why), tt in sorted(bad.items(), key=lambda kv: kv[1]): print(f"  FIT FAIL {k} @{tt}s: {s!r} {why}")
+    print(f"fit Short {k}: {n} samples ->", "PASS" if not bad else f"{len(bad)} problems"); return not bad
+
+def render(k):
+    import multiprocessing as mp
+    T = total(k); nf = int(round(T * FPS)); outs = []
+    def seg(j, f0, f1):
+        p = os.path.join(WORK, f"short{k}_v{j}.mp4")
+        pr = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                               "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", p], stdin=subprocess.PIPE)
+        for f in range(f0, f1): pr.stdin.write(np.ascontiguousarray(frame_at(k, f / FPS)).tobytes())
+        pr.stdin.close(); pr.wait()
+    half = nf // 2; ps = [mp.Process(target=seg, args=(0, 0, half)), mp.Process(target=seg, args=(1, half, nf))]
+    [p.start() for p in ps]; [p.join() for p in ps]
+    lst = os.path.join(WORK, f"short{k}_list.txt"); open(lst, "w").write("".join(f"file '{os.path.join(WORK, f'short{k}_v{j}.mp4')}'\n" for j in (0, 1)))
+    aud = build_audio(k); out = os.path.join(OUTD, f"e08_short{k}.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", aud, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+    open(os.path.join(OUTD, f"e08_short{k}.srt"), "w").write(srt(k)); return out
+
+if __name__ == "__main__":
+    mode = sys.argv[1]; ks = sys.argv[2] if len(sys.argv) > 2 else "ABC"
+    for k in ks:
+        if mode == "check": fit_check(k)
+        elif mode == "audio": print(build_audio(k))
+        elif mode == "stills":
+            bs, foc = beats(k); ts = [0.0, 1.0, 3.0] + [a + 2.5 for a, _, _, _ in bs[1:]] + [v[1] + .8 for v in foc.values()]
+            for t in ts:
+                p = os.path.join(WORK, f"still_{k}_{t:05.2f}.jpg"); Image.fromarray(frame_at(k, t)).save(p, quality=85); print(p)
+        elif mode == "focus": print(k, beats(k)[1])
+        elif mode == "render": print(render(k))
