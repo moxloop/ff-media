@@ -40,7 +40,8 @@ assert FIG == dict(NOFEE="£199,149", ONE="£152,602", GAP="£46,547", FEES="£2
 # =====================================================================================================
 CLIPS = {
  "A": [("a1_s14", 373.90, 375.95), ("a2_s6", 150.05, 154.50), ("a3_s5", 107.85, 112.90), ("a4_s5", 122.08, 126.85),
-       ("a5_s5", 130.85, 134.30), ("a6_s6", 146.85, 149.90), ("a8_s5", 119.56, 122.05)],
+       ("a5_s5", 130.85, 134.30), ("a6_s6", 146.85, 149.90), ("a8_s5", 119.56, 122.05),
+       ("a9_s14", 373.90, 378.40)],                    # closing line: existing scene 14 narration, no new voice
  "B": [("b1_s7", 180.90, 208.45), ("b2_s5", 119.56, 122.05)],
  "C": [("c1_s13", 325.25, 346.30)],
 }
@@ -69,7 +70,8 @@ CAP = {
        ("a4", 122.21, 123.61, "With no fee at all,"), ("a4", 123.61, 126.80, "the pot reaches £199,000."),
        ("a5", 131.00, 134.20, "At one per cent: £153,000."),
        ("a6", 146.97, 149.85, "£46,500 smaller."),
-       ("a8", 119.64, 122.00, "Not a promise, just a steady example.")],
+       ("a8", 119.64, 122.00, "Not a promise, just a steady example."),
+       ("a9", 374.03, 375.80, "One per cent sounds tiny."), ("a9", 376.18, 378.30, "Over 40 years, it isn't.")],
  "B": [("b1", 180.94, 183.62, "It comes to about £21,000."), ("b1", 183.98, 187.14, "But the pot is £46,500 smaller."),
        ("b1", 187.63, 188.70, "Where did the rest go?"), ("b1", 189.16, 191.15, "It's growth that never happened."),
        ("b1", 191.57, 193.30, "Every pound taken as a fee"), ("b1", 193.30, 194.67, "is a pound that can't grow"),
@@ -380,6 +382,7 @@ def a_times():
     L = lambda c, s: st("A", c, s)
     return dict(cross=L("a2", 150.21), t0=L("a3", 108.10), t1=L("a3", 109.70), fa=L("a4", 124.38) - .3, za=L("a4", 124.38) + .1,
                 fb=L("a5", 132.23) - .3, zb=L("a5", 132.23) + .1, r0=L("a6", 146.85) - .30, r1=L("a6", 146.85) + .15, fig=L("a6", 146.97),
+                c0=L("a9", 373.90) - .30, c1=L("a9", 373.90) + .15, tiny=L("a9", 374.03), big=L("a9", 376.18),
                 end=narr_end("A") + END_GAP)
 
 def a_hook(base, d, t, TM, p):
@@ -437,6 +440,19 @@ def a_reveal(base, d, t, TM, dy=0.0):
     cutc(base, t, "calculator", 1065 + dy, 190, -1, rot=0, disc=("o", 124))
     TC(d, 1268, LABEL, 54, "c", MUTED, 1, maxw=640)
 
+def a_closure(base, d, t, TM, dy=0.0):
+    """Closing beat: 1% a year sounds tiny; over 40 years it takes 23% of the pot, £46,547 smaller (existing figures).
+    The lower group is on screen from the start of the beat (quiet), and lands with a pulse on 'Over forty years'."""
+    TC(d, 300 + dy, "1% A YEAR", 130, "a", INK, 1, maxw=640)
+    TC(d, 430 + dy, "SOUNDS TINY", 64, "o", MUTED, 1, maxw=640)
+    on = ease(clamp((t - TM["big"]) / .3)) if not dy else 0.0
+    col = mix(LIGHT, INK, .35 + .65 * on); pulse = 1 + .08 * math.sin(math.pi * clamp((t - TM["big"]) / .5)) if not dy else 1.0
+    TC(d, 545 + dy, "OVER 40 YEARS IT TAKES", 76, "a", col, 1, maxw=640)
+    TCm(d, 790 + dy, FIG["PCT"], fz(FIG["PCT"], 290, "a", 590) * pulse, "a", col, 1)
+    TC(d, 960 + dy, "OF THE POT", 84, "a", col, 1, maxw=640)
+    TC(d, 1090 + dy, f"{FIG['GAP']} SMALLER THAN NO FEE", 56, "o", mix(LIGHT, MUTED, .35 + .65 * on), 1, maxw=640)
+    TC(d, 1268, LABEL, 54, "c", MUTED, 1, maxw=640)
+
 def a_end(base, d, t):
     global _LOCK
     if _LOCK is None:
@@ -460,14 +476,17 @@ def fnA(base, d, lt, cam):
     if t < TM["r0"]: return a_main(base, d, t, TM)
     if t < TM["r1"]:                                            # vertical paper slide: the pots lift away, the reveal rises in
         p = eout((t - TM["r0"]) / (TM["r1"] - TM["r0"])); a_main(base, d, t, TM, dy=-1500 * p); a_reveal(base, d, t, TM, dy=1500 * (1 - p)); return
-    a_reveal(base, d, t, TM)
+    if t < TM["c0"]: return a_reveal(base, d, t, TM)
+    if t < TM["c1"]:                                            # same slide into the closing beat
+        p = eout((t - TM["c0"]) / (TM["c1"] - TM["c0"])); a_reveal(base, d, t, TM, dy=-1500 * p); a_closure(base, d, t, TM, dy=1500 * (1 - p)); return
+    a_closure(base, d, t, TM)
 
 A_FOCUS = lambda: dict(A1=("eased zoom 1.25x on £199,149 as it is spoken", round(a_times()["za"], 2)),
                        A2=("eased zoom 1.25x on £152,602 as it is spoken", round(a_times()["zb"], 2)))
 def a_quiet(t):
     """True when Short A is in a steady state (not mid transition or entrance) - used by the fill check."""
     TM = a_times()
-    for a, b in ((TM["t0"] - .05, TM["t1"] + .4), (TM["r0"] - .05, TM["r1"] + .4), (TM["end"] - .05, TM["end"] + .5)):
+    for a, b in ((TM["t0"] - .05, TM["t1"] + .4), (TM["r0"] - .05, TM["r1"] + .4), (TM["c0"] - .05, TM["c1"] + .4), (TM["end"] - .05, TM["end"] + .5)):
         if a <= t <= b: return False
     return True
 def a_measure_logo(out):
