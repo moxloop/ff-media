@@ -1,63 +1,79 @@
 1
-00:00:00,150 --> 00:00:02,880
-It comes to about £21,000.
+00:00:00,200 --> 00:00:02,650
+A 1 per cent pension fee sounds tiny.
 
 2
-00:00:03,240 --> 00:00:06,400
-But the pot is £46,500 smaller.
+00:00:03,170 --> 00:00:04,300
+Over forty years,
 
 3
-00:00:06,890 --> 00:00:07,960
-Where did the rest go?
+00:00:04,370 --> 00:00:08,700
+it can cost you £46,547.
 
 4
-00:00:08,420 --> 00:00:10,410
-It's growth that never happened.
+00:00:09,044 --> 00:00:11,194
+Let's look at where that money goes.
 
 5
-00:00:10,830 --> 00:00:12,560
-Every pound taken as a fee
+00:00:11,439 --> 00:00:13,089
+Same £100 a month,
 
 6
-00:00:12,560 --> 00:00:13,930
-is a pound that can't grow
+00:00:13,329 --> 00:00:14,739
+same 6 per cent a year,
 
 7
-00:00:13,930 --> 00:00:16,790
-for the next 30, 20, 10 years.
+00:00:14,979 --> 00:00:16,159
+for 40 years.
 
 8
-00:00:17,020 --> 00:00:19,440
-Think of a snowball rolling downhill,
+00:00:16,559 --> 00:00:17,389
+With no fee,
 
 9
-00:00:19,440 --> 00:00:21,760
-with a small scoop taken out every year.
+00:00:17,549 --> 00:00:21,739
+you end up with £199,149.
 
 10
-00:00:22,210 --> 00:00:23,800
-You don't just lose the scoop.
+00:00:22,139 --> 00:00:23,339
+With a 1 per cent fee,
 
 11
-00:00:24,060 --> 00:00:25,830
-You lose all the snow that scoop
+00:00:23,619 --> 00:00:26,689
+£152,602.
 
 12
-00:00:25,830 --> 00:00:27,660
-would have gathered on the way down.
+00:00:27,079 --> 00:00:30,839
+The fees themselves take £20,920.
 
 13
-00:00:27,950 --> 00:00:30,310
-Not a promise, just a steady example.
+00:00:31,179 --> 00:00:33,039
+The growth you lose on that money
 
 14
-00:00:30,660 --> 00:00:32,130
-And more than half of that damage
+00:00:33,079 --> 00:00:36,589
+takes another £25,627.
 
 15
-00:00:32,130 --> 00:00:33,970
-is growth that never happened.
+00:00:37,051 --> 00:00:38,551
+That's the 1 per cent.
 
 16
-00:00:34,370 --> 00:00:37,720
+00:00:38,931 --> 00:00:39,821
+A small number
+
+17
+00:00:39,841 --> 00:00:40,951
+that quietly takes
+
+18
+00:00:41,001 --> 00:00:42,101
+nearly a quarter.
+
+19
+00:00:42,621 --> 00:00:43,771
+Check your fees.
+
+20
+00:00:44,167 --> 00:00:47,520
 The narration is an AI-generated voice. General information only, not financial advice.
