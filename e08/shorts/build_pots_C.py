@@ -126,6 +126,18 @@ def phone_pic(d, cx, cy, sc=1.0):
         d.line([X(x0 + 17 * sc), X(yy), X(x0 + w - 17 * sc), X(yy)], fill=col, width=int((8 if k == 2 else 5) * S))
     rec("i", (x0 - 2, y0 - 2, x0 + w + 2, y0 + h + 2), "phone")
 
+_ICON = {}
+def icon(base, name, cx, cy, hpx):
+    """Runway icon PNG (cropped, transparent, stored in assets/) pasted at stage centre (cx, cy), height hpx stage px; premultiplied resize, no fringe."""
+    import cv2
+    if name not in _ICON:
+        a = np.asarray(Image.open(os.path.join(OUTH, "assets", f"icon_{name}.png")).convert("RGBA")).astype(np.float32); _ICON[name] = (a[:, :, :3] * a[:, :, 3:] / 255, a[:, :, 3])
+    P, A = _ICON[name]; h = int(round(hpx * S)); w = int(round(h * P.shape[1] / P.shape[0]))
+    Pr = cv2.resize(P, (w, h), interpolation=cv2.INTER_AREA); Ar = cv2.resize(A, (w, h), interpolation=cv2.INTER_AREA)
+    C = np.where(Ar[:, :, None] > 1, Pr / (Ar[:, :, None] / 255 + 1e-6), 0)
+    sp = Image.fromarray(np.clip(C, 0, 255).astype(np.uint8), "RGB"); base.paste(sp, (int(X(cx) - w / 2), int(X(cy) - h / 2)), Image.fromarray(Ar.astype(np.uint8), "L"))
+    rec("i", (cx - w / 2 / S, cy - h / 2 / S, cx + w / 2 / S, cy + h / 2 / S), name)
+
 # =====================================================================================================
 # Scenes (t = absolute Short second). No empty placeholders anywhere: every visible element is real content.
 # =====================================================================================================
@@ -166,16 +178,16 @@ NAMES = ("Total charges", "Ongoing charges", "Annual management charge")
 def find_scene(base, d, lt, cam, t=0.0):
     """Bridge + where to look + what to look for: one sentence, one slide."""
     hdr2(d, "WHERE'S THE", "NUMBER?")
-    c1 = (LA, 540, RA, 850); cardf(base, c1, CARD, 81); cardf(base, (LA, 540, RA, 616), FILL["o"], 91)
+    c1 = (LA, 540, RA, 905); cardf(base, c1, CARD, 81); cardf(base, (LA, 540, RA, 616), FILL["o"], 91)
     TC(d, 560, "WHERE TO LOOK", 44, "o", FG["o"], 1, FILL["o"], maxw=600)
-    zd = zoomh(t, TX["zd"], .5, .1); zp = zoomh(t, TX["zph"], .5, .1)
-    doc_pic(d, 390, 722, 100 / 150 * zd); phone_pic(d, 690, 722, 100 / 160 * zp)
-    TCm(d, 812, "YEARLY STATEMENT", 30, "o", mix(MUTED, INK, ease(clamp((t - TX["zd"]) / .4))), 1, CARD, cx=390)
-    TCm(d, 812, "PROVIDER'S APP", 30, "o", mix(MUTED, INK, ease(clamp((t - TX["zph"]) / .4))), 1, CARD, cx=690)
-    c2 = (LA, 890, RA, 1250); cardf(base, c2, CARD, 85); cardf(base, (LA, 890, RA, 966), FILL["b"], 86)
-    TC(d, 910, "LOOK FOR THIS LINE", 44, "o", FG["b"], 1, FILL["b"], maxw=600)
+    zd = zoomh(t, TX["zd"], .5, .08); zp = zoomh(t, TX["zph"], .5, .08)
+    icon(base, "statement", 390, 748, 160 * zd); icon(base, "app", 690, 748, 160 * zp)
+    TCm(d, 872, "YEARLY STATEMENT", 30, "o", mix(MUTED, INK, ease(clamp((t - TX["zd"]) / .4))), 1, CARD, cx=390)
+    TCm(d, 872, "PROVIDER'S APP", 30, "o", mix(MUTED, INK, ease(clamp((t - TX["zph"]) / .4))), 1, CARD, cx=690)
+    c2 = (LA, 945, RA, 1262); cardf(base, c2, CARD, 85); cardf(base, (LA, 945, RA, 1021), FILL["b"], 86)
+    TC(d, 965, "LOOK FOR THIS LINE", 44, "o", FG["b"], 1, FILL["b"], maxw=600)
     for i, (nm, t0) in enumerate(zip(NAMES, (TX["r1"], TX["r2"], TX["r3"]))):
-        yc = 1032 + i * 82
+        yc = 1067 + i * 80
         if i < 2: d.line([X(LA + 24), X(yc + 41), X(RA - 24), X(yc + 41)], fill=GRID2, width=int(3 * S))
         lit = eo(t, t0, .3); wd = min(tw(nm, 46, "o"), 520); p = eo(t, t0 + .05, .5)
         if p > .02: hl(d, CA - wd / 2 - 12, yc - 25, CA + wd / 2 + 12, yc + 25, mix(CARD, HLC["y"], .95), p)
@@ -283,7 +295,7 @@ def check_transitions(step=1 / 30):
             t += step
     print("transition check:", worst); return worst["rows_out"] == 0 and worst["min_gap"] >= 20
 
-PAIR = ("bar nofee", "bar fee", "NO FEE", "1% FEE", "doc", "phone", "YEARLY STATEMENT", "PROVIDER'S APP")
+PAIR = ("bar nofee", "bar fee", "NO FEE", "1% FEE", "doc", "phone", "statement", "app", "YEARLY STATEMENT", "PROVIDER'S APP")
 def fit_check_C(step=.1):
     bad = {}; n = 0; t = 0.0; W_ = dict(gap=0, cx=0.0, logo=(999, 0), pair=0.0, minclr=999.0, cardgap=0)
     while t < TOTAL:
