@@ -41,7 +41,7 @@ assert FIG == dict(NOFEE="£199,149", ONE="£152,602", GAP="£46,547", FEES="£2
 CLIPS = {
  "A": [("a1_s14", 373.90, 375.95), ("a2_s6", 150.05, 154.50), ("a3_s5", 107.85, 112.90), ("a4_s5", 122.08, 126.85),
        ("a5_s5", 130.85, 134.30), ("a6_s6", 146.85, 149.90), ("a8_s5", 119.56, 122.05),
-       ("a9_s14", 373.90, 378.40)],                    # closing line: existing scene 14 narration, no new voice
+       ("a9v_new", 0.00, 6.25)],                       # closing line: ONE new clip approved by Darran (Alistair, Eleven v4 defaults)
  "B": [("b1_s7", 180.90, 208.45), ("b2_s5", 119.56, 122.05)],
  "C": [("c1_s13", 325.25, 346.30)],
 }
@@ -71,7 +71,7 @@ CAP = {
        ("a5", 131.00, 134.20, "At one per cent: £153,000."),
        ("a6", 146.97, 149.85, "£46,500 smaller."),
        ("a8", 119.64, 122.00, "Not a promise, just a steady example."),
-       ("a9", 374.03, 375.80, "One per cent sounds tiny."), ("a9", 376.18, 378.30, "Over 40 years, it isn't.")],
+       ("a9v", 0.00, 1.67, "That's what one per cent does"), ("a9v", 1.67, 3.05, "over 40 years:"), ("a9v", 3.30, 6.00, "small each year, big in the end.")],
  "B": [("b1", 180.94, 183.62, "It comes to about £21,000."), ("b1", 183.98, 187.14, "But the pot is £46,500 smaller."),
        ("b1", 187.63, 188.70, "Where did the rest go?"), ("b1", 189.16, 191.15, "It's growth that never happened."),
        ("b1", 191.57, 193.30, "Every pound taken as a fee"), ("b1", 193.30, 194.67, "is a pound that can't grow"),
@@ -116,6 +116,8 @@ def build_audio(k):
     if not os.path.exists(full): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", SRC, "-vn", "-c:a", "pcm_s16le", "-ar", "48000", full], check=True)
     parts = []
     for n, a, b in CLIPS[k]:
+        if n == "a9v_new":                                   # the new voice clip, gain-matched with a quiet kit-music bed (see hand-off)
+            parts.append(os.path.join(OUTD, "audio", "e08_shortA_a9v_closing.wav")); continue
         p = os.path.join(OUTD, "audio", f"e08_short{k}_{n}.wav"); os.makedirs(os.path.dirname(p), exist_ok=True)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", full, "-c:a", "pcm_s16le", p], check=True); parts.append(p)
     inp = sum([["-i", p] for p in parts], []); fc = ""; o, _ = offsets(k)
@@ -382,7 +384,7 @@ def a_times():
     L = lambda c, s: st("A", c, s)
     return dict(cross=L("a2", 150.21), t0=L("a3", 108.10), t1=L("a3", 109.70), fa=L("a4", 124.38) - .3, za=L("a4", 124.38) + .1,
                 fb=L("a5", 132.23) - .3, zb=L("a5", 132.23) + .1, r0=L("a6", 146.85) - .30, r1=L("a6", 146.85) + .15, fig=L("a6", 146.97),
-                c0=L("a9", 373.90) - .30, c1=L("a9", 373.90) + .15, tiny=L("a9", 374.03), big=L("a9", 376.18),
+                c0=L("a9v", 0.0) - .30, c1=L("a9v", 0.0) + .15, tiny=L("a9v", .55), big=L("a9v", 1.67),
                 end=narr_end("A") + END_GAP)
 
 def a_hook(base, d, t, TM, p):
