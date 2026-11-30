@@ -89,9 +89,6 @@ def TCg(d, ymid, s, size, t, t0, f="o", fill=INK, on=CARD, maxw=600, dur=.45, zk
     TCm(d, ymid, s, sz, f, fill, min(1, g * 2), on)
 
 ORG_D = (214, 100, 10); PALE = (255, 226, 190)
-def dslot(d, box, name="slot", col=None):
-    """Dashed empty slot that the spoken element grows into (recorded as a placeholder, not a card)."""
-    PB.dashed(d, box, col or LIGHT, 16, 10, 5); rec("s", box, name)
 def cpill(base, d, cx, cy, s, size, fill, t, t0, w_pad=22, name="pill"):
     g = eo(t, t0, .45)
     if g <= .03: return None
@@ -121,16 +118,15 @@ def phone_pic(d, cx, cy, sc=1.0):
     rec("i", (x0 - 2, y0 - 2, x0 + w + 2, y0 + h + 2), "phone")
 
 # =====================================================================================================
-# Scenes (t = absolute Short second)
+# Scenes (t = absolute Short second). No empty placeholders anywhere: every visible element is real content.
 # =====================================================================================================
-TOPT, BASEY, BW = 610, 1075, 160
+TOPT, BASEY, BW = 600, 1120, 160
 BARS = {"L": (210, 370), "R": (710, 870)}
-SHORT_H = 465 * (1 - .2337)                                   # the 1% pot is 23.37% shorter (same ratio as the accepted figure)
+SHORT_FRAC = 1 - .2337                                         # the 1% pot is 23.37% shorter (same ratio as the accepted figure)
 def bar(base, d, key, hfill, name):
     x0, x1 = BARS[key]
     d.rounded_rectangle([X(x0), X(TOPT), X(x1), X(BASEY)], int(22 * S), fill=CARD)
-    if hfill > 3:
-        d.rounded_rectangle([X(x0 + 7), X(BASEY - 7 - hfill), X(x1 - 7), X(BASEY - 7)], int(16 * S), fill=BLUE)
+    if hfill > 3: d.rounded_rectangle([X(x0 + 7), X(BASEY - 7 - hfill), X(x1 - 7), X(BASEY - 7)], int(16 * S), fill=BLUE)
     d.rounded_rectangle([X(x0), X(TOPT), X(x1), X(BASEY)], int(22 * S), outline=INK, width=int(7 * S))
     rec("s", (x0, TOPT, x1, BASEY), "bar " + name)
 
@@ -138,16 +134,14 @@ def hook_scene(base, d, lt, cam, t=0.0):
     TC(d, 300, "PENSION FEE", 96, "a", INK, 1, maxw=700)
     TC(d, 408, "£100 a month, 6% a year, 40 years.", 34, "o", MUTED, 1, maxw=660)
     TC(d, 470, "A steady example, not a promise.", 34, "o", MUTED, 1, maxw=660)
-    hl_ = 465 - 14
+    hl_ = (BASEY - TOPT) - 14
     g0 = eo(t, TX["bar0"], 1.0); g1 = eo(t, TX["bar1"], 1.0)
-    bar(base, d, "L", hl_ * g0, "nofee"); bar(base, d, "R", hl_ * SHORT_H / 465 * g1 * (1.0), "fee")
-    # unfilled part of the 1% pot: dashed pale-orange gap, with bracket and figure between the bars
+    bar(base, d, "L", hl_ * g0, "nofee"); bar(base, d, "R", hl_ * SHORT_FRAC * g1, "fee")
     bp = eo(t, TX["br"], .6)
-    ytop_s = BASEY - 7 - hl_ * SHORT_H / 465
-    if bp > .03:
+    ytop_s = BASEY - 7 - hl_ * SHORT_FRAC
+    if bp > .03:                                                   # the part of the 1% pot that is missing: solid pale-orange block, bracket and figure beside it
         gb = (718, TOPT + 8, 862, ytop_s)
-        d.rectangle([X(gb[0]), X(gb[1]), X(gb[2]), X(gb[3])], fill=mix(CARD, PALE, bp))
-        PB.dashed(d, gb, mix(CARD, ORG_D, bp), 12, 8, 4)
+        d.rectangle([X(gb[0]), X(gb[1]), X(gb[2]), X(gb[3])], fill=mix(CARD, PALE, bp), outline=mix(CARD, ORG_D, bp), width=int(3 * S))
         yc = (TOPT + ytop_s) / 2; hh = (ytop_s - TOPT) / 2 * bp + 4
         for xb, sgn in ((396, 1), (684, -1)):
             d.line([X(xb + sgn * 22), X(yc - hh), X(xb), X(yc - hh), X(xb), X(yc + hh), X(xb + sgn * 22), X(yc + hh)], fill=ORG_D, width=int(9 * S), joint="curve")
@@ -155,24 +149,25 @@ def hook_scene(base, d, lt, cam, t=0.0):
         TCg(d, (TOPT + ytop_s) / 2 + 2, FIG["GAP"], 64, t, TX["br"] + .35, "a", INK, PAPER, maxw=250, zk=.25, zt=TX["zh"], zd=2.0)
     TCg(d, ytop_s + 52, "OVER 40 YEARS", 34, t, TX["yrs"], "o", MUTED, PAPER, maxw=300)
     TC(d, BASEY + 28, "NO FEE", 44, "o", MUTED, 1, maxw=300, cx=290); TC(d, BASEY + 28, "1% FEE", 44, "o", MUTED, 1, maxw=300, cx=790)
-    pb = (CA - 250, 1160, CA + 250, 1226)
-    if t < TX["pill"] + .1: dslot(d, pb, "pill slot")
-    cpill(base, d, CA, 1193, "YOUR FEE: ____ %", 50, ORANGE, t, TX["pill"], 30, "pill YOUR FEE")
+    cpill(base, d, CA, 1245, "YOUR FEE: ____ %", 50, ORANGE, t, TX["pill"], 30, "pill YOUR FEE")
     lab(d)
 
+def card_title(d, box, ttl, fill, fg, z=1.0):
+    TCm(d, box[1] + 42, ttl, fz(ttl, 44, "o", 600 / 1.2) * z, "o", fg, 1, fill)
 def where_scene(base, d, lt, cam, t=0.0):
     hdr2(d, "WHERE'S THE", "NUMBER?")
-    for k, (box, ttl, t0, tz) in enumerate((((LA, 540, RA, 880), "YEARLY PENSION STATEMENT", TX["ca"], TX["za"]), ((LA, 920, RA, 1260), "PROVIDER'S APP", TX["cb"], TX["zb"]))):
-        a = eo(t, t0, .4)
-        if a < .5: dslot(d, box, f"slot {k}")
-        if a > .02:
-            cardf(base, box, CARD, 81 + k, a)
-            if a > .5:
-                cardf(base, (box[0], box[1], box[2], box[1] + 84), FILL["o"] if k == 0 else FILL["b"], 91 + k, 1.0)
-                z = zoom(t, tz, .85, .2); zp = zoom(t, tz, .85, .1); fg = FG["o"] if k == 0 else FG["b"]
-                TCm(d, box[1] + 42, ttl, fz(ttl, 44, "o", 600 / 1.2) * z, "o", fg, 1, FILL["o"] if k == 0 else FILL["b"])
-                gp = eo(t, t0 + .05, .45); sc = (.6 + .4 * gp) * zp * (1.0 if k == 0 else .94)
-                (doc_pic if k == 0 else phone_pic)(d, CA, (box[1] + 84 + box[3]) / 2, sc)
+    u = eout(clamp((t - TX["cb"]) / .35)); hA = 720 - 380 * u                 # card A fills the column, then makes room for card B
+    A = (LA, 540, RA, 540 + hA); Bt = 540 + hA + 40; B = (LA, Bt, RA, 1260)
+    zA = zoom(t, TX["za"], .85, .2); zpA = zoom(t, TX["za"], .85, .1); zB = zoom(t, TX["zb"], .85, .2); zpB = zoom(t, TX["zb"], .85, .1)
+    cardf(base, A, CARD, 81); cardf(base, (A[0], A[1], A[2], A[1] + 84), FILL["o"], 91); card_title(d, A, "YEARLY PENSION STATEMENT", FILL["o"], FG["o"], zA)
+    bodyA = hA - 84; ph = min(420, bodyA - 100) * zpA
+    doc_pic(d, CA, (A[1] + 84 + A[3]) / 2, ph / 150)
+    if B[3] - B[1] >= 40:
+        cardf(base, B, CARD, 82)
+        if B[3] - B[1] >= 200:
+            cardf(base, (B[0], B[1], B[2], B[1] + 84), FILL["b"], 92); card_title(d, B, "PROVIDER'S APP", FILL["b"], FG["b"], zB)
+            bodyB = B[3] - B[1] - 84; phb = min(420, bodyB - 100) * zpB
+            phone_pic(d, CA, (B[1] + 84 + B[3]) / 2, phb / 160)
     lab(d)
 
 NAMES = ("Total charges", "Ongoing charges", "Annual management charge")
@@ -183,13 +178,10 @@ def look_scene(base, d, lt, cam, t=0.0):
     for i, (nm, t0) in enumerate(zip(NAMES, (TX["r1"], TX["r2"], TX["r3"]))):
         yc = 704 + i * 130
         if i < 2: d.line([X(LA + 24), X(yc + 65), X(RA - 24), X(yc + 65)], fill=GRID2, width=int(3 * S))
-        g = eo(t, t0, .45)
-        if g < .5:
-            d.line([X(CA - 150), X(yc), X(CA + 150), X(yc)], fill=LIGHT, width=int(6 * S)); rec("s", (CA - 150, yc - 4, CA + 150, yc + 4), "blank row")
-        if g > .03:
-            p = eo(t, t0 + .1, .5); wd = min(tw(nm, 52, "o"), 600)
-            if p > .02: hl(d, CA - wd / 2 - 12, yc - 28, CA + wd / 2 + 12, yc + 30, mix(CARD, HLC["y"], .95), p)
-            TCg(d, yc, nm, 52, t, t0, "o", INK, CARD, maxw=600)
+        lit = eo(t, t0, .3); wd = min(tw(nm, 52, "o"), 540)
+        p = eo(t, t0 + .05, .5)
+        if p > .02: hl(d, CA - wd / 2 - 12, yc - 28, CA + wd / 2 + 12, yc + 30, mix(CARD, HLC["y"], .95), p)
+        TCm(d, yc, nm, fz(nm, 52, "o", 600 / 1.1) * zoom(t, t0, .5, .1), "o", mix(mix(CARD, MUTED, .5), INK, lit), 1, CARD)
     TC(d, 1146, "any one of these names", 42, "o", MUTED, 1, maxw=660)
     lab(d)
 
@@ -197,44 +189,24 @@ def what_scene(base, d, lt, cam, t=0.0):
     TC(d, 300, "WHAT IT LOOKS LIKE", 84, "a", INK, 1, maxw=700)
     box = (LA, 410, RA, 750); cardf(base, box, CARD, 87); cardf(base, (LA, 410, RA, 494), FILL["o"], 88)
     TC(d, 432, "Total charges", 50, "o", FG["o"], 1, FILL["o"], maxw=600)
-    g = eo(t, TX["pc"], .45)
-    if g < .5: TCm(d, 580, "__.__%", 110, "a", LIGHT, 1, CARD)
-    TCg(d, 580, FIG["FEE"], 120, t, TX["pc"], "a", INK, CARD, maxw=560, zk=.2, zt=TX["zp"], zd=1.6)
-    cb = (CA - 120, 658, CA + 120, 722)
-    if eo(t, TX["chip"], .45) < .5: dslot(d, cb, "chip slot")
+    TCm(d, 580, FIG["FEE"], fz(FIG["FEE"], 120, "a", 560 / 1.2) * zoom(t, TX["zp"], 1.6, .2), "a", INK, 1, CARD)
     cpill(base, d, CA, 690, "£ AMOUNT", 40, PALE, t, TX["chip"], 22, "chip")
     TC(d, 772, "Example figure, not your rate", 38, "o", MUTED, 1, maxw=660)
-    eb = (LA, 850, RA, 980)
-    a = eo(t, TX["eq"], .4)
-    if a < .5: dslot(d, eb, "equation slot")
-    else:
-        cardf(base, eb, CARD, 89)
-        TCg(d, 915, "CHARGE + CHARGE = YOUR FEE", 46, t, TX["eq"] + .1, "o", INK, CARD, maxw=600)
-    cb2 = 1122
-    if eo(t, TX["calc"], .5) < .05:
-        d.ellipse([X(CA - 66), X(cb2 - 66), X(CA + 66), X(cb2 + 66)], outline=LIGHT, width=int(5 * S)); rec("s", (CA - 66, cb2 - 66, CA + 66, cb2 + 66), "calc slot")
-    else: cutc(base, t, "calculator", cb2, 104, TX["calc"], rot=4, disc=("b", 72))
+    eb = (LA, 850, RA, 980); cardf(base, eb, CARD, 89)
+    TCm(d, 915, "CHARGE + CHARGE = YOUR FEE", fz("CHARGE + CHARGE = YOUR FEE", 46, "o", 600 / 1.12) * zoom(t, TX["eq"], .9, .12), "o", INK, 1, CARD)
+    cutc(base, t, "calculator", 1122, 104, TRS[2][0][0] - 1.2, rot=4, disc=("b", 72))
     TC(d, 1224, "Names and layout vary by provider.", 36, "o", MUTED, 1, maxw=660)
     lab(d)
 
 def cant_scene(base, d, lt, cam, t=0.0):
     TC(d, 300, "CAN'T FIND IT?", 96, "a", INK, 1, maxw=700)
     box, tb = (LA, 430, RA, 960), (LA, 1020, RA, 1200)
-    a = eo(t, TX["pv"], .4)
-    if a < .5: dslot(d, box, "provider slot")
-    if a > .02:
-        cardf(base, box, CARD, 90, a)
-        if a > .5:
-            cardf(base, (LA, 430, RA, 514), FILL["n"], 92, 1.0)
-            TCg(d, 472, "ASK THE PROVIDER", 48, t, TX["pv"] + .1, "o", FG["n"], FILL["n"], maxw=600)
-            cutc(base, t, "bank", 745, 220, TX["pv"], rot=-3, disc=("o", 150))
-    b = eo(t, TX["say"], .4)
-    if b < .5: dslot(d, tb, "tag slot")
-    if b > .02:
-        cardf(base, tb, ORANGE, 93, b)
-        if b > .5:
-            TCg(d, 1075, "THEY HAVE TO", 54, t, TX["say"] + .05, "o", INK, ORANGE, maxw=600)
-            TCg(d, 1150, "SAY WHEN ASKED", 54, t, TX["say"] + .15, "o", INK, ORANGE, maxw=600)
+    cardf(base, box, CARD, 90); cardf(base, (LA, 430, RA, 514), FILL["n"], 92)
+    TCm(d, 472, "ASK THE PROVIDER", fz("ASK THE PROVIDER", 48, "o", 600 / 1.2) * zoom(t, TX["pv"], .9, .15), "o", FG["n"], 1, FILL["n"])
+    cutc(base, t, "bank", 745, 220 * zoom(t, TX["pv"], .9, .12), TRS[3][0][0] - 1.2, rot=-3, disc=("o", 150))
+    cardf(base, tb, ORANGE, 93); z = zoom(t, TX["say"], .9, .1)
+    TCm(d, 1075, "THEY HAVE TO", fz("THEY HAVE TO", 54, "o", 600 / 1.1) * z, "o", INK, 1, ORANGE)
+    TCm(d, 1150, "SAY WHEN ASKED", fz("SAY WHEN ASKED", 54, "o", 600 / 1.1) * z, "o", INK, 1, ORANGE)
     lab(d)
 
 def close_scene(base, d, lt, cam, t=0.0):
@@ -244,16 +216,13 @@ def close_scene(base, d, lt, cam, t=0.0):
     TCm(d, 705, FIG["FEE"], fz(FIG["FEE"], 110, "a", 560 / 1.2) * zoom(t, TX["zl"], 1.5, .2), "a", INK, 1, CARD)
     TC(d, 790, "YOUR PENSION FEE", 38, "o", MUTED, 1, CARD, maxw=600)
     TC(d, 864, "Example figure, not your rate", 38, "o", MUTED, 1, maxw=660)
-    sb = (LA, 915, RA, 1176); g = eo(t, TX["qt"], .5)
-    if g < .5: dslot(d, sb, "ring slot")
-    else:
-        zf = zoom(t, TX["zq"], 1.6, .2); sz = fz("23.37%", 120, "a", 380) * (.6 + .4 * g) * zf
-        TCm(d, 1015, "23.37%", sz, "a", INK, min(1, g * 2), PAPER)
-        l_, t_, r_, b_ = BM._ink("23.37%", sz, "a"); w_, h_ = r_ - l_, b_ - t_
-        rb = (CA - w_ / 2 - 34, 1015 - h_ / 2 - 24, CA + w_ / 2 + 34, 1015 + h_ / 2 + 24); ring(d, rb, eo(t, TX["qt"] + .2, .6), ORANGE, 9, 5); rec("s", rb, "ring")
-        TCg(d, 1150, "OF THE POT", 44, t, TX["qt"] + .3, "o", INK, PAPER, maxw=400)
-    tg = (CA - 250, 1192, CA + 250, 1260)
-    if t < TX["tg"] + .1: dslot(d, tg, "tag slot")
+    sz = fz("23.37%", 120, "a", 380) * zoom(t, TX["zq"], 1.6, .2)
+    TCm(d, 1015, "23.37%", sz, "a", INK, 1, PAPER)
+    l_, t_, r_, b_ = BM._ink("23.37%", sz, "a"); w_, h_ = r_ - l_, b_ - t_
+    g = eo(t, TX["qt"], .6)
+    if g > .02:
+        rb = (CA - w_ / 2 - 34, 1015 - h_ / 2 - 24, CA + w_ / 2 + 34, 1015 + h_ / 2 + 24); ring(d, rb, g, ORANGE, 9, 5); rec("s", rb, "ring")
+    TC(d, 1134, "OF THE POT", 44, "o", INK, 1, PAPER, maxw=400)
     cpill(base, d, CA, 1226, "CHECK YOUR FEES", 56, ORANGE, t, TX["tg"], 34, "pill CHECK")
     lab(d)
 
@@ -325,6 +294,8 @@ def fit_check_C(step=.1):
         out, items = frame_C(t, True); n += 1; probs = list(kit.fit_items(items)); hudn = (hud()[5], "logo", "disclaimer")
         content = [(k, b, nm) for k, b, nm in items if k in "tcis" and nm not in hudn and nm != "caption" and b != LOGO_BOX() and b != DISCLAIMER_BOX() and b[1] < 1352]
         cap = [b for k, b, nm in items if nm == "caption"]
+        for k, b, nm in items:
+            if "slot" in str(nm) or "blank" in str(nm): probs.append((nm, "placeholder box on screen"))
         if t < END_T:
             ys = sorted((b[1], b[3]) for k, b, nm in content); y = 290; gap = 0
             for a_, b_ in ys: gap = max(gap, a_ - y); y = max(y, b_)
@@ -354,7 +325,7 @@ def fit_check_C(step=.1):
             for cb, cn in cards:
                 if not kit._hit(b1, cb) and kit._hit(b1, cb, 20): probs.append((n1, "under 20 px from a card"))
             for k2, b2, n2 in content:                          # text against bars / slots / pills / bracket that are not its container
-                if k2 == "s" and not kit._hit(b1, b2) and kit._hit(b1, b2, 20) and not str(n2).startswith(("slot", "pill slot", "tag slot", "calc slot", "chip slot", "ring slot", "blank")):
+                if k2 == "s" and not kit._hit(b1, b2) and kit._hit(b1, b2, 20) and True:
                     probs.append((n1, f"under 20 px from {n2}"))
         for k, b, nm in content:
             if cap and b[3] > cap[0][1] - 20: probs.append((nm or k, "within 20 px of the caption band"))
