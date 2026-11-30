@@ -1,0 +1,123 @@
+## 3. Scene plan
+House style throughout (Video design standard, approved 16 Nov 2026). Hook gear for scene 1, body gear after. Logo Option C top-left except on the sting and end card. Disclaimer from the first frame. Colour roles: orange = the fix (the price of certainty), blue = the tracker (it floats), green = whichever is ahead in a given future, greys for context. Each deal keeps its colour and side (fix left, tracker right) in every scene. Transitions: transitions.paper_slide, alternating; no special transition. Every rate on screen carries the tag "example deal"; no lender is named. Labels (30 Nov 2026): every scene that shows the example rates or payments (1, 3 to 5, 7 to 10, 13 to 15) also carries the corner label "Example figures, not today's rates"; scene 6's chart carries "Illustration, not real returns" instead, as the standard requires for illustrative charts. Focus moments (FOC-1): one in the whole video, scene 14; the highlighter moments and the calculation-sheet camera moves in scenes 1 and 7 are not focus moments.
+ | 
+# | 
+Scene | 
+Component | 
+On screen (exact text in quotes) | 
+Focus or moment | 
+About
+ | 
+1 | 
+hook | 
+hooks.calc_sheet_zoom | 
+Heading "FIGURES FORWARD CALCULATION", stamp "worked example", subtitle "£200,000 · 25 years · two example deals". Rows: "2-year fix 5.97% / £1,284.94 a month" (orange), "Tracker 4.68% / £1,132.20 a month" (blue), "Tracker starts / £152.74 a month cheaper", "If rates never move / about £3,666 over 2 years". Total label "Break-even rise", total "?". Footer "Example deals at early-Nov 2026 averages"; corner label "Example figures, not today's rates". The two rates are carried by rows 1 and 2 and the caption, not spoken (HK-6). Picture house. | 
+First frame shows "£200,000" with the two rates (opening framing, close on the subtitle and rows 1 to 3). Hook exemption (Learnings row approved by Darran, Mon 30 Nov 2026): the hook may carry more than one highlight if one number stays dominant and calc_sheet_zoom gives any second highlighted row its own camera. So two highlighter swipes: "£152.74" is the dominant one (full swipe and hold) at 7.9 s, inside the opening framing, as "one hundred and fifty-two pounds seventy-four a month cheaper" is spoken (7.9 to 11.6 s); "about £3,666" is a lighter second swipe at 14.5 s. Camera: the default camera pushes only to the total line, so the second row gets its own camera. At 11.6 s (on "If rates never move") ease down one row to centre "If rates never move / about £3,666 over 2 years" and push to about 1.12 over 0.8 s, eased in and out, settled by 12.4 s. Swipe "about £3,666" from 14.5 s as spoken; hold to 29.8 s. Then the default camera takes over: at "But one number" (29.8 s) ease to the total line and calm push in on the "?", settled by 34.8 s. All rows stay on-frame through both moves. Not FOC-1 focus moments. | 
+39 s
+ | 
+2 | 
+sting | 
+Logo sting, unchanged | 
+Mark and wordmark only | 
+none | 
+2.6 s
+ | 
+3 | 
+new fact, then roadmap | 
+comparisons.split_screen (opener), then charts.timeline_markers (roadmap) | 
+Opener: A "FIX" orange, B "TRACKER +1 POINT" blue, value "£1,583 AHEAD" on B, sub "over 2 years", green tag on B. Then charts.timeline_markers as the roadmap: title "FIX OR FLOAT?"; four markers placed as each part is spoken, "1" "What each promises", "2" "Five futures", "3" "The break-even", "4" "What the payment hides"; no unit, no highlighted gap, no pictures. Handwritten line: "A simple example. General information, not advice." Why this component: it is the nearest catalogue entry that takes four items in order (two to four markers); endcards.recap_cards and endcards.recap_checklist take three. Fit check applies (two components combined). | 
+Highlighter on "£1,583 AHEAD" (the scene's one moment) | 
+24 s
+ | 
+4 | 
+what each deal is | 
+comparisons.versus_card | 
+Headline "A PROMISE" + key "HAS A PRICE". A "2-YEAR FIX", sub "CAN'T CHANGE", value "5.97%", picture lock, orange. B "TRACKER", sub "BANK RATE 4.00% + 0.68", value "4.68%", picture bank, blue. Source line: "Moneyfacts averages, 1 Nov 2026" (REFRESH). Note: "fix about 1.3 points higher". Corner label "Example figures, not today's rates". Bank Rate 4.00% is REFRESH. | 
+none | 
+53 s
+ | 
+5 | 
+the price of the promise | 
+comparisons.split_screen | 
+A head "FIXED 5.97%", value "£1,284.94", sub "A MONTH, GUARANTEED", orange. B head "TRACKER 4.68%", value "£1,132.20", sub "A MONTH, TO START", blue. Centre tag "gap £152.74 a month". Late tag "about £3,666 over 2 years if nothing moves"; then "one Bank move at 6 months, then held". | 
+Highlighter on "about £3,666" | 
+40 s
+ | 
+6 | 
+five futures | 
+charts.diverging_bars (approved 30 Nov 2026, Learnings log) | 
+Parameters: whole bars above and below a labelled baseline (bars appear whole, never grown from a stub, one per future as spoken); one highlighted bar; handwritten callout; label "Illustration, not real returns" (no year labels). Title "FIVE" + key "FUTURES". Baseline label "FIX = TRACKER". Above the baseline = tracker ahead (blue), below = fix ahead (orange). Bars left to right in spoken order: "NO CHANGE" £3,666 above; "+0.5" £2,637 above; "+1.0" £1,583 above; "+2.0" £600 below, tag "FIX AHEAD"; "−1.0" £5,643 above. Small payment tag by each: "£1,132.20", "£1,189.34", "£1,247.91", "£1,369.16", "£1,022.36". Sub "TOTAL PAID OVER 2 YEARS". Highlighted bar: "+2.0". Handwritten callout: "4 of 5: tracker ahead". Corner label: "Illustration, not real returns". The variant's Learnings row was approved by Darran on Mon 30 Nov 2026; the Producer builds it in the style kit and QA runs the fit check. | 
+Highlighter (orange tint) on the "+2.0" bar as "and the fix wins, by about six hundred pounds" is spoken (about 3:14), the scene's one moment. The callout "4 of 5: tracker ahead" writes on calmly at "Four futures out of five" (T4, about 3:25). | 
+52 s
+ | 
+7 | 
+the break-even (the episode's key figure) | 
+evidence.calc_sheet | 
+Title "FIGURES FORWARD CALCULATION", tagline "worked example", subtitle "How far must rates rise before the fix wins?". Rows: "Gap between the rates / about 1.3 points", "Tracker's 6-month head start / £916.44". Total "Break-even rise / about 1.73 points". Side note "nearly 7 quarter-point rises in 6 months: a stress case". Late line "move a year in: about 2.59 points". Footnote "Example deals; one move, then held". | 
+Highlighter on "about 1.73 points" as "nearly one and three-quarter points" is spoken | 
+48 s
+ | 
+8 | 
+paying for the rise up front | 
+reveals.circled_figure | 
+Title "THE FIX PRE-PAYS" + key "A RISE". Label "TRACKER MATCHES THE FIX AFTER A RISE OF", figure "about 1.31 points". Note: "in the +2 future the tracker is only £84.22 a month above the fix". Footer "example deals". | 
+Marker ring on "about 1.31 points" | 
+49 s
+ | 
+9 | 
+what the budget could carry | 
+evidence.ruler_span | 
+Headline "WHAT COULD THE" + key "BUDGET CARRY?". Ruler £1,000 to £1,400, unit "£ A MONTH", major 100. Span £1,022.36 to £1,369.16, label "TRACKER: £346.80 SWING", blue. Marker at £1,284.94 "FIX: ONE NUMBER", orange. Builder's quote spoken only. | 
+Span highlight on "three hundred and forty-seven pounds" | 
+43 s
+ | 
+10 | 
+the exit | 
+reveals.stamp then two paper tags | 
+Title "THE" / "EXIT". Label "LEAVE THE FIX AFTER A YEAR", figure "£3,928.48", stamp "EXIT CHARGE", orange, aside "example: 2% of £196,423.95". Tags: "more than the £3,666 the tracker saves if nothing moves", "overpayment allowance: see the mortgage offer". | 
+Stamp on "just to walk away" | 
+54 s
+ | 
+11 | 
+fair to both | 
+charts.timeline_markers | 
+Title "WHO HOLDS" + key "THE RISK?". Ticks "0", "1", "2", "3", unit "YEARS". Markers: 0 "DEAL STARTS"; 2 "DEAL ENDS" "choose again"; after 2 "STANDARD VARIABLE RATE". Tags: "tracker: borrower holds the risk" (blue), "fix: lender holds it, and prices it" (orange), "upfront fees count too". | 
+none | 
+36 s
+ | 
+12 | 
+question | 
+comparisons.versus_card (question layout) | 
+Headline "IN A MORTGAGE," + key "WHICH MATTERS MORE?". A "CERTAINTY", picture lock, orange (fix side, left); B "FLEXIBILITY", picture house, blue (tracker side, right); value fields empty and no winner, as in Short B. Handwritten note: "And why? Tell us in the comments." Why this component: the question names two options, which is what versus_card shows; no catalogue entry is a plain question card. | 
+none | 
+8 s
+ | 
+13 | 
+limits | 
+endcards.recap_cards layout | 
+Headline "HONEST" + key "LIMITS". Cards: "Example rates" / "REAL DEALS VARY"; "One move, then held" / "REAL RATES STEP"; "Two years, no fees" / "WHAT'S PAID, NOT OWED". Note: "in 4 of 5 futures the tracker also owes less". | 
+none | 
+36 s
+ | 
+14 | 
+three numbers | 
+endcards.recap_checklist layout | 
+Headline "THREE" + key "NUMBERS". Lines: "The gap today" "£152.74 a month"; "The rise that wipes it out" "about 1.73 points"; "The highest payment" "£1,369.16 (+2 future)". Key line 3. Side picture calculator. Small line "free, independent mortgage guidance exists". | 
+Focus (FOC-1; the video's only focus moment): line 3, "The highest payment / £1,369.16 (+2 future)", grows to the centre while the rest dims, from "Three: the highest payment" (about 8:23) to the end of "...three hundred and sixty-nine pounds" (about 8:34), then eases back. Why: it is the essential takeaway figure, the payment the budget would have to carry, set in a small checklist row. | 
+37 s
+ | 
+15 | 
+in short | 
+reveals.circled_figure | 
+Title "CHEAPER?" / "OR AFFORDABLE?", label "BREAK-EVEN RISE", figure "about 1.73 points", note "below: tracker; above: fix", footer "Example deals, 2 years". | 
+Marker ring on "about 1.73 points" | 
+41 s
+ | 
+16 | 
+next and end screen | 
+endcards.next_card (new, pending approval) for 11 s, then endcards.end_card for the last 12 s | 
+Next card: paper card "NEXT TIME" / "WHY SAVINGS SHRINK" with picture piggybank (REFRESH); logo top-left; no figure, no moment. Proposed because nothing in the catalogue fits a next-episode title that has no figure: every reveals.* variant centres on one figure, the comparisons need two options, and endcards.end_card keeps x below 960 empty with a fixed right side. Needs Darran's approval (Open question 2). If not approved: reveals.stamp with stamp "NEXT TIME" and the title in the figure slot, fit-checked. End card as standard, left half empty. | 
+none | 
+11 s + 12 s
+Pictures. All existing: house, lock, bank, calculator, piggybank in the video; scale on thumbnail A. No new pictures. Drawn in code: the five bars of charts.diverging_bars (approved 30 Nov 2026, scene 6) and the card of endcards.next_card (new, pending approval, scene 16). Spoken only: the builder's quote (scene 9).
+Hook opener rule. By release date this episode sits between Episode 08 (Thu 3 Dec, hooks.two_paths) and Episode 05 (Thu 17 Dec, hooks.myth_vs_reality); it uses hooks.calc_sheet_zoom, as the brief's visual ideas ask. Episode 04 (Thu 26 Nov) predates the rotation.
