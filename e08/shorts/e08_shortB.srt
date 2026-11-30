@@ -1,63 +1,55 @@
 1
-00:00:00,160 --> 00:00:02,210
-Add up every fee actually taken
+00:00:00,040 --> 00:00:02,720
+It comes to about £21,000.
 
 2
-00:00:02,210 --> 00:00:04,540
-from the one per cent pot over 40 years,
-
-3
-00:00:04,720 --> 00:00:07,520
-and it comes to about £21,000.
-
-4
-00:00:07,880 --> 00:00:11,040
+00:00:03,080 --> 00:00:06,240
 But the pot is £46,500 smaller.
 
-5
-00:00:11,530 --> 00:00:12,600
+3
+00:00:06,730 --> 00:00:07,800
 Where did the rest go?
 
-6
-00:00:13,060 --> 00:00:15,050
+4
+00:00:08,260 --> 00:00:10,250
 It's growth that never happened.
 
-7
-00:00:15,470 --> 00:00:17,200
+5
+00:00:10,670 --> 00:00:12,400
 Every pound taken as a fee
 
-8
-00:00:17,200 --> 00:00:18,570
+6
+00:00:12,400 --> 00:00:13,770
 is a pound that can't grow
 
-9
-00:00:18,570 --> 00:00:21,430
+7
+00:00:13,770 --> 00:00:16,630
 for the next 30, 20, 10 years.
 
-10
-00:00:21,660 --> 00:00:24,080
+8
+00:00:16,860 --> 00:00:19,280
 Think of a snowball rolling downhill,
 
-11
-00:00:24,080 --> 00:00:26,400
+9
+00:00:19,280 --> 00:00:21,600
 with a small scoop taken out every year.
 
-12
-00:00:26,850 --> 00:00:28,440
+10
+00:00:22,050 --> 00:00:23,640
 You don't just lose the scoop.
 
-13
-00:00:28,700 --> 00:00:30,470
+11
+00:00:23,900 --> 00:00:25,670
 You lose all the snow that scoop
 
-14
-00:00:30,470 --> 00:00:32,300
+12
+00:00:25,670 --> 00:00:27,500
 would have gathered on the way down.
 
-15
-00:00:32,330 --> 00:00:34,690
+13
+00:00:27,790 --> 00:00:30,150
 Not a promise, just a steady example.
 
-16
-00:00:35,090 --> 00:00:38,440
+14
+00:00:30,550 --> 00:00:33,900
 The narration is an AI-generated voice. General information only, not financial advice.
