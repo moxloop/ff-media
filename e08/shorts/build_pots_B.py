@@ -10,7 +10,7 @@ os.environ["FF_HS"] = os.environ.get("FF_HS", "/home/claude/hs/house-style")
 import build_e08_shorts as BM
 from build_e08_shorts import *            # kit, vlib helpers, TC, TCm, draw_caption, finish, stage, CA, FIG, LABEL ...
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 # ---------------- figures (asserted) ----------------
 N = 480
@@ -31,13 +31,21 @@ def gbp(v): return f"£{int(round(v)):,}"
 VL, VR = (210, 520), (560, 870)        # vessels, mirrored about x = 540
 VT, VB = 460, 940                      # vessel top / bottom  (480 px = GBP 199,149)
 WALL = 7
-ORG_D = (214, 100, 10)                 # darker orange for outlines on paper
+ORG_D = (214, 100, 10)
+SEG = {"fee": ORANGE, "lost": (112, 72, 160)}      # solid block colours: fees orange, lost growth purple
+SEGT = {"fee": INK, "lost": CREAM}                 # darker orange for outlines on paper
 
 def level(v): return VB - (VB - VT) * v / P0S[N]
-def vessel(base, d, box, fill_top, fill_col, seed):
+def vessel(base, d, box, fill_top, fill_col, seed, blocks=()):
     x0, x1 = box
     d.rounded_rectangle([X(x0), X(VT), X(x1), X(VB)], int(34 * S), fill=CARD)
     iy = fill_top
+    for by0, by1, bcol in blocks:                      # solid stacked segments, clipped by the SAME interior mask as the fill (identical top edge)
+        by0, by1 = max(by0, VT + WALL), by1
+        if by1 - by0 < .5: continue
+        im2 = Image.new("L", base.size, 0); ImageDraw.Draw(im2).rounded_rectangle([X(x0 + WALL), X(VT + WALL), X(x1 - WALL), X(VB - WALL)], int(28 * S), fill=255)
+        cut2 = Image.new("L", base.size, 0); ImageDraw.Draw(cut2).rectangle([0, X(by0), base.size[0], X(by1)], fill=255)
+        base.paste(Image.new("RGB", base.size, bcol), (0, 0), Image.fromarray(np.minimum(np.asarray(im2), np.asarray(cut2))))
     if iy < VB - 4:
         # fill is the lower part of the interior, clipped by the rounded bottom
         im = Image.new("L", base.size, 0); dm = ImageDraw.Draw(im)
@@ -77,15 +85,19 @@ def pill(base, d, cx, cy, s, size, fill, w_pad=22, name=None, a=1.0):
     l, t, r, b = BM._ink(s, size, "o"); T(d, cx - (l + r) / 2, cy - (t + b) / 2, s, size, "o", INK, "ls", a, fl)
     return box
 
-def legend_card(base, d, box, label, value, kind, side):
+def legend_card(base, d, box, label, value, kind, side, chips=False, zv=1.0):
     cardf(base, box, CARD, 51 if side == "L" else 52)
     cx = (box[0] + box[2]) / 2
     # coin glyph at the left, text block to its right (all inside the card, 6 px margin rule)
-    r = 16; gx = box[0] + 12 + r; coin(d, gx, (box[1] + box[3]) / 2, r, kind)
+    r = 16; gx = box[0] + 12 + r
+    if chips: d.rounded_rectangle([X(gx - r), X((box[1] + box[3]) / 2 - r), X(gx + r), X((box[1] + box[3]) / 2 + r)], int(5 * S), fill=SEG[kind], outline=INK, width=int(3 * S)); rec("i", (gx - r - 2, (box[1] + box[3]) / 2 - r - 2, gx + r + 2, (box[1] + box[3]) / 2 + r + 2), "chip")
+    else: coin(d, gx, (box[1] + box[3]) / 2, r, kind)
     TC(d, box[1] + 24, label, 30, "o", MUTED, 1, CARD, maxw=170, cx=cx)
-    TC(d, box[1] + 24 + 22 + 24, value, 52, "a", INK, 1, CARD, maxw=170, cx=cx)
+    if zv == 1.0: TC(d, box[1] + 24 + 22 + 24, value, 52, "a", INK, 1, CARD, maxw=170, cx=cx)
+    else:
+        sz = fz(value, 52, "a", 170 / 1.25); l_, t_, r_, b_ = BM._ink(value, sz, "a"); TCm(d, box[1] + 24 + 22 + 24 + 4 + (b_ - t_) / 2, value, sz * zv, "a", INK, 1, CARD, cx=cx)
 
-def pots_scene(base, d, lt, cam, m=48, coins=True, final=False, head2="FOR 40 YEARS AT 6% A YEAR", label_a=1.0, ca=1.0, tag=None, hl=None, heads=None, tcoin=None):
+def pots_scene(base, d, lt, cam, m=48, coins=True, final=False, head2="FOR 40 YEARS AT 6% A YEAR", label_a=1.0, ca=1.0, tag=None, hl=None, heads=None, tcoin=None, blocks=None, dash=True, chips=False, h2dy=0, zl=1.0, zr=1.0, figw=300, figdy=0, lbldy=0, zfee=1.0, zlos=1.0):
     if isinstance(m, float):
         i_ = min(int(m), N - 1); f_ = m - i_; I_ = lambda a: a[i_] + (a[i_ + 1] - a[i_]) * f_
         p0, p1, fe = I_(P0S), I_(P1S), I_(F1S); lo = (p0 - p1) - fe
@@ -95,14 +107,29 @@ def pots_scene(base, d, lt, cam, m=48, coins=True, final=False, head2="FOR 40 YE
     h1 = TC(d, 300, "£100 A MONTH", 84, "a", INK, 1, maxw=700)
     if heads is None: h2 = TC(d, h1[3] + 20, head2, 42, "o", MUTED, 1, maxw=740)
     else:
-        for txt, ha in heads:
-            if ha > .02: TC(d, h1[3] + 20, txt, 42, "o", MUTED, ha, PAPER, maxw=740)
+        for hh in heads:
+            txt, ha = hh[0], hh[1]; hz = hh[2] if len(hh) > 2 else 1.0
+            if ha <= .02: continue
+            if hz == 1.0 and not h2dy: TC(d, h1[3] + 20, txt, 42, "o", MUTED, ha, PAPER, maxw=740)
+            else:
+                sz = fz(txt, 42, "o", 740 / 1.25); l_, t_, r_, b_ = BM._ink(txt, sz, "o"); TCm(d, h1[3] + 20 + h2dy + (b_ - t_) / 2, txt, sz * hz, "o", MUTED, ha, PAPER)
     # vessels
     ytl, ytr = level(p0), level(p1)
-    vessel(base, d, VL, ytl, BLUE, 1); vessel(base, d, VR, ytr, BLUE, 2)
+    bl = []
+    if blocks:
+        gpx = (ytr - ytl); hf = gpx * round(F1S[N]) / (round(P0S[N]) - round(P1S[N])); hlst = gpx - hf
+        uf, ul = blocks["fee"], blocks["lost"]
+        bl = [(ytr - hf * uf, ytr, SEG["fee"])] + ([(ytr - hf - hlst * ul, ytr - hf, SEG["lost"])] if ul > 0 else [])
+    vessel(base, d, VL, ytl, BLUE, 1); vessel(base, d, VR, ytr, BLUE, 2, blocks=bl)
+    if blocks:                                         # labels inside the segments (shown once the segment has grown)
+        for nm_, (y0_, y1_, col_), u_, txt_ in (("fee", bl[0], uf, f"FEES {FIG['FEES']}"), ("lost", bl[-1], ul, f"LOST GROWTH {FIG['LOST']}")):
+            if nm_ == "lost" and ul <= 0: continue
+            if u_ >= .999:
+                box_ = (VR[0] + WALL, max(y0_, VT + WALL), VR[1] - WALL, y1_); rec("c", box_, "block " + nm_)
+                sz_ = fz(txt_, 30, "o", 236); l_, t_, r_, b_ = BM._ink(txt_, sz_, "o"); TCm(d, (box_[1] + box_[3]) / 2, txt_, sz_, "o", SEGT[nm_], 1, col_, cx=715)
     # gap outline above the right fill (dashed, orange)
     gh = ytr - ytl
-    if gh > 3:
+    if gh > 3 and dash:
         gb = (VR[0] + WALL + 10, ytl, VR[1] - WALL - 10, ytr)
         dashed(d, gb, ORG_D)
         if gh >= 96 and (tag is None or tag):
@@ -122,12 +149,15 @@ def pots_scene(base, d, lt, cam, m=48, coins=True, final=False, head2="FOR 40 YE
     # names, values under the pots
     for box, name, val, col in ((VL, "NO FEE", p0, INK), (VR, "1% FEE", p1, INK)):
         cx = (box[0] + box[1]) / 2
-        TC(d, VB + 22, name, 44, "o", MUTED, 1, maxw=300, cx=cx)
-        TC(d, VB + 80, gbp(val), 100, "a", col, 1, maxw=300, cx=cx)
+        TC(d, VB + 22 + lbldy, name, 44, "o", MUTED, 1, maxw=300, cx=cx)
+        sc_ = zl if box is VL else zr
+        if figw == 300 and not figdy and sc_ == 1.0: TC(d, VB + 80, gbp(val), 100, "a", col, 1, maxw=300, cx=cx)
+        else:
+            sz_ = fz(gbp(val), 100, "a", figw); l_, t_, r_, b_ = BM._ink(gbp(val), sz_, "a"); TCm(d, VB + 80 + figdy + (b_ - t_) / 2, gbp(val), sz_ * sc_, "a", col, 1, cx=cx)
     # legend cards: fees and lost growth, running totals (equal the final tags at the end)
     ytop = VB + 200
-    legend_card(base, d, (210, ytop, 520, ytop + 140), "FEES", gbp(fe), "fee", "L")
-    legend_card(base, d, (560, ytop, 870, ytop + 140), "LOST GROWTH", gbp(lo), "lost", "R")
+    legend_card(base, d, (210, ytop, 520, ytop + 140), "FEES", gbp(fe), "fee", "L", chips, zfee)
+    legend_card(base, d, (560, ytop, 870, ytop + 140), "LOST GROWTH", gbp(lo), "lost", "R", chips, zlos)
     for nm_, bx_ in (("fee", (210, ytop, 520, ytop + 140)), ("lost", (560, ytop, 870, ytop + 140))):
         if hl == nm_: d.rounded_rectangle([X(bx_[0] - 7), X(bx_[1] - 7), X(bx_[2] + 7), X(bx_[3] + 7)], int(10 * S), outline=ORG_D, width=int(7 * S))
     TC(d, 1304, LABEL, 38, "c", MUTED, label_a, maxw=700)
@@ -238,10 +268,17 @@ def srt_B():
     return "\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{s}\n" for i, (a, b, s) in enumerate(rows, 1))
 
 # visual cues (Short seconds)
-TX = dict(x0=G("bridge", -.25), x1=G("bridge", .35),                      # hook -> pots cross-fade, around the bridge line
-          f0=G("bridge", .30), f1=G("middle", 6.0),                        # both pots fill, month 0 -> 480
+TX = dict(f0=G("bridge", .30), f1=G("middle", 6.0),                        # both pots fill, month 0 -> 480
           hl_fee0=G("middle", 15.64), hl_fee1=G("middle", 19.45), hl_lo0=G("middle", 19.74), hl_lo1=G("middle", 25.15),
-          sum0=G("middle", 24.60), cl=G("closing", 3.95), end=END_T)
+          sum0=G("middle", 24.60), cl=G("closing", 3.95), end=END_T,
+          zh=G("hook", 5.0), zl=G("middle", 6.7), zr=G("middle", 12.1), zs=G("middle", 24.6), zc=G("closing", 3.95), zfee=G("middle", 16.95), zlos=G("middle", 22.0), bf=G("middle", 15.64), bl=G("middle", 19.74))
+# Short A matched: vertical paper slide (old slide lifts away, new rises in, eout easing, 0.45-0.5 s), paper background static,
+# HUD static. Differences: window clip so nothing moving enters the label/caption band (A's known issue) or the logo band.
+TR1 = (G("bridge", -.25), G("bridge", -.25) + .5)          # hook -> pots, across the spoken bridge line
+TR2 = (G("closing", -.25), G("closing", -.25) + .5)        # pots -> closing slide
+TR3 = (END_T - .45, END_T)                                 # closing -> end card (voice finished at about END_T - 0.42)
+WIN = (290, 1296)                                          # moving content lives in y 290-1296; label (1304+) and caption (1352+) stay static
+SLIDE = WIN[1] - WIN[0] - 6                                # travel distance
 def mfun(t):
     u = max(0.0, min(1.0, (t - TX["f0"]) / (TX["f1"] - TX["f0"]))); u = u * u * (3 - 2 * u) * .35 + u * .65; return N * u
 def _lerp(a, m): i = min(int(m), N - 1); return a[i] + (a[i + 1] - a[i]) * (m - i)
@@ -249,47 +286,112 @@ def fadeab(t, t0, d=.35): return max(0.0, min(1.0, (t - t0) / d))
 
 def hook_scene(base, d, lt, cam, t=0.0):
     TC(d, 300, "A 1% PENSION FEE", 84, "a", INK, 1, maxw=700)
-    box = (LA, 410, RA, 960); cardf(base, box, CARD, 61); cardf(base, (LA, 410, RA, 494), FILL["o"], 62)
+    box = (LA, 410, RA, 985); cardf(base, box, CARD, 61); cardf(base, (LA, 410, RA, 494), FILL["o"], 62)
     TC(d, 432, "COST OVER 40 YEARS", 50, "o", FG["o"], 1, FILL["o"], maxw=600)
-    TCm(d, 665, FIG["GAP"], fz(FIG["GAP"], 150, "a", 620), "a", INK, 1, CARD)
-    TC(d, 770, "THAN A POT WITH NO FEE", 40, "o", MUTED, 1, CARD, maxw=600)
-    TC(d, 830, "£100 A MONTH, 6% A YEAR", 40, "o", MUTED, 1, CARD, maxw=600)
-    cutc(base, lt, "piggybank", 1115, 150, -1, rot=0, disc=("o", 104))
+    TCm(d, 655, FIG["GAP"], fz(FIG["GAP"], 150, "a", 620 / 1.25) * zoom(t, TX["zh"], 1.8, .25), "a", INK, 1, CARD)
+    TC(d, 795, "THAN A POT WITH NO FEE", 40, "o", MUTED, 1, CARD, maxw=600)
+    TC(d, 855, "£100 A MONTH, 6% A YEAR", 40, "o", MUTED, 1, CARD, maxw=600)
+    cutc(base, lt, "piggybank", 1150, 150, -1, rot=0, disc=("o", 104))
     TC(d, 1304, LABEL, 38, "c", MUTED, 1, maxw=700)
 def pots_dyn(base, d, lt, cam, t=0.0):
     m = mfun(t); fin = m >= N - .001
-    ca = max(0.0, min(1.0, (425 - m) / 45)) if not fin else 0.0
-    sum_a = fadeab(t, TX["sum0"]) * (1 - fadeab(t, TX["cl"]))
+    sum_a = fadeab(t, TX["sum0"])
     heads = [("FOR 40 YEARS AT 6% A YEAR", 1 - fadeab(t, TX["sum0"])),
-             (f"{FIG['FEES']} + {FIG['LOST']} = {FIG['GAP']}", sum_a),
-             ("A 1% FEE LEAVES YOU 23.37% LESS", fadeab(t, TX["cl"]))]
-    hl = "fee" if TX["hl_fee0"] <= t < TX["hl_fee1"] else "lost" if TX["hl_lo0"] <= t < TX["hl_lo1"] else None
-    if fin:
-        pots_scene(base, d, lt, cam, m=N, coins=False, final=True, ca=0.0, tag=(t >= TX["sum0"]), hl=hl, heads=heads)
-    else:
-        pots_scene(base, d, lt, cam, m=m, coins=True, ca=ca, tag=False, hl=hl, heads=heads, tcoin=t)
+             (f"{FIG['FEES']} + {FIG['LOST']} = {FIG['GAP']}", sum_a, zoom(t, TX["zs"], .85, .2) * 38 / 42)]
+    ease_ = lambda u: u * u * (3 - 2 * u)
+    blocks = dict(fee=ease_(fadeab(t, TX["bf"], 1.4)), lost=ease_(fadeab(t, TX["bl"], 1.4)))
+    kw = dict(heads=heads, h2dy=8, chips=True, figw=262, figdy=0, lbldy=-6, zfee=zoom(t, TX["zfee"], 1.6, .2), zlos=zoom(t, TX["zlos"], 1.6, .2), zl=zoom(t, TX["zl"], 1.8, .12), zr=zoom(t, TX["zr"], 1.8, .12))
+    if fin: pots_scene(base, d, lt, cam, m=N, coins=False, final=True, dash=False, blocks=blocks, **kw)
+    else: pots_scene(base, d, lt, cam, m=m, coins=False, dash=False, **kw)
 
+def close_scene(base, d, lt, cam, t=0.0):
+    TC(d, 300, "THAT'S THE 1%", 84, "a", INK, 1, maxw=700)
+    box = (LA, 410, RA, 985); cardf(base, box, CARD, 71); cardf(base, (LA, 410, RA, 494), FILL["o"], 72)
+    TC(d, 432, "A 1% FEE LEAVES YOU", 50, "o", FG["o"], 1, FILL["o"], maxw=600)
+    TCm(d, 655, "23.37%", fz("23.37%", 150, "a", 620 / 1.25) * zoom(t, TX["zc"], 1.8, .25), "a", INK, 1, CARD)
+    TC(d, 795, "LESS THAN WITH NO FEE", 40, "o", MUTED, 1, CARD, maxw=600)
+    TC(d, 855, "NEARLY A QUARTER GONE: £46,547", 40, "o", MUTED, 1, CARD, maxw=600)
+    pill(base, d, CA, 1150, "CHECK YOUR FEES", 60, ORANGE, w_pad=34)
+    TC(d, 1304, LABEL, 38, "c", MUTED, 1, maxw=700)
+
+def _kind(t):
+    if t >= TR3[1]: return ("end",)
+    if t >= TR3[0]: return ("tr", "close", "end", TR3)
+    if t >= TR2[1]: return ("close",)
+    if t >= TR2[0]: return ("tr", "pots", "close", TR2)
+    if t >= TR1[1]: return ("pots",)
+    if t >= TR1[0]: return ("tr", "hook", "pots", TR1)
+    return ("hook",)
+def _fn(name, t):
+    return {"hook": lambda b, d, lt, c: hook_scene(b, d, lt, c, t), "pots": lambda b, d, lt, c: pots_dyn(b, d, lt, c, t),
+            "close": lambda b, d, lt, c: close_scene(b, d, lt, c, t), "end": lambda b, d, lt, c: BM.a_end(b, d, lt)}[name]
+def _stage(name, t, fit=False): return stage(_fn(name, t), t, CAMA, {}, fit, seed=1)
+_BG = {}
+def bg(t):
+    if "b" not in _BG: _BG["b"] = np.asarray(stage(lambda b, d, lt, c: None, 1.0, CAMA, {}, False, seed=1)).copy()
+    return _BG["b"]
+def _mask(L, B):
+    m = (np.abs(L.astype(np.int16) - B.astype(np.int16)).sum(2) > 3).astype(np.uint8) * 255
+    return np.asarray(Image.fromarray(m).filter(ImageFilter.MaxFilter(9))) > 0
+def _shift(a, dy):
+    o = np.zeros_like(a)
+    if dy == 0: return a.copy()
+    if dy < 0: o[:dy] = a[-dy:]
+    else: o[dy:] = a[:-dy]
+    return o
+def trans_dy(t, tr):
+    u = max(0.0, min(1.0, (t - tr[0]) / (tr[1] - tr[0]))); p = 1 - (1 - u) ** 3      # eout, as in Short A
+    return int(round(-SLIDE * p)), int(round(SLIDE * (1 - p))), p
+def composite(t, old, new, tr):
+    B = bg(t); A_ = np.asarray(_stage(old, t)); N_ = np.asarray(_stage(new, t)); dy_o, dy_n, p = trans_dy(t, tr)
+    out = B.copy(); w0, w1 = WIN
+    for L, dy in ((A_, dy_o), (N_, dy_n)):
+        Ls, Ms = _shift(L, dy), _shift(_mask(L, B).astype(np.uint8), dy) > 0
+        Ms[:w0] = False; Ms[w1:] = False
+        out[Ms] = Ls[Ms]
+    static = A_ if new != "end" else (A_.astype(np.float32) * (1 - p) + B.astype(np.float32) * p).astype(np.uint8)
+    out[w1:] = static[w1:]
+    return out, p
 def layer(t, fit=False):
-    if t >= TX["end"]: return stage(lambda base, d, lt, cam: BM.a_end(base, d, lt), t, CAMA, {}, fit, seed=1)
-    if t < TX["x0"]: fn = lambda base, d, lt, cam: hook_scene(base, d, lt, cam, t)
-    else: fn = lambda base, d, lt, cam: pots_dyn(base, d, lt, cam, t)
-    return stage(fn, t, CAMA, {}, fit, seed=1)
+    k = _kind(t)
+    if k[0] == "tr": raise RuntimeError("transition frames use composite()")
+    return _stage(k[0], t, fit)
 def frame_B(t, fit=False):
-    if TX["x0"] <= t < TX["x1"] and not fit:
-        p = (t - TX["x0"]) / (TX["x1"] - TX["x0"]); p = p * p * (3 - 2 * p)
-        A_ = np.asarray(stage(lambda b, d, lt, c: hook_scene(b, d, lt, c, t), t, CAMA, {}, False, seed=1)).astype(np.float32)
-        B_ = np.asarray(stage(lambda b, d, lt, c: pots_dyn(b, d, lt, c, t), t, CAMA, {}, False, seed=1)).astype(np.float32)
-        out = np.ascontiguousarray((A_ * (1 - p) + B_ * p).astype(np.uint8)); items = None
+    k = _kind(t); hud_a = 1.0; items = None
+    if k[0] == "tr" and not fit:
+        out, p = composite(t, k[1], k[2], k[3])
+        if k[2] == "end": hud_a = 1 - p
     else:
-        r = layer(t, fit); out, items = r if fit else (r, None)
-    out = finish(np.ascontiguousarray(out), 0.0 if t >= TX["end"] else 1.0, items)
+        if k[0] == "tr":                                  # fit mode inside a transition: use the layer that is still on screen at the larger share
+            k = ("close",) if k[1] == "close" else (k[2],) if trans_dy(t, k[3])[2] > .5 else (k[1],)
+        r = _stage(k[0], t, fit); out, items = r if fit else (r, None)
+        if k[0] == "end": hud_a = 0.0
+    out = finish(np.ascontiguousarray(out), hud_a, items)
     for (c0, c1, s_) in captions_B():
         if c0 <= t < c1 and t < TX["end"]: out = draw_caption(out, s_, items, cx=CA, band=(LA, 1352, RA, 1436)); break
     return (out, items) if fit else out
 def quiet(t):
-    for a, b in ((TX["x0"] - .05, TX["x1"] + .1), (TX["sum0"] - .05, TX["sum0"] + .45), (TX["cl"] - .05, TX["cl"] + .45), (TX["end"] - .05, TX["end"] + .5)):
+    for a, b in ((TR1[0] - .05, TR1[1] + .05), (TR2[0] - .05, TR2[1] + .05), (TR3[0] - .05, TR3[1] + .05), (TX["sum0"] - .05, TX["sum0"] + .45)):
         if a <= t <= b: return False
     return True
+
+def check_transitions(step=1 / 30):
+    """Per transition frame: rows outside y 290-1296 identical to the static source (nothing moving reaches the logo band, label or caption band),
+    and the vertical gap between the old and new slide content (non-label boxes), measured from fit boxes."""
+    worst = dict(rows_out=0, min_gap=9999, frames=0); w0, w1 = WIN
+    for tr, old, new in ((TR1, "hook", "pots"), (TR2, "pots", "close"), (TR3, "close", "end")):
+        t = tr[0] + step
+        while t < tr[1] - 1e-6:
+            out, p = composite(t, old, new, tr); B = bg(t); A_ = np.asarray(_stage(old, t))
+            st = A_ if new != "end" else (A_.astype(np.float32) * (1 - p) + B.astype(np.float32) * p).astype(np.uint8)
+            d_ = max(int(np.abs(out[:w0].astype(int) - B[:w0]).max()), int(np.abs(out[w1:].astype(int) - st[w1:]).max())); worst["rows_out"] = max(worst["rows_out"], d_)
+            dy_o, dy_n, _ = trans_dy(t, tr)
+            def ext(name, dy):
+                _, it = _stage(name, t, True); bs = [b for k, b, nm in it if k in "tci" and b[1] < 1296 and nm not in (hud()[5], "logo", "disclaimer", LABEL) and b[3] > 0]
+                return (min(b[1] for b in bs) + dy, max(b[3] for b in bs) + dy)
+            eo, en = ext(old, dy_o), ext(new, dy_n); worst["min_gap"] = min(worst["min_gap"], en[0] - eo[1]); worst["frames"] += 1
+            t += step
+    print("transition check:", worst); return worst["rows_out"] == 0 and worst["min_gap"] >= 20
 
 def fit_check_B(step=.25):
     bad = {}; n = 0; t = 0.0; worst = dict(gap=0, cx=0)
@@ -299,12 +401,12 @@ def fit_check_B(step=.25):
         content = [(k, b, nm) for k, b, nm in items if k in "tci" and nm not in hudn and nm != "caption" and b != LOGO_BOX() and b != DISCLAIMER_BOX() and b[1] < 1352]
         cap = [b for k, b, nm in items if nm == "caption"]
         if t < TX["end"]:
-            ys = sorted([(b[1], b[3]) for k, b, nm in content if nm != "coin"] + ([(VT, VB)] if t >= TX["x1"] else []))
+            ys = sorted([(b[1], b[3]) for k, b, nm in content if nm != "coin"] + ([(VT, VB)] if TR1[1] <= t < TR2[0] else []))
             y = 290; gap = 0
             for a_, b_ in ys: gap = max(gap, a_ - y); y = max(y, b_)
             gap = max(gap, 1340 - y); worst["gap"] = max(worst["gap"], gap)
             if gap > 150: probs.append(("layout", f"empty band {gap:.0f} px"))
-            if t < TX["x0"]:
+            if t < TR1[0] or TR2[1] <= t:
                 for k, b, nm in content:
                     c = (b[0] + b[2]) / 2; worst["cx"] = max(worst["cx"], abs(c - 540))
                     if abs(c - 540) > 2: probs.append((nm or k, f"centre x {c:.1f}"))
@@ -320,7 +422,7 @@ def fit_check_B(step=.25):
             for b2, n2 in tx[j + 1:]:
                 if kit._hit(b1, b2, 20): probs.append((n1, f"under 20 px from text {n2!r}"))
         for b1, n1 in tx:
-            for cb in [b for k, b, nm in content if k == "c"]:
+            for cb in [b for k, b, nm in content if k == "c" and not str(nm).startswith("block")]:
                 if not kit._hit(b1, cb) and kit._hit(b1, cb, 20): probs.append((n1, "under 20 px from a card"))
         for k, b, nm in content:
             if cap and b[3] > cap[0][1] - 20: probs.append((nm or k, "within 20 px of the caption band"))
@@ -377,7 +479,7 @@ def render_B():
 if __name__ == "__main__" and sys.argv[1] in ("vcheck", "vstills", "vrender", "vaudio", "vtimes"):
     mode = sys.argv[1]
     if mode == "vtimes": print(json.dumps(dict(OFF=OFF, TOTAL=TOTAL, END=END_T, TX=TX), indent=1)); sys.exit()
-    if mode == "vcheck": sys.exit(0 if fit_check_B() else 1)
+    if mode == "vcheck": ok1 = fit_check_B(.1); ok2 = check_transitions(); sys.exit(0 if ok1 and ok2 else 1)
     if mode == "vaudio": print(build_audio_B()); sys.exit()
     if mode == "vrender": print(render_B()); sys.exit()
     if mode == "vstills":
