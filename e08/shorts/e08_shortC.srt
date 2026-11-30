@@ -1,47 +1,87 @@
 1
-00:00:00,140 --> 00:00:01,520
-So, where's the number?
+00:00:00,170 --> 00:00:01,720
+A 1 per cent pension fee
 
 2
-00:00:01,790 --> 00:00:03,840
-On a yearly pension statement,
+00:00:01,780 --> 00:00:05,570
+can cost you £46,547
 
 3
-00:00:03,840 --> 00:00:05,430
-or in the provider's app,
+00:00:05,620 --> 00:00:06,970
+over forty years.
 
 4
-00:00:05,430 --> 00:00:07,170
-look for a line called something like
+00:00:07,220 --> 00:00:08,420
+The number to check
 
 5
-00:00:07,170 --> 00:00:09,680
-total charges, ongoing charges,
+00:00:08,480 --> 00:00:09,420
+is your own fee.
 
 6
-00:00:09,810 --> 00:00:11,630
-or annual management charge.
+00:00:09,660 --> 00:00:10,920
+So, where's the number?
 
 7
-00:00:12,050 --> 00:00:13,550
-It's shown as a percentage,
+00:00:11,190 --> 00:00:13,240
+On a yearly pension statement,
 
 8
-00:00:13,680 --> 00:00:15,480
-and often in pounds too.
+00:00:13,240 --> 00:00:14,830
+or in the provider's app,
 
 9
-00:00:15,480 --> 00:00:17,170
-If there are several, add them up.
+00:00:14,830 --> 00:00:16,570
+look for a line called something like
 
 10
-00:00:17,580 --> 00:00:18,870
-If it can't be found,
+00:00:16,570 --> 00:00:19,080
+total charges, ongoing charges,
 
 11
-00:00:18,870 --> 00:00:21,000
-the provider has to say when asked.
+00:00:19,210 --> 00:00:21,030
+or annual management charge.
 
 12
-00:00:21,400 --> 00:00:24,750
+00:00:21,450 --> 00:00:22,950
+It's shown as a percentage,
+
+13
+00:00:23,080 --> 00:00:24,880
+and often in pounds too.
+
+14
+00:00:24,880 --> 00:00:26,570
+If there are several, add them up.
+
+15
+00:00:26,980 --> 00:00:28,270
+If it can't be found,
+
+16
+00:00:28,270 --> 00:00:30,200
+the provider has to say when asked.
+
+17
+00:00:30,600 --> 00:00:32,570
+That line is your pension fee.
+
+18
+00:00:32,900 --> 00:00:33,950
+At 1 per cent,
+
+19
+00:00:34,020 --> 00:00:35,460
+a fee can quietly take
+
+20
+00:00:35,500 --> 00:00:37,400
+nearly a quarter of your pension.
+
+21
+00:00:37,650 --> 00:00:38,800
+Check your fees.
+
+22
+00:00:39,309 --> 00:00:42,660
 The narration is an AI-generated voice. General information only, not financial advice.
