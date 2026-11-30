@@ -23,31 +23,43 @@ assert FIG["GAP"] == "£46,547" and FIG["FEE"] == "1.00%"
 assert round(100 * 46_547 / 199_149, 2) == 23.37
 
 # =====================================================================================================
-# Audio timeline. Clip-local alignment seconds -> Short seconds.
+# Audio timeline. Pacing rule (Darran, 30 Nov review): a slide transition starts only after the last spoken word of the slide's sentence
+# plus DW (0.8 s) of dwell; the next sentence's first word comes LAG (0.3 s) after the transition starts. The reused round-1 clip is cut at
+# sentence boundaries (quietest point of each pause) and silence is inserted between the cuts. Clip-local seconds are original c1 seconds.
 # =====================================================================================================
 def _dur(p):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout)
 HOOK_RAW = os.path.join(AUD, "e08_shortC_hook_raw.mp3"); CLOS_RAW = os.path.join(AUD, "e08_shortC_closing_raw.mp3"); C1 = os.path.join(AUD, "e08_shortC_c1_s13.wav")
 HOOK_D, CLOS_D = _dur(HOOK_RAW), _dur(CLOS_RAW)
-C1_A, C1_B = 0.10, 20.85                         # reuse cut of the round-1 clip (clip seconds); starts inside the pre-roll, ends in the pause after "asked"
-LEAD = 0.12                                      # lead-in before the hook clip (the clip's own first word starts about 0.06 s in)
-HOOK_OFF = LEAD
-MID_PLACE = 9.50                                 # Short second at which the cut of the reused clip begins
-CO = MID_PLACE - C1_A                            # Short time = CO + clip-local second of the reused clip
-CLOS_OFF = MID_PLACE + (C1_B - C1_A) + .35
-NARR_END = CLOS_OFF + CLOS_D
-END_GAP_C, END_DUR_C = .35, 3.4
-END_T = NARR_END + END_GAP_C; TOTAL = round(END_T + END_DUR_C, 2)
+DW, LAG = 0.8, 0.3
+LEAD = 0.12; HOOK_OFF = LEAD
 def HK(x): return HOOK_OFF + x
-def MD(x): return CO + x
+HOOK_END = HK(9.25)                                   # last word of the hook ("fee"), forced alignment
+# pieces of the reused clip: (clip start, clip end, first word, last word end) in original c1 seconds
+PIECES = [(0.10, 11.70, 0.28, 11.63), (11.70, 17.25, 12.05, 17.17), (17.25, 20.85, 17.58, 20.65)]
+PL = []                                               # Short second at which each piece starts
+_prev_end = HOOK_END; TRS_T = []
+for (ca, cb, fw, lw) in PIECES:
+    tr = _prev_end + DW; TRS_T.append(tr); first = tr + LAG; start = first - (fw - ca); PL.append(start); _prev_end = start + (lw - ca)
+TR_CLOSE = _prev_end + DW; TRS_T.append(TR_CLOSE)
+CLOS_OFF = TR_CLOSE + LAG - 0.03                      # closing clip: first word 0.03 s in
+CLOS_END = CLOS_OFF + 8.16                            # last word of the closing ("fees")
+NARR_END = CLOS_OFF + CLOS_D
+TR_END = CLOS_END + DW; END_T = TR_END + .45; TOTAL = round(END_T + 3.4, 2)
+END_GAP_C, END_DUR_C = END_T - NARR_END, 3.4
+def QT(x):
+    """Short time of original c1 second x."""
+    for (ca, cb, fw, lw), st_ in zip(PIECES, PL):
+        if ca - 1e-6 <= x <= cb + 1e-6: return st_ + (x - ca)
+    raise ValueError(x)
 def Cl(x): return CLOS_OFF + x
 
 CAPC = [(HK, .05, 1.60, "A 1 per cent pension fee"), (HK, 1.66, 5.45, "can cost you £46,547"), (HK, 5.50, 6.85, "over forty years."),
         (HK, 7.10, 8.30, "The number to check"), (HK, 8.36, 9.30, "is your own fee."),
-        (MD, .26, 1.52, "So, where's the number?"), (MD, 1.79, 3.84, "On a yearly pension statement,"), (MD, 3.84, 5.43, "or in the provider's app,"),
-        (MD, 5.43, 7.17, "look for a line called something like"), (MD, 7.17, 9.68, "total charges, ongoing charges,"),
-        (MD, 9.81, 11.63, "or annual management charge."), (MD, 12.05, 13.55, "It's shown as a percentage,"), (MD, 13.68, 15.48, "and often in pounds too."),
-        (MD, 15.48, 17.17, "If there are several, add them up."), (MD, 17.58, 18.87, "If it can't be found,"), (MD, 18.87, 20.80, "the provider has to say when asked."),
+        (QT, .26, 1.52, "So, where's the number?"), (QT, 1.79, 3.84, "On a yearly pension statement,"), (QT, 3.84, 5.43, "or in the provider's app,"),
+        (QT, 5.43, 7.17, "look for a line called something like"), (QT, 7.17, 9.68, "total charges, ongoing charges,"),
+        (QT, 9.81, 11.63, "or annual management charge."), (QT, 12.05, 13.55, "It's shown as a percentage,"), (QT, 13.68, 15.48, "and often in pounds too."),
+        (QT, 15.48, 17.17, "If there are several, add them up."), (QT, 17.58, 18.87, "If it can't be found,"), (QT, 18.87, 20.75, "the provider has to say when asked."),
         (Cl, 0.0, 1.97, "That line is your pension fee."), (Cl, 2.30, 3.35, "At 1 per cent,"), (Cl, 3.42, 4.86, "a fee can quietly take"),
         (Cl, 4.90, 6.80, "nearly a quarter of your pension."), (Cl, 7.05, 8.20, "Check your fees.")]
 for _, _, _, _s in CAPC:
@@ -62,30 +74,27 @@ def srt_C():
     rows = captions_C() + [(END_T, TOTAL - .05, BM.DISCLOSURE)]
     return "\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{s}\n" for i, (a, b, s) in enumerate(rows, 1))
 
-# transitions (slide up, eout, 0.5 s) start 0.25 s before the word that opens the next slide
-TRS = [(MD(.28) - .25, "hook", "where"),            # on the spoken bridge "So,"
-       (MD(5.43) - .25, "where", "look"),           # "look for a line"
-       (MD(12.05) - .25, "look", "what"),           # "It's shown"
-       (MD(17.58) - .25, "what", "cant"),           # "If it can't be found"
-       (Cl(.03) - .25, "cant", "close"),           # closing, first word
-       (END_T - .45, "close", "end")]
+# transitions (slide up, eout, 0.5 s): each starts DW after the last word of the sentence its slide illustrates
+TRS = [(TRS_T[0], "hook", "find"), (TRS_T[1], "find", "what"), (TRS_T[2], "what", "cant"), (TRS_T[3], "cant", "close"), (TR_END, "close", "end")]
 TRS = [((a, a + .5) if n != "end" else (a, END_T), o, n) for a, o, n in TRS]
-SCENES = ["hook", "where", "look", "what", "cant", "close", "end"]
+SCENES = ["hook", "find", "what", "cant", "close", "end"]
 WIN = (290, 1296); SLIDE = WIN[1] - WIN[0] - 6
 
-TX = dict(bar0=HK(.15), bar1=HK(.45), br=HK(1.83), zh=HK(2.35), yrs=HK(5.48), pill=HK(8.40),
-          ca=MD(1.95), za=MD(2.74), cb=MD(4.11), zb=MD(4.45),
-          r1=MD(7.17), r2=MD(8.56), r3=MD(10.0),
-          pc=MD(12.30), zp=MD(12.70), chip=MD(14.14), eq=MD(15.77), calc=MD(16.54),
-          pv=MD(18.96), say=MD(19.86),
+TX = dict(bar0=HK(.15), bar1=HK(.45), br=HK(1.83), zh=HK(2.35), yrs=HK(5.48),
+          zd=QT(2.30), zph=QT(4.26), r1=QT(7.17), r2=QT(8.56), r3=QT(10.2),
+          zp=QT(12.75), chip=QT(14.17), eq=QT(16.54),
+          pv=QT(18.96), say=QT(19.86),
           zl=Cl(1.0), qt=Cl(4.60), zq=Cl(5.23), tg=Cl(7.11), end=END_T)
 
+def zoomh(t, t0, dur=.5, k=.2):
+    """Eased zoom-in on the spoken word that then HOLDS (stays enlarged until the slide leaves)."""
+    return 1 + k * ease(clamp((t - t0) / dur))
 def eo(t, t0, d=.5): return eout(clamp((t - t0) / d))
 def TCg(d, ymid, s, size, t, t0, f="o", fill=INK, on=CARD, maxw=600, dur=.45, zk=None, zt=0.0, zd=1.6):
     """Text that grows in as spoken (scale .6 -> 1, fading up) and optionally zooms once."""
     g = eo(t, t0, dur)
     if g <= .03: return
-    sz = fz(s, size, f, maxw / (1.25 if zk else 1.0)) * (.6 + .4 * g) * (zoom(t, zt, zd, zk) if zk else 1.0)
+    sz = fz(s, size, f, maxw / (1.25 if zk else 1.0)) * (.6 + .4 * g) * (zoomh(t, zt, .5, zk) if zk else 1.0)
     TCm(d, ymid, s, sz, f, fill, min(1, g * 2), on)
 
 ORG_D = (214, 100, 10); PALE = (255, 226, 190)
@@ -123,10 +132,16 @@ def phone_pic(d, cx, cy, sc=1.0):
 TOPT, BASEY, BW = 600, 1120, 160
 BARS = {"L": (210, 370), "R": (710, 870)}
 SHORT_FRAC = 1 - .2337                                         # the 1% pot is 23.37% shorter (same ratio as the accepted figure)
-def bar(base, d, key, hfill, name):
-    x0, x1 = BARS[key]
+def pot(base, d, key, hblue, name, gap_p=0.0):
+    """One continuous rounded pot: the blue part and (right pot) the gap block share a single outer outline. The blue top is flat and flush
+    against the gap block; only the outer corners of the whole pot are rounded (blue and gap block are clipped to the same inner outline)."""
+    x0, x1 = BARS[key]; ix0, ix1, iy0, iy1 = x0 + 4, x1 - 4, TOPT + 4, BASEY - 4; R_ = int(18 * S); full = iy1 - iy0   # fills run 3 px under the 7 px outline: no background gap
     d.rounded_rectangle([X(x0), X(TOPT), X(x1), X(BASEY)], int(22 * S), fill=CARD)
-    if hfill > 3: d.rounded_rectangle([X(x0 + 7), X(BASEY - 7 - hfill), X(x1 - 7), X(BASEY - 7)], int(16 * S), fill=BLUE)
+    yb = iy1 - hblue
+    if hblue >= full - .5: d.rounded_rectangle([X(ix0), X(iy0), X(ix1), X(iy1)], R_, fill=BLUE)
+    elif hblue > 3:
+        if gap_p > .02: d.rounded_rectangle([X(ix0), X(iy0), X(ix1), X(yb + 1)], R_, fill=mix(CARD, PALE, gap_p), corners=(True, True, False, False))
+        d.rounded_rectangle([X(ix0), X(yb), X(ix1), X(iy1)], R_, fill=BLUE, corners=(False, False, True, True))
     d.rounded_rectangle([X(x0), X(TOPT), X(x1), X(BASEY)], int(22 * S), outline=INK, width=int(7 * S))
     rec("s", (x0, TOPT, x1, BASEY), "bar " + name)
 
@@ -134,67 +149,49 @@ def hook_scene(base, d, lt, cam, t=0.0):
     TC(d, 300, "PENSION FEE", 96, "a", INK, 1, maxw=700)
     TC(d, 408, "£100 a month, 6% a year, 40 years.", 34, "o", MUTED, 1, maxw=660)
     TC(d, 470, "A steady example, not a promise.", 34, "o", MUTED, 1, maxw=660)
-    hl_ = (BASEY - TOPT) - 14
-    g0 = eo(t, TX["bar0"], 1.0); g1 = eo(t, TX["bar1"], 1.0)
-    bar(base, d, "L", hl_ * g0, "nofee"); bar(base, d, "R", hl_ * SHORT_FRAC * g1, "fee")
-    bp = eo(t, TX["br"], .6)
-    ytop_s = BASEY - 7 - hl_ * SHORT_FRAC
-    if bp > .03:                                                   # the part of the 1% pot that is missing: solid pale-orange block, bracket and figure beside it
-        gb = (718, TOPT + 8, 862, ytop_s)
-        d.rectangle([X(gb[0]), X(gb[1]), X(gb[2]), X(gb[3])], fill=mix(CARD, PALE, bp), outline=mix(CARD, ORG_D, bp), width=int(3 * S))
-        yc = (TOPT + ytop_s) / 2; hh = (ytop_s - TOPT) / 2 * bp + 4
-        for xb, sgn in ((396, 1), (684, -1)):
-            d.line([X(xb + sgn * 22), X(yc - hh), X(xb), X(yc - hh), X(xb), X(yc + hh), X(xb + sgn * 22), X(yc + hh)], fill=ORG_D, width=int(9 * S), joint="curve")
-        rec("s", (396 - 4, TOPT, 684 + 4, ytop_s), "bracket")
-        TCg(d, (TOPT + ytop_s) / 2 + 2, FIG["GAP"], 64, t, TX["br"] + .35, "a", INK, PAPER, maxw=250, zk=.25, zt=TX["zh"], zd=2.0)
-    TCg(d, ytop_s + 52, "OVER 40 YEARS", 34, t, TX["yrs"], "o", MUTED, PAPER, maxw=300)
+    full = (BASEY - TOPT) - 8
+    g0 = eo(t, TX["bar0"], 1.0); g1 = eo(t, TX["bar1"], 1.0); bp = eo(t, TX["br"], .6)
+    hs = full * SHORT_FRAC * g1; yb = BASEY - 4 - full * SHORT_FRAC
+    pot(base, d, "L", full * g0, "nofee"); pot(base, d, "R", hs, "fee", bp if g1 >= .999 else 0.0)
+    if bp > .03 and g1 >= .999:                                    # two thin leader lines span exactly the height of the gap block; label centred between the pots
+        xe = 372 + (708 - 372) * bp; col = mix(PAPER, ORG_D, bp)
+        for yy in (TOPT + 3, yb):
+            d.line([X(372), X(yy), X(xe), X(yy)], fill=col, width=int(3 * S)); rec("s", (372, yy - 2, 708, yy + 2), "leader")
+        TCg(d, (TOPT + yb) / 2 + 2, FIG["GAP"], 56, t, TX["br"] + .35, "a", INK, PAPER, maxw=250, zk=.2, zt=TX["zh"])
+        TCg(d, yb + 48, "OVER 40 YEARS", 34, t, TX["yrs"], "o", MUTED, PAPER, maxw=300)
     TC(d, BASEY + 28, "NO FEE", 44, "o", MUTED, 1, maxw=300, cx=290); TC(d, BASEY + 28, "1% FEE", 44, "o", MUTED, 1, maxw=300, cx=790)
-    cpill(base, d, CA, 1245, "YOUR FEE: ____ %", 50, ORANGE, t, TX["pill"], 30, "pill YOUR FEE")
-    lab(d)
-
-def card_title(d, box, ttl, fill, fg, z=1.0):
-    TCm(d, box[1] + 42, ttl, fz(ttl, 44, "o", 600 / 1.2) * z, "o", fg, 1, fill)
-def where_scene(base, d, lt, cam, t=0.0):
-    hdr2(d, "WHERE'S THE", "NUMBER?")
-    u = eout(clamp((t - TX["cb"]) / .35)); hA = 720 - 380 * u                 # card A fills the column, then makes room for card B
-    A = (LA, 540, RA, 540 + hA); Bt = 540 + hA + 40; B = (LA, Bt, RA, 1260)
-    zA = zoom(t, TX["za"], .85, .2); zpA = zoom(t, TX["za"], .85, .1); zB = zoom(t, TX["zb"], .85, .2); zpB = zoom(t, TX["zb"], .85, .1)
-    cardf(base, A, CARD, 81); cardf(base, (A[0], A[1], A[2], A[1] + 84), FILL["o"], 91); card_title(d, A, "YEARLY PENSION STATEMENT", FILL["o"], FG["o"], zA)
-    bodyA = hA - 84; ph = min(420, bodyA - 100) * zpA
-    doc_pic(d, CA, (A[1] + 84 + A[3]) / 2, ph / 150)
-    if B[3] - B[1] >= 40:
-        cardf(base, B, CARD, 82)
-        if B[3] - B[1] >= 200:
-            cardf(base, (B[0], B[1], B[2], B[1] + 84), FILL["b"], 92); card_title(d, B, "PROVIDER'S APP", FILL["b"], FG["b"], zB)
-            bodyB = B[3] - B[1] - 84; phb = min(420, bodyB - 100) * zpB
-            phone_pic(d, CA, (B[1] + 84 + B[3]) / 2, phb / 160)
     lab(d)
 
 NAMES = ("Total charges", "Ongoing charges", "Annual management charge")
-def look_scene(base, d, lt, cam, t=0.0):
-    hdr2(d, "LOOK FOR", "THIS LINE")
-    box = (LA, 560, RA, 1100); cardf(base, box, CARD, 85); cardf(base, (LA, 560, RA, 644), FILL["b"], 86)
-    TC(d, 582, "YOUR STATEMENT", 46, "o", FG["b"], 1, FILL["b"], maxw=600)
+def find_scene(base, d, lt, cam, t=0.0):
+    """Bridge + where to look + what to look for: one sentence, one slide."""
+    hdr2(d, "WHERE'S THE", "NUMBER?")
+    c1 = (LA, 540, RA, 850); cardf(base, c1, CARD, 81); cardf(base, (LA, 540, RA, 616), FILL["o"], 91)
+    TC(d, 560, "WHERE TO LOOK", 44, "o", FG["o"], 1, FILL["o"], maxw=600)
+    zd = zoomh(t, TX["zd"], .5, .1); zp = zoomh(t, TX["zph"], .5, .1)
+    doc_pic(d, 390, 722, 100 / 150 * zd); phone_pic(d, 690, 722, 100 / 160 * zp)
+    TCm(d, 812, "YEARLY STATEMENT", 30, "o", mix(MUTED, INK, ease(clamp((t - TX["zd"]) / .4))), 1, CARD, cx=390)
+    TCm(d, 812, "PROVIDER'S APP", 30, "o", mix(MUTED, INK, ease(clamp((t - TX["zph"]) / .4))), 1, CARD, cx=690)
+    c2 = (LA, 890, RA, 1250); cardf(base, c2, CARD, 85); cardf(base, (LA, 890, RA, 966), FILL["b"], 86)
+    TC(d, 910, "LOOK FOR THIS LINE", 44, "o", FG["b"], 1, FILL["b"], maxw=600)
     for i, (nm, t0) in enumerate(zip(NAMES, (TX["r1"], TX["r2"], TX["r3"]))):
-        yc = 704 + i * 130
-        if i < 2: d.line([X(LA + 24), X(yc + 65), X(RA - 24), X(yc + 65)], fill=GRID2, width=int(3 * S))
-        lit = eo(t, t0, .3); wd = min(tw(nm, 52, "o"), 540)
-        p = eo(t, t0 + .05, .5)
-        if p > .02: hl(d, CA - wd / 2 - 12, yc - 28, CA + wd / 2 + 12, yc + 30, mix(CARD, HLC["y"], .95), p)
-        TCm(d, yc, nm, fz(nm, 52, "o", 600 / 1.1) * zoom(t, t0, .5, .1), "o", mix(mix(CARD, MUTED, .5), INK, lit), 1, CARD)
-    TC(d, 1146, "any one of these names", 42, "o", MUTED, 1, maxw=660)
+        yc = 1032 + i * 82
+        if i < 2: d.line([X(LA + 24), X(yc + 41), X(RA - 24), X(yc + 41)], fill=GRID2, width=int(3 * S))
+        lit = eo(t, t0, .3); wd = min(tw(nm, 46, "o"), 520); p = eo(t, t0 + .05, .5)
+        if p > .02: hl(d, CA - wd / 2 - 12, yc - 25, CA + wd / 2 + 12, yc + 25, mix(CARD, HLC["y"], .95), p)
+        TCm(d, yc, nm, fz(nm, 46, "o", 560 / 1.08) * (1 + .08 * ease(clamp((t - t0) / .4))), "o", mix(mix(CARD, MUTED, .5), INK, lit), 1, CARD)
     lab(d)
 
 def what_scene(base, d, lt, cam, t=0.0):
     TC(d, 300, "WHAT IT LOOKS LIKE", 84, "a", INK, 1, maxw=700)
     box = (LA, 410, RA, 750); cardf(base, box, CARD, 87); cardf(base, (LA, 410, RA, 494), FILL["o"], 88)
     TC(d, 432, "Total charges", 50, "o", FG["o"], 1, FILL["o"], maxw=600)
-    TCm(d, 580, FIG["FEE"], fz(FIG["FEE"], 120, "a", 560 / 1.2) * zoom(t, TX["zp"], 1.6, .2), "a", INK, 1, CARD)
+    TCm(d, 580, FIG["FEE"], fz(FIG["FEE"], 120, "a", 560 / 1.2) * zoomh(t, TX["zp"], .5, .2), "a", INK, 1, CARD)
     cpill(base, d, CA, 690, "£ AMOUNT", 40, PALE, t, TX["chip"], 22, "chip")
     TC(d, 772, "Example figure, not your rate", 38, "o", MUTED, 1, maxw=660)
     eb = (LA, 850, RA, 980); cardf(base, eb, CARD, 89)
-    TCm(d, 915, "CHARGE + CHARGE = YOUR FEE", fz("CHARGE + CHARGE = YOUR FEE", 46, "o", 600 / 1.12) * zoom(t, TX["eq"], .9, .12), "o", INK, 1, CARD)
-    cutc(base, t, "calculator", 1122, 104, TRS[2][0][0] - 1.2, rot=4, disc=("b", 72))
+    TCm(d, 915, "CHARGE + CHARGE = YOUR FEE", fz("CHARGE + CHARGE = YOUR FEE", 46, "o", 600 / 1.12) * zoomh(t, TX["eq"], .5, .12), "o", INK, 1, CARD)
+    cutc(base, t, "calculator", 1122, 104, TRS[1][0][0] - 1.2, rot=4, disc=("b", 72))
     TC(d, 1224, "Names and layout vary by provider.", 36, "o", MUTED, 1, maxw=660)
     lab(d)
 
@@ -202,9 +199,9 @@ def cant_scene(base, d, lt, cam, t=0.0):
     TC(d, 300, "CAN'T FIND IT?", 96, "a", INK, 1, maxw=700)
     box, tb = (LA, 430, RA, 960), (LA, 1020, RA, 1200)
     cardf(base, box, CARD, 90); cardf(base, (LA, 430, RA, 514), FILL["n"], 92)
-    TCm(d, 472, "ASK THE PROVIDER", fz("ASK THE PROVIDER", 48, "o", 600 / 1.2) * zoom(t, TX["pv"], .9, .15), "o", FG["n"], 1, FILL["n"])
-    cutc(base, t, "bank", 745, 220 * zoom(t, TX["pv"], .9, .12), TRS[3][0][0] - 1.2, rot=-3, disc=("o", 150))
-    cardf(base, tb, ORANGE, 93); z = zoom(t, TX["say"], .9, .1)
+    TCm(d, 472, "ASK THE PROVIDER", fz("ASK THE PROVIDER", 48, "o", 600 / 1.2) * zoomh(t, TX["pv"], .5, .15), "o", FG["n"], 1, FILL["n"])
+    cutc(base, t, "bank", 745, 220 * zoomh(t, TX["pv"], .5, .12), TRS[2][0][0] - 1.2, rot=-3, disc=("o", 150))
+    cardf(base, tb, ORANGE, 93); z = zoomh(t, TX["say"], .5, .1)
     TCm(d, 1075, "THEY HAVE TO", fz("THEY HAVE TO", 54, "o", 600 / 1.1) * z, "o", INK, 1, ORANGE)
     TCm(d, 1150, "SAY WHEN ASKED", fz("SAY WHEN ASKED", 54, "o", 600 / 1.1) * z, "o", INK, 1, ORANGE)
     lab(d)
@@ -213,17 +210,17 @@ def close_scene(base, d, lt, cam, t=0.0):
     hdr2(d, "THE LINE", "THAT MATTERS")
     box = (LA, 540, RA, 840); cardf(base, box, CARD, 94); cardf(base, (LA, 540, RA, 624), FILL["o"], 95)
     TC(d, 562, "Total charges", 50, "o", FG["o"], 1, FILL["o"], maxw=600)
-    TCm(d, 705, FIG["FEE"], fz(FIG["FEE"], 110, "a", 560 / 1.2) * zoom(t, TX["zl"], 1.5, .2), "a", INK, 1, CARD)
+    TCm(d, 705, FIG["FEE"], fz(FIG["FEE"], 110, "a", 560 / 1.2) * zoomh(t, TX["zl"], .5, .2), "a", INK, 1, CARD)
     TC(d, 790, "YOUR PENSION FEE", 38, "o", MUTED, 1, CARD, maxw=600)
     TC(d, 864, "Example figure, not your rate", 38, "o", MUTED, 1, maxw=660)
-    sz = fz("23.37%", 120, "a", 380) * zoom(t, TX["zq"], 1.6, .2)
+    sz = fz("23.37%", 120, "a", 380) * zoomh(t, TX["zq"], .5, .2)
     TCm(d, 1015, "23.37%", sz, "a", INK, 1, PAPER)
     l_, t_, r_, b_ = BM._ink("23.37%", sz, "a"); w_, h_ = r_ - l_, b_ - t_
     g = eo(t, TX["qt"], .6)
     if g > .02:
         rb = (CA - w_ / 2 - 34, 1015 - h_ / 2 - 24, CA + w_ / 2 + 34, 1015 + h_ / 2 + 24); ring(d, rb, g, ORANGE, 9, 5); rec("s", rb, "ring")
-    TC(d, 1134, "OF THE POT", 44, "o", INK, 1, PAPER, maxw=400)
-    cpill(base, d, CA, 1226, "CHECK YOUR FEES", 56, ORANGE, t, TX["tg"], 34, "pill CHECK")
+    TC(d, 1132, "OF THE POT, OR £46,547 OVER 40 YEARS", 36, "o", INK, 1, PAPER, maxw=660)
+    cpill(base, d, CA, 1230, "CHECK YOUR FEES", 56, ORANGE, t, TX["tg"], 34, "pill CHECK")
     lab(d)
 
 # =====================================================================================================
@@ -235,8 +232,8 @@ def _kind(t):
         if t < tr[1]: return ("tr", old, new, tr)
     return ("end",)
 def _fn(name, t):
-    return {"hook": lambda b, d, lt, c: hook_scene(b, d, lt, c, t), "where": lambda b, d, lt, c: where_scene(b, d, lt, c, t),
-            "look": lambda b, d, lt, c: look_scene(b, d, lt, c, t), "what": lambda b, d, lt, c: what_scene(b, d, lt, c, t),
+    return {"hook": lambda b, d, lt, c: hook_scene(b, d, lt, c, t), "find": lambda b, d, lt, c: find_scene(b, d, lt, c, t),
+            "what": lambda b, d, lt, c: what_scene(b, d, lt, c, t),
             "cant": lambda b, d, lt, c: cant_scene(b, d, lt, c, t), "close": lambda b, d, lt, c: close_scene(b, d, lt, c, t),
             "end": lambda b, d, lt, c: BM.a_end(b, d, lt)}[name]
 def _stage(name, t, fit=False): return stage(_fn(name, t), t, CAMA, {}, fit, seed=1)
@@ -286,7 +283,7 @@ def check_transitions(step=1 / 30):
             t += step
     print("transition check:", worst); return worst["rows_out"] == 0 and worst["min_gap"] >= 20
 
-PAIR = ("bar nofee", "bar fee", "NO FEE", "1% FEE")
+PAIR = ("bar nofee", "bar fee", "NO FEE", "1% FEE", "doc", "phone", "YEARLY STATEMENT", "PROVIDER'S APP")
 def fit_check_C(step=.1):
     bad = {}; n = 0; t = 0.0; W_ = dict(gap=0, cx=0.0, logo=(999, 0), pair=0.0, minclr=999.0, cardgap=0)
     while t < TOTAL:
@@ -351,20 +348,21 @@ def fit_check_C(step=.1):
 def build_audio_C():
     hw = os.path.join(AUD, "e08_shortC_hook.wav"); cw = os.path.join(AUD, "e08_shortC_closing.wav")
     for raw, w in ((HOOK_RAW, hw), (CLOS_RAW, cw)): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", w], check=True)
-    mw = os.path.join(AUD, "e08_shortC_c1_reuse.wav")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{C1_A}", "-to", f"{C1_B}", "-i", C1, "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", mw], check=True)
-    mdur = C1_B - C1_A; JFB = .04
-    offs = [HOOK_OFF, MID_PLACE, CLOS_OFF]; durs = [HOOK_D, mdur, CLOS_D]; fin = [.02, .12, JFB]; fout = [JFB, .22, JFB]
-    GAIN_DB = [0.0, -1.5, 4.0]          # clip level match (measured: hook -16.5, reused clip -14.8, closing -20.7 LUFS before)
-    inp = []; fc = ""
-    for i, (w, o) in enumerate(zip((hw, mw, cw), offs)):
+    parts = [(hw, HOOK_OFF, HOOK_D, 0.0, .02, .04)]; gains = [0.0]
+    for i, ((ca, cb, fw, lw), st_) in enumerate(zip(PIECES, PL)):
+        w = os.path.join(AUD, f"e08_shortC_c1_p{i + 1}.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{ca}", "-to", f"{cb}", "-i", C1, "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", w], check=True)
+        parts.append((w, st_, cb - ca, 0.0, .12 if i == 0 else .06, .22 if i == 2 else .06)); gains.append(-1.5)
+    parts.append((cw, CLOS_OFF, CLOS_D, 0.0, .04, .04)); gains.append(4.0)
+    inp = []; fc = ""; n = len(parts)
+    for i, ((w, o, du, _, fi, fo), g) in enumerate(zip(parts, gains)):
         inp += ["-i", w]; ms = int(round(o * 1000))
-        fc += f"[{i}:a]volume={GAIN_DB[i]}dB,afade=t=in:d={fin[i]},afade=t=out:st={durs[i] - fout[i]:.3f}:d={fout[i]},adelay={ms}|{ms}[c{i}];"
-    fc += "[c0][c1][c2]amix=inputs=3:duration=longest:normalize=0[cat];"
+        fc += f"[{i}:a]volume={g}dB,afade=t=in:d={fi},afade=t=out:st={du - fo:.3f}:d={fo},adelay={ms}|{ms}[c{i}];"
+    fc += "".join(f"[c{i}]" for i in range(n)) + f"amix=inputs={n}:duration=longest:normalize=0[cat];"
     music = os.path.join(HS, "sfx", "music.mp3"); inp += ["-i", music]
     fc += f"[cat]afade=t=out:st={NARR_END - .25:.2f}:d=0.25,apad=whole_dur={TOTAL}[v];"
     ms = int((NARR_END - .3) * 1000)
-    fc += f"[3:a]aresample=48000,atrim=0:{END_GAP_C + END_DUR_C + .6},asetpts=PTS-STARTPTS,volume=0.22,afade=t=in:d=0.5,afade=t=out:st={END_GAP_C + END_DUR_C - .9:.2f}:d=0.9,adelay={ms}|{ms}[m];"
+    fc += f"[{n}:a]aresample=48000,atrim=0:{END_T - NARR_END + END_DUR_C + .6 + .3},asetpts=PTS-STARTPTS,volume=0.22,afade=t=in:d=0.5,afade=t=out:st={END_T - NARR_END + END_DUR_C - .6:.2f}:d=0.9,adelay={ms}|{ms}[m];"
     fc += f"[v][m]amix=inputs=2:duration=first:normalize=0,atrim=0:{TOTAL}[o]"
     raw = os.path.join(WORKC, "shortC_raw.wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inp, "-filter_complex", fc, "-map", "[o]", "-ar", "48000", "-ac", "2", raw], check=True)
