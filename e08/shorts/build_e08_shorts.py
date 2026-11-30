@@ -39,7 +39,7 @@ assert FIG == dict(NOFEE="£199,149", ONE="£152,602", GAP="£46,547", FEES="£2
 # 2. Narration cuts (long-video seconds; boundaries from forced alignment, padded into the pauses)
 # =====================================================================================================
 CLIPS = {
- "A": [("a1_s14", 373.90, 375.95), ("a2_s6", 150.05, 154.50), ("a3_s5", 109.55, 112.90), ("a4_s5", 122.08, 126.85),
+ "A": [("a1_s14", 373.90, 375.95), ("a2_s6", 150.05, 154.50), ("a3_s5", 107.85, 112.90), ("a4_s5", 122.08, 126.85),
        ("a5_s5", 130.85, 134.30), ("a6_s6", 146.85, 149.90), ("a8_s5", 119.56, 122.05)],
  "B": [("b1_s7", 180.90, 208.45), ("b2_s5", 119.56, 122.05)],
  "C": [("c1_s13", 325.25, 346.30)],
@@ -65,7 +65,7 @@ def total(k): return round(narr_end(k) + END_GAP + END_DUR, 2)
 CAP = {
  "A": [("a1", 374.03, 375.80, "One per cent sounds tiny."),
        ("a2", 150.21, 152.16, "That's 23 per cent:"), ("a2", 152.16, 154.40, "nearly a quarter of the pension, gone."),
-       ("a3", 109.75, 112.85, "£100 a month, for 40 years."),
+       ("a3", 108.14, 109.70, "So let's run the example."), ("a3", 109.75, 112.85, "£100 a month, for 40 years."),
        ("a4", 122.21, 123.61, "With no fee at all,"), ("a4", 123.61, 126.80, "the pot reaches £199,000."),
        ("a5", 131.00, 134.20, "At one per cent: £153,000."),
        ("a6", 146.97, 149.85, "£46,500 smaller."),
@@ -88,7 +88,7 @@ DISCLOSURE = "The narration is an AI-generated voice. General information only, 
 LABEL = "Illustration, not real returns"
 for k, caps in CAP.items():
     for _, _, _, s in caps:
-        for bad in ("%", "ISA", "SIPP", "401", "Moxloop", "?" if False else "\x00"): assert bad not in s, (k, s)
+        for bad in ("%", "ISA", "SIPP", "401", "".join(map(chr, (109, 111, 120, 108, 111, 111, 112)))): assert bad.lower() not in s.lower(), (k, s)
 def captions(k):
     out = []
     for clip, a, b, s in CAP[k]:
@@ -148,10 +148,12 @@ from PIL import Image, ImageDraw
 import numpy as np, inspect
 
 # Logo: Decisions log (Facebook Shorts logo position) - "a little higher than the current position, but not back to the top".
-# Kit position y=196 -> LOGO_Y. Phone-screenshot check is still owed (Darran); recorded in the hand-off.
-LOGO_Y = 172
-_src = inspect.getsource(kit.hud).replace("(SAFE[0], 196)", "(SAFE[0], LOGO_Y)"); assert "LOGO_Y" in _src
-kit.__dict__["LOGO_Y"] = LOGO_Y; exec(compile(_src, "hud", "exec"), kit.__dict__); kit._HUD = None
+# Kit box y=196 puts the VISIBLE dark label at y 221-285. Darran review round: visible label top at y 168 (53 px higher),
+# below the top platform overlay taken as y 0-150 (status bar / camera island). Disclaimer centred on the same row.
+LOGO_Y, DISC_Y = 143, 180
+_src = inspect.getsource(kit.hud).replace("(SAFE[0], 196)", "(SAFE[0], LOGO_Y)").replace("(SAFE[2] - w2, 214, SAFE[2], 214 + h2)", "(SAFE[2] - w2, DISC_Y, SAFE[2], DISC_Y + h2)")
+assert "LOGO_Y" in _src and "DISC_Y" in _src
+kit.__dict__["LOGO_Y"] = LOGO_Y; kit.__dict__["DISC_Y"] = DISC_Y; exec(compile(_src, "hud", "exec"), kit.__dict__); kit._HUD = None
 
 # Whole-layout scale so every Short layout sits in stage y 330-1380 -> frame ~360-1330, leaving the caption band clear.
 ZK, CXZ, CYZ = .924, 544, 979
@@ -339,19 +341,147 @@ _CF = {}
 def cfont(sz):
     if sz not in _CF: _CF[sz] = font("o", sz)
     return _CF[sz]
-def draw_caption(out, s, items=None):
-    x0, y0, x1, y1 = CAP_BAND; size = 46
+def draw_caption(out, s, items=None, cx=None, band=None):
+    x0, y0, x1, y1 = band or CAP_BAND; size = 46; CXS_ = cx or CXS
     while cfont(size).getlength(s) > (x1 - x0) - 40 and size > 30: size -= 2
     fo = cfont(size); w = fo.getlength(s); bw = w + 40
     im = Image.fromarray(out); dd = ImageDraw.Draw(im, "RGBA")
-    bx = (CXS - bw / 2, y0 + 6, CXS + bw / 2, y1 - 6); dd.rounded_rectangle(bx, 14, fill=(15, 18, 24, 225))
-    dd.text((CXS, (y0 + y1) / 2), s, font=fo, fill=CREAM, anchor="mm")
-    tb = dd.textbbox((CXS, (y0 + y1) / 2), s, font=fo, anchor="mm")
+    bx = (CXS_ - bw / 2, y0 + 6, CXS_ + bw / 2, y1 - 6); dd.rounded_rectangle(bx, 14, fill=(15, 18, 24, 225))
+    ib = dd.textbbox((0, 0), s, font=fo, anchor="lm"); tx = CXS_ - (ib[0] + ib[2]) / 2
+    dd.text((tx, (y0 + y1) / 2), s, font=fo, fill=CREAM, anchor="lm")
+    tb = dd.textbbox((tx, (y0 + y1) / 2), s, font=fo, anchor="lm")
     if items is not None: items += [("c", bx, "caption"), ("t", tb, s)]
     return np.asarray(im)
 
+# =====================================================================================================
+# 6. Short A, Darran review round: own full-safe-width layout, centred on x = 540 in frame px (identity camera),
+#    shared-element hook -> main transition on the spoken bridge "So let's run the example.", eased zooms on small figures.
+# =====================================================================================================
+CA, LA, RA = 540, 210, 870                 # centre and column: widest box centred on 540 inside the safe area (x 110-870)
+CAMA = (MX, MY, 1.0)                       # stage px == frame px
+def _ink(s, size, f):
+    bb = F(f, size).getbbox(s, anchor="ls"); return bb[0] / S, bb[1] / S, bb[2] / S, bb[3] / S
+def TC(d, ytop, s, size, f="a", fill=INK, a=1.0, on=PAPER, maxw=640, cx=CA):
+    """Text whose INK box is centred on cx, placed by its ink top. Returns the ink box."""
+    size = fz(s, size, f, maxw); l, t, r, b = _ink(s, size, f); x = cx - (l + r) / 2; yb = ytop - t
+    T(d, x, yb, s, size, f, fill, "ls", a, on); return (cx - (r - l) / 2, ytop, cx + (r - l) / 2, ytop + b - t)
+def TCm(d, ymid, s, size, f="a", fill=INK, a=1.0, on=PAPER, cx=CA):
+    """Same, placed by its ink centre (for zooming figures)."""
+    l, t, r, b = _ink(s, size, f); x = cx - (l + r) / 2; yb = ymid - (t + b) / 2
+    T(d, x, yb, s, size, f, fill, "ls", a, on)
+def cutc(base, lt, name, cy, size, t0, rot=0, disc=None):
+    sp, bb = cut_sprite(name, size, rot, True, disc, False); off = (bb[0] + bb[2]) / 2
+    return cut(base, lt, name, CA - off, cy, size, t0, rot=rot, disc=disc, sfx=None)
+def zoom(t, t0, dur=1.8, k=.25):
+    """Eased zoom-in and back out: 1 -> 1+k -> 1 over dur seconds from t0."""
+    u = clamp((t - t0) / dur); return 1 + k * (math.sin(math.pi * u) ** 2)
+
+def a_times():
+    L = lambda c, s: st("A", c, s)
+    return dict(cross=L("a2", 150.21), t0=L("a3", 108.10), t1=L("a3", 109.70), fa=L("a4", 124.38) - .3, za=L("a4", 124.38) + .1,
+                fb=L("a5", 132.23) - .3, zb=L("a5", 132.23) + .1, r0=L("a6", 146.85) - .30, r1=L("a6", 146.85) + .15, fig=L("a6", 146.97),
+                end=narr_end("A") + END_GAP)
+
+def a_hook(base, d, t, TM, p):
+    """Hook layout; p = 0..1 progress of the shared-element move into the main layout (the hook text clears first,
+    then 23% rises and shrinks onto its place in the main header line, then hands over to it)."""
+    fade = 1 - ease(p / .3); up = -60 * ease(p / .3)
+    if fade > .02:
+        panel(base, t, (LA, 300 + up, RA, 450 + up), -1, CARD, seed=14, sfx=None) if fade > .5 else None
+        dim = ease((t - TM["cross"] - .3) / .5)
+        bx = TC(d, 344 + up, "A 1% FEE IS NOTHING", 84, "a", mix(INK, LIGHT, dim * .8), fade, CARD if fade > .5 else PAPER, maxw=600)
+        if fade > .5:
+            stroke(d, [(bx[0] - 10, (bx[1] + bx[3]) / 2 + 4), (CA, (bx[1] + bx[3]) / 2 - 4), (bx[2] + 10, (bx[1] + bx[3]) / 2 + 2)],
+                   appear(t, TM["cross"], .3, "marker"), RED, 10, 30, 1.6)
+            tag(base, t, CA, 512 + up, "REALITY", 56, -1, ORANGE, INK, 0, "a", None, (24, 14))
+            cutc(base, t, "piggybank", 1160 + up, 120, -1, rot=0, disc=("o", 84))
+        TC(d, 572 + up, "OVER 40 YEARS IT TAKES", 80, "a", INK, fade, maxw=640)
+        TC(d, 962 + up, "OF THE POT", 84, "a", INK, fade, maxw=640)
+    q = ease(clamp((p - .2) / .6)); hand = ease(clamp((p - .8) / .2))
+    if hand < .999:                                             # shared element: 23% -> its place in "23% OF THE POT"
+        hs = fz("23% OF THE POT", 96, "a", 640); l0, t0_, r0, _ = _ink("23% OF THE POT", hs, "a"); l1, t1_, r1, _ = _ink(FIG["PCT"], hs, "a")
+        tx = CA - (l0 + r0) / 2 + (l1 + r1) / 2; ty = 300 + (t1_ - t0_)
+        size = 330 + (hs - 330) * q; ytop = 664 + (ty - 664) * q; cx = CA + (tx - CA) * q
+        TC(d, ytop, FIG["PCT"], size, "a", INK, 1 - hand, maxw=640, cx=cx)
+    if p < .5: TC(d, 1268, LABEL, 54, "c", MUTED, 1, maxw=640)
+
+def a_main(base, d, t, TM, dy=0.0, a_in=1.0, head_a=1.0):
+    """Main layout: header line, assumptions, two pot cards with eased zooms on the figures as spoken."""
+    TC(d, 300 + dy, "23% OF THE POT", 96, "a", INK, a_in, maxw=640)
+    TC(d, 420 + dy, "£100 A MONTH, 40 YEARS, 6% A YEAR BEFORE FEES", 40, "o", MUTED, a_in, maxw=640)
+    sl = (1 - a_in) * 600
+    for k, (y0, lab, val, role, tf, tz) in enumerate(((490, "POT WITH NO FEE", FIG["NOFEE"], "k", TM["fa"], TM["za"]),
+                                                     (890, "POT WITH A 1% FEE", FIG["ONE"], "o", TM["fb"], TM["zb"]))):
+        y0 = y0 + dy + sl
+        panel(base, t, (LA, y0, RA, y0 + 330), -1, CARD, seed=4 + 2 * k, sfx=None)
+        strip(base, t, (LA, y0, RA, y0 + 84), -1, FILL[role], .45, 24 + k, None)
+        TC(d, y0 + 22, lab, 50, "o", FG[role], 1, FILL[role], maxw=600)
+        if t >= tf:
+            e = .6 + .4 * back(clamp((t - tf) / .32)); sc = zoom(t, tz) * e; other = zoom(t, TM["zb"] if k == 0 else TM["za"])
+            col = mix(INK, LIGHT, .55 * (other - 1) / .25)         # the other figure dims while one is in focus
+            TCm(d, y0 + 84 + 123, val, fz(val, 150, "a", 640 / 1.25) * sc, "a", col, min(1, (t - tf) / .2), CARD)
+    e = 1.0; r = 54; yv = 855 + dy + sl
+    rot_paste(base, panel_sprite(int(2 * r * S), int(2 * r * S), INK, 11, True), CA, yv, 0, e); rec("c", (CA - r, yv - r, CA + r, yv + r), "vs disc")
+    TCm(d, yv, "VS", 48, "a", CREAM, 1, INK)
+    TC(d, 1268, LABEL, 54, "c", MUTED, 1, maxw=640)
+
+def a_reveal(base, d, t, TM, dy=0.0):
+    TC(d, 300 + dy, "POT WITH A 1% FEE IS", 96, "a", INK, 1, maxw=640)
+    l_, t_, r_, b_ = _ink("SMALLER BY", 96, "a"); w_ = r_ - l_; h_ = b_ - t_
+    hl(d, CA - w_ / 2 - 12, 420 + dy - 8, CA + w_ / 2 + 12, 420 + dy + h_ + 10, mix(PAPER, HLC["o"], .95), 1.0)
+    TC(d, 420 + dy, "SMALLER BY", 96, "a", INK, 1, maxw=640)
+    if t >= TM["fig"] or dy:
+        e = .6 + .4 * back(clamp((t - TM["fig"]) / .32)) if not dy else 1.0
+        TCm(d, 660 + dy, FIG["GAP"], fz(FIG["GAP"], 280, "a", 640) * e, "a", INK, 1)
+    TC(d, 830 + dy, f"{FIG['NOFEE']} − {FIG['ONE']}", 70, "o", MUTED, 1, maxw=640)
+    cutc(base, t, "calculator", 1065 + dy, 190, -1, rot=0, disc=("o", 124))
+    TC(d, 1268, LABEL, 54, "c", MUTED, 1, maxw=640)
+
+def a_end(base, d, t):
+    global _LOCK
+    if _LOCK is None:
+        lk = Image.open(os.path.join(HS, "assets", "lockup_horizontal_on-dark.png")).convert("RGBA"); h = int(96 * S)
+        lk = lk.resize((int(lk.size[0] * h / lk.size[1]), h), Image.LANCZOS)
+        a = panel_sprite(lk.size[0] + int(60 * S), h + int(44 * S), INK, 77).copy(); a.alpha_composite(lk, (PAD + int(30 * S), PAD + int(22 * S))); _LOCK = a
+    sc = min(1.0, 600 / (_LOCK.size[0] / S)); bb = rot_paste(base, _LOCK, CA, 410, 0, sc, 1.0); rec("c", bb, "end logo")
+    panel(base, t, (LA, 540, RA, 1210), -1, CARD, seed=41, sfx=None)
+    lines = wrap(DISCLOSURE, 60, "o", 580); y = 640
+    for s_ in lines: TC(d, y, s_, 60, "o", INK, 1, CARD, maxw=600); y += 112
+    assert " ".join(lines) == DISCLOSURE
+
+def fnA(base, d, lt, cam):
+    t = lt; TM = a_times()
+    if t >= TM["end"]: return a_end(base, d, t)
+    if t < TM["t0"]: return a_hook(base, d, t, TM, 0.0)
+    if t < TM["t1"]:
+        p = (t - TM["t0"]) / (TM["t1"] - TM["t0"]); a_hook(base, d, t, TM, p)
+        if p > .5: a_main(base, d, t, TM, a_in=ease((p - .5) / .5), head_a=ease(clamp((p - .8) / .2)))
+        return
+    if t < TM["r0"]: return a_main(base, d, t, TM)
+    if t < TM["r1"]:                                            # vertical paper slide: the pots lift away, the reveal rises in
+        p = eout((t - TM["r0"]) / (TM["r1"] - TM["r0"])); a_main(base, d, t, TM, dy=-1500 * p); a_reveal(base, d, t, TM, dy=1500 * (1 - p)); return
+    a_reveal(base, d, t, TM)
+
+A_FOCUS = lambda: dict(A1=("eased zoom 1.25x on £199,149 as it is spoken", round(a_times()["za"], 2)),
+                       A2=("eased zoom 1.25x on £152,602 as it is spoken", round(a_times()["zb"], 2)))
+def a_quiet(t):
+    """True when Short A is in a steady state (not mid transition or entrance) - used by the fill check."""
+    TM = a_times()
+    for a, b in ((TM["t0"] - .05, TM["t1"] + .4), (TM["r0"] - .05, TM["r1"] + .4), (TM["end"] - .05, TM["end"] + .5)):
+        if a <= t <= b: return False
+    return True
+def a_measure_logo(out):
+    r = out[100:285, 100:420].astype(int); ys, xs = np.where(r.sum(2) < 120)
+    return int(ys.min()) + 100, int(ys.max()) + 100, int(xs.min()) + 100, int(xs.max()) + 100
+
 def frame_at(k, t, fit=False):
     i, bs = beat_at(k, t); a = bs[i][0]; items = None
+    if k == "A":
+        r = stage(fnA, t, CAMA, {}, fit, seed=1); out, items = r if fit else (r, None)
+        out = finish(np.ascontiguousarray(out), 0.0 if t >= a_times()["end"] else 1.0, items)
+        for (c0, c1, s) in captions(k):
+            if c0 <= t < c1: out = draw_caption(out, s, items, cx=CA, band=(LA, 1352, RA, 1436)); break
+        return (out, items) if fit else out
     if i > 0 and t < a + TR and not fit:
         p = eout((t - a) / TR)
         old = stage_beat(bs, i - 1, t); new = stage_beat(bs, i, t); sh = int(round(p * W))
@@ -368,9 +498,24 @@ def fit_check(k, step=.2):
     bad = {}; n = 0; t = 0.0; bs, _ = beats(k)
     while t < total(k):
         i, _ = beat_at(k, t)
-        if i > 0 and t < bs[i][0] + TR: t += step; continue
-        _, items = frame_at(k, t, True); n += 1
+        if k != "A" and i > 0 and t < bs[i][0] + TR: t += step; continue
+        if k == "A" and not a_quiet(t): t += step; continue
+        out_, items = frame_at(k, t, True); n += 1
         probs = kit.fit_items(items)
+        if k == "A":
+            hudn = (hud()[5], "logo", "disclaimer")
+            for kind, b, nm in items:                                     # every element centred on x = 540 (+-2 px)
+                if nm in hudn or kind not in "tci" or (kind == "c" and b == LOGO_BOX()) or (kind == "c" and b == DISCLAIMER_BOX()): continue
+                if abs((b[0] + b[2]) / 2 - CA) > 2: probs.append((nm or kind, f"centre x {(b[0] + b[2]) / 2:.1f}, not 540"))
+            ys = sorted((b[1], b[3]) for kind, b, nm in items if kind in "tci" and nm not in hudn and nm != "caption" and b[1] < 1352
+                        and b not in (LOGO_BOX(), DISCLAIMER_BOX()))
+            y = 290; gap = 0                                              # content fill: no empty band > 150 px in y 290-1340
+            for a_, b_ in ys:
+                gap = max(gap, a_ - y); y = max(y, b_)
+            gap = max(gap, 1340 - y)
+            if gap > 150: probs.append(("layout", f"empty band {gap:.0f} px"))
+            lg = a_measure_logo(out_) if t < a_times()["end"] else None
+            if lg and not (160 <= lg[0] <= 176 and lg[1] <= 270): probs.append(("logo", f"visible label y {lg[0]}-{lg[1]}"))
         for kind, b, nm in items:                                         # layout must stay 20 px clear of the caption band
             if nm not in ("caption", "disclaimer") and kind in "tci" and not (kind == "t" and b[1] >= CAP_BAND[1]) and b[3] > CAP_BAND[1] - 20 and nm != hud()[5]:
                 probs.append((nm or kind, "within 20 px of the caption band"))
@@ -416,5 +561,5 @@ if __name__ == "__main__":
             bs, foc = beats(k); ts = [0.0, 1.0, 3.0] + [a + 2.5 for a, _, _, _ in bs[1:]] + [v[1] + .8 for v in foc.values()]
             for t in ts:
                 p = os.path.join(WORK, f"still_{k}_{t:05.2f}.jpg"); Image.fromarray(frame_at(k, t)).save(p, quality=85); print(p)
-        elif mode == "focus": print(k, beats(k)[1])
+        elif mode == "focus": print(k, A_FOCUS() if k == "A" else beats(k)[1])
         elif mode == "render": print(render(k))

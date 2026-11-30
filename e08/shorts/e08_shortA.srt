@@ -11,29 +11,33 @@ That's 23 per cent:
 nearly a quarter of the pension, gone.
 
 4
-00:00:07,020 --> 00:00:10,120
-£100 a month, for 40 years.
+00:00:07,110 --> 00:00:08,670
+So let's run the example.
 
 5
-00:00:10,460 --> 00:00:11,860
-With no fee at all,
+00:00:08,720 --> 00:00:11,820
+£100 a month, for 40 years.
 
 6
-00:00:11,860 --> 00:00:15,050
-the pot reaches £199,000.
+00:00:12,160 --> 00:00:13,560
+With no fee at all,
 
 7
-00:00:15,410 --> 00:00:18,610
-At one per cent: £153,000.
+00:00:13,560 --> 00:00:16,750
+the pot reaches £199,000.
 
 8
-00:00:18,990 --> 00:00:21,870
-£46,500 smaller.
+00:00:17,110 --> 00:00:20,310
+At one per cent: £153,000.
 
 9
-00:00:22,160 --> 00:00:24,520
-Not a promise, just a steady example.
+00:00:20,690 --> 00:00:23,570
+£46,500 smaller.
 
 10
-00:00:24,920 --> 00:00:28,270
+00:00:23,860 --> 00:00:26,220
+Not a promise, just a steady example.
+
+11
+00:00:26,620 --> 00:00:29,970
 The narration is an AI-generated voice. General information only, not financial advice.
