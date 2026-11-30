@@ -111,13 +111,25 @@ if __name__ == "__main__" and (sys.argv[1:] or ["figures"])[0] == "figures":
 # =====================================================================================================
 # 3. Audio: cut, crossfade, end-card music tail, loudness (-16 LUFS, <= -1.5 dBTP)
 # =====================================================================================================
+def build_closing():
+    """New voice clip (raw mp3 kept in audio/) on a kit-music bed that starts at the long video's bed level and ramps
+    up 6 dB over 1.2 s, so there is no step at the join; voice +1.8 dB to match the surrounding narration."""
+    raw = os.path.join(OUTD, "audio", "e08_shortA_a9v_closing_voice_raw.mp3"); out = os.path.join(OUTD, "audio", "e08_shortA_a9v_closing.wav")
+    fc = ("[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.8dB,apad=pad_dur=0.1[v];"
+          "[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:6.3,asetpts=PTS-STARTPTS,"
+          "volume='-22.8+6*min(1,max(0,(t-0.3)/1.2))':eval=frame:precision=float,afade=t=in:d=0.3,afade=t=out:st=5.9:d=0.4[m];"
+          "[v][m]amix=inputs=2:duration=first:normalize=0,atrim=0:6.29")
+    fc = fc.replace("volume='-22.8+6*min(1,max(0,(t-0.3)/1.2))'", "volume='pow(10,(-22.8+6*min(1,max(0,(t-0.3)/1.2)))/20)'")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ss", "30", "-i", os.path.join(HS, "sfx", "music.mp3"), "-filter_complex", fc, "-c:a", "pcm_s16le", out], check=True)
+    return out
+
 def build_audio(k):
     full = os.path.join(WORK, "full.wav")
     if not os.path.exists(full): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", SRC, "-vn", "-c:a", "pcm_s16le", "-ar", "48000", full], check=True)
     parts = []
     for n, a, b in CLIPS[k]:
-        if n == "a9v_new":                                   # the new voice clip, gain-matched with a quiet kit-music bed (see hand-off)
-            parts.append(os.path.join(OUTD, "audio", "e08_shortA_a9v_closing.wav")); continue
+        if n == "a9v_new":                                   # the new voice clip, gain-matched, on a ramped kit-music bed
+            parts.append(build_closing()); continue
         p = os.path.join(OUTD, "audio", f"e08_short{k}_{n}.wav"); os.makedirs(os.path.dirname(p), exist_ok=True)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", full, "-c:a", "pcm_s16le", p], check=True); parts.append(p)
     inp = sum([["-i", p] for p in parts], []); fc = ""; o, _ = offsets(k)
@@ -421,13 +433,16 @@ def a_main(base, d, t, TM, dy=0.0, a_in=1.0, head_a=1.0):
         panel(base, t, (LA, y0, RA, y0 + 330), -1, CARD, seed=4 + 2 * k, sfx=None)
         strip(base, t, (LA, y0, RA, y0 + 84), -1, FILL[role], .45, 24 + k, None)
         TC(d, y0 + 22, lab, 50, "o", FG[role], 1, FILL[role], maxw=600)
-        if t >= tf:
-            e = .6 + .4 * back(clamp((t - tf) / .32)); sc = zoom(t, tz) * e; other = zoom(t, TM["zb"] if k == 0 else TM["za"])
+        u = ease(clamp((t - tf) / .15))                         # assumption line: body centre until the figure lands, then the top
+        TCm(d, (y0 + 207) * (1 - u) + (y0 + 113) * u, "£100 a month, 6% a year", 54 + (40 - 54) * u, "o", MUTED, 1, CARD)
+        tf2 = tf + .15                                             # the figure pops once the assumption line has moved up
+        if t >= tf2:
+            e = .6 + .4 * back(clamp((t - tf2) / .32)); sc = zoom(t, tz) * e; other = zoom(t, TM["zb"] if k == 0 else TM["za"])
             col = mix(INK, LIGHT, .55 * (other - 1) / .25)         # the other figure dims while one is in focus
-            TCm(d, y0 + 84 + 123, val, fz(val, 150, "a", 640 / 1.25) * sc, "a", col, min(1, (t - tf) / .2), CARD)
-    e = 1.0; r = 54; yv = 855 + dy + sl
+            TCm(d, y0 + 226, val, fz(val, 132, "a", 640 / 1.25) * sc, "a", col, min(1, (t - tf2) / .2), CARD)
+    e = 1.0; r = 30; yv = 855 + dy + sl                             # VS disc sits in the 70 px gap between the cards
     rot_paste(base, panel_sprite(int(2 * r * S), int(2 * r * S), INK, 11, True), CA, yv, 0, e); rec("c", (CA - r, yv - r, CA + r, yv + r), "vs disc")
-    TCm(d, yv, "VS", 48, "a", CREAM, 1, INK)
+    TCm(d, yv, "VS", 30, "a", CREAM, 1, INK)
     TC(d, 1268, LABEL, 54, "c", MUTED, 1, maxw=640)
 
 def a_reveal(base, d, t, TM, dy=0.0):
@@ -535,6 +550,17 @@ def fit_check(k, step=.2):
                 gap = max(gap, a_ - y); y = max(y, b_)
             gap = max(gap, 1340 - y)
             if gap > 150: probs.append(("layout", f"empty band {gap:.0f} px"))
+            cards = [b for kind, b, nm in items if kind == "c" and (b[3] - b[1]) > 200 and nm not in hudn and b not in (LOGO_BOX(), DISCLAIMER_BOX())]
+            for cb in cards:                                              # no blank band > 150 px inside any card body
+                inner = sorted((b[1], b[3]) for kind, b, nm in items if kind in "tci" and b != cb and b[0] >= cb[0] - 1 and b[2] <= cb[2] + 1 and b[1] >= cb[1] - 1 and b[3] <= cb[3] + 1)
+                yy = cb[1]; g = 0
+                for a_, b_ in inner: g = max(g, a_ - yy); yy = max(yy, b_)
+                g = max(g, cb[3] - yy)
+                if g > 150: probs.append(("card body", f"blank band {g:.0f} px in card at y {cb[1]:.0f}"))
+            for kind, db, nm in items:                                    # VS disc >= 20 px from any text
+                if nm != "vs disc": continue
+                for kind2, tb2, nm2 in items:
+                    if kind2 == "t" and nm2 != "VS" and kit._hit(db, tb2, 20): probs.append((nm2, "within 20 px of the VS disc"))
             lg = a_measure_logo(out_) if t < a_times()["end"] else None
             if lg and not (160 <= lg[0] <= 176 and lg[1] <= 270): probs.append(("logo", f"visible label y {lg[0]}-{lg[1]}"))
         for kind, b, nm in items:                                         # layout must stay 20 px clear of the caption band
