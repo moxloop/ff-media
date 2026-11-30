@@ -85,7 +85,7 @@ Decision: approve title and description. Note the claim "the provider has to say
 | True-ish sample peak | -1.5 dBFS | -1.5 dBFS | -1.6 dBFS |
 | File size | 7.0 MB | 8.1 MB | 7.7 MB |
 | End card AI-narration line in srt | yes | yes | yes |
-Also check at upload: file name unchanged, title under 70 characters (Studio limit is 100), AI-content toggle Yes, scheduled time 16:00 Europe/London, no Moxloop reference anywhere.
+Also check at upload: file name unchanged, title under 70 characters (Studio limit is 100), AI-content toggle Yes, scheduled time 16:00 Europe/London.
 
 ## Delivery routes
 Metricool read-only check (December, brand FiguresForward): 1 scheduled post (the 2 Dec YouTube Short). Adding three Shorts makes 4 scheduled for December. Plan limit 20 a month with each network counted separately, so there is room, but publishing counts and any ff-social posts and the 3 Dec long video (if routed through Metricool) are not visible here; the Release plan keeps 2 spare. November was reported full.
