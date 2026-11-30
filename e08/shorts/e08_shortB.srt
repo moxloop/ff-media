@@ -1,55 +1,63 @@
 1
-00:00:00,040 --> 00:00:02,720
+00:00:00,150 --> 00:00:02,880
 It comes to about £21,000.
 
 2
-00:00:03,080 --> 00:00:06,240
+00:00:03,240 --> 00:00:06,400
 But the pot is £46,500 smaller.
 
 3
-00:00:06,730 --> 00:00:07,800
+00:00:06,890 --> 00:00:07,960
 Where did the rest go?
 
 4
-00:00:08,260 --> 00:00:10,250
+00:00:08,420 --> 00:00:10,410
 It's growth that never happened.
 
 5
-00:00:10,670 --> 00:00:12,400
+00:00:10,830 --> 00:00:12,560
 Every pound taken as a fee
 
 6
-00:00:12,400 --> 00:00:13,770
+00:00:12,560 --> 00:00:13,930
 is a pound that can't grow
 
 7
-00:00:13,770 --> 00:00:16,630
+00:00:13,930 --> 00:00:16,790
 for the next 30, 20, 10 years.
 
 8
-00:00:16,860 --> 00:00:19,280
+00:00:17,020 --> 00:00:19,440
 Think of a snowball rolling downhill,
 
 9
-00:00:19,280 --> 00:00:21,600
+00:00:19,440 --> 00:00:21,760
 with a small scoop taken out every year.
 
 10
-00:00:22,050 --> 00:00:23,640
+00:00:22,210 --> 00:00:23,800
 You don't just lose the scoop.
 
 11
-00:00:23,900 --> 00:00:25,670
+00:00:24,060 --> 00:00:25,830
 You lose all the snow that scoop
 
 12
-00:00:25,670 --> 00:00:27,500
+00:00:25,830 --> 00:00:27,660
 would have gathered on the way down.
 
 13
-00:00:27,790 --> 00:00:30,150
+00:00:27,950 --> 00:00:30,310
 Not a promise, just a steady example.
 
 14
-00:00:30,550 --> 00:00:33,900
+00:00:30,660 --> 00:00:32,130
+And more than half of that damage
+
+15
+00:00:32,130 --> 00:00:33,970
+is growth that never happened.
+
+16
+00:00:34,370 --> 00:00:37,720
 The narration is an AI-generated voice. General information only, not financial advice.

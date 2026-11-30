@@ -42,13 +42,14 @@ CLIPS = {
  "A": [("a1_s14", 373.90, 375.95), ("a2_s6", 150.05, 154.50), ("a3_s5", 107.85, 112.90), ("a4_s5", 122.08, 126.85),
        ("a5_s5", 130.85, 134.30), ("a6_s6", 146.85, 149.90), ("a8_s5", 119.56, 122.05),
        ("a9v_new", 0.00, 6.25)],                       # closing line: ONE new clip approved by Darran (Alistair, Eleven v4 defaults)
- "B": [("b1_s7", 180.90, 208.45), ("b2_s5", 119.56, 122.05)],
+ "B": [("b1_s7", 180.89, 208.45), ("b2_s5", 119.56, 122.05), ("b3_s14", 370.25, 373.75)],
  "C": [("c1_s13", 325.25, 346.30)],
 }
 JG, JF = 0.16, 0.06            # silent gap at each join; fade out/in of voice+music at every cut
 END_GAP, END_DUR = 0.35, 3.4   # pause before the end card, end-card length
+LEADIN = {"B": 0.15}                # B opens with a 0.15 s lead-in before 'it' (QA B-R1)
 def offsets(k):
-    o, t = [], 0.0
+    o, t = [], LEADIN.get(k, 0.0)
     for i, (_, a, b) in enumerate(CLIPS[k]):
         o.append(t); t += (b - a) + JG
     return o, t - JG
@@ -72,13 +73,14 @@ CAP = {
        ("a6", 146.97, 149.85, "£46,500 smaller."),
        ("a8", 119.64, 122.00, "Not a promise, just a steady example."),
        ("a9v", 0.00, 1.67, "That's what one per cent does"), ("a9v", 1.67, 3.05, "over 40 years:"), ("a9v", 3.30, 6.00, "small each year, big in the end.")],
- "B": [("b1", 180.94, 183.62, "It comes to about £21,000."), ("b1", 183.98, 187.14, "But the pot is £46,500 smaller."),
+ "B": [("b1", 180.89, 183.62, "It comes to about £21,000."), ("b1", 183.98, 187.14, "But the pot is £46,500 smaller."),
        ("b1", 187.63, 188.70, "Where did the rest go?"), ("b1", 189.16, 191.15, "It's growth that never happened."),
        ("b1", 191.57, 193.30, "Every pound taken as a fee"), ("b1", 193.30, 194.67, "is a pound that can't grow"),
        ("b1", 194.67, 197.53, "for the next 30, 20, 10 years."), ("b1", 197.76, 200.18, "Think of a snowball rolling downhill,"),
        ("b1", 200.18, 202.50, "with a small scoop taken out every year."), ("b1", 202.95, 204.54, "You don't just lose the scoop."),
        ("b1", 204.80, 206.57, "You lose all the snow that scoop"), ("b1", 206.57, 208.40, "would have gathered on the way down."),
-       ("b2", 119.64, 122.00, "Not a promise, just a steady example.")],
+       ("b2", 119.64, 122.00, "Not a promise, just a steady example."),
+       ("b3", 370.39, 371.86, "And more than half of that damage"), ("b3", 371.86, 373.70, "is growth that never happened.")],
  "C": [("c1", 325.39, 326.77, "So, where's the number?"), ("c1", 327.04, 329.09, "On a yearly pension statement,"),
        ("c1", 329.09, 330.68, "or in the provider's app,"), ("c1", 330.68, 332.42, "look for a line called something like"),
        ("c1", 332.42, 334.93, "total charges, ongoing charges,"), ("c1", 335.06, 336.88, "or annual management charge."),
@@ -510,11 +512,103 @@ def a_measure_logo(out):
     r = out[100:285, 100:420].astype(int); ys, xs = np.where(r.sum(2) < 120)
     return int(ys.min()) + 100, int(ys.max()) + 100, int(xs.min()) + 100, int(xs.max()) + 100
 
+# =====================================================================================================
+# 7. Short B (Learnings row SHORTS-1, the approved Short A standard): centred on x = 540, full column, identity camera.
+#    Hook (two cards) -> spoken bridge "Where did the rest go?" with £46,547 carried into the header -> breakdown card
+#    -> limitation -> closing line from scene 14 over a closing card -> end card. Beat changes fade in place (nothing
+#    passes over the label or the caption band).
+# =====================================================================================================
+LAB_B = 1200                                   # 'Illustration, not real returns' line in Short B
+def cardf(base, box, fill, seed, a=1.0, dy=0.0):
+    if a <= .02: return
+    w, h = int((box[2] - box[0]) * S), int((box[3] - box[1]) * S)
+    paste(base, panel_sprite(w, h, fill, seed), X(box[0]) - PAD, X(box[1] + dy) - PAD, min(1, a))
+    if a > .5: rec("c", (box[0], box[1] + dy, box[2], box[3] + dy))
+def b_times():
+    L = lambda c, s: st("B", c, s)
+    return dict(hz=L("b1", 181.75) + .1, br0=L("b1", 187.50), br1=L("b1", 188.85), mz=L("b1", 189.36) + .1,
+                snow=L("b1", 198.28), c0=L("b3", 370.25) - .10, c1=L("b3", 370.25) + .50, cg=L("b3", 372.06), end=narr_end("B") + END_GAP)
+B_FOCUS = lambda: dict(B1=("eased zoom 1.2x on £20,920 as it is spoken", round(b_times()["hz"], 2)),
+                       B2=("eased zoom 1.2x on £25,627 on 'growth that never happened'", round(b_times()["mz"], 2)))
+YA, YB = 300, 750                              # hook card tops: A 300-680, B 750-1150 (with tag); VS disc in the 70 px gap
+def b_hook(base, d, t, TM, a=1.0, carry=False):
+    for k, (y0, lab, val, sub, role, z) in enumerate(((YA, "FEES TAKEN", FIG["FEES"], "over 40 years at a 1% fee", "o", TM["hz"]),
+                                                      (YB, "POT SMALLER BY", FIG["GAP"], "than with no fee", "n", None))):
+        h = 380 if k == 0 else 400; fyc = y0 + (285 if k == 0 else 225)
+        cardf(base, (LA, y0, RA, y0 + h), CARD, 4 + 2 * k, a); cardf(base, (LA, y0, RA, y0 + 84), FILL[role], 24 + k, a)
+        TC(d, y0 + 22, lab, 50, "o", FG[role], a, FILL[role], maxw=600)
+        TC(d, y0 + 110, sub, 40, "o", MUTED, a, CARD, maxw=600)
+        if not (k == 1 and carry):
+            sc = zoom(t, z, k=.2) if z is not None else 1.0
+            TCm(d, fyc, val, fz(val, 120, "a", 640 / 1.2) * sc, "a", INK, a, CARD)
+        if k == 1 and a > .5: tag(base, t, CA, y0 + h - 50, "FEES + LOST GROWTH", 36, -1, ORANGE, INK, 0, "o", None, (18, 10))
+    if a > .5:
+        r = 30; yv = (YA + 380 + YB) / 2
+        rot_paste(base, panel_sprite(int(2 * r * S), int(2 * r * S), INK, 11, True), CA, yv, 0, 1.0); rec("c", (CA - r, yv - r, CA + r, yv + r), "vs disc")
+        TCm(d, yv, "VS", 30, "a", CREAM, 1, INK)
+def b_header(d, a=1.0):
+    TC(d, 300, "WHERE THE", 96, "a", INK, a, maxw=640)
+    s2 = f"{FIG['GAP']} WENT"; l_, t_, r_, b_ = _ink(s2, fz(s2, 96, "a", 640), "a"); w_ = r_ - l_; h_ = b_ - t_
+    if a > .5: hl(d, CA - w_ / 2 - 12, 410 - 8, CA + w_ / 2 + 12, 410 + h_ + 10, mix(PAPER, HLC["o"], .95), 1.0)
+    TC(d, 410, s2, 96, "a", INK, a, maxw=640)
+def snowball(d, cx, cy, r, a=1.0, spin=0.0):
+    d.ellipse([X(cx - r), X(cy - r), X(cx + r), X(cy + r)], fill=mix(PAPER, (250, 252, 255), a), outline=mix(PAPER, INK, a), width=int(5 * S))
+    sr = r * .42; ang = -.8 + spin; sx, sy = cx + r * .75 * math.cos(ang), cy + r * .75 * math.sin(ang)
+    d.ellipse([X(sx - sr), X(sy - sr), X(sx + sr), X(sy + sr)], fill=mix(PAPER, PAPER, a))
+    for j in range(5):
+        an = 2.2 + j * .9 + spin; d.ellipse([X(cx + r * .5 * math.cos(an) - 5), X(cy + r * .5 * math.sin(an) - 5), X(cx + r * .5 * math.cos(an) + 5), X(cy + r * .5 * math.sin(an) + 5)], fill=mix(PAPER, GRID2, a))
+    if a > .5: rec("i", (cx - r - 3, cy - r - 3, cx + r + 3, cy + r + 3), "snowball")
+def b_main(base, d, t, TM, a=1.0, dy=0.0, head=True):
+    if head: b_header(d, a)
+    cardf(base, (LA, 540, RA, 1010), CARD, 31, a, dy)
+    TC(d, 566 + dy, "FEES TAKEN", 44, "o", MUTED, a, CARD, maxw=600)
+    TCm(d, 676 + dy, FIG["FEES"], 96, "a", INK, a, CARD)
+    TC(d, 748 + dy, "GROWTH THOSE FEES WOULD HAVE EARNED", 40, "o", MUTED, a, CARD, maxw=600)
+    sc = zoom(t, TM["mz"], k=.2); other = (sc - 1) / .2
+    TCm(d, 858 + dy, FIG["LOST"], fz(FIG["LOST"], 96, "a", 600 / 1.2) * sc, "a", INK, a, CARD)
+    TC(d, 940 + dy, f"{FIG['FEES']} + {FIG['LOST']} = {FIG['GAP']}", 50, "o", mix(INK, LIGHT, .5 * other), a, CARD, maxw=600)
+    roll = clamp((t - TM["snow"]) / 2.0) * 2 * math.pi
+    snowball(d, CA, 1100 + dy, 46, a, roll)
+def b_close(base, d, t, TM, a=1.0, dy=0.0):
+    TC(d, 300 + dy, "MORE THAN HALF", 110, "a", INK, a, maxw=640)
+    TCm(d, 540 + dy, FIG["LOST"], fz(FIG["LOST"], 250, "a", 640), "a", INK, a)
+    TC(d, 668 + dy, f"OF THE {FIG['GAP']}", 64, "o", MUTED, a, maxw=640)
+    on = ease(clamp((t - TM["cg"]) / .3)); pulse = 1 + .06 * math.sin(math.pi * clamp((t - TM["cg"]) / .5))
+    col = mix(LIGHT, INK, .35 + .65 * on)
+    TCm(d, 820 + dy, "IS GROWTH THAT", 84 * pulse, "a", col, a)
+    TCm(d, 920 + dy, "NEVER HAPPENED", 84 * pulse, "a", col, a)
+    snowball(d, CA, 1080 + dy, 46, a, 0.0)
+def fnB(base, d, lt, cam):
+    t = lt; TM = b_times()
+    if t >= TM["end"]: return a_end(base, d, t)
+    if t < TM["br0"]: b_hook(base, d, t, TM)
+    elif t < TM["br1"]:                                            # bridge: cards clear, £46,547 rises into the header
+        p = (t - TM["br0"]) / (TM["br1"] - TM["br0"]); fade = 1 - ease(p / .25)
+        b_hook(base, d, t, TM, a=fade, carry=True)
+        hs = fz(f"{FIG['GAP']} WENT", 96, "a", 640); l0, t0_, r0, _ = _ink(f"{FIG['GAP']} WENT", hs, "a"); l1, t1_, r1, b1_ = _ink(FIG["GAP"], hs, "a")
+        tx = CA - (l0 + r0) / 2 + (l1 + r1) / 2; ty = 410 + (t1_ - t0_) + (b1_ - t1_) / 2
+        q = ease(clamp((p - .2) / .6)); hand = ease(clamp((p - .8) / .2)); s0 = fz(FIG["GAP"], 120, "a", 640 / 1.2)
+        if hand < .999: TCm(d, (YB + 225) + (ty - YB - 225) * q, FIG["GAP"], s0 + (hs - s0) * q, "a", INK, 1 - hand, cx=CA + (tx - CA) * q)
+        if p > .45: b_main(base, d, t, TM, a=ease((p - .45) / .55), dy=40 * (1 - ease((p - .45) / .55)), head=False)
+        if hand > .01: b_header(d, hand)
+    elif t < TM["c0"]: b_main(base, d, t, TM)
+    elif t < TM["c1"]:                                             # fade through, in place
+        p = ease((t - TM["c0"]) / (TM["c1"] - TM["c0"]))
+        if p < .5: b_main(base, d, t, TM, a=1 - p * 2)
+        else: b_close(base, d, t, TM, a=(p - .5) * 2)
+    else: b_close(base, d, t, TM)
+    TC(d, LAB_B, LABEL, 54, "c", MUTED, 1, maxw=640)
+def b_quiet(t):
+    TM = b_times()
+    for a, b in ((TM["br0"] - .05, TM["br1"] + .3), (TM["c0"] - .05, TM["c1"] + .3), (TM["end"] - .05, TM["end"] + .5)):
+        if a <= t <= b: return False
+    return True
+
 def frame_at(k, t, fit=False):
     i, bs = beat_at(k, t); a = bs[i][0]; items = None
-    if k == "A":
-        r = stage(fnA, t, CAMA, {}, fit, seed=1); out, items = r if fit else (r, None)
-        out = finish(np.ascontiguousarray(out), 0.0 if t >= a_times()["end"] else 1.0, items)
+    if k in ("A", "B"):
+        r = stage(fnA if k == "A" else fnB, t, CAMA, {}, fit, seed=1); out, items = r if fit else (r, None)
+        out = finish(np.ascontiguousarray(out), 0.0 if t >= (a_times() if k == "A" else b_times())["end"] else 1.0, items)
         for (c0, c1, s) in captions(k):
             if c0 <= t < c1: out = draw_caption(out, s, items, cx=CA, band=(LA, 1352, RA, 1436)); break
         return (out, items) if fit else out
@@ -535,10 +629,10 @@ def fit_check(k, step=.2):
     while t < total(k):
         i, _ = beat_at(k, t)
         if k != "A" and i > 0 and t < bs[i][0] + TR: t += step; continue
-        if k == "A" and not a_quiet(t): t += step; continue
+        if k in ("A", "B") and not (a_quiet(t) if k == "A" else b_quiet(t)): t += step; continue
         out_, items = frame_at(k, t, True); n += 1
         probs = kit.fit_items(items)
-        if k == "A":
+        if k in ("A", "B"):
             hudn = (hud()[5], "logo", "disclaimer")
             for kind, b, nm in items:                                     # every element centred on x = 540 (+-2 px)
                 if nm in hudn or kind not in "tci" or (kind == "c" and b == LOGO_BOX()) or (kind == "c" and b == DISCLAIMER_BOX()): continue
@@ -561,7 +655,12 @@ def fit_check(k, step=.2):
                 if nm != "vs disc": continue
                 for kind2, tb2, nm2 in items:
                     if kind2 == "t" and nm2 != "VS" and kit._hit(db, tb2, 20): probs.append((nm2, "within 20 px of the VS disc"))
-            lg = a_measure_logo(out_) if t < a_times()["end"] else None
+            if k == "B":                                                  # SHORTS-1: text-to-text >= 20 px (captions excepted)
+                tb_ = [(b, nm) for kind, b, nm in items if kind == "t" and nm not in hudn]
+                for j, (b1, n1) in enumerate(tb_):
+                    for b2_, n2 in tb_[j + 1:]:
+                        if kit._hit(b1, b2_, 20) and not kit._hit(b1, b2_, -2): probs.append((n1, f"under 20 px from text {n2!r}"))
+            lg = a_measure_logo(out_) if t < (a_times() if k == "A" else b_times())["end"] else None
             if lg and not (160 <= lg[0] <= 176 and lg[1] <= 270): probs.append(("logo", f"visible label y {lg[0]}-{lg[1]}"))
         for kind, b, nm in items:                                         # layout must stay 20 px clear of the caption band
             if nm not in ("caption", "disclaimer") and kind in "tci" and not (kind == "t" and b[1] >= CAP_BAND[1]) and b[3] > CAP_BAND[1] - 20 and nm != hud()[5]:
@@ -608,5 +707,5 @@ if __name__ == "__main__":
             bs, foc = beats(k); ts = [0.0, 1.0, 3.0] + [a + 2.5 for a, _, _, _ in bs[1:]] + [v[1] + .8 for v in foc.values()]
             for t in ts:
                 p = os.path.join(WORK, f"still_{k}_{t:05.2f}.jpg"); Image.fromarray(frame_at(k, t)).save(p, quality=85); print(p)
-        elif mode == "focus": print(k, A_FOCUS() if k == "A" else beats(k)[1])
+        elif mode == "focus": print(k, A_FOCUS() if k == "A" else B_FOCUS() if k == "B" else beats(k)[1])
         elif mode == "render": print(render(k))
