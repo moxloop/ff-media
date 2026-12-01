@@ -1,0 +1,83 @@
+{
+ "clips": [
+  [
+   "s01",
+   0.0,
+   13.0598
+  ],
+  [
+   "s03",
+   0.0,
+   4.17841
+  ],
+  [
+   "s01",
+   13.2664,
+   18.574
+  ],
+  [
+   "s06",
+   6.863650000000001,
+   13.400816
+  ],
+  [
+   "short_close",
+   0.0,
+   null
+  ]
+ ],
+ "caps": [
+  [
+   "s01",
+   0.0,
+   "From 1 January, the energy price cap goes up."
+  ],
+  [
+   "s01",
+   3.9359600000000006,
+   "For a typical household, spread evenly over a year,"
+  ],
+  [
+   "s01",
+   7.23868,
+   "that's \u00a3143.63 a month"
+  ],
+  [
+   "s01",
+   10.630206611570248,
+   "becoming \u00a3180.55."
+  ],
+  [
+   "s03",
+   0.0,
+   "Over a year, that's about \u00a3443 more."
+  ],
+  [
+   "s01",
+   13.3664,
+   "And none of that rise is in the standing charge."
+  ],
+  [
+   "s01",
+   16.1172,
+   "It's in the price of every unit you use."
+  ],
+  [
+   "s06",
+   6.96365,
+   "Gas adds \u00a3284."
+  ],
+  [
+   "s06",
+   9.90741,
+   "That's 64 per cent of the rise, from gas alone."
+  ]
+ ],
+ "marks": {
+  "none": 13.3664,
+  "sixty": 9.90741,
+  "unit": 16.1172,
+  "over": 0.0,
+  "f443": 1.550087152777778
+ }
+}
