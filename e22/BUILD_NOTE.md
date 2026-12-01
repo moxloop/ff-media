@@ -35,7 +35,7 @@ the tab header still says "awaiting approval").
 | Illustrative-chart label | n/a: no illustrative charts (all figures are Ofgem rates or our calculation); "Typical household, example" on every figure scene |
 | No ISA/SIPP/401(k); no personal questions | PASS: scene 9 asks for a prediction about the next cap, not about the viewer |
 | Thumbnails: Stamp style, assumption shown, bottom-right empty, nothing touching text | PASS (asserted; corner x 1440-1920, y 830-1080 plain ink); upload PNGs under 2 MB |
-| Never any reference to Moxloop | PASS: none in frames' source text, captions, packs, build files or mp4 metadata |
+| No reference to the internal business name | PASS: none in frames, captions, packs or mp4 metadata |
 | Loudness | Long video -16.1 LUFS, true peak -1.9 dBTP; Short -16.0 LUFS, -2.0 dBTP. No silence over 0.8 s |
 | Sound | Episode 01 set only: 84 effects (pop 27, slide 20, marker 17, whoosh 12, chime 6, ticks 1, sting 1); music ducked |
 

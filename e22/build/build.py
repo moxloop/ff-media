@@ -123,11 +123,11 @@ def _asset_e22(name):
 V._asset = _asset_e22                                                     # the shared library file itself is unchanged
 
 # ---------------------------------------------------------------- labels
-LBL_TH = "Typical household, example"
+LBL_TH = "Typical household, example"; SRC_LINE = "Source: Ofgem"
 _LB = {}
 def label_sprite(txt):
     if txt not in _LB:
-        fo = font("sb", 22); tl = int(fo.getlength(txt)); w2, h2 = tl + 32, 44
+        fo = font("sb", 22); tl = int(fo.getlength(txt)); w2, h2 = tl + 32, 44     # txt = LBL_TH + the source line
         b = panel_sprite(w2, h2, CARD, 79).copy(); ImageDraw.Draw(b).text((PAD + w2 / 2, PAD + h2 / 2), txt, font=fo, fill=MUTED, anchor="mm")
         box = (44, H - 26 - h2, 44 + w2, H - 26); tb = ImageDraw.Draw(b).textbbox((PAD + w2 / 2, PAD + h2 / 2), txt, font=fo, anchor="mm")
         tbox = (box[0] + tb[0] - PAD, box[1] + tb[1] - PAD, box[0] + tb[2] - PAD, box[1] + tb[3] - PAD)
@@ -179,20 +179,21 @@ def s_stamp443(base, d, lt, cam):
 def cam_stamp(L): return [(0, 820, 520, 1.1), (1.2, 960, 540, 1.0), (L, 980, 550, 1.04)]
 
 # ======================================================================== 3b roadmap: four picture cards
+RM_LEAD = .25
 RMC = [("calculator", "What it limits", "what the cap really", "k"), ("scale", "Old vs new", "old bill against", "b"),
        ("flame", "Where the rise sits", "where the rise sits", "o"), ("calendar", "What's next", "and what's next", "k")]
 def s_roadmap(base, d, lt, cam):
-    c = C("s03"); t0 = c("so what the cap") - TRD
-    kline(d, lt, 110, 150, [("THE PRICE CAP,", t0 + .2, INK, None), ("DRAWN OUT", t0 + .5, INK, "o")], 88, "a")
-    for k, (pic, txt, ph, disc) in enumerate(RMC):
-        tm = c(ph) - .1; cx = 330 + 420 * k; box = (cx - 175, 300, cx + 175, 740)
-        if panel(base, lt, box, tm, CARD, seed=60 + k) < .02: continue
-        cut(base, lt, pic, cx, 455, 160, tm + .15, rot=(-4, 3, -3, 4)[k], disc=(disc, 105), sfx=None)
-        T(d, cx, 660, txt, fit_size(txt, 40, "o", 300), "o", INK, "mm", fa(lt, tm + .3), CARD)
+    c = C("s03"); t0 = c("so what the cap") - RM_LEAD
+    kline(d, lt, 110, 150, [("THE PRICE CAP,", t0 - .7, INK, None), ("DRAWN OUT", t0 - .5, INK, "o")], 88, "a")
+    for k, (pic, txt, ph, disc) in enumerate(RMC):                          # all four cards on the page at once; each fills on its cue
+        tm = c(ph) - .35; cx = 330 + 420 * k; box = (cx - 175, 300, cx + 175, 740)
+        if panel(base, lt, box, t0 - .55 + .12 * k, CARD, seed=60 + k) < .02: continue
+        cut(base, lt, pic, cx, 455, 160, tm, rot=(-4, 3, -3, 4)[k], disc=(disc, 105), sfx="pop")
+        T(d, cx, 660, txt, fit_size(txt, 40, "o", 300), "o", INK, "mm", fa(lt, tm + .1), CARD)
     lines(d, lt, 960, 800, "A simple example, not advice.", 56, c("a simple example"), 1400, INK, PAPER, "ma")
 def cam_roadmap(L):
-    c = C("s03"); t0 = c("so what the cap") - TRD
-    return [(t0, 700, 470, 1.12), (t0 + 1.6, 960, 540, 1.0), (L, 960, 545, 1.03)]
+    c = C("s03"); t0 = c("so what the cap") - RM_LEAD
+    return [(t0 - .8, 960, 500, 1.05), (t0 + .6, 960, 540, 1.0), (L, 960, 545, 1.03)]
 
 # ======================================================================== 4 what the cap is: evidence.calc_sheet (formula) + rates panel
 FROWS = ["Units used × unit rate", "+ standing charge × days", "= your bill"]
@@ -280,6 +281,7 @@ def s_waterfall(base, d, lt, cam):
     ca = fa(lt, t_end - .05, .2)
     if ca > .03: d.line([X(WCX[2] + WBW / 2 + 3), X(wy(lv[2])), X(WCX[3] - WBW / 2 - 3), X(wy(lv[2]))], fill=mix(CARD, INK, ca * .8), width=int(3 * S))
     charts._bar(base, lt, (WCX[3] - WBW / 2, wy(lv[2]), WCX[3] + WBW / 2, WY0), t_end, FILL_O, 39, "pop"); lab(3, "about " + NEW_Y, DORANGE, t_end)
+    note(d, lt, WCX[3], 846, "our calculation", 40, t_end + .3, MUTED, CARD, "ma")             # QA round 1 item 1: our calculation wherever £2,167 shows
     if lt >= t0 + .3: d.line([X(250), X(WY0 + 1), X(1670), X(WY0 + 1)], fill=mix(CARD, INK, fa(lt, t0 + .3, .2)), width=int(4 * S))
     # the one moment: the callout on "sixty-four per cent"
     note(d, lt, 250, 196, f"{SHARE}% of the rise is gas", 60, t_64 + .1, DORANGE, CARD)
@@ -324,8 +326,9 @@ def s_use(base, d, lt, cam):
     if a > .02:
         T(d, 250, 322, "10% LESS THAN TYPICAL USE", 42, "o", MUTED, a=fa(lt, t_less), on=CARD)
         bx = reveals._fig(d, lt, 270, 390, "−" + SAVE, 180, t_186, None, None, "a", DGREEN_, CARD, "l")
-        T(d, bx[2] + 26, bx[3] - 4, "a year", 60, "o", DGREEN_, "ls", fa(lt, t_186 + .2), CARD)
-        ring(d, (bx[0] - 30, bx[1] - 34, bx[2] + 34, bx[3] + 40), appear(lt, t_186 + .6, .6, "marker"), DGREEN_, 9, 3)
+        rb = (bx[0] - 30, bx[1] - 34, bx[2] + 34, bx[3] + 40); ring(d, rb, appear(lt, t_186 + .6, .6, "marker"), DGREEN_, 9, 3)
+        rec("r", (rb[0] - 6, rb[1] - 6, rb[2] + 6, rb[3] + 6), "ring")                     # ring stroke incl. wobble, checked in fit_ring()
+        T(d, rb[2] + 30, bx[3] - 4, "a year", 60, "o", DGREEN_, "ls", fa(lt, t_186 + .2), CARD)
         note(d, lt, 250, 668, "about " + B90 + " a year", 58, t_note, INK, CARD)
         T(d, 250, 768, "10% more: about " + B110, 36, "sb", MUTED, "la", fa(lt, t_more), CARD)
         T(d, 250, 846, "Jan to Mar rates over a full year · our calculation", 24, "r", MUTED, "lm", fa(lt, t_less + .4), CARD)
@@ -417,7 +420,7 @@ SCENES = []; _t = 0.0
 for k, dur in [("s01", sdur("s01")), ("sting", STING)] + [(k, sdur(k)) for k in VOICED[1:-1]] + [("s12", max(ENDC + 5.0, LEAD + AUD["s12"] + ENDC))]:
     SCENES.append(dict(k=k, start=_t, dur=dur)); _t += dur
 TOTAL = _t; SBY = {s["k"]: s for s in SCENES}
-TH = LBL_TH
+TH = LBL_TH + " · " + SRC_LINE
 SHOTDEF = [("s01", s_hook, cam_hook, 0, None, True), ("sting", s_sting, None, 0, None, False),
            ("s03", s_stamp443, cam_stamp, 0, TH, True), ("s03", s_roadmap, cam_roadmap, "so what the cap", None, True),
            ("s04", s_cap, cam_cap, 0, TH, True), ("s05", s_oldnew, cam_oldnew, 0, TH, True), ("s06", s_waterfall, cam_waterfall, 0, TH, True),
@@ -426,7 +429,7 @@ SHOTDEF = [("s01", s_hook, cam_hook, 0, None, True), ("sting", s_sting, None, 0,
 PAGE_TURN_INTO = "stays"
 SHOTS = []
 for k, fn, cf, off, lab, logo in SHOTDEF:
-    sc = SBY[k]; o = off if isinstance(off, (int, float)) else Wt(k, off) - TRD
+    sc = SBY[k]; o = off if isinstance(off, (int, float)) else Wt(k, off) - RM_LEAD
     SHOTS.append(dict(k=k, fn=fn, cf=cf, start=sc["start"] + o, scene_start=sc["start"], label=lab, logo=logo, name=fn.__name__[2:]))
 for i, sh in enumerate(SHOTS):
     sh["end"] = SHOTS[i + 1]["start"] if i + 1 < len(SHOTS) else TOTAL; L = sh["end"] - sh["scene_start"]
@@ -472,6 +475,9 @@ def _fit_part(ts):
     for t in ts:
         _, items = frame(t, True)
         for s, why in kit.fit_items(items): bad.setdefault((s, why), t)
+        for _, rb, _ in [it for it in items if it[0] == "r"]:                 # marker rings keep 6 px from text outside them
+            for k_, tb, s_ in items:
+                if k_ == "t" and not kit._inside(tb, rb, 0) and kit._hit(tb, rb): bad.setdefault((s_, "touches a marker ring"), t)
     return bad
 def fit_check(step=.25, t0=0.0, t1=None):
     ts = [i * step for i in range(int(math.ceil((TOTAL if t1 is None else t1) / step))) if i * step >= t0]; n = len(ts)

@@ -27,7 +27,7 @@ M_OLD, M_NEW = f"£{FC.F['month_old']:.2f}", f"£{FC.F['month_new']:.2f}"; RISE 
 SC = f"−{abs(round(FC.F['sc_change'] * 100))}p"; SHARE = round(FC.F["gas_share"]); GAS = f"£{round(FC.ga_n - FC.ga_o)}"
 assert (M_OLD, M_NEW, RISE, SC, SHARE, GAS) == ("£143.63", "£180.55", "£443", "−33p", 64, "£284")
 TITLE = "Your Energy Bill from 1 January: the £443 Rise, in One Calculation"      # script title option 1 (working title)
-DISCLOSURE = ("The narration is an AI-generated voice.", "General information, not financial advice.")
+DISCLOSURE = ("The narration is an AI-generated voice.", "General information only, not financial advice.")   # Channel bible wording (QA item 6)
 
 # ---------------- audio cuts ----------------
 CUTS = json.load(open(os.path.join(BD, "short_cuts.json")))
@@ -45,13 +45,14 @@ def ci(k, s):
     raise KeyError((k, s))
 CAPS = []
 for k, s0, txt in CUTS["caps"]: CAPS.append((ci(k, s0), txt))
-CAPS.append((OFF[4], "The full breakdown is in our video on the channel."))
+_cl_d = CLIPS[4][2] - CLIPS[4][1]
+CAPS.append((OFF[4], "The full breakdown is in our video")); CAPS.append((OFF[4] + _cl_d * .66, "on the channel."))   # split by character share (no alignment for the new clip)
 CAPROWS = [(a, (CAPS[j + 1][0] if j + 1 < len(CAPS) else NARR_END) - .02, s) for j, (a, s) in enumerate(CAPS)]
 for a, b, s in CAPROWS:
     for bad in ("%", "ISA", "SIPP", "401", "".join(map(chr, (109, 111, 120, 108, 111, 111, 112)))): assert bad.lower() not in s.lower(), s
 MK = CUTS["marks"]
 T_BRIDGE, T_C, T_CLOSE, T_END = OFF[1], OFF[2], OFF[4], NARR_END + END_GAP
-T_NONE, T_UNIT, T_64 = ci("s01", MK["none"]), ci("s01", MK["unit"]), ci("s06", MK["sixty"]); T_443 = ci("s03", MK["f443"])
+T_NONE, T_UNIT, T_64, T_GAS = ci("s01", MK["none"]), ci("s01", MK["unit"]), ci("s06", MK["sixty"]), ci("s06", MK["gas"]); T_443 = ci("s03", MK["f443"])
 
 def build_audio():
     inp, fc = [], ""
@@ -109,11 +110,10 @@ def b_hook(base, d, t):
     TC(d, 1236, "Typical household, example", 34, "sb", MUTED, 1.0)
 def b_bridge(base, d, t, lt):
     """'Over a year, that's about £443 more': £180.55 shrinks into the header line, the stamp lands on £443."""
-    headline(d, t); TC(d, 440, "FROM 1 JAN: " + M_NEW + " A MONTH", 56, "a", (214, 104, 8), fa(lt, 0, .3))
+    headline(d, t)
     box = (LA, 560, RA, 1020); a = panel(base, lt, box, .05, CARD, seed=17, sfx="slide")
     if a > .5:
         tape(base, CA, 560, fa(lt, .3))
-        TB(d, CA, 610, "OVER A YEAR", 46, "o", MUTED, "m", fa(lt, .3), CARD, maxw=600)
         fig(d, lt, CA, 700, "+" + RISE, 240, T_443 - T_BRIDGE, (214, 104, 8), "m", CARD, maxw=600)
     ts = T_443 - T_BRIDGE + .7; appear(lt, ts, .2, "pop")
     if lt >= ts:
@@ -122,21 +122,21 @@ def b_bridge(base, d, t, lt):
     TC(d, 1270, "Typical household, example", 34, "sb", MUTED, fa(lt, .4))
 def b_rates(base, d, t, lt):
     """Standing charge −33p a year (the one eased 1.2x zoom) against unit rates: all of the rise; tag 64% is gas."""
-    TC(d, 330, "WHERE THE RISE SITS", 84, "a", INK, fa(lt, 0, .25))
-    rows = ((450, "STANDING CHARGE", SC + " a year", MUTED, "k", T_NONE - T_C - .2), (780, "UNIT RATES", "all of the rise", (214, 104, 8), "o", T_UNIT - T_C - .2))
+    rows = ((340, "STANDING CHARGE", SC + " a year", MUTED, "k", T_NONE - T_C - .2), (650, "UNIT RATES", "all of the rise", (214, 104, 8), "o", T_UNIT - T_C - .2))
     for y0, lab, val, col, role, t0 in rows:
-        box = (LA, y0, RA, y0 + 280); a = panel(base, lt, box, t0, CARD, seed=30 + y0 % 7)
+        box = (LA, y0, RA, y0 + 260); a = panel(base, lt, box, t0, CARD, seed=30 + y0 % 7)
         if a < .5: continue
         strip(base, lt, (LA, y0, RA, y0 + 76), t0 + .15, KRAFT if role == "k" else ORANGE, .3, y0, None)
         TB(d, LA + 30, y0 + 20, lab, 42, "o", INK, "l", fa(lt, t0 + .4, .2), KRAFT if role == "k" else ORANGE)
         z = 1.0
         if role == "k":                                                     # SHORTS-1 / FOC-1: one eased 1.2x zoom, small item
             u = clamp((lt - (t0 + .9)) / 1.8); z = 1 + .2 * math.sin(math.pi * u) ** 2
-        size = 104 * z; T(d, CA, y0 + 76 + (204 + cap("a", size)[1]) / 2, val, size, "a", col, "ms", fa(lt, t0 + .5, .25), CARD)
+        size = 104 * z; T(d, CA, y0 + 76 + (184 + cap("a", size)[1]) / 2, val, size, "a", col, "ms", fa(lt, t0 + .5, .25), CARD)
     t64 = T_64 - T_C
-    if tag(base, lt, CA - 60, 1180, f"{SHARE}% is gas", 60, t64 + .1, ORANGE, INK, -3, "a", "chime"): pass
-    cut(base, lt, "flame", RA - 80, 1190, 96, t64 + .3, rot=-5, disc=("o", 64), sfx=None)
-    TC(d, 1300, "Typical household, example", 34, "sb", MUTED, fa(lt, .4))
+    tag(base, lt, CA - 90, 1020, "+" + GAS + " gas", 60, T_GAS - T_C + .1, ORANGE, INK, -2, "a", "pop")     # QA item 4: £284 on screen as it is spoken
+    cut(base, lt, "flame", RA - 80, 1020, 96, T_GAS - T_C + .3, rot=-5, disc=("o", 64), sfx=None)
+    tag(base, lt, CA - 90, 1150, f"{SHARE}% is gas", 60, t64 + .1, ORANGE, INK, 3, "a", "chime")
+    TC(d, 1270, "Typical household, example", 34, "sb", MUTED, fa(lt, .4))
 _LOCK = None
 def b_end(base, d, t, lt):
     global _LOCK
@@ -167,11 +167,10 @@ def stage_at(i, t, fit=False):
     return stage(draw_beat(name, t, a), lt, (MX, MY, z), None, fit, seed=i + 1)
 _CF = {}
 def draw_caption(out, s, items=None):
-    x0, y0, x1, y1 = CAP_BAND; size = 46
+    x0, y0, x1, y1 = CAP_BAND; size = 40
     if size not in _CF: _CF[size] = font("o", size)
     fo = _CF[size]
-    while fo.getlength(s) > (x1 - x0) - 40 and size > 30:
-        size -= 2; _CF.setdefault(size, font("o", size)); fo = _CF[size]
+    assert fo.getlength(s) <= (x1 - x0) - 40, ("caption too long for one size", s)      # QA item 11: one caption size throughout
     im = Image.fromarray(out); dd = ImageDraw.Draw(im, "RGBA"); w = fo.getlength(s); bw = w + 40
     bx = (CA - bw / 2, y0 + 6, CA + bw / 2, y1 - 6); dd.rounded_rectangle(bx, 14, fill=(15, 18, 24, 225))
     ib = dd.textbbox((0, 0), s, font=fo, anchor="lm"); tx = CA - (ib[0] + ib[2]) / 2

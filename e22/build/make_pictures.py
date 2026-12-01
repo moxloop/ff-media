@@ -13,13 +13,12 @@ def shade(mask, top, bot, hi=.35):
 # gas flame: outer flame (deep blue), inner flame (light blue), on a burner ring
 m = Image.new("L", (N, N), 0); d = ImageDraw.Draw(m)
 def flame(d, cx, base, w, h, fill):
-    pts = []
+    pts = []                                             # rounded tip (no thin spike: the cut-out border made a pale stub on it)
+    wf = lambda t: w * (math.sin(math.pi * min(1, t * 1.15)) ** .8) * max(0.0, 1 - t) ** .55
     for i in range(121):
-        t = i / 120; y = base - h * t; ww = w * (math.sin(math.pi * min(1, t * 1.15)) ** .8) * (1 - t) ** .35
-        pts.append((cx + ww + 14 * math.sin(t * 7), y))
+        t = .86 * i / 120; y = base - h * t; pts.append((cx + wf(t) + 10 * math.sin(t * 7) * (1 - t), y))
     for i in range(120, -1, -1):
-        t = i / 120; y = base - h * t; ww = w * (math.sin(math.pi * min(1, t * 1.15)) ** .8) * (1 - t) ** .35
-        pts.append((cx - ww + 10 * math.sin(t * 6 + 1), y))
+        t = .86 * i / 120; y = base - h * t; pts.append((cx - wf(t) + 8 * math.sin(t * 6 + 1) * (1 - t), y))
     d.polygon(pts, fill=fill)
 flame(d, 400, 640, 230, 560, 255); m = m.filter(ImageFilter.GaussianBlur(3))
 outer = shade(m, (90, 170, 255), (20, 60, 200))
@@ -28,6 +27,7 @@ inner = shade(m2, (230, 245, 255), (120, 200, 255), .2)
 ring = Image.new("RGBA", (N, N), (0, 0, 0, 0)); rd = ImageDraw.Draw(ring)
 rd.rounded_rectangle([170, 630, 630, 700], 30, fill=(70, 74, 84, 255)); rd.rounded_rectangle([190, 640, 610, 662], 10, fill=(130, 136, 148, 255))
 im = Image.new("RGBA", (N, N), (0, 0, 0, 0)); im.alpha_composite(outer); im.alpha_composite(inner); im.alpha_composite(ring)
+a_ = np.asarray(im).copy(); a_[..., 3][a_[..., 3] < 48] = 0; im = Image.fromarray(a_, "RGBA")          # no faint fringe
 im.crop(im.getbbox()).save(os.path.join(OUT, "flame.png"))
 # plug: UK three-pin plug seen from the front-ish, with its cable
 im = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)

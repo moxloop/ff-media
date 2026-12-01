@@ -22,17 +22,21 @@ clips = [("s01", 0.0, sil_after("s01", e("s01", "eighty pounds fifty five"))),
          ("s01", sil_before("s01", w("s01", "and none of that")), sil_after("s01", e("s01", "every unit you use"))),
          ("s06", sil_before("s06", w("s06", "gas adds")), sil_after("s06", e("s06", "from gas alone"))),
          ("short_close", 0.0, None)]
-caps = [("s01", "from the first of january", "From 1 January, the energy price cap goes up."),
-        ("s01", "for a typical household", "For a typical household, spread evenly over a year,"),
+caps = [("s01", "from the first of january", "From 1 January,"),
+        ("s01", "the energy price cap", "the energy price cap goes up."),
+        ("s01", "for a typical household", "For a typical household,"),
+        ("s01", "spread evenly over", "spread evenly over a year,"),
         ("s01", "that's one hundred", "that's £143.63 a month"),
         ("s01", "becoming one hundred", "becoming £180.55."),
         ("s03", "over a year", "Over a year, that's about £443 more."),
-        ("s01", "and none of that", "And none of that rise is in the standing charge."),
+        ("s01", "and none of that", "And none of that rise"),
+        ("s01", "is in the standing", "is in the standing charge."),
         ("s01", "it's in the price", "It's in the price of every unit you use."),
         ("s06", "gas adds", "Gas adds £284."),
-        ("s06", "that's sixty four", "That's 64 per cent of the rise, from gas alone.")]
+        ("s06", "that's sixty four", "That's 64 per cent of the rise,"),
+        ("s06", "from gas alone", "from gas alone.")]
 out = dict(clips=clips, caps=[(k, w(k, ph), s) for k, ph, s in caps],
-           marks=dict(none=w("s01", "and none of that"), sixty=w("s06", "that's sixty four"), unit=w("s01", "it's in the price"),
+           marks=dict(gas=w("s06", "gas adds"), none=w("s01", "and none of that"), sixty=w("s06", "that's sixty four"), unit=w("s01", "it's in the price"),
                       over=w("s03", "over a year"), f443=w("s03", "four hundred")))
 json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "short_cuts.json"), "w"), indent=1)
 print(json.dumps(out["clips"]))

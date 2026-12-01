@@ -24,8 +24,14 @@ def cues():
             c = s.strip()
             for sp, fig in SUB: c = c.replace(sp, fig).replace(sp[0].upper() + sp[1:], fig)
             parts = [c]
-            if len(c) > 84 and ", " in c:
-                j = c.rfind(", ", 0, len(c) // 2 + 20); parts = [c[:j + 1].strip(), c[j + 1:].strip()] if j > 0 else [c]
+            while any(len(q) > 72 and ", " in q[10:-10] for q in parts):       # QA item 11: cues of two short lines at most
+                out = []
+                for q in parts:
+                    if len(q) > 72 and ", " in q[10:-10]:
+                        mid = len(q) // 2; cands = [m.start() for m in re.finditer(", ", q) if 10 < m.start() < len(q) - 10]
+                        j = min(cands, key=lambda x: abs(x - mid)); out += [q[:j + 1].strip(), q[j + 1:].strip()]
+                    else: out.append(q)
+                parts = out
             for q in parts:
                 spoken = q
                 for sp, fig in SUB: spoken = spoken.replace(fig, sp)
@@ -44,4 +50,12 @@ def ts(x):
     ms = int(round(x * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 if __name__ == "__main__":
     r = cues(); p = os.path.join(B.EP, "pack", "e22.srt")
-    open(p, "w").write("\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{c}\n" for i, (a, b, c, _) in enumerate(r, 1))); print(p, len(r), "cues; captions match the narration")
+    import textwrap
+    def two(c):
+        ls = textwrap.wrap(c, 42) if len(c) > 42 else [c]
+        if len(ls) > 2: ls = textwrap.wrap(c, (len(c) + 1) // 2 + 6)
+        return "\n".join(ls)
+    body = [(a, b, two(c)) for a, b, c, _ in r]
+    worst = max(max(len(x) for x in c.split("\n")) for _, _, c in body); n2 = max(len(c.split("\n")) for _, _, c in body)
+    open(p, "w").write("\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{c}\n" for i, (a, b, c) in enumerate(body, 1)))
+    print(p, len(r), "cues; captions match the narration; longest line", worst, "chars; max lines", n2, "; longest cue", round(max(b - a for a, b, _ in body), 1), "s")

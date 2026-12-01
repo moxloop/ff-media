@@ -30,12 +30,22 @@
   [
    "s01",
    0.0,
-   "From 1 January, the energy price cap goes up."
+   "From 1 January,"
+  ],
+  [
+   "s01",
+   1.6733080165289256,
+   "the energy price cap goes up."
   ],
   [
    "s01",
    3.9359600000000006,
-   "For a typical household, spread evenly over a year,"
+   "For a typical household,"
+  ],
+  [
+   "s01",
+   5.371188623853211,
+   "spread evenly over a year,"
   ],
   [
    "s01",
@@ -55,7 +65,12 @@
   [
    "s01",
    13.3664,
-   "And none of that rise is in the standing charge."
+   "And none of that rise"
+  ],
+  [
+   "s01",
+   14.494278301886792,
+   "is in the standing charge."
   ],
   [
    "s01",
@@ -70,10 +85,16 @@
   [
    "s06",
    9.90741,
-   "That's 64 per cent of the rise, from gas alone."
+   "That's 64 per cent of the rise,"
+  ],
+  [
+   "s06",
+   12.235906974789916,
+   "from gas alone."
   ]
  ],
  "marks": {
+  "gas": 6.96365,
   "none": 13.3664,
   "sixty": 9.90741,
   "unit": 16.1172,

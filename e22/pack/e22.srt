@@ -1,10 +1,12 @@
 1
 00:00:00,300 --> 00:00:04,186
-From the 1st of January, the energy price cap goes up.
+From the 1st of January, the energy price
+cap goes up.
 
 2
 00:00:04,236 --> 00:00:07,489
-For a typical household, spread evenly over a year,
+For a typical household, spread evenly
+over a year,
 
 3
 00:00:07,539 --> 00:00:13,616
@@ -12,7 +14,8 @@ that's £143.63 a month becoming £180.55.
 
 4
 00:00:13,666 --> 00:00:16,367
-And none of that rise is in the standing charge.
+And none of that rise is in the standing
+charge.
 
 5
 00:00:16,417 --> 00:00:19,107
@@ -24,7 +27,8 @@ Here's the calculation, line by line.
 
 7
 00:00:25,638 --> 00:00:32,422
-Over a year, that's about £443 more, or £1.21 a day.
+Over a year, that's about £443 more, or
+£1.21 a day.
 
 8
 00:00:32,472 --> 00:00:35,579
@@ -55,189 +59,236 @@ A simple example, not advice.
 First, the cap isn't a limit on your bill.
 
 15
-00:00:50,559 --> 00:00:55,465
-It's a limit on two prices: the unit rate, for each kilowatt hour you use,
+00:00:50,559 --> 00:00:53,439
+It's a limit on two prices: the unit rate,
 
 16
-00:00:55,515 --> 00:00:59,595
-and the daily standing charge, which you pay however much you use.
+00:00:53,489 --> 00:00:55,465
+for each kilowatt hour you use,
 
 17
+00:00:55,515 --> 00:00:59,595
+and the daily standing charge, which you
+pay however much you use.
+
+18
 00:00:59,645 --> 00:01:01,036
 Think of a petrol pump.
 
-18
-00:01:01,086 --> 00:01:05,817
-The cap fixes the most you pay per litre, not how much goes in the tank.
-
 19
-00:01:05,867 --> 00:01:09,215
-So your bill is units used, times the unit rate,
+00:01:01,086 --> 00:01:05,817
+The cap fixes the most you pay per litre,
+not how much goes in the tank.
 
 20
+00:01:05,867 --> 00:01:09,215
+So your bill is units used, times the unit
+rate,
+
+21
 00:01:09,265 --> 00:01:11,848
 plus the standing charge for every day.
 
-21
-00:01:11,898 --> 00:01:19,963
-From January, under the cap, electricity is 32.69p a unit, and gas 10.96p.
-
 22
+00:01:11,898 --> 00:01:13,537
+From January, under the cap,
+
+23
+00:01:13,587 --> 00:01:19,963
+electricity is 32.69p a unit, and gas
+10.96p.
+
+24
 00:01:20,013 --> 00:01:21,216
 Why the rise?
 
-23
+25
 00:01:21,266 --> 00:01:24,270
-Ofgem points to higher wholesale gas prices.
+Ofgem points to higher wholesale gas
+prices.
 
-24
+26
 00:01:25,820 --> 00:01:28,475
 Now the old bill against the new.
 
-25
-00:01:28,525 --> 00:01:36,315
-Ofgem's typical household uses 2,500 units of electricity and 9,500 of gas a year.
-
-26
-00:01:36,365 --> 00:01:41,511
-From October to December, that's £1,723 a year.
-
 27
-00:01:41,561 --> 00:01:46,979
-On January's rates, our calculation gives about £2,167.
+00:01:28,525 --> 00:01:36,315
+Ofgem's typical household uses 2,500 units
+of electricity and 9,500 of gas a year.
 
 28
-00:01:47,029 --> 00:01:52,937
-One note: there's no VAT on electricity in either period, so this is like for like.
+00:01:36,365 --> 00:01:41,511
+From October to December, that's £1,723 a
+year.
 
 29
+00:01:41,561 --> 00:01:46,979
+On January's rates, our calculation gives
+about £2,167.
+
+30
+00:01:47,029 --> 00:01:51,291
+One note: there's no VAT on electricity in
+either period,
+
+31
+00:01:51,341 --> 00:01:52,937
+so this is like for like.
+
+32
 00:01:54,487 --> 00:01:58,101
 So where does the £443 come from?
 
-30
+33
 00:01:58,151 --> 00:02:01,401
 Electricity adds £159.
 
-31
+34
 00:02:01,451 --> 00:02:04,344
 Gas adds £284.
 
-32
+35
 00:02:04,394 --> 00:02:07,838
-That's 64 per cent of the rise, from gas alone.
+That's 64 per cent of the rise, from gas
+alone.
 
-33
+36
 00:02:09,388 --> 00:02:11,615
 And look at which line moves.
 
-34
-00:02:11,665 --> 00:02:19,979
-The electricity unit rate goes from 26.32p to 32.69, about 24 per cent higher.
+37
+00:02:11,665 --> 00:02:17,621
+The electricity unit rate goes from 26.32p
+to 32.69,
 
-35
+38
+00:02:17,671 --> 00:02:19,979
+about 24 per cent higher.
+
+39
 00:02:20,029 --> 00:02:26,782
-Gas goes from 7.97p to 10.96, up 37.5 per cent.
+Gas goes from 7.97p to 10.96, up 37.5 per
+cent.
 
-36
+40
 00:02:26,832 --> 00:02:29,047
 The standing charges barely move.
 
-37
+41
 00:02:29,097 --> 00:02:32,599
-Together, they actually fall by 33p a year.
+Together, they actually fall by 33p a
+year.
 
-38
+42
 00:02:32,649 --> 00:02:35,147
 So the whole rise is in the unit rates.
 
-39
+43
 00:02:36,697 --> 00:02:40,634
-Which means what you use now matters more than before.
+Which means what you use now matters more
+than before.
 
-40
+44
 00:02:40,684 --> 00:02:42,772
 Use 10 per cent less than typical,
 
-41
+45
 00:02:42,822 --> 00:02:49,883
-and the January bill is about £1,981 a year, about £186 less.
+and the January bill is about £1,981 a
+year, about £186 less.
 
-42
+46
 00:02:49,933 --> 00:02:54,489
-Use 10 per cent more, and it's about £2,352.
+Use 10 per cent more, and it's about
+£2,352.
 
-43
+47
 00:02:54,539 --> 00:02:56,239
 The rates are set for you.
 
-44
+48
 00:02:56,289 --> 00:02:58,276
 The units are the part that moves.
 
-45
+49
 00:02:59,826 --> 00:03:01,723
 A question for the comments.
 
-46
+50
 00:03:01,773 --> 00:03:06,531
-The next cap, for April to June, is due by the 23rd of February.
+The next cap, for April to June, is due by
+the 23rd of February.
 
-47
-00:03:06,581 --> 00:03:11,427
-Do you think it will be higher, lower, or about the same as this one, and why?
+51
+00:03:06,581 --> 00:03:08,779
+Do you think it will be higher, lower,
 
-48
+52
+00:03:08,829 --> 00:03:11,427
+or about the same as this one, and why?
+
+53
 00:03:12,977 --> 00:03:14,825
 A few things stay the same.
 
-49
+54
 00:03:14,875 --> 00:03:18,641
-If you're on a fixed tariff, the cap change doesn't affect you.
+If you're on a fixed tariff, the cap
+change doesn't affect you.
 
-50
+55
 00:03:18,691 --> 00:03:22,512
-This cap runs from the 1st of January to the 31st of March.
+This cap runs from the 1st of January to
+the 31st of March.
 
-51
+56
 00:03:22,562 --> 00:03:29,187
-And Ofgem says around 20 million households will receive £100 towards their energy bill from January.
+And Ofgem says around 20 million households will receive
+£100 towards their energy bill from January.
 
-52
+57
 00:03:29,237 --> 00:03:30,772
 For a household that gets it,
 
-53
-00:03:30,822 --> 00:03:34,478
-that covers less than three months of the rise, not all of it.
-
-54
-00:03:36,028 --> 00:03:40,491
-So, on your own bill, two numbers are worth finding: the unit rate,
-
-55
-00:03:40,541 --> 00:03:43,649
-and the daily standing charge, for each fuel.
-
-56
-00:03:43,699 --> 00:03:46,646
-Then compare them with January's capped rates.
-
-57
-00:03:46,696 --> 00:03:51,603
-In short: about £443 more a year for a typical home,
-
 58
-00:03:51,653 --> 00:03:55,779
-nearly two thirds of it gas, and all of it in the price per unit.
+00:03:30,822 --> 00:03:34,478
+that covers less than three months of the
+rise, not all of it.
 
 59
+00:03:36,028 --> 00:03:40,491
+So, on your own bill, two numbers are
+worth finding: the unit rate,
+
+60
+00:03:40,541 --> 00:03:43,649
+and the daily standing charge, for each
+fuel.
+
+61
+00:03:43,699 --> 00:03:46,646
+Then compare them with January's capped
+rates.
+
+62
+00:03:46,696 --> 00:03:51,603
+In short: about £443 more a year for a
+typical home,
+
+63
+00:03:51,653 --> 00:03:55,779
+nearly two thirds of it gas, and all of it
+in the price per unit.
+
+64
 00:03:57,329 --> 00:03:59,956
 Subscribe to follow the next cap with us.
 
-60
+65
 00:04:00,006 --> 00:04:01,954
 Thanks for watching Figures Forward.
 
-61
+66
 00:04:02,304 --> 00:04:13,979
-The narration is an AI-generated voice. General information only, not financial advice.
+The narration is an AI-generated voice. General
+information only, not financial advice.

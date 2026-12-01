@@ -5,7 +5,7 @@ Files: repo file host, branch e22, folder e22/ (see ../BUILD_NOTE.md).
 
 ## Long video (YouTube, planned Sat 5 Dec 2026 10:00 UK)
 - File: out/e22_full.mp4 (rejoin parts: `cat e22_full.mp4.part* > e22_full.mp4`, then `sha256sum -c e22_full.mp4.sha256`). 4:14, 1920x1080, 30 fps.
-- Captions: pack/e22.srt (61 cues, "per cent", £ figures).
+- Captions: pack/e22.srt (66 cues of at most two lines, "per cent", £ figures).
 - Thumbnails (Test & Compare): pack/e22_thumb_A_1280.png (+£443 A YEAR) and pack/e22_thumb_B_1280.png (£143.63 → £180.55 FROM 1 JAN).
 
 ### Title (script option 1, the working title; options 2 and 3 for Darran's choice)
@@ -33,11 +33,11 @@ Assumptions
 - If you're on a fixed tariff, the cap change doesn't affect you.
 
 Sources (Ofgem)
-- Changes to energy price cap between 1 January and 31 March 2027 (26% rise, rates, VAT, fixed tariffs, next cap due 23 February, £100 payment, wholesale gas prices)
-- Energy price cap unit rates and standing charges (Oct to Dec 2026 rates)
-- Press release 26 Aug 2026 (£1,723) and Summary of changes 1 Oct to 31 Dec 2026 (typical use)
-- https://www.ofgem.gov.uk/energy-price-cap
-(Publisher: add the deep links to the two Ofgem pages after opening them; not invented here.)
+- Changes to energy price cap between 1 January and 31 March 2027 (26% rise, rates, VAT, fixed tariffs, next cap due 23 February, £100 payment, wholesale gas prices): https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027
+- Energy price cap unit rates and standing charges (Oct to Dec 2026 and Jan to Mar 2027 rates): https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges
+- Press release, 26 Aug 2026 (£1,723): https://ofgem.gov.uk/press-release/energy-price-cap-will-rise-4-october-2026
+- Summary of changes, 1 Oct to 31 Dec 2026 (typical use 2,500 kWh and 9,500 kWh): https://www.ofgem.gov.uk/sites/default/files/2026-08/Summary-of-changes-to-energy-price-cap-1-October-to-31-December-2026.pdf
+(Links as listed in the approved brief; the generic price-cap page link is removed. On screen, every figure scene carries "Typical household, example · Source: Ofgem".)
 
 Chapters
 0:00 The typical bill from 1 January
