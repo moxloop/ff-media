@@ -33,7 +33,7 @@ def make(name, top, small_above, big, stamp, note, pic, disc):
     glow = Image.new("RGBA", (TW, TH), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow); gd.text((110, y_big), big, font=fb, fill=ORANGE + (150,))
     glow = glow.filter(ImageFilter.GaussianBlur(38)); im.alpha_composite(glow); d = ImageDraw.Draw(im)
     d.text((110 + 14, y_big + 14), big, font=fb, fill=(0, 0, 0, 255)); d.text((110, y_big), big, font=fb, fill=ORANGE + (255,)); boxes.append(("t", bb, big))
-    st = reveals._stamp_sprite(stamp, ORANGE, 420 if len(stamp) < 8 else 520, 150).rotate(-9, Image.BICUBIC, expand=True)
+    st = reveals._stamp_sprite(stamp, ORANGE, 420 if len(stamp) < 8 else (520 if len(stamp) < 12 else 640), 150).rotate(-9, Image.BICUBIC, expand=True)
     st = st.resize((int(st.size[0] / S), int(st.size[1] / S)), Image.LANCZOS); sx, sy = bb[2] - st.size[0] + 30, bb[3] + 24
     if sx + st.size[0] > 1370: sx = 1370 - st.size[0]
     im.alpha_composite(st, (int(sx), int(sy))); sbb = st.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox(); boxes.append(("t", (sx + sbb[0], sy + sbb[1], sx + sbb[2], sy + sbb[3]), stamp))
@@ -60,5 +60,6 @@ def make(name, top, small_above, big, stamp, note, pic, disc):
     sm = im.convert("RGB").resize((250, 141), Image.LANCZOS); sm.save(os.path.join(PK, f"e22_thumb_{name}_250check.png"))
     return out, up
 print(make("A", "ENERGY BILL FROM 1 JAN", None, RISE, "A YEAR", "typical home, Ofgem cap, our calculation", "calendar", ("k", 140)))
-print(make("B", "TYPICAL MONTHLY BILL", M_OLD + " →", M_NEW, "FROM 1 JAN", "Ofgem typical use, spread over a year", "flame", ("o", 140)))
+PCT = f"+{round(100 * (FC.tn / FC.to - 1))}%"; assert PCT == "+26%"                     # Ofgem's own headline (Revision 1, R6)
+print(make("B", "OFGEM: TYPICAL BILLS", None, PCT, "FROM 1 JANUARY", "dual fuel, Direct Debit, typical use", "flame", ("o", 140)))
 print("THUMBS PASS")

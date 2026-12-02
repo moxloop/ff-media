@@ -25,9 +25,9 @@ _sp = _ilu.spec_from_file_location("figures_check", os.path.join(BD, "figures_ch
 with _cl.redirect_stdout(_io.StringIO()): _sp.loader.exec_module(FC)
 M_OLD, M_NEW = f"£{FC.F['month_old']:.2f}", f"£{FC.F['month_new']:.2f}"; RISE = f"£{round(FC.rise)}"
 SC = f"−{abs(round(FC.F['sc_change'] * 100))}p"; SHARE = round(FC.F["gas_share"]); GAS = f"£{round(FC.ga_n - FC.ga_o)}"
-assert (M_OLD, M_NEW, RISE, SC, SHARE, GAS) == ("£143.63", "£180.55", "£443", "−33p", 64, "£284")
+assert (M_OLD, M_NEW, RISE, SC, SHARE, GAS) == ("£143.63", "£180.55", "£443", "−33p", 64, "£284") and round(100 * (FC.tn / FC.to - 1)) == 26
 TITLE = "Your Energy Bill from 1 January: the £443 Rise, in One Calculation"      # script title option 1 (working title)
-DISCLOSURE = ("The narration is an AI-generated voice.", "General information only, not financial advice.")   # Channel bible wording (QA item 6)
+DISCLOSURE = "The narration is an AI-generated voice. General information only, not financial advice."   # R7 / Channel bible, word for word
 
 # ---------------- audio cuts ----------------
 CUTS = json.load(open(os.path.join(BD, "short_cuts.json")))
@@ -45,14 +45,16 @@ def ci(k, s):
     raise KeyError((k, s))
 CAPS = []
 for k, s0, txt in CUTS["caps"]: CAPS.append((ci(k, s0), txt))
-_cl_d = CLIPS[4][2] - CLIPS[4][1]
-CAPS.append((OFF[4], "The full breakdown is in our video")); CAPS.append((OFF[4] + _cl_d * .66, "on the channel."))   # split by character share (no alignment for the new clip)
+_cl_d = CLIPS[3][2] - CLIPS[3][1]
+CAPS.append((OFF[3], "The full breakdown is in our video")); CAPS.append((OFF[3] + _cl_d * .66, "on the channel."))   # split by character share (no alignment for the new clip)
 CAPROWS = [(a, (CAPS[j + 1][0] if j + 1 < len(CAPS) else NARR_END) - .02, s) for j, (a, s) in enumerate(CAPS)]
 for a, b, s in CAPROWS:
     for bad in ("%", "ISA", "SIPP", "401", "".join(map(chr, (109, 111, 120, 108, 111, 111, 112)))): assert bad.lower() not in s.lower(), s
 MK = CUTS["marks"]
-T_BRIDGE, T_C, T_CLOSE, T_END = OFF[1], OFF[2], OFF[4], NARR_END + END_GAP
-T_NONE, T_UNIT, T_64, T_GAS = ci("s01", MK["none"]), ci("s01", MK["unit"]), ci("s06", MK["sixty"]), ci("s06", MK["gas"]); T_443 = ci("s03", MK["f443"])
+T_CLOSE, T_END = OFF[3], NARR_END + END_GAP
+T_UP = ci("s01", MK["goes_up"]); T_NONE, T_UNIT = ci("s01", MK["none"]), ci("s01", MK["unit"])
+T_CALC, T_443 = OFF[1], ci("s03", MK["f443"]); T_GAS, T_284, T_64 = ci("s06", MK["gas"]), ci("s06", MK["f284"]), ci("s06", MK["sixty"])
+HEAD_S = "Ofgem: typical bills up 26% from 1 January"
 
 def build_audio():
     inp, fc = [], ""
@@ -93,50 +95,48 @@ def headline(d, t, a=1.0):
     TC(d, 330, "TYPICAL ENERGY BILL", 84, "a", INK, a)
 
 # ---------------- beats ----------------
-def b_hook(base, d, t):
-    """0 s: number + noun label on the first frame (no count-up). £180.55 settles under its label by 1.5 s."""
-    headline(d, t)
-    for k, (y0, lab, role, val, pic) in enumerate(((450, "OCT TO DEC", "b", M_OLD, "house"), (840, "FROM 1 JAN", "o", M_NEW, "calendar"))):
-        box = (LA, y0, RA, y0 + 330); panel(base, t, box, -1, CARD, seed=4 + 2 * k, sfx=None)
-        strip(base, t, (LA, y0, RA, y0 + 80), -1, BLUE if role == "b" else ORANGE, .3, 20 + k, None)
-        TB(d, LA + 30, y0 + 22, lab, 44, "o", CARD if role == "b" else INK, "l", 1.0, BLUE if role == "b" else ORANGE)
-        cut(base, t, pic, LA + 100, y0 + 205, 120, -1, rot=-4 if k == 0 else 4, disc=("b" if k == 0 else "o", 78), sfx=None)
-        if k == 0: sc, a = 1.0, 1.0
-        else: u = clamp(t / 1.2); sc, a = 1.0 + .06 * (1 - eout(u)), 1.0
-        size = 122 * sc; fcol = BLUE if k == 0 else (214, 104, 8)
-        T(d, RA - 30, y0 + 215, val, size, "a", fcol, "rs", a, CARD)
-        TB(d, RA - 30, y0 + 245, "a month", 44, "o", INK, "r", 1.0, CARD)
-    arrow(d, (CA + 200, 786), (CA + 200, 836), 1.0, ORANGE, 7, .0)
-    TC(d, 1236, "Typical household, example", 34, "sb", MUTED, 1.0)
-def b_bridge(base, d, t, lt):
-    """'Over a year, that's about £443 more': £180.55 shrinks into the header line, the stamp lands on £443."""
-    headline(d, t)
-    box = (LA, 560, RA, 1020); a = panel(base, lt, box, .05, CARD, seed=17, sfx="slide")
-    if a > .5:
-        tape(base, CA, 560, fa(lt, .3))
-        fig(d, lt, CA, 700, "+" + RISE, 240, T_443 - T_BRIDGE, (214, 104, 8), "m", CARD, maxw=600)
-    ts = T_443 - T_BRIDGE + .7; appear(lt, ts, .2, "pop")
+def b_open(base, d, t, lt):
+    """Frame 0: the headline and the hero +26% (Ofgem's figure). First change: the stamp UP lands beside it at about 1.0 s."""
+    TC(d, 330, "OFGEM: TYPICAL BILLS", 88, "a", INK, 1.0); TC(d, 450, "UP 26% FROM 1 JANUARY", 88, "a", INK, 1.0)
+    box = (LA, 600, RA, 1120); panel(base, lt, box, -1, CARD, seed=17, sfx=None); tape(base, CA, 600, 1.0)
+    T(d, CA, 880, "+26%", fz("+26%", 240, "a", 560), "a", ORANGE, "ms", 1.0, CARD)
+    ts = 1.0; appear(lt, ts, .2, "pop")
     if lt >= ts:
         u = clamp((lt - ts) / .16); sc = 1 + .28 * (1 - eout(u))
-        b = rot_paste(base, _stamp_sprite("A YEAR", 110, INKC["o"], -8), CA, 1160, 0, sc, min(1, .35 + u)); rec("t", b, "A YEAR")
-    TC(d, 1270, "Typical household, example", 34, "sb", MUTED, fa(lt, .4))
-def b_rates(base, d, t, lt):
-    """Standing charge −33p a year (the one eased 1.2x zoom) against unit rates: all of the rise; tag 64% is gas."""
-    rows = ((340, "STANDING CHARGE", SC + " a year", MUTED, "k", T_NONE - T_C - .2), (650, "UNIT RATES", "all of the rise", (214, 104, 8), "o", T_UNIT - T_C - .2))
+        bb = rot_paste(base, _stamp_sprite("UP", 76, INKC["o"], -10), CA, 985, 0, sc, min(1, .35 + u)); rec("t", bb, "UP")
+    underline(d, LA + 80, RA - 80, 1160, appear(lt, T_UP + .1, .4, "marker"), INK, 6)
+def b_rows(base, d, t, lt):
+    """STANDING CHARGE: no rise / UNIT RATES: all of the rise, each on its spoken words."""
+    rows = ((420, "STANDING CHARGE", "no rise", MUTED, "k", T_NONE - BEATS_T[1]), (760, "UNIT RATES", "all of the rise", (214, 104, 8), "o", T_UNIT - BEATS_T[1]))
     for y0, lab, val, col, role, t0 in rows:
-        box = (LA, y0, RA, y0 + 260); a = panel(base, lt, box, t0, CARD, seed=30 + y0 % 7)
+        box = (LA, y0, RA, y0 + 280); a = panel(base, lt, box, max(-1, t0 - .15), CARD, seed=30 + y0 % 7)
         if a < .5: continue
-        strip(base, lt, (LA, y0, RA, y0 + 76), t0 + .15, KRAFT if role == "k" else ORANGE, .3, y0, None)
-        TB(d, LA + 30, y0 + 20, lab, 42, "o", INK, "l", fa(lt, t0 + .4, .2), KRAFT if role == "k" else ORANGE)
-        z = 1.0
-        if role == "k":                                                     # SHORTS-1 / FOC-1: one eased 1.2x zoom, small item
-            u = clamp((lt - (t0 + .9)) / 1.8); z = 1 + .2 * math.sin(math.pi * u) ** 2
-        size = 104 * z; T(d, CA, y0 + 76 + (184 + cap("a", size)[1]) / 2, val, size, "a", col, "ms", fa(lt, t0 + .5, .25), CARD)
-    t64 = T_64 - T_C
-    tag(base, lt, CA - 90, 1020, "+" + GAS + " gas", 60, T_GAS - T_C + .1, ORANGE, INK, -2, "a", "pop")     # QA item 4: £284 on screen as it is spoken
-    cut(base, lt, "flame", RA - 80, 1020, 96, T_GAS - T_C + .3, rot=-5, disc=("o", 64), sfx=None)
-    tag(base, lt, CA - 90, 1150, f"{SHARE}% is gas", 60, t64 + .1, ORANGE, INK, 3, "a", "chime")
-    TC(d, 1270, "Typical household, example", 34, "sb", MUTED, fa(lt, .4))
+        strip(base, lt, (LA, y0, RA, y0 + 80), t0, KRAFT if role == "k" else ORANGE, .3, y0, None)
+        TB(d, LA + 30, y0 + 22, lab, 44, "o", INK, "l", fa(lt, t0 + .25, .2), KRAFT if role == "k" else ORANGE)
+        T(d, CA, y0 + 80 + (200 + cap("a", 110)[1]) / 2, val, 110, "a", col, "ms", fa(lt, t0 + .35, .25), CARD)
+def b_443(base, d, t, lt):
+    """+£443 A YEAR with the label our calculation (stamp lands as £443 is spoken)."""
+    box = (LA, 460, RA, 980); a = panel(base, lt, box, .05, CARD, seed=19)
+    if a > .5:
+        tape(base, CA, 460, fa(lt, .3))
+        TB(d, CA, 520, "our calculation", 50, "c", MUTED, "m", fa(lt, .2), CARD, maxw=600)
+        fig(d, lt, CA, 620, "+" + RISE, 240, T_443 - BEATS_T[2] - .2, (214, 104, 8), "m", CARD, maxw=600)
+    ts = T_443 - BEATS_T[2] + .5; appear(lt, ts, .2, "pop")
+    if lt >= ts:
+        u = clamp((lt - ts) / .16); sc = 1 + .28 * (1 - eout(u))
+        bb = rot_paste(base, _stamp_sprite("A YEAR", 110, INKC["o"], -8), CA, 1120, 0, sc, min(1, .35 + u)); rec("t", bb, "A YEAR")
+def b_gas(base, d, t, lt):
+    """GAS +£284 a year · 64% of the rise · our calculation. One eased 1.2x zoom on +£284 as it is spoken (FOC-1)."""
+    box = (LA, 420, RA, 1080); a = panel(base, lt, box, .05, CARD, seed=23)
+    if a < .5: return
+    strip(base, lt, (LA, 420, RA, 500), .15, ORANGE, .3, 23, None)
+    TB(d, LA + 30, 442, "GAS", 46, "o", INK, "l", fa(lt, .35, .2), ORANGE)
+    cut(base, lt, "flame", RA - 100, 975, 100, .3, rot=-5, disc=("o", 64), sfx=None)
+    t2 = T_284 - BEATS_T[3]; u = clamp((lt - (t2 + .1)) / 1.8); z = 1 + .2 * math.sin(math.pi * u) ** 2
+    T(d, LA + 40, 800, "+" + GAS, 150 * z, "a", (214, 104, 8), "ls", fa(lt, t2 - .1, .2), CARD)
+    TB(d, LA + 40, 830, "a year", 52, "o", INK, "l", fa(lt, t2 + .2), CARD)
+    TB(d, LA + 40, 920, f"{SHARE}% of the rise", 64, "a", INK, "l", fa(lt, T_64 - BEATS_T[3]), CARD)
+    TB(d, LA + 40, 1010, "our calculation", 46, "c", MUTED, "l", fa(lt, T_64 - BEATS_T[3] + .4), CARD)
 _LOCK = None
 def b_end(base, d, t, lt):
     global _LOCK
@@ -150,17 +150,15 @@ def b_end(base, d, t, lt):
     for s in wrap(TITLE, 54, "o", 580):
         TB(d, CA, y, s, 54, "o", INK, "m", fa(lt, .3), CARD, maxw=590); y += 74
     y += 40
-    for s in DISCLOSURE:
-        TB(d, CA, y, s, 34, "sb", MUTED, "m", fa(lt, .5), CARD, maxw=590); y += 52
+    for s_ in wrap(DISCLOSURE, 34, "sb", 580):
+        TB(d, CA, y, s_, 34, "sb", MUTED, "m", fa(lt, .5), CARD, maxw=590); y += 52
     assert y < 1270
-BEATS = [(0, T_BRIDGE - .2, "hook"), (T_BRIDGE - .2, T_C - .2, "bridge"), (T_C - .2, T_END, "rates"), (T_END, TOTAL, "end")]
+BEATS_T = [0, T_NONE - .25, T_CALC - .2, T_GAS - .2, T_END]
+BEATS = [(BEATS_T[0], BEATS_T[1], "open"), (BEATS_T[1], BEATS_T[2], "rows"), (BEATS_T[2], BEATS_T[3], "f443"), (BEATS_T[3], T_END, "gas"), (T_END, TOTAL, "end")]
 TR_ = .4
 def draw_beat(name, t, a0):
     def fn(base, d, lt, cam):
-        if name == "hook": b_hook(base, d, t)
-        elif name == "bridge": b_bridge(base, d, t, lt)
-        elif name == "rates": b_rates(base, d, t, lt)
-        else: b_end(base, d, t, lt)
+        {"open": b_open, "rows": b_rows, "f443": b_443, "gas": b_gas, "end": b_end}[name](base, d, t, lt)
     return fn
 def stage_at(i, t, fit=False):
     a, b, name = BEATS[i]; lt = t - a; z = 1.0 + .02 * clamp(lt / max(1, b - a))
@@ -207,7 +205,7 @@ def fit_check(step=.2):
 def srt():
     def ts(x):
         ms = int(round(x * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
-    rows = CAPROWS + [(T_END, TOTAL - .05, " ".join(DISCLOSURE))]
+    rows = CAPROWS + [(T_END, TOTAL - .05, DISCLOSURE)]
     p = os.path.join(SHD, "e22_short.srt"); open(p, "w").write("\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{s}\n" for i, (a, b, s) in enumerate(rows, 1))); return p
 def render():
     assert fit_check(), "fit check failed"

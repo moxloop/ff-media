@@ -1,43 +1,63 @@
 1
-00:00:00,000 --> 00:00:03,916
-From 1 January, the energy price cap goes up.
+00:00:00,000 --> 00:00:01,653
+From 1 January,
 
 2
-00:00:03,936 --> 00:00:07,219
-For a typical household, spread evenly over a year,
+00:00:01,673 --> 00:00:03,970
+the energy price cap goes up.
 
 3
-00:00:07,239 --> 00:00:10,610
-that's £143.63 a month
+00:00:03,990 --> 00:00:06,620
+Ofgem says that's a 26 per cent rise
 
 4
-00:00:10,630 --> 00:00:13,200
-becoming £180.55.
+00:00:06,640 --> 00:00:08,515
+for a typical household.
 
 5
-00:00:13,220 --> 00:00:17,638
-Over a year, that's about £443 more.
+00:00:08,535 --> 00:00:09,643
+And none of that rise
 
 6
-00:00:17,658 --> 00:00:20,389
-And none of that rise is in the standing charge.
+00:00:09,663 --> 00:00:11,266
+is in the standing charge.
 
 7
-00:00:20,409 --> 00:00:23,106
+00:00:11,286 --> 00:00:13,883
 It's in the price of every unit you use.
 
 8
-00:00:23,126 --> 00:00:26,050
-Gas adds £284.
+00:00:13,903 --> 00:00:15,055
+On our calculation,
 
 9
-00:00:26,070 --> 00:00:29,703
-That's 64 per cent of the rise, from gas alone.
+00:00:15,075 --> 00:00:16,729
+for a typical household,
 
 10
-00:00:29,723 --> 00:00:32,394
-The full breakdown is in our video on the channel.
+00:00:16,749 --> 00:00:20,552
+that's about £443 more a year.
 
 11
-00:00:32,764 --> 00:00:36,310
-The narration is an AI-generated voice. General information, not financial advice.
+00:00:20,572 --> 00:00:23,496
+Gas adds £284.
+
+12
+00:00:23,516 --> 00:00:25,824
+That's 64 per cent of the rise,
+
+13
+00:00:25,844 --> 00:00:27,149
+from gas alone.
+
+14
+00:00:27,169 --> 00:00:28,925
+The full breakdown is in our video
+
+15
+00:00:28,945 --> 00:00:29,840
+on the channel.
+
+16
+00:00:30,210 --> 00:00:33,760
+The narration is an AI-generated voice. General information only, not financial advice.

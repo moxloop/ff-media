@@ -28,9 +28,9 @@ LEAD, HOLD, STING, ENDC, TRD = .3, 1.2, 2.6, 12.0, .8
 NARR = json.load(open(os.path.join(BD, "narration.json")))
 VOICED = ["s01", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12"]
 TEXT = {k: NARR[str(int(k[1:]))]["text"] for k in VOICED}
-WC = {1: 61, 3: 47, 4: 105, 5: 70, 6: 35, 7: 70, 8: 65, 9: 36, 10: 68, 11: 58, 12: 13}
+WC = {1: 48, 3: 62, 4: 105, 5: 70, 6: 35, 7: 70, 8: 65, 9: 36, 10: 68, 11: 58, 12: 13}
 for k in VOICED: assert len(TEXT[k].split()) == WC[int(k[1:])], k                 # same words as the script's narration check
-assert sum(WC.values()) == 628 and not any(re.search(r"[0-9£%]", t) for t in TEXT.values())
+assert sum(WC.values()) == 630 and not any(re.search(r"[0-9£%]", t) for t in TEXT.values())
 def _run(a): return subprocess.run(a, capture_output=True, text=True)
 def probe():
     p = os.path.join(SEG, "probe.json")
@@ -146,36 +146,46 @@ def lines(d, lt, x, y, s, size, t0, maxw, fill=INK, on=PAPER, anchor="la", gap=1
 def pull(L, x0=760, y0=500, z0=1.1, t1=1.3, z1=1.03):
     return [(0, x0, y0, z0), (t1, 960, 540, 1.0), (L, 960, 545, z1)]
 
-# ======================================================================== 1 hook: hooks.number_transform (E22 parameters)
-HFMT = lambda v: f"£{v:,.2f} a month"
+# ======================================================================== 1 hook: hooks.calc_sheet_zoom (Revision 1: Ofgem's own 26%, no £ figure)
+HEAD1 = "Ofgem: typical bills up 26% from 1 January"
+HROWS = [("Electricity unit rate", p2(R_OLD["ue"]) + " → " + p2(R_NEW["ue"])), ("Gas unit rate", p2(R_OLD["ug"]) + " → " + p2(R_NEW["ug"]))]
+assert abs(sum(FC.po[i] for i in (1, 3)) - sum(FC.pn[i] for i in (1, 3))) < 1 and FC.pn[1] + FC.pn[3] <= FC.po[1] + FC.po[3]   # standing charges: no rise
+HX0, HY0, HX1, HY1 = 380, 270, 1400, 950; HL, HR = 440, 1350
 def s_hook(base, d, lt, cam):
-    c = C("s01"); t_143, t_180, t_none, t_unit, t_calc = c("one hundred and forty three"), c("one hundred and eighty"), c("and none of that rise"), c("it's in the price"), c("here's the calculation")
-    deco(base, cam, "blobO", 1180, 560, .3); deco(base, cam, "blobB", 520, 330, .25); deco(base, cam, "dots", 170, 880, .15)
-    kline(d, lt, 110, 150, [("TYPICAL ENERGY BILL", -1, INK, None), ("FROM 1 JAN", -1, ORANGE, None)], 84, "a")
-    # the start figure is big on the first frame, then shrinks up into the old-level line as the new figure forms below
-    g = ease((lt - .3) / .4); sy, ssz = 520 + (330 - 520) * g, 150 + (84 - 150) * g
-    T(d, 960, sy, HFMT(FF["month_old"]), ssz, "a", BLUE, "mm", 1.0)
-    w180 = tw(HFMT(FF["month_new"]), 160, "a"); h180 = cap("a", 160)
-    if lt >= .55: hl(d, 960 - w180 / 2, 545 - h180 / 2 - 4, 960 + w180 / 2, 545 + h180 / 2 + 14, mix(PAPER, HLC["o"], .95), appear(lt, t_180 + .2, .45, "marker"))
-    vmorph(d, lt, 960, 545, [(.55, FF["month_old"], BLUE), (.6, FF["month_new"], ORANGE)], 160, PAPER, .35, "a", "mm", HFMT)
-    if lt >= .55:                                                                 # strike the old level, arrow to the new
-        w143 = tw(HFMT(FF["month_old"]), 84, "a"); stroke(d, [(960 - w143 / 2 - 8, 334), (960 + w143 / 2 + 8, 326)], appear(lt, t_143 + .3, .35, "marker"), INK, 4, 11, .8)
-        arrow(d, (960 + w143 / 2 + 40, 318), (960 + w180 / 2 + 10, 470), appear(lt, .75, .35, "marker"), ORANGE, 6, -.3)
-    tag(base, lt, 960, 730, "+" + RISE + " a year · Ofgem: +" + str(PCT) + "%", 50, 1.25, ORANGE, INK, -2, "o", "pop")
-    T(d, 960, 832, LBL_TH + " · a year's use spread over 12 months", 30, "sb", MUTED, "mm", fa(lt, 1.7))
-    cut(base, lt, "calendar", 1660, 520, 190, 1.0, rot=5, disc=("k", 118))
-    underline(d, 960 - 260, 960 + 260, 772, appear(lt, t_none + .4, .4, "marker"), INK, 5)      # "none of it is in the standing charge": the rise line
-    chime(lt, t_180 + .9); appear(lt, t_unit + .2, .3, "pop"); appear(lt, t_calc, .3, "pop")
+    c = C("s01"); t_26, t_none, t_unit, t_calc = c("a twenty six per cent"), c("and none of that rise"), c("it's in the price"), c("here's the calculation")
+    deco(base, cam, "blobO", 1500, 640, .3); deco(base, cam, "dots", 170, 880, .15)
+    hs = fit_size(HEAD1.upper(), 80, "a", 1700)
+    kline(d, lt, 110, 150, [("OFGEM: TYPICAL BILLS", -1, INK, None), ("UP 26%", -1, ORANGE, None), ("FROM 1 JANUARY", -1, INK, None)], hs, "a")
+    panel(base, lt, (HX0, HY0, HX1, HY1), -1, CARD, sfx=None, seed=21)
+    for yy in range(380, 940, 100): d.line([X(HX0 + 20), X(yy), X(HX1 - 20), X(yy)], fill=mix(CARD, (200, 220, 240), .7), width=2)
+    d.line([X(HX0 + 30), X(HY0 + 12), X(HX0 + 30), X(HY1 - 12)], fill=mix(CARD, (255, 190, 170), 1), width=2)
+    T(d, HL, 312, "FIGURES FORWARD CALCULATION", 28, "o", MUTED, on=CARD)
+    for i, (lab, val) in enumerate(HROWS):                                    # Ofgem's own rates, no £
+        y = 430 + 100 * i; t0 = .25 + .3 * i; appear(lt, t0, .3, "pop")
+        T(d, HL, y, lab, 38, "o", INK, "lm", fa(lt, t0, .2), CARD); T(d, HR, y, val, 52, "a", INK, "rm", fa(lt, t0 + .1, .2), CARD)
+    y3 = 630; t3 = .85; appear(lt, t3, .3, "pop"); w3 = tw("Standing charges: no rise", 44, "o"); h3 = cap("o", 44)
+    hl(d, HL, y3 - h3 / 2 - 6, HL + w3, y3 + h3 / 2 + 10, mix(CARD, HLC["o"], .95), appear(lt, t_none + .2, .45, "marker"))   # the one hook swipe
+    T(d, HL, y3, "Standing charges: no rise", 44, "o", INK, "lm", fa(lt, t3, .2), CARD)
+    stroke(d, [(HL, 712), ((HL + HR) / 2, 708), (HR, 713)], appear(lt, -1, .35, None), INK, 4, 9, .8)
+    T(d, HL, 800, "Ofgem, typical household, Direct Debit", 40, "c", MUTED, "lm", 1.0, CARD)
+    T(d, HR, 800, "+26%", 130, "a", ORANGE, "rm", 1.0, CARD)
+    underline(d, HR - tw("+26%", 130, "a"), HR, 860, appear(lt, t_26 + .3, .4, "marker"), INK, 6); chime(lt, t_26 + .5)
+    cut(base, lt, "calendar", 1650, 560, 190, .5, rot=5, disc=("k", 118))
+    appear(lt, t_calc, .3, "pop")
 def cam_hook(L):
-    c = C("s01"); t_none = c("and none of that rise")
-    return [(0, 960, 540, 1.06), (1.2, 960, 540, 1.0), (t_none, 960, 545, 1.0), (t_none + 1.0, 960, 560, 1.03), (L, 960, 560, 1.04)]
+    c = C("s01"); t_none, t_calc = c("and none of that rise"), c("here's the calculation")
+    return [(0, 960, 560, 1.04), (1.2, 960, 545, 1.0), (t_none - .2, 960, 545, 1.0), (t_none + .8, 930, 562, 1.05), (t_calc, 930, 562, 1.05), (L, 960, 550, 1.02)]
 
-# ======================================================================== 3a the yearly rise: reveals.stamp
+# ======================================================================== 2 sting (unchanged) is further down
+# ======================================================================== 3a the yearly rise: reveals.stamp, "our calculation"
+ASIDE3 = "about " + DAY + " a day · " + M_OLD + " → " + M_NEW + " a month, spread evenly · our calculation"
 def s_stamp443(base, d, lt, cam):
-    c = C("s03"); t_443, t_day, t_pct = c("about four hundred"), c("or one pound twenty one"), c("ofgem calls it")
-    reveals.stamp(base, d, lt, cam, title=None, label="", figure=RISE, word="EXTRA A YEAR", role="o", aside="about " + DAY + " a day · Ofgem: +" + str(PCT) + "%",
+    c = C("s03"); t_443, t_day, t_spread = c("for a typical household"), c("about one pound twenty one"), c("spread evenly")
+    reveals.stamp(base, d, lt, cam, title=None, label="our calculation", figure=RISE, word="EXTRA A YEAR", role="o", aside=None,
                   t_card=.15, t_figure=t_443, t_stamp=t_443 + .55, t_aside=t_day)
-    chime(lt, t_443 + .6); appear(lt, t_pct, .3, "marker")
+    chime(lt, c("about four hundred") + .3)
+    a1, a2 = ASIDE3.split(" · ", 1)                                       # two lines: the daily figure, then the monthly one
+    T(d, 356, 684, a1 + " ·", 34, "sb", MUTED, "la", fa(lt, t_day), CARD); T(d, 356, 732, a2, 34, "sb", MUTED, "la", fa(lt, t_spread), CARD)
 def cam_stamp(L): return [(0, 820, 520, 1.1), (1.2, 960, 540, 1.0), (L, 980, 550, 1.04)]
 
 # ======================================================================== 3b roadmap: four picture cards
@@ -195,26 +205,21 @@ def cam_roadmap(L):
     c = C("s03"); t0 = c("so what the cap") - RM_LEAD
     return [(t0 - .8, 960, 500, 1.05), (t0 + .6, 960, 540, 1.0), (L, 960, 545, 1.03)]
 
-# ======================================================================== 4 what the cap is: evidence.calc_sheet (formula) + rates panel
+# ======================================================================== 4 what the cap is: three paper strips (Revision 1) + rates panel
 FROWS = ["Units used × unit rate", "+ standing charge × days", "= your bill"]
 def s_cap(base, d, lt, cam):
     c = C("s04")
     t_two, t_units, t_plus, t_day, t_el, t_gas, t_why = c("it's a limit on two prices"), c("so your bill is units used"), c("plus the standing charge"), c("for every day"), c("electricity is thirty two"), c("and gas ten point"), c("ofgem points")
     t_ur = c("the unit rate", 2)
-    deco(base, cam, "blobK", 1500, 420, .25); deco(base, cam, "dots", 1700, 920, .15)
-    SB = (130, 150, 1040, 900); a = panel(base, lt, SB, .1, CARD, seed=21, frm=(-70, 0))
-    if a > .02:
-        for k in range(6): d.line([X(150), X(300 + 110 * k), X(1020), X(300 + 110 * k)], fill=mix(CARD, (200, 220, 240), a * .7), width=2)
-        d.line([X(170), X(162), X(170), X(888)], fill=mix(CARD, (255, 190, 170), a), width=2)
-        T(d, 200, 190, "FIGURES FORWARD CALCULATION", 30, "o", MUTED, a=fa(lt, .35), on=CARD)
-        for i, (s, t0) in enumerate(zip(FROWS, (t_units, t_plus, t_day + .2))):
-            y = 360 + 130 * i; appear(lt, t0, .3, "marker")
+    deco(base, cam, "blobK", 600, 520, .25); deco(base, cam, "dots", 1700, 920, .15)
+    for i, (sx, t0) in enumerate(zip(FROWS, (t_units, t_plus, t_day + .2))):
+        y = 340 + 160 * i
+        if strip(base, lt, (130, y - 62, 1040, y + 62), t0 - .3, CARD, .5, 70 + i) > .97:
             if i == 0:                                                           # the one highlighted moment: "unit rate"
-                x0 = 200 + tw("Units used × ", 72, "a"); w = tw("unit rate", 72, "a"); h = cap("a", 72)
+                x0 = 180 + tw("Units used × ", 72, "a"); w = tw("unit rate", 72, "a"); h = cap("a", 72)
                 hl(d, x0, y - h / 2 - 4, x0 + w, y + h / 2 + 12, mix(CARD, HLC["o"], .95), appear(lt, t_ur + .15, .45, "marker"))
-            T(d, 200, y, s, 72, "a", ORANGE if i == 2 else INK, "lm", fa(lt, t0, .25), CARD, dy=-14 * (1 - eout((lt - t0) / .3)))
-        if lt > t_day + .2: stroke(d, [(200, 556), (620, 552), (980, 557)], appear(lt, t_day, .35, "marker"), INK, 4, 9, .8)
-        tag(base, lt, 585, 800, "Ofgem: higher wholesale gas prices", 40, t_why + .2, ORANGE, INK, -1.5, "o", "pop")
+            T(d, 180, y, sx, 72, "a", ORANGE if i == 2 else INK, "lm", fa(lt, t0, .25), CARD, dy=-14 * (1 - eout((lt - t0) / .3)))
+    tag(base, lt, 585, 820, "Ofgem: higher wholesale gas prices", 40, t_why + .2, ORANGE, INK, -1.5, "o", "pop")
     PB = (1100, 230, 1810, 880); pa = panel(base, lt, PB, t_two, KRAFT, seed=24, frm=(70, 0))
     if pa > .02:
         T(d, 1140, 268, "JAN TO MAR 2027 CAP", 44, "o", INK, a=fa(lt, t_two + .25), on=KRAFT)
@@ -281,7 +286,7 @@ def s_waterfall(base, d, lt, cam):
     ca = fa(lt, t_end - .05, .2)
     if ca > .03: d.line([X(WCX[2] + WBW / 2 + 3), X(wy(lv[2])), X(WCX[3] - WBW / 2 - 3), X(wy(lv[2]))], fill=mix(CARD, INK, ca * .8), width=int(3 * S))
     charts._bar(base, lt, (WCX[3] - WBW / 2, wy(lv[2]), WCX[3] + WBW / 2, WY0), t_end, FILL_O, 39, "pop"); lab(3, "about " + NEW_Y, DORANGE, t_end)
-    note(d, lt, WCX[3], 846, "our calculation", 40, t_end + .3, MUTED, CARD, "ma")             # QA round 1 item 1: our calculation wherever £2,167 shows
+    for i_, tt_ in ((1, t_el), (2, t_gas), (3, t_end)): note(d, lt, WCX[i_], 846, "our calculation", 40, tt_ + .3, MUTED, CARD, "ma")   # R4
     if lt >= t0 + .3: d.line([X(250), X(WY0 + 1), X(1670), X(WY0 + 1)], fill=mix(CARD, INK, fa(lt, t0 + .3, .2)), width=int(4 * S))
     # the one moment: the callout on "sixty-four per cent"
     note(d, lt, 250, 196, f"{SHARE}% of the rise is gas", 60, t_64 + .1, DORANGE, CARD)
@@ -307,6 +312,7 @@ def s_rates(base, d, lt, cam):
         T(d, 230, y, lab_, 38, "o", INK, "lm", fa(lt, t0), CARD)
         T(d, 1120, y, mid, fit_size(mid, 52, "a", 600), "a", INK, "mm", fa(lt, t0 + .25), CARD, dy=8 * (1 - eout((lt - t0 - .25) / .3)))
         T(d, 1700, y, ch, 52, "a", DORANGE if i < 2 else MUTED, "rm", fa(lt, t1), CARD); appear(lt, t1, .3, "pop")
+    T(d, 1120, 598, "our calculation", 24, "r", MUTED, "mm", fa(lt, t_sc + .5), CARD)                           # R4: standing-charge £ figures
     stroke(d, [(230, 652), (960, 648), (1700, 653)], appear(lt, t_whole - .3, .35, "marker"), INK, 4, 9, .8)
     tot = "Rise in the unit rates: all of it"; w = tw(tot, 72, "c"); h = cap("c", 72)
     hl(d, 230, 742 - h / 2 - 6, 230 + w, 742 + h / 2 + 14, mix(CARD, HLC["o"], .95), appear(lt, t_whole + .35, .45, "marker"))
@@ -358,7 +364,8 @@ def s_stays(base, d, lt, cam):
         cut(base, lt, pic, 250, y + 50, 120, tm, rot=(-4, 3, -3)[k], disc=(disc, 82))
         if strip(base, lt, (390, y, 1760, y + 104), tm + .1, CARD, .6, 40 + k) > .97:
             T(d, 430, y + 52, txt, fit_size(txt, 44, "o", 1300), "o", INK, "lm", fa(lt, tm + .65, .25), CARD)
-    note(d, lt, 430, 810, "£100 ≈ " + str(PM) + " months of the rise", 58, t_note + .2, DORANGE)
+    n10 = "£100 ≈ " + str(PM) + " months of the rise"; note(d, lt, 430, 810, n10, 58, t_note + .2, DORANGE)
+    note(d, lt, 430 + tw(n10, 58, "c") + 34, 822, "our calculation", 44, t_note + .5, MUTED)                     # R4
 def cam_stays(L): return pull(L, 640, 420, 1.12)
 
 # ======================================================================== 11 know where you stand / in short: endcards.recap_cards (text cards)
@@ -372,6 +379,9 @@ def rc_sprite(num, text, w, h):
     ls = wrap(text, 46, "a", w - 76); assert len(ls) <= 4, text; y = 132
     for ln in ls: dd.text((o + 38 * S, o + y * S), ln, font=F("a", 46), fill=INK, anchor="la"); y += 60
     boxes = (((28 - w / 2, 30 - h / 2, 96 - w / 2, 98 - h / 2), str(num)), ((38 - w / 2, 132 - h / 2, w / 2 - 38, y - h / 2), text))
+    if num == 2:                                                                  # R4: card 2 carries a calculated £ figure
+        fo = F("c", 40); dd.text((o + 38 * S, o + (h - 70) * S), "our calculation", font=fo, fill=MUTED, anchor="la")
+        bb = fo.getbbox("our calculation"); boxes += (((38 - w / 2, h / 2 - 70 + bb[1] / S, 38 - w / 2 + bb[2] / S, h / 2 - 70 + bb[3] / S), "our calculation"),)
     return sp, boxes
 def s_recap(base, d, lt, cam):
     c = C("s11"); t_note = c("nearly two thirds") + 2.2
@@ -490,10 +500,10 @@ def fit_check(step=.25, t0=0.0, t1=None):
     for (s, why), tt in sorted(bad.items(), key=lambda kv: kv[1]):
         sh = SHOTS[shot_at(tt)]; print(f"FIT FAIL {sh['name']} @{tt:.2f}s (scene {tt - sh['scene_start']:.2f}): {s!r} {why}")
     print(f"fit check ({n} sampled times, camera applied):", "PASS" if not bad else f"{len(bad)} problems"); return not bad, n
-SCRIPT_SCREEN = ["£143.63 a month", "£180.55 a month", "+£443 a year · Ofgem: +26%", "Typical household, example · a year's use spread over 12 months",
-                 "£443", "about £1.21 a day · Ofgem: +26%", "Electricity", "32.69p per kWh · 54.77p a day", "Gas", "10.96p per kWh · 29.65p a day",
+SCRIPT_SCREEN = ["+26%", "26.32p → 32.69p", "7.97p → 10.96p", "Standing charges: no rise", "Ofgem, typical household, Direct Debit",
+                 "£443", "our calculation", "Electricity", "32.69p per kWh · 54.77p a day", "Gas", "10.96p per kWh · 29.65p a day",
                  "£1,723", "£2,167", "+£443", "Typical use: 2,500 kWh electricity, 9,500 kWh gas", "No VAT on electricity in either period · gas includes 5% VAT",
-                 "+£159 electricity", "+£284 gas", "about £2,167", "64% of the rise is gas", "26.32p → 32.69p", "+24%", "7.97p → 10.96p", "+37.5%",
+                 "+£159 electricity", "+£284 gas", "about £2,167", "64% of the rise is gas", "+24%", "+37.5%",
                  "£308.46 → £308.13 a year", "−33p", "10% LESS THAN TYPICAL USE", "−£186", "about £1,981 a year", "10% more: about £2,352",
                  "Jan to Mar rates over a full year · our calculation", "This cap: 1 Jan to 31 Mar 2027", "Ofgem: around 20 million households get £100 from January",
                  "£100 ≈ 2.7 months of the rise", "About +£443 a year, typical home", "JAN TO MAR 2027 CAP", "OCT TO DEC 2026", "JAN TO MAR 2027"]
@@ -589,7 +599,7 @@ def cues():
     s1 = SBY["s01"]["start"]
     rep = dict(TOTAL=round(TOTAL, 2), scenes={s["k"]: [round(s["start"], 2), round(s["dur"], 2)] for s in SCENES},
                shots={sh["name"]: [round(sh["start"], 2), round(sh["end"], 2)] for sh in SHOTS},
-               T1_first_evidence=round(s1 + Wt("s01", "one hundred and forty three"), 2), T2_hook_end=round(s1 + LEAD + AUD["s01"], 2),
+               T1_first_evidence=round(s1 + Wt("s01", "a twenty six per cent"), 2), T2_hook_end=round(s1 + LEAD + AUD["s01"], 2),
                T3_roadmap_end=round(SBY["s03"]["start"] + LEAD + AUD["s03"], 2), T4_first_payoff=round(SBY["s05"]["start"] + Wt("s05", "about two thousand one"), 2),
                T5_key_figure_total_line=round(SBY["s07"]["start"] + Wt("s07", "so the whole rise"), 2), T6_question=round(SBY["s09"]["start"], 2),
                question_at_pct=round(100 * SBY["s09"]["start"] / (TOTAL - ENDC), 1), voice_seconds=round(sum(AUD.values()), 2))

@@ -17,26 +17,26 @@ def sil_before(k, t):
 L = B.LEAD
 w = lambda k, ph, n=1: B.Wt(k, ph, n) - L          # clip-local word start
 e = lambda k, ph, n=1: B.We(k, ph, n) - L
-clips = [("s01", 0.0, sil_after("s01", e("s01", "eighty pounds fifty five"))),
-         ("s03", sil_before("s03", w("s03", "over a year")), sil_after("s03", e("s03", "forty three pounds more"))),
-         ("s01", sil_before("s01", w("s01", "and none of that")), sil_after("s01", e("s01", "every unit you use"))),
+clips = [("s01", 0.0, sil_after("s01", e("s01", "every unit you use"))),                 # Revision 1 (R5): sentence 1, R1, sentences 3 and 4
+         ("s03", 0.0, sil_after("s03", e("s03", "pounds more a year"))),                   # R3's first new sentence
          ("s06", sil_before("s06", w("s06", "gas adds")), sil_after("s06", e("s06", "from gas alone"))),
          ("short_close", 0.0, None)]
 caps = [("s01", "from the first of january", "From 1 January,"),
         ("s01", "the energy price cap", "the energy price cap goes up."),
-        ("s01", "for a typical household", "For a typical household,"),
-        ("s01", "spread evenly over", "spread evenly over a year,"),
-        ("s01", "that's one hundred", "that's £143.63 a month"),
-        ("s01", "becoming one hundred", "becoming £180.55."),
-        ("s03", "over a year", "Over a year, that's about £443 more."),
+        ("s01", "ofgem says that's", "Ofgem says that's a 26 per cent rise"),
+        ("s01", "for a typical household", "for a typical household."),
         ("s01", "and none of that", "And none of that rise"),
         ("s01", "is in the standing", "is in the standing charge."),
         ("s01", "it's in the price", "It's in the price of every unit you use."),
+        ("s03", "on our calculation", "On our calculation,"),
+        ("s03", "for a typical household", "for a typical household,"),
+        ("s03", "that's about four", "that's about £443 more a year."),
         ("s06", "gas adds", "Gas adds £284."),
         ("s06", "that's sixty four", "That's 64 per cent of the rise,"),
         ("s06", "from gas alone", "from gas alone.")]
 out = dict(clips=clips, caps=[(k, w(k, ph), s) for k, ph, s in caps],
-           marks=dict(gas=w("s06", "gas adds"), none=w("s01", "and none of that"), sixty=w("s06", "that's sixty four"), unit=w("s01", "it's in the price"),
-                      over=w("s03", "over a year"), f443=w("s03", "four hundred")))
+           marks=dict(goes_up=w("s01", "goes up"), ofgem=w("s01", "ofgem says that's"), none=w("s01", "and none of that"), unit=w("s01", "it's in the price"),
+                      calc=w("s03", "on our calculation"), f443=w("s03", "four hundred"), gas=w("s06", "gas adds"), f284=w("s06", "two hundred and eighty"),
+                      sixty=w("s06", "that's sixty four")))
 json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "short_cuts.json"), "w"), indent=1)
 print(json.dumps(out["clips"]))

@@ -3,17 +3,12 @@
   [
    "s01",
    0.0,
-   13.0598
+   13.742799999999999
   ],
   [
    "s03",
    0.0,
-   4.17841
-  ],
-  [
-   "s01",
-   13.2664,
-   18.574
+   6.40941
   ],
   [
    "s06",
@@ -34,48 +29,48 @@
   ],
   [
    "s01",
-   1.6733080165289256,
+   1.6729971074380166,
    "the energy price cap goes up."
   ],
   [
    "s01",
-   3.9359600000000006,
-   "For a typical household,"
+   3.99,
+   "Ofgem says that's a 26 per cent rise"
   ],
   [
    "s01",
-   5.371188623853211,
-   "spread evenly over a year,"
+   6.639587483443709,
+   "for a typical household."
   ],
   [
    "s01",
-   7.23868,
-   "that's \u00a3143.63 a month"
-  ],
-  [
-   "s01",
-   10.630206611570248,
-   "becoming \u00a3180.55."
-  ],
-  [
-   "s03",
-   0.0,
-   "Over a year, that's about \u00a3443 more."
-  ],
-  [
-   "s01",
-   13.3664,
+   8.53519,
    "And none of that rise"
   ],
   [
    "s01",
-   14.494278301886792,
+   9.6630729245283,
    "is in the standing charge."
   ],
   [
    "s01",
-   16.1172,
+   11.286,
    "It's in the price of every unit you use."
+  ],
+  [
+   "s03",
+   0.0,
+   "On our calculation,"
+  ],
+  [
+   "s03",
+   1.1718990322580645,
+   "for a typical household,"
+  ],
+  [
+   "s03",
+   2.84651,
+   "that's about \u00a3443 more a year."
   ],
   [
    "s06",
@@ -94,11 +89,14 @@
   ]
  ],
  "marks": {
+  "goes_up": 3.0231351239669424,
+  "ofgem": 3.99,
+  "none": 8.53519,
+  "unit": 11.286,
+  "calc": 0.0,
+  "f443": 3.571331052631579,
   "gas": 6.96365,
-  "none": 13.3664,
-  "sixty": 9.90741,
-  "unit": 16.1172,
-  "over": 0.0,
-  "f443": 1.550087152777778
+  "f284": 7.5067625,
+  "sixty": 9.90741
  }
 }

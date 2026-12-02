@@ -1,6 +1,6 @@
-fit check (1017 sampled times, camera applied): PASS
-render seconds 399
-master 254.03 s, 84 sound effects {'ticks': 1, 'marker': 17, 'pop': 27, 'chime': 6, 'whoosh': 12, 'sting': 1, 'slide': 20}
+fit check (1025 sampled times, camera applied): PASS
+render seconds 328
+master 256.22 s, 79 sound effects {'pop': 31, 'marker': 11, 'chime': 6, 'whoosh': 12, 'sting': 1, 'slide': 18}
 loudness -16.1 LUFS, true peak -1.9 dBTP
 /home/claude/ff-media/e22/out/contact_sheet.jpg
 DONE
