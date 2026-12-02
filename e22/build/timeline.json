@@ -112,10 +112,10 @@
  "T6_question": 181.72,
  "question_at_pct": 74.4,
  "voice_seconds": 226.3,
- "sfx": 78,
+ "sfx": 93,
  "sfx_by_type": {
-  "pop": 31,
-  "marker": 10,
+  "pop": 30,
+  "marker": 26,
   "chime": 6,
   "whoosh": 12,
   "sting": 1,

@@ -17,7 +17,8 @@ def sil_before(k, t):
 L = B.LEAD
 w = lambda k, ph, n=1: B.Wt(k, ph, n) - L          # clip-local word start
 e = lambda k, ph, n=1: B.We(k, ph, n) - L
-clips = [("s01", 0.0, sil_after("s01", e("s01", "every unit you use"))),                 # Revision 1 (R5): sentence 1, R1, sentences 3 and 4
+clips = [("s01", 0.0, sil_after("s01", e("s01", "for a typical household"))),            # Revision 1 (R5): sentence 1 + R1 ...
+         ("s01", sil_before("s01", w("s01", "and none of that")), sil_after("s01", e("s01", "every unit you use"))),   # ... then sentences 3 and 4 (split for the 1 s hold)
          ("s03", 0.0, sil_after("s03", e("s03", "pounds more a year"))),                   # R3's first new sentence
          ("s06", sil_before("s06", w("s06", "gas adds")), sil_after("s06", e("s06", "from gas alone"))),
          ("short_close", 0.0, None)]

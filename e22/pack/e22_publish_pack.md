@@ -5,8 +5,8 @@ Files: repo file host, branch e22, folder e22/ (see ../BUILD_NOTE.md).
 
 ## Long video (YouTube, planned Sat 5 Dec 2026 10:00 UK)
 - File: out/e22_full.mp4 (rejoin parts: `cat e22_full.mp4.part* > e22_full.mp4`, then `sha256sum -c e22_full.mp4.sha256`). 4:16, 1920x1080, 30 fps.
-- Captions: pack/e22.srt (67 cues of at most two lines, "per cent", £ figures).
-- Thumbnails (Test & Compare): pack/e22_thumb_A_1280.png (+£443 A YEAR, our calculation) and pack/e22_thumb_B_1280.png (OFGEM: TYPICAL BILLS +26% FROM 1 JANUARY).
+- Captions: pack/e22.srt (75 cues of at most two lines, "per cent", £ figures).
+- Thumbnails (Test & Compare), new Shorts look (Wed 2 Dec): pack/e22_thumb_A_1280.png (ENERGY BILL FROM 1 JAN, +£443 A YEAR, our calculation, radiator) and pack/e22_thumb_B_1280.png (OFGEM: TYPICAL BILLS, +26% FROM 1 JANUARY, gas burner).
 
 ### Title (script option 1, the working title; options 2 and 3 for Darran's choice)
 1. Your Energy Bill from 1 January: the £443 Rise, in One Calculation  (66 characters) <- used on the Short's end card
@@ -67,7 +67,7 @@ energy price cap, energy price cap January 2027, Ofgem price cap, energy bills U
 The next cap, for April to June, is due by 23 February. Do you think it will be higher, lower or about the same as this one, and why?
 
 ## Companion Short (YouTube Short, planned Sun 6 Dec 2026 10:00 UK)
-- File: short/e22_short.mp4 (33.8 s, 1080x1920, captions burned in). Caption track: short/e22_short.srt.
+- File: short/e22_short.mp4 (37.7 s, 1080x1920, captions burned in, 1 s hold at each scene change). Caption track: short/e22_short.srt.
 - Title: Ofgem: typical energy bills up 26% from 1 January
 - Description: Ofgem says typical energy bills rise 26% from 1 January. The rise is all in the unit rates: about £443 a year on our calculation, nearly two thirds of it gas. The full breakdown is in our video on the channel. The narration is an AI-generated voice. General information only, not financial advice.  #energybills #pricecap #shorts
 - Settings: altered or synthetic content YES; not made for kids; en-GB.

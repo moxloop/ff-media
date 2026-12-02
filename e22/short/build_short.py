@@ -33,10 +33,14 @@ DISCLOSURE = "The narration is an AI-generated voice. General information only, 
 CUTS = json.load(open(os.path.join(BD, "short_cuts.json")))
 def _dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
 CLIPS = [(k, a, (b if b is not None else _dur(os.path.join(AUD, k + ".mp3")))) for k, a, b in CUTS["clips"]]
-JG, JF, END_GAP, END_DUR = .16, .05, .35, 3.6
+JG, JF, END_DUR = .16, .05, 3.6
+HOLD = 1.0                                   # Darran, 2 Dec: a 1 s hold at every scene change (after clips 0, 1, 2 and before the end card)
+HOLD_AFTER = {0, 1, 2}
+END_GAP = .35 + HOLD
 OFF = []; _t = 0.0
-for k, a, b in CLIPS: OFF.append(_t); _t += (b - a) + JG
+for i, (k, a, b) in enumerate(CLIPS): OFF.append(_t); _t += (b - a) + JG + (HOLD if i in HOLD_AFTER else 0)
 NARR_END = _t - JG; TOTAL = round(NARR_END + END_GAP + END_DUR, 2)
+CLIP_END = [OFF[i] + CLIPS[i][2] - CLIPS[i][1] for i in range(len(CLIPS))]
 def st(i, s):
     k, a, b = CLIPS[i]; assert a - .01 <= s <= b + .01, (i, s, a, b); return OFF[i] + s - a
 def ci(k, s):
@@ -45,15 +49,16 @@ def ci(k, s):
     raise KeyError((k, s))
 CAPS = []
 for k, s0, txt in CUTS["caps"]: CAPS.append((ci(k, s0), txt))
-_cl_d = CLIPS[3][2] - CLIPS[3][1]
-CAPS.append((OFF[3], "The full breakdown is in our video")); CAPS.append((OFF[3] + _cl_d * .66, "on the channel."))   # split by character share (no alignment for the new clip)
-CAPROWS = [(a, (CAPS[j + 1][0] if j + 1 < len(CAPS) else NARR_END) - .02, s) for j, (a, s) in enumerate(CAPS)]
+_cl_d = CLIPS[4][2] - CLIPS[4][1]
+CAPS.append((OFF[4], "The full breakdown is in our video")); CAPS.append((OFF[4] + _cl_d * .66, "on the channel."))   # split by character share (no alignment for the new clip)
+def _clip_end_of(t): return min(e for e in CLIP_END if e >= t - .01)
+CAPROWS = [(a, min((CAPS[j + 1][0] if j + 1 < len(CAPS) else NARR_END) - .02, _clip_end_of(a) + .15), s) for j, (a, s) in enumerate(CAPS)]   # no caption over a hold
 for a, b, s in CAPROWS:
     for bad in ("%", "ISA", "SIPP", "401", "".join(map(chr, (109, 111, 120, 108, 111, 111, 112)))): assert bad.lower() not in s.lower(), s
 MK = CUTS["marks"]
-T_CLOSE, T_END = OFF[3], NARR_END + END_GAP
+T_CLOSE, T_END = OFF[4], NARR_END + END_GAP
 T_UP = ci("s01", MK["goes_up"]); T_NONE, T_UNIT = ci("s01", MK["none"]), ci("s01", MK["unit"])
-T_CALC, T_443 = OFF[1], ci("s03", MK["f443"]); T_GAS, T_284, T_64 = ci("s06", MK["gas"]), ci("s06", MK["f284"]), ci("s06", MK["sixty"])
+T_CALC, T_443 = OFF[2], ci("s03", MK["f443"]); T_GAS, T_284, T_64 = ci("s06", MK["gas"]), ci("s06", MK["f284"]), ci("s06", MK["sixty"])
 HEAD_S = "Ofgem: typical bills up 26% from 1 January"
 
 def build_audio():
@@ -109,10 +114,11 @@ def b_rows(base, d, t, lt):
     """STANDING CHARGE: no rise / UNIT RATES: all of the rise, each on its spoken words."""
     rows = ((420, "STANDING CHARGE", "no rise", MUTED, "k", T_NONE - BEATS_T[1]), (760, "UNIT RATES", "all of the rise", (214, 104, 8), "o", T_UNIT - BEATS_T[1]))
     for y0, lab, val, col, role, t0 in rows:
-        box = (LA, y0, RA, y0 + 280); a = panel(base, lt, box, max(-1, t0 - .15), CARD, seed=30 + y0 % 7)
+        tp = -1 if role == "k" else t0 - .15                                 # the first card is already on the page when the slide lands
+        box = (LA, y0, RA, y0 + 280); a = panel(base, lt, box, tp, CARD, seed=30 + y0 % 7)
         if a < .5: continue
-        strip(base, lt, (LA, y0, RA, y0 + 80), t0, KRAFT if role == "k" else ORANGE, .3, y0, None)
-        TB(d, LA + 30, y0 + 22, lab, 44, "o", INK, "l", fa(lt, t0 + .25, .2), KRAFT if role == "k" else ORANGE)
+        strip(base, lt, (LA, y0, RA, y0 + 80), tp, KRAFT if role == "k" else ORANGE, .3, y0, None)
+        TB(d, LA + 30, y0 + 22, lab, 44, "o", INK, "l", fa(lt, tp + .25, .2), KRAFT if role == "k" else ORANGE)
         T(d, CA, y0 + 80 + (200 + cap("a", 110)[1]) / 2, val, 110, "a", col, "ms", fa(lt, t0 + .35, .25), CARD)
 def b_443(base, d, t, lt):
     """+£443 A YEAR with the label our calculation (stamp lands as £443 is spoken)."""
@@ -153,7 +159,7 @@ def b_end(base, d, t, lt):
     for s_ in wrap(DISCLOSURE, 34, "sb", 580):
         TB(d, CA, y, s_, 34, "sb", MUTED, "m", fa(lt, .5), CARD, maxw=590); y += 52
     assert y < 1270
-BEATS_T = [0, T_NONE - .25, T_CALC - .2, T_GAS - .2, T_END]
+BEATS_T = [0, OFF[1] - .35, OFF[2] - .35, OFF[3] - .35, T_END]          # each change lands inside its 1 s hold
 BEATS = [(BEATS_T[0], BEATS_T[1], "open"), (BEATS_T[1], BEATS_T[2], "rows"), (BEATS_T[2], BEATS_T[3], "f443"), (BEATS_T[3], T_END, "gas"), (T_END, TOTAL, "end")]
 TR_ = .4
 def draw_beat(name, t, a0):

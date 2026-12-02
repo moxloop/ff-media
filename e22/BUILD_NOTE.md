@@ -4,6 +4,22 @@ Status: script REVISION 1 (approved by Darran, Tue 1 Dec ~20:00 UK, relayed by t
 "NOT APPROVED, awaiting Darran") applied on top of the QA round 1 fixes. Producer's full QA-1 checklist re-run: PASS. For QA round 2
 (the last round). Not approved; nothing uploaded or scheduled.
 
+## Change round from Darran's review (Wed 2 Dec 2026 ~09:50 UK). QA waived by Darran for this round (chat, 09:43)
+- Long video (still 4:16.2, timing unchanged): scene 5 (1:28-1:46), the cards Darran flagged, now fill as the use is spoken
+  ("2,500 kWh electricity", "9,500 kWh gas" with marker underlines in both cards) before the £1,723 / about £2,167 figures land.
+  Scene 4: rates panel builds on "the unit rate" (per-kWh prices) and "daily standing charge" (a-day charges), camera moves onto it
+  for the petrol pump with ticks on the per-unit prices, header underlined on "under the cap". Extra marker beats on scripted words in
+  the hook (UP 26%, Ofgem line, bracket on the unit rates), scene 3 (£443, £143.63 → £180.55), scene 8 (arrow on "the units are
+  the part that moves"), scene 9 (calendar and "due by 23 Feb" on the date), scene 10 (£100, the note), scene 11 (card 1 on its cue,
+  ticks for the two numbers, camera onto card 1). No new figures or wording. Still scan (build/still_scan.py) re-run.
+- QA minor notes: scene 3 dangling middle dot removed and 24 px under £443; 18 px under the £308 row; hook sentence +2.3 dB (now
+  within 0.6 dB of its neighbours); long .srt 75 cues, two lines at most, split at commas over 56 characters.
+- Short 37.7 s (was 33.8): a 1 s hold at each scene change (3) and before the end card; first change (UP at 1.0 s) and captions kept;
+  no caption runs over a hold.
+- Thumbnails A and B redone in the new Shorts look (paper, taped card, Anton capitals, stamp) with fresh Runway pictures (radiator,
+  gas burner; nano-banana-2.1 + background removal, metadata stripped). Big numbers kept; A "our calculation", B Ofgem's 26%.
+- Runway: about 10 credits this round (2 images + 2 cut-outs; 1,309 → about 1,299). 37 for E22 in total.
+
 ## What changed since commit 77e9be4
 - Hook: hooks.calc_sheet_zoom, headline "OFGEM: TYPICAL BILLS UP 26% FROM 1 JANUARY" (Anton caps of the scripted line), +26% with
   "Ofgem, typical household, Direct Debit" from frame 0, rows 26.32p → 32.69p, 7.97p → 10.96p, "Standing charges: no rise"
@@ -54,7 +70,7 @@ T1 26 per cent spoken 5.3 s (+26% on screen from frame 0); T2 hook end 16.7 s; T
 T5 scene 7 total line 2:34.8; T6 question card 3:01.7 (74% of the pre-end-card runtime).
 
 ## For QA and Darran
-1. Runtime 4:16 (voice about 168 words a minute, not the script's estimate). Short 33.8 s, as Revision 1 expected.
+1. Runtime 4:16 (voice about 168 words a minute, not the script's estimate). Short 37.7 s with the 1 s holds.
 2. Hook headline and the Short headline are drawn in Anton capitals (house style) from the scripted sentence case.
 3. Scene 4 still holds on the strips and panel while the petrol-pump analogy is spoken (advisory, as before).
 4. Still owed (Darran): voice tone by ear incl. the four new clips and the two splice points (s01 about 3.7 s and 8.3 s; s03 about 16.4 s);

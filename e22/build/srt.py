@@ -24,10 +24,10 @@ def cues():
             c = s.strip()
             for sp, fig in SUB: c = c.replace(sp, fig).replace(sp[0].upper() + sp[1:], fig)
             parts = [c]
-            while any(len(q) > 72 and ", " in q[10:-10] for q in parts):       # QA item 11: cues of two short lines at most
+            while any(len(q) > 56 and ", " in q[10:-10] for q in parts):       # QA item 11: cues of two short lines at most
                 out = []
                 for q in parts:
-                    if len(q) > 72 and ", " in q[10:-10]:
+                    if len(q) > 56 and ", " in q[10:-10]:
                         mid = len(q) // 2; cands = [m.start() for m in re.finditer(", ", q) if 10 < m.start() < len(q) - 10]
                         j = min(cands, key=lambda x: abs(x - mid)); out += [q[:j + 1].strip(), q[j + 1:].strip()]
                     else: out.append(q)

@@ -1,0 +1,64 @@
+"""E22 thumbnails A and B, v2 (Darran, Wed 2 Dec 2026): the new Shorts look (paper ground, taped paper card, Anton capitals,
+rubber stamp, house cut-out on a disc) with the big number kept. Fresh pictures: a radiator (A) and a gas burner (B), generated in
+Runway (nano-banana-2.1, background removed, metadata stripped; pack/assets/), styled by the kit's cut_sprite.
+Asserted: F mark top-right, 130 px high, 70 px margin; bottom-right x 1440-1920, y 830-1080 left as plain paper; picture at least
+40 px from every card and text; no text touching text; on frame; upload PNG < 2 MB. A's calculated £ carries "our calculation";
+B stays on Ofgem's own 26%."""
+import os, sys, io, contextlib, importlib.util
+os.environ["FF_ORIENT"] = "h"
+HS = os.environ.get("FF_KIT", "/home/claude/ff-media/house-style"); sys.path.insert(0, os.path.join(HS, "components"))
+from kit import *
+import kit, reveals
+from PIL import Image, ImageDraw
+import numpy as np
+PK = os.path.dirname(os.path.abspath(__file__)); BD = os.path.join(os.path.dirname(PK), "build")
+sp = importlib.util.spec_from_file_location("fc", os.path.join(BD, "figures_check.py")); FC = importlib.util.module_from_spec(sp)
+with contextlib.redirect_stdout(io.StringIO()): sp.loader.exec_module(FC)
+RISE, PCT = f"+£{round(FC.rise)}", f"+{round(100 * (FC.tn / FC.to - 1))}%"; assert (RISE, PCT) == ("+£443", "+26%")
+_o = V._asset
+def _asset(name):
+    p = os.path.join(PK, "assets", name + ".png"); return Image.open(p).convert("RGBA") if os.path.exists(p) else _o(name)
+V._asset = _asset
+DO = (214, 104, 8)
+def hit(a, b, pad=0): return not (a[2] + pad <= b[0] or a[0] - pad >= b[2] or a[3] + pad <= b[1] or a[1] - pad >= b[3])
+def make(name, top, big, stamp_word, note, pic, disc):
+    box = {}
+    def fn(base, d, lt, cam):
+        deco(base, cam, "blobO", 1600, 520, .0); deco(base, cam, "dots", 180, 960, .0)
+        hs = fit_size_(top, 118, 1250); T(d, 110, 70, top, hs, "a", INK, "la", 1.0, PAPER)
+        CB = (110, 250, 1250, 860); panel(base, lt, CB, -5, CARD, sfx=None, seed=17); rec("c", CB, "card")
+        tp = kit.panel_sprite(int(170 * S), int(50 * S), (236, 226, 190), 5); paste(base, tp, X(680 - 85) - PAD, X(250 - 25) - PAD, .75)
+        bs = 370
+        while tw(big, bs, "a") > 1000: bs -= 10
+        bx = 680 - tw(big, bs, "a") / 2; by = 280
+        T(d, bx + 12, by + 12, big, bs, "a", INK, "la", 1.0, CARD); T(d, bx, by, big, bs, "a", ORANGE, "la", 1.0, CARD)
+        bb = F("a", bs).getbbox(big); big_box = (bx + bb[0] / S, by + bb[1] / S, bx + bb[2] / S + 12, by + bb[3] / S + 12); rec("t", big_box, big)
+        spr = reveals._stamp_sprite(stamp_word, DO, 300 if len(stamp_word) < 8 else 520, 106)
+        sb = rot_paste(base, spr, 680, big_box[3] + 72, -5, 1.0, .95); rec("t", sb, stamp_word)
+        T(d, 112, 905, note, 46, "sb", INK, "la", 1.0, PAPER)
+        cut(base, lt, pic, 1600, 540, 380, -5, rot=4, disc=(disc, 230), sfx=None)
+    V.FIT = []; out = stage(fn, 9.0, (960, 540, 1.0), None, False, seed=3)
+    items = [(k, b, n) for k, b, n in V.FIT]; V.FIT = None
+    im = Image.fromarray(out).convert("RGBA")
+    mark = V._asset("mark_gradient_on-dark"); mark = mark.crop(mark.getbbox()); mh = 130; mark = mark.resize((int(mark.size[0] * mh / mark.size[1]), mh), Image.LANCZOS)
+    mx, my = 1920 - 70 - mark.size[0], 70; im.alpha_composite(mark, (mx, my)); items.append(("m", (mx, my, mx + mark.size[0], my + mh), "mark"))
+    texts = [(b, n) for k, b, n in items if k == "t"]; pics = [b for k, b, n in items if k == "i"]; cards = [b for k, b, n in items if k == "c"]
+    for pb in pics:
+        for tb, n in texts: assert not hit(pb, tb, 40), (name, "picture within 40 px of", n)
+        for cb in cards: assert not hit(pb, cb, 40), (name, "picture within 40 px of a card")
+        assert not hit(pb, items[-1][1], 40), (name, "picture near the F mark")
+    for i, (a, n) in enumerate(texts):
+        assert a[0] >= 0 and a[1] >= 0 and a[2] <= 1920 and a[3] <= 1080, (name, n, "off frame")
+        assert not hit(a, (1440, 830, 1920, 1080)), (name, n, "in the bottom-right corner")
+        for b, n2 in texts[i + 1:]:
+            if n != n2 and {n, n2} != {big, stamp_word}: assert not hit(a, b, 8), (name, n, n2)
+    for b in pics + cards: assert not hit(b, (1440, 830, 1920, 1080)), (name, "element in the bottom-right corner")
+    o = os.path.join(PK, f"e22_thumb_{name}.png"); im.convert("RGB").save(o)
+    up = os.path.join(PK, f"e22_thumb_{name}_1280.png"); im.convert("RGB").resize((1280, 720), Image.LANCZOS).save(up, optimize=True); assert os.path.getsize(up) < 2_000_000
+    return o, up
+def fit_size_(s, size, maxw):
+    while tw(s, size, "a") > maxw: size -= 2
+    return size
+print(make("A", "ENERGY BILL FROM 1 JAN", RISE, "A YEAR", "typical home, Ofgem cap, our calculation", "radiator", "o"))
+print(make("B", "OFGEM: TYPICAL BILLS", PCT, "FROM 1 JANUARY", "dual fuel, Direct Debit, typical use", "burner", "b"))
+print("THUMBS v2 PASS")

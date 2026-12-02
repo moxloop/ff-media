@@ -143,6 +143,7 @@ def lines(d, lt, x, y, s, size, t0, maxw, fill=INK, on=PAPER, anchor="la", gap=1
     ls = wrap(s, size, f, maxw)
     for i, ln in enumerate(ls): note(d, lt, x, y + i * size * gap, ln, size, t0 + i * .12, fill, on, anchor, f)
     return len(ls)
+def tickmark(d, x, y, p, col=INK, w=7, k=1.0, seed=31): stroke(d, [(x - 15 * k, y - 13 * k), (x, y), (x + 30 * k, y - 36 * k)], p, col, w, seed, .6)
 def pull(L, x0=760, y0=500, z0=1.1, t1=1.3, z1=1.03):
     return [(0, x0, y0, z0), (t1, 960, 540, 1.0), (L, 960, 545, z1)]
 
@@ -170,6 +171,11 @@ def s_hook(base, d, lt, cam):
     T(d, HL, 800, "Ofgem, typical household, Direct Debit", 40, "c", MUTED, "lm", 1.0, CARD)
     T(d, HR, 800, "+26%", 130, "a", ORANGE, "rm", 1.0, CARD)
     underline(d, HR - tw("+26%", 130, "a"), HR, 860, appear(lt, t_26 + .3, .4, "marker"), INK, 6); chime(lt, t_26 + .5)
+    t_up, t_say = c("goes up"), c("ofgem says")
+    hb_ = (110 + tw("OFGEM: TYPICAL BILLS ", hs, "a"), 150, 110 + tw("OFGEM: TYPICAL BILLS UP 26%", hs, "a"), 150 + cap("a", hs) + 30)
+    underline(d, hb_[0], hb_[2], 150 + cap("a", hs) + 34, appear(lt, t_up + .1, .45, "marker"), ORANGE, 7)   # "goes up": underline UP 26%
+    underline(d, HL, HL + tw("Ofgem, typical household, Direct Debit", 40, "c"), 836, appear(lt, t_say + .3, .45, "marker"), MUTED, 4)
+    stroke(d, [(HR + 22, 404), (HR + 34, 404), (HR + 34, 556), (HR + 22, 556)], appear(lt, t_unit + .2, .45, "marker"), ORANGE, 5, 13, .6)   # "every unit": bracket the unit rates
     cut(base, lt, "calendar", 1650, 560, 190, .5, rot=5, disc=("k", 118))
     appear(lt, t_calc, .3, "pop")
 def cam_hook(L):
@@ -185,7 +191,10 @@ def s_stamp443(base, d, lt, cam):
                   t_card=.15, t_figure=t_443, t_stamp=t_443 + .55, t_aside=t_day)
     chime(lt, c("about four hundred") + .3)
     a1, a2 = ASIDE3.split(" · ", 1)                                       # two lines: the daily figure, then the monthly one
-    T(d, 356, 684, a1 + " ·", 34, "sb", MUTED, "la", fa(lt, t_day), CARD); T(d, 356, 732, a2, 34, "sb", MUTED, "la", fa(lt, t_spread), CARD)
+    T(d, 356, 700, a1, 34, "sb", MUTED, "la", fa(lt, t_day), CARD); T(d, 356, 748, a2, 34, "sb", MUTED, "la", fa(lt, t_spread), CARD)
+    t_pm, t_becomes = c("pounds more a year"), c("becomes one hundred")
+    underline(d, 352, 352 + tw(RISE, 236, "a"), 684, appear(lt, t_pm, .45, "marker"), ORANGE, 6)
+    underline(d, 356 + tw(M_OLD + " → ", 34, "sb"), 356 + tw(M_OLD + " → " + M_NEW, 34, "sb"), 790, appear(lt, t_becomes + .4, .4, "marker"), ORANGE, 4)
 def cam_stamp(L): return [(0, 820, 520, 1.1), (1.2, 960, 540, 1.0), (L, 980, 550, 1.04)]
 
 # ======================================================================== 3b roadmap: four picture cards
@@ -220,21 +229,29 @@ def s_cap(base, d, lt, cam):
                 hl(d, x0, y - h / 2 - 4, x0 + w, y + h / 2 + 12, mix(CARD, HLC["o"], .95), appear(lt, t_ur + .15, .45, "marker"))
             T(d, 180, y, sx, 72, "a", ORANGE if i == 2 else INK, "lm", fa(lt, t0, .25), CARD, dy=-14 * (1 - eout((lt - t0) / .3)))
     tag(base, lt, 585, 820, "Ofgem: higher wholesale gas prices", 40, t_why + .2, ORANGE, INK, -1.5, "o", "pop")
-    PB = (1100, 230, 1810, 880); pa = panel(base, lt, PB, t_two, KRAFT, seed=24, frm=(70, 0))
+    t_ur1, t_sc1, t_lit = c("the unit rate"), c("and the daily standing"), c("the most you pay")
+    PB = (1100, 230, 1810, 880); pa = panel(base, lt, PB, .3, KRAFT, seed=24, frm=(70, 0))
     if pa > .02:
-        T(d, 1140, 268, "JAN TO MAR 2027 CAP", 44, "o", INK, a=fa(lt, t_two + .25), on=KRAFT)
-        for (pic, nm, rates, t0, y, disc) in (("plug", "Electricity", p2(R_NEW["ue"]) + " per kWh · " + p2(R_NEW["se"]) + " a day", t_el, 440, "b"),
-                                              ("flame", "Gas", p2(R_NEW["ug"]) + " per kWh · " + p2(R_NEW["sg"]) + " a day", t_gas, 640, "o")):
-            cut(base, lt, pic, 1200, y + 10, 110, t0 - .1, rot=-4, disc=("w", 72), sfx="pop")
-            T(d, 1310, y - 34, nm, 46, "o", INK, "la", fa(lt, t0), KRAFT)
-            T(d, 1310, y + 34, rates, fit_size(rates, 30, "sb", 470), "sb", INK, "la", fa(lt, t0 + .2), KRAFT)
-        T(d, 1140, 830, "Ofgem, GB average, Direct Debit", 24, "r", INK, "lm", fa(lt, t_el + .6), KRAFT)
+        T(d, 1140, 268, "JAN TO MAR 2027 CAP", 44, "o", INK, a=fa(lt, .55), on=KRAFT)
+        for k_, (pic, nm, ue, se, t0, y) in enumerate((("plug", "Electricity", p2(R_NEW["ue"]), p2(R_NEW["se"]), t_el, 440), ("flame", "Gas", p2(R_NEW["ug"]), p2(R_NEW["sg"]), t_gas, 640))):
+            r1, r2 = ue + " per kWh", " · " + se + " a day"; sz = fit_size(r1 + r2, 30, "sb", 470); w1 = tw(r1, sz, "sb")
+            cut(base, lt, pic, 1200, y + 10, 110, t_ur1 + .15 * k_, rot=-4, disc=("w", 72), sfx="pop")
+            T(d, 1310, y - 34, nm, 46, "o", INK, "la", fa(lt, t_ur1 + .15 * k_), KRAFT)
+            T(d, 1310, y + 34, r1, sz, "sb", INK, "la", fa(lt, t_ur1 + .3 + .15 * k_), KRAFT)               # price per unit, on "the unit rate"
+            T(d, 1310 + w1, y + 34, r2, sz, "sb", INK, "la", fa(lt, t_sc1 + .3 + .15 * k_), KRAFT)          # daily charge, on "daily standing charge"
+            yb = y + 34 + cap("sb", sz) + 16
+            underline(d, 1310, 1310 + w1, yb, appear(lt, t0 + .1, .4, "marker"), ORANGE, 5)                   # the capped unit price as it is spoken
+        for k_, y_ in enumerate((440, 640)):                                       # "the most you pay per litre": tick both prices per unit
+            tickmark(d, 1290 - 4, y_ + 52, appear(lt, t_lit + .2 + .2 * k_, .3, "marker"), ORANGE, 5, .7)
+        T(d, 1140, 830, "Ofgem, GB average, Direct Debit", 24, "r", INK, "lm", fa(lt, t_sc1 + .8), KRAFT)
+        underline(d, 1140, 1140 + tw("JAN TO MAR 2027 CAP", 44, "o"), 330, appear(lt, c("under the cap") + .1, .45, "marker"), ORANGE, 5)   # "from January, under the cap"
 def cam_cap(L):
-    c = C("s04"); t_units, t_el = c("so your bill is units used"), c("electricity is thirty two")
-    return [(0, 600, 480, 1.12), (1.4, 960, 540, 1.0), (t_units - .4, 960, 540, 1.0), (t_units + .6, 760, 520, 1.06), (t_el - .6, 760, 520, 1.06), (t_el + .4, 960, 540, 1.0), (L, 965, 545, 1.03)]
+    c = C("s04"); t_units, t_el, t_pump = c("so your bill is units used"), c("electricity is thirty two"), c("think of a petrol pump")
+    return [(0, 600, 480, 1.12), (1.4, 960, 540, 1.0), (t_pump - .3, 960, 540, 1.0), (t_pump + .9, 1180, 560, 1.06), (t_units - .5, 1180, 560, 1.06),
+            (t_units + .6, 900, 520, 1.04), (t_el - .6, 900, 520, 1.04), (t_el + .4, 960, 540, 1.0), (L, 965, 545, 1.03)]
 
 # ======================================================================== 5 old against new: comparisons.versus_card (E22 layout: no headline, text figures)
-def vs_card(base, d, lt, x0, head, about, fig, sub, role, t0, tf, seed):
+def vs_card(base, d, lt, x0, head, about, fig, sub, role, t0, tf, seed, use=None):
     Y0, Y1, CWd = 150, 640, 680; cx = x0 + CWd / 2
     a = panel(base, lt, (x0, Y0, x0 + CWd, Y1), t0, CARD, seed=seed, frm=(-70 if x0 < 960 else 70, 0))
     if a <= .02: return
@@ -243,6 +260,11 @@ def vs_card(base, d, lt, x0, head, about, fig, sub, role, t0, tf, seed):
         hb = (x0 + 16, Y0 + 16, x0 + CWd - 16, Y0 + 90)
         paste(base, panel_sprite(int((hb[2] - hb[0]) * S), int((hb[3] - hb[1]) * S), ROLE[role], 31, False, 0), X(hb[0]) - PAD, X(hb[1]) - PAD, ah)
         rec("c", hb, "header"); T(d, cx, (hb[1] + hb[3]) / 2, head, 44, "o", CARD if role == "b" else INK, "mm", ah, ROLE[role])
+    if use:                                                                   # Darran 2 Dec: the cards fill as the typical use is spoken
+        for j, (s_, tu) in enumerate(use):
+            a_ = fa(lt, tu, .3) * (1 - fa(lt, tf - .45, .3))
+            if a_ > .03: T(d, cx, 330 + 90 * j, s_, 48, "o", INK, "mm", a_, CARD, dy=12 * (1 - eout((lt - tu) / .3)))
+            if a_ > .03: underline(d, cx - tw(s_.split(" kWh")[0], 48, "o") / 2 - tw(s_, 48, "o") / 2 + tw(s_.split(" kWh")[0], 48, "o") / 2, cx - tw(s_, 48, "o") / 2 + tw(s_.split(" kWh")[0], 48, "o"), 360 + 90 * j, appear(lt, tu + .25, .35, "marker") * a_, ROLE[role] if role == "b" else ORANGE, 5)
     if about: T(d, cx, 300, about, 44, "o", MUTED, "mm", fa(lt, tf), CARD)
     u = clamp((lt - tf) / .3)
     if u > 0: T(d, cx, 400, fig, 150 * (.75 + .25 * back(u)), "a", ROLE[role] if role == "b" else DORANGE, "mm", min(1, u * 2.2), CARD)
@@ -251,8 +273,10 @@ def vs_card(base, d, lt, x0, head, about, fig, sub, role, t0, tf, seed):
 def s_oldnew(base, d, lt, cam):
     c = C("s05"); t_typ, t_a, t_afig, t_b, t_bfig, t_note = c("ofgem's typical household"), c("from october to december"), c("one thousand seven hundred"), c("on january's rates"), c("about two thousand one"), c("one note")
     deco(base, cam, "blobB", 380, 600, .3); deco(base, cam, "blobO", 1560, 600, .3)
-    vs_card(base, d, lt, 150, "OCT TO DEC 2026", None, OLD_Y, "Ofgem", "b", .2, t_afig, 41)
-    vs_card(base, d, lt, 1090, "JAN TO MAR 2027", "about", NEW_Y, "our calculation from Ofgem rates", "o", .5, t_bfig, 43)
+    t_e, t_g = c("two thousand five hundred units"), c("nine thousand five hundred")
+    use = ((f"{FC.E:,} kWh electricity", t_e), (f"{FC.G:,} kWh gas", t_g))
+    vs_card(base, d, lt, 150, "OCT TO DEC 2026", None, OLD_Y, "Ofgem", "b", .2, t_afig, 41, use)
+    vs_card(base, d, lt, 1090, "JAN TO MAR 2027", "about", NEW_Y, "our calculation from Ofgem rates", "o", .5, t_bfig, 43, use)
     av = appear(lt, .8, .4, "pop")
     if lt >= .8:
         e = back((lt - .8) / .4); r = 76
@@ -312,7 +336,7 @@ def s_rates(base, d, lt, cam):
         T(d, 230, y, lab_, 38, "o", INK, "lm", fa(lt, t0), CARD)
         T(d, 1120, y, mid, fit_size(mid, 52, "a", 600), "a", INK, "mm", fa(lt, t0 + .25), CARD, dy=8 * (1 - eout((lt - t0 - .25) / .3)))
         T(d, 1700, y, ch, 52, "a", DORANGE if i < 2 else MUTED, "rm", fa(lt, t1), CARD); appear(lt, t1, .3, "pop")
-    T(d, 1120, 598, "our calculation", 24, "r", MUTED, "mm", fa(lt, t_sc + .5), CARD)                           # R4: standing-charge £ figures
+    T(d, 1120, 610, "our calculation", 24, "r", MUTED, "mm", fa(lt, t_sc + .5), CARD)                           # R4: standing-charge £ figures
     stroke(d, [(230, 652), (960, 648), (1700, 653)], appear(lt, t_whole - .3, .35, "marker"), INK, 4, 9, .8)
     tot = "Rise in the unit rates: all of it"; w = tw(tot, 72, "c"); h = cap("c", 72)
     hl(d, 230, 742 - h / 2 - 6, 230 + w, 742 + h / 2 + 14, mix(CARD, HLC["o"], .95), appear(lt, t_whole + .35, .45, "marker"))
@@ -339,6 +363,9 @@ def s_use(base, d, lt, cam):
         T(d, 250, 768, "10% more: about " + B110, 36, "sb", MUTED, "la", fa(lt, t_more), CARD)
         T(d, 250, 846, "Jan to Mar rates over a full year · our calculation", 24, "r", MUTED, "lm", fa(lt, t_less + .4), CARD)
     cut(base, lt, "plug", 1580, 580, 220, .9, rot=5, disc=("g", 140)); chime(lt, t_186 + .8)
+    t_set, t_moves = c("the rates are set"), c("the units are the part")
+    if a > .02: underline(d, 250, 250 + tw("10% more: about " + B110, 36, "sb"), 800, appear(lt, t_more + .5, .4, "marker"), MUTED, 4)
+    arrow(d, (1440, 700), (1300, 560), appear(lt, t_moves + .1, .5, "marker"), DGREEN_, 6, .3)                   # "the units are the part that moves"
 def cam_use(L): return pull(L, 700, 450, 1.12)
 
 # ======================================================================== 9 question: paper card with handwritten note
@@ -350,7 +377,11 @@ def s_question(base, d, lt, cam):
         ruled(d, CB, a)
         n = lines(d, lt, 330, 280, "Next cap (April to June): due by 23 Feb", 76, t_next, 1100, INK, CARD)
         lines(d, lt, 330, 300 + 80 * n + 60, "Higher, lower or about the same? And why?", 76, t_ask, 1100, DORANGE, CARD)
-    cut(base, lt, "calendar", 1690, 520, 190, .7, rot=-5, disc=("k", 118))
+    t_feb, t_hi = c("twenty third of february"), c("higher lower")
+    cut(base, lt, "calendar", 1690, 520, 190, t_feb, rot=-5, disc=("k", 118))
+    if a > .02:
+        wq = tw("due by 23 Feb", 76, "c"); x1q = 330 + tw("Next cap (April to June): due by 23 Feb", 76, "c")
+        if n == 1: underline(d, x1q - wq, x1q, 380, appear(lt, t_feb + .2, .45, "marker"), ORANGE, 6)
 def cam_question(L): return pull(L, 960, 500, 1.06)
 
 # ======================================================================== 10 what stays: three paper strips
@@ -364,7 +395,11 @@ def s_stays(base, d, lt, cam):
         cut(base, lt, pic, 250, y + 50, 120, tm, rot=(-4, 3, -3)[k], disc=(disc, 82))
         if strip(base, lt, (390, y, 1760, y + 104), tm + .1, CARD, .6, 40 + k) > .97:
             T(d, 430, y + 52, txt, fit_size(txt, 44, "o", 1300), "o", INK, "lm", fa(lt, tm + .65, .25), CARD)
+    t_100, t_all = c("one hundred pounds towards"), c("not all of it")
+    y3 = 320 + 160 * 2 + 52; f3 = fit_size(STR[2][1], 44, "o", 1300); x3 = 430 + tw("Ofgem: around 20 million households get ", f3, "o")
+    underline(d, x3, x3 + tw("£100", f3, "o"), y3 + 30, appear(lt, t_100 + .1, .4, "marker"), ORANGE, 5)
     n10 = "£100 ≈ " + str(PM) + " months of the rise"; note(d, lt, 430, 810, n10, 58, t_note + .2, DORANGE)
+    underline(d, 430, 430 + tw(n10, 58, "c"), 886, appear(lt, t_all + .1, .45, "marker"), INK, 5)
     note(d, lt, 430 + tw(n10, 58, "c") + 34, 822, "our calculation", 44, t_note + .5, MUTED)                     # R4
 def cam_stays(L): return pull(L, 640, 420, 1.12)
 
@@ -389,17 +424,21 @@ def s_recap(base, d, lt, cam):
     cut(base, lt, "calculator", 960, 128, 96, .3, rot=-4, disc=("k", 64))
     w, h = 460, 420
     for i, (text, ph, role) in enumerate(RC):
-        t0 = .6 if i == 0 else c(ph); appear(lt, t0, .5, "slide")
+        t0 = c(ph) - .2; appear(lt, t0, .5, "slide")
         if lt < t0: continue
         u = clamp((lt - t0) / .5); e = back(u); k = i - 1; cx = 960 + k * 560; cy = 500 - (22 if k == 0 else 0)
         deg = -4.5 * k + (0 if k else 1.5) + (1 - e) * 10 * (1 if k <= 0 else -1); cy += 90 * (1 - e)
         sp, boxes = rc_sprite(i + 1, text, w, h); rot_paste(base, sp, cx, cy, deg, 1.0, min(1, u * 2.5))
         rec("c", endcards._rbox((-w / 2, -h / 2, w / 2, h / 2), cx, cy, deg), f"card {i + 1}")
         for b, s in boxes: rec("t", endcards._rbox(b, cx, cy, deg), s)
+    for j_, ph_ in enumerate(("the unit rate", "the daily standing")):
+        if lt > c(ph_): tickmark(d, 250 + 80 * j_, 636, appear(lt, c(ph_) + .1, .3, "marker"), ORANGE, 7, 1.1)
     lim = "Typical use only. Your bill depends on what you use."
     note(d, lt, 960, 800, lim, 60, t_note, INK, anchor="ma"); wn = tw(lim, 60, "c")
     underline(d, 960 - wn / 2, 960 + wn / 2, 880, appear(lt, t_note + .4, .45, "marker"), ORANGE, 6)
-def cam_recap(L): return [(0, 700, 420, 1.12), (1.3, 960, 540, 1.0), (L, 960, 545, 1.03)]
+def cam_recap(L):
+    c = C("s11"); t1, t2 = c("then compare them"), c("in short")
+    return [(0, 700, 420, 1.12), (1.3, 960, 540, 1.0), (c("two numbers are worth"), 960, 540, 1.0), (c("two numbers are worth") + 1.2, 640, 520, 1.07), (t1, 640, 520, 1.07), (t2, 960, 540, 1.0), (L, 960, 545, 1.03)]
 
 # ======================================================================== 12 end: endcards.end_card (narration plays over it)
 DISCLOSURE = "The narration is an AI-generated voice. General information only, not financial advice."
