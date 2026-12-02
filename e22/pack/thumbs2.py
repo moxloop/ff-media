@@ -28,13 +28,15 @@ def make(name, top, big, stamp_word, note, pic, disc):
         hs = fit_size_(top, 118, 1250); T(d, 110, 70, top, hs, "a", INK, "la", 1.0, PAPER)
         CB = (110, 250, 1250, 860); panel(base, lt, CB, -5, CARD, sfx=None, seed=17); rec("c", CB, "card")
         tp = kit.panel_sprite(int(170 * S), int(50 * S), (236, 226, 190), 5); paste(base, tp, X(680 - 85) - PAD, X(250 - 25) - PAD, .75)
-        bs = 370
+        bs = 340                                                                # Darran 2 Dec 10:05: number up, stamp fully inside the card
         while tw(big, bs, "a") > 1000: bs -= 10
-        bx = 680 - tw(big, bs, "a") / 2; by = 280
+        bb = F("a", bs).getbbox(big); bx = 680 - tw(big, bs, "a") / 2; by = 290 - bb[1] / S      # cap top 40 px under the card top
         T(d, bx + 12, by + 12, big, bs, "a", INK, "la", 1.0, CARD); T(d, bx, by, big, bs, "a", ORANGE, "la", 1.0, CARD)
-        bb = F("a", bs).getbbox(big); big_box = (bx + bb[0] / S, by + bb[1] / S, bx + bb[2] / S + 12, by + bb[3] / S + 12); rec("t", big_box, big)
+        big_box = (bx + bb[0] / S, by + bb[1] / S, bx + bb[2] / S + 12, by + bb[3] / S + 12); rec("t", big_box, big)
         spr = reveals._stamp_sprite(stamp_word, DO, 300 if len(stamp_word) < 8 else 520, 106)
-        sb = rot_paste(base, spr, 680, big_box[3] + 72, -5, 1.0, .95); rec("t", sb, stamp_word)
+        sh = spr.rotate(-5, Image.BICUBIC, expand=True).size[1] / S
+        sb = rot_paste(base, spr, 680, big_box[3] + 26 + sh / 2, -5, 1.0, .95); rec("t", sb, stamp_word)
+        box["stamp"], box["big"], box["card"] = sb, big_box, CB
         T(d, 112, 905, note, 46, "sb", INK, "la", 1.0, PAPER)
         cut(base, lt, pic, 1600, 540, 380, -5, rot=4, disc=(disc, 230), sfx=None)
     V.FIT = []; out = stage(fn, 9.0, (960, 540, 1.0), None, False, seed=3)
@@ -51,8 +53,13 @@ def make(name, top, big, stamp_word, note, pic, disc):
         assert a[0] >= 0 and a[1] >= 0 and a[2] <= 1920 and a[3] <= 1080, (name, n, "off frame")
         assert not hit(a, (1440, 830, 1920, 1080)), (name, n, "in the bottom-right corner")
         for b, n2 in texts[i + 1:]:
-            if n != n2 and {n, n2} != {big, stamp_word}: assert not hit(a, b, 8), (name, n, n2)
+            if n != n2: assert not hit(a, b, 8), (name, n, n2)
     for b in pics + cards: assert not hit(b, (1440, 830, 1920, 1080)), (name, "element in the bottom-right corner")
+    st_, bg_, cb_ = box["stamp"], box["big"], box["card"]
+    assert st_[0] >= cb_[0] + 30 and st_[2] <= cb_[2] - 30 and st_[1] >= cb_[1] + 30 and st_[3] <= cb_[3] - 30, (name, "stamp not inside the card with 30 px margin", st_)
+    assert not hit(st_, bg_, 8), (name, "stamp touches the big number")
+    k250 = 250 / 1920; assert (bg_[3] - bg_[1]) * k250 >= 25 and (st_[3] - st_[1]) * k250 >= 6, (name, "not legible at 250 px")
+    print(name, "stamp", [round(v) for v in st_], "card", cb_, "number", [round(v) for v in bg_], "number height at 250 px", round((bg_[3] - bg_[1]) * k250, 1))
     o = os.path.join(PK, f"e22_thumb_{name}.png"); im.convert("RGB").save(o)
     up = os.path.join(PK, f"e22_thumb_{name}_1280.png"); im.convert("RGB").resize((1280, 720), Image.LANCZOS).save(up, optimize=True); assert os.path.getsize(up) < 2_000_000
     return o, up
