@@ -33,7 +33,7 @@ def make(name, top, big, stamp_word, note, pic, disc):
         bb = F("a", bs).getbbox(big); bx = 680 - tw(big, bs, "a") / 2; by = 290 - bb[1] / S      # cap top 40 px under the card top
         T(d, bx + 12, by + 12, big, bs, "a", INK, "la", 1.0, CARD); T(d, bx, by, big, bs, "a", ORANGE, "la", 1.0, CARD)
         big_box = (bx + bb[0] / S, by + bb[1] / S, bx + bb[2] / S + 12, by + bb[3] / S + 12); rec("t", big_box, big)
-        spr = reveals._stamp_sprite(stamp_word, DO, 300 if len(stamp_word) < 8 else 520, 106)
+        spr = reveals._stamp_sprite(stamp_word, DO, 300 if len(stamp_word) < 8 else (520 if len(stamp_word) < 16 else 660), 106)
         sh = spr.rotate(-5, Image.BICUBIC, expand=True).size[1] / S
         sb = rot_paste(base, spr, 680, big_box[3] + 26 + sh / 2, -5, 1.0, .95); rec("t", sb, stamp_word)
         box["stamp"], box["big"], box["card"] = sb, big_box, CB
@@ -68,4 +68,6 @@ def fit_size_(s, size, maxw):
     return size
 print(make("A", "ENERGY BILL FROM 1 JAN", RISE, "A YEAR", "typical home, Ofgem cap, our calculation", "radiator", "o"))
 print(make("B", "OFGEM: TYPICAL BILLS", PCT, "FROM 1 JANUARY", "dual fuel, Direct Debit, typical use", "burner", "b"))
+# Darran, Wed 2 Dec 10:10: ONE final thumbnail: A's subject and date, B's Ofgem 26% (applies whatever the bill), A's radiator. No £ figure.
+print(make("final", "ENERGY BILLS FROM 1 JANUARY", PCT, "OFGEM: TYPICAL BILLS", "dual fuel, Direct Debit, typical use", "radiator", "o"))
 print("THUMBS v2 PASS")
