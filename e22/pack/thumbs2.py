@@ -19,9 +19,9 @@ _o = V._asset
 def _asset(name):
     p = os.path.join(PK, "assets", name + ".png"); return Image.open(p).convert("RGBA") if os.path.exists(p) else _o(name)
 V._asset = _asset
-DO = (214, 104, 8)
+DO = (214, 104, 8); TAPE_BOTTOM = 250 + 25                                  # tape strip y 225-275
 def hit(a, b, pad=0): return not (a[2] + pad <= b[0] or a[0] - pad >= b[2] or a[3] + pad <= b[1] or a[1] - pad >= b[3])
-def make(name, top, big, stamp_word, note, pic, disc):
+def make(name, top, big, stamp_word, note, pic, disc, balanced=False):
     box = {}
     def fn(base, d, lt, cam):
         deco(base, cam, "blobO", 1600, 520, .0); deco(base, cam, "dots", 180, 960, .0)
@@ -30,12 +30,20 @@ def make(name, top, big, stamp_word, note, pic, disc):
         tp = kit.panel_sprite(int(170 * S), int(50 * S), (236, 226, 190), 5); paste(base, tp, X(680 - 85) - PAD, X(250 - 25) - PAD, .75)
         bs = 340                                                                # Darran 2 Dec 10:05: number up, stamp fully inside the card
         while tw(big, bs, "a") > 1000: bs -= 10
-        bb = F("a", bs).getbbox(big); bx = 680 - tw(big, bs, "a") / 2; by = 290 - bb[1] / S      # cap top 40 px under the card top
+        spr = reveals._stamp_sprite(stamp_word, DO, 300 if len(stamp_word) < 8 else (520 if len(stamp_word) < 16 else 660), 106)
+        srot = spr.rotate(-5, Image.BICUBIC, expand=True); sa = srot.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox()
+        sh = (sa[3] - sa[1]) / S                                                # visible stamp height
+        bb = F("a", bs).getbbox(big); nh = (bb[3] - bb[1]) / S + 12             # number height incl. its drop shadow
+        if balanced:                                                            # Darran 10:12: equal gaps tape -> number -> stamp
+            g = (CB[3] - 30 - TAPE_BOTTOM - nh - sh) / 2; assert g >= 24, g
+            top_ = TAPE_BOTTOM + g
+        else: top_ = 290
+        bx = 680 - tw(big, bs, "a") / 2; by = top_ - bb[1] / S
         T(d, bx + 12, by + 12, big, bs, "a", INK, "la", 1.0, CARD); T(d, bx, by, big, bs, "a", ORANGE, "la", 1.0, CARD)
         big_box = (bx + bb[0] / S, by + bb[1] / S, bx + bb[2] / S + 12, by + bb[3] / S + 12); rec("t", big_box, big)
-        spr = reveals._stamp_sprite(stamp_word, DO, 300 if len(stamp_word) < 8 else (520 if len(stamp_word) < 16 else 660), 106)
-        sh = spr.rotate(-5, Image.BICUBIC, expand=True).size[1] / S
-        sb = rot_paste(base, spr, 680, big_box[3] + 26 + sh / 2, -5, 1.0, .95); rec("t", sb, stamp_word)
+        gap = (top_ - TAPE_BOTTOM) if balanced else 26
+        scy = (big_box[3] + gap + sh / 2 + ((srot.size[1] / 2 - (sa[1] + sa[3]) / 2) / S)) if balanced else (big_box[3] + 26 + srot.size[1] / S / 2)
+        sb = rot_paste(base, spr, 680, scy, -5, 1.0, .95); sb = (sb[0], big_box[3] + gap, sb[2], big_box[3] + gap + sh) if balanced else sb; rec("t", sb, stamp_word)
         box["stamp"], box["big"], box["card"] = sb, big_box, CB
         T(d, 112, 905, note, 46, "sb", INK, "la", 1.0, PAPER)
         cut(base, lt, pic, 1600, 540, 380, -5, rot=4, disc=(disc, 230), sfx=None)
@@ -59,6 +67,8 @@ def make(name, top, big, stamp_word, note, pic, disc):
     assert st_[0] >= cb_[0] + 30 and st_[2] <= cb_[2] - 30 and st_[1] >= cb_[1] + 30 and st_[3] <= cb_[3] - 30, (name, "stamp not inside the card with 30 px margin", st_)
     assert not hit(st_, bg_, 8), (name, "stamp touches the big number")
     k250 = 250 / 1920; assert (bg_[3] - bg_[1]) * k250 >= 25 and (st_[3] - st_[1]) * k250 >= 6, (name, "not legible at 250 px")
+    if balanced:
+        g1, g2 = bg_[1] - TAPE_BOTTOM, st_[1] - bg_[3]; assert abs(g1 - g2) <= 2 and g1 >= 24, (name, g1, g2); print(name, "gap tape->number", round(g1, 1), "number->stamp", round(g2, 1))
     print(name, "stamp", [round(v) for v in st_], "card", cb_, "number", [round(v) for v in bg_], "number height at 250 px", round((bg_[3] - bg_[1]) * k250, 1))
     o = os.path.join(PK, f"e22_thumb_{name}.png"); im.convert("RGB").save(o)
     up = os.path.join(PK, f"e22_thumb_{name}_1280.png"); im.convert("RGB").resize((1280, 720), Image.LANCZOS).save(up, optimize=True); assert os.path.getsize(up) < 2_000_000
@@ -69,5 +79,5 @@ def fit_size_(s, size, maxw):
 print(make("A", "ENERGY BILL FROM 1 JAN", RISE, "A YEAR", "typical home, Ofgem cap, our calculation", "radiator", "o"))
 print(make("B", "OFGEM: TYPICAL BILLS", PCT, "FROM 1 JANUARY", "dual fuel, Direct Debit, typical use", "burner", "b"))
 # Darran, Wed 2 Dec 10:10: ONE final thumbnail: A's subject and date, B's Ofgem 26% (applies whatever the bill), A's radiator. No £ figure.
-print(make("final", "ENERGY BILLS FROM 1 JANUARY", PCT, "OFGEM: TYPICAL BILLS", "dual fuel, Direct Debit, typical use", "radiator", "o"))
+print(make("final", "ENERGY BILLS FROM 1 JANUARY", PCT, "OFGEM: TYPICAL BILLS", "dual fuel, Direct Debit, typical use", "radiator", "o", balanced=True))
 print("THUMBS v2 PASS")
