@@ -2,6 +2,14 @@
 
 Status: full episode built, Producer's own checks pass. Not QA'd, not reviewed by Darran, nothing uploaded or marked Approved.
 
+## QA round 2 build (Mon 7 Dec 2026) — opening only, for Darran's review
+- Darran asked (7 Dec 15:11) to see the opening before the full render: `out/e10_opening_review.mp4` = 0:00–3:11.1 (hook to the end of scene 6, the scene nearest 3:00), two-pass 3.5 Mb/s, 88 MB, −16.1 LUFS; checksum `out/e10_opening_review.mp4.sha256`. Build: `python3 build/build.py opening`.
+- `out/e10_full.mp4.part*`, `out/e10_full_review.mp4`, `out/e10_full_audio.flac` and `out/contact_sheet.jpg` are still the ROUND 1 build (as failed); the full master, parts, checksums and review copy are regenerated only after Darran's go-ahead (`render`, `mix`, `sheet`).
+- Item 1 (approved 7 Dec 15:11): scene 4 re-voiced whole (Runway task c46a2c7b-ae08-45de-a4f5-3667e603cfb5, Alistair l30f87tf05uxyknGdDw6, Eleven v4 defaults; median pitch 138 Hz vs 140 Hz for the old take); narration.json updated; 1,323 words; runtime 8:33.8 (+2.3 s).
+- Items 2–14 fixed in the sources for the whole video (scenes 1–16): spoken-cue reveals, picture actions on their words, small pulses on re-spoken items, and camera reframes per design standard section 4 (zoom 1.0–1.06, none on the focus); scene 6 payment tags as drawn price tags hung on each bar and timed to the spoken payment, the arrow replaced by four ticks on the tracker-ahead bars; scene 13 underline removed; scene 14 focus line on a solid band; corner labels ride on their own sheet in every paper slide; scene 1 push in on the "?" to 1.27.
+- Item 15 (held): `EXTRA_PICS` in build.py adds pictures per shot with no scene-code change. Item 18/19: tags cut to 5; MoneyHelper source dated (opened 23 Nov 2026, script section 4). Captions (160 cues), chapters, T1–T6 and end-screen times regenerated from the new timeline.
+- Checks: fit check PASS on the whole video (2,056 samples, camera applied); figures 38 + 73 asserted; content scan (`camera removed, 4 per s, 0.02% pixel change, or a deliberate camera move`) finds no spell over 3 s with nothing new except the 12 s end card (plain by standard). Remaining soft spot: scenes 8 and 15 show a part-filled card (label and footer only) for about 5–8 s before their figure, which only a picture (item 15) or a script change would fill.
+
 ## Files (branch e10, folder e10/)
 - Master: `out/e10_full.mp4.part0`–`part4` (byte split, under the 100 MB file limit). Rejoin: `cat e10_full.mp4.part* > e10_full.mp4`, then `sha256sum -c e10_full.mp4.sha256`. 1920×1080, 30 fps, H.264 crf 19, AAC 192k 48 kHz, 8:31.5.
 - Review copy: `out/e10_full_review.mp4` (crf 30, AAC 96k).
