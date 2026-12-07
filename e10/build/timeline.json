@@ -155,5 +155,16 @@
   449.67
  ],
  "question_at_pct": 75.8,
- "voice_seconds": 476.13
+ "voice_seconds": 476.13,
+ "sfx": 126,
+ "sfx_by_type": {
+  "pop": 50,
+  "marker": 30,
+  "chime": 5,
+  "whoosh": 19,
+  "sting": 1,
+  "slide": 21
+ },
+ "loudness_LUFS": -16.0,
+ "true_peak_dBTP": -1.7
 }

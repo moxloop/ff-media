@@ -1,20 +1,15 @@
 # E10 "Fixed or variable: who wins when rates move?": publish pack (Producer, Mon 7 Dec 2026)
 
-Status: thumbnails, captions and publish pack built; Producer's own checks pass (end of file). The long video itself is the 30 Nov build, unchanged, and is with QA separately. NOT approved. Nothing uploaded or scheduled. Shorts and social posts are not built yet.
+Status: QA round 2 build (Mon 7 Dec 2026): video, captions, chapters and pack regenerated after Darran's review of the opening. NOT approved. Nothing uploaded or scheduled.
 Files: repo file host, branch e10, folder e10/ (video: see ../BUILD_NOTE.md; this pack: pack/).
 
 ## Long video (YouTube, planned Thu 10 Dec 2026 16:00 UK)
 - File: out/e10_full.mp4 (rejoin: `cat e10_full.mp4.part* > e10_full.mp4`, then `sha256sum -c e10_full.mp4.sha256`). 8:33.8, 1920x1080, 30 fps (QA round 2 build: full master pending Darran's go-ahead on the opening; times below are from build/timeline.json).
 - Captions: pack/e10.srt (160 cues, at most two lines, £ figures, "per cent"; the last cue is the AI-narration line over the end card). Upload as English (United Kingdom).
-- Thumbnails (script section 6, word for word; Stamp house style in the look Darran approved for E22 on 2 Dec; fresh pictures):
-  - A: pack/e10_thumb_A_1280.png: "FIX OR TRACKER?", 1.73, stamp "POINTS OF RISE TO BREAK EVEN", "example: 5.97% fix vs 4.68% tracker, £200,000, 2 years", brass balance scale.
-  - B: pack/e10_thumb_B_1280.png: "THE PRICE OF A FIX", £3,666, stamp "OVER 2 YEARS IF RATES HOLD", "£200,000; early-Nov 2026 average rates", padlock.
-  - Use: Test & Compare with A and B (locked rule: two concepts per long video), subject to Darran's decision (see Decisions for Darran). If only one is used, B: its £3,666 is spoken at 0:15 and on screen in the hook, whereas A's 1.73 first appears in scene 7 (from 3:11; spoken 3:15).
+- Thumbnail (Darran's choice, 7 Dec 2026 21:28; the only thumbnail, no Test & Compare): pack/thumbs_v2/e10_thumb_C2_1280.png: "THE TRACKER STARTS", £152.74, "A MONTH CHEAPER", stamp "UNTIL RATES JUMP?", "example: £200,000; early-Nov 2026 average rates". £152.74 is on screen from the first frame and spoken at 0:09.
 
-### Title (script options, word for word; option 1 is the working title)
-1. Fixed or Variable: Who Wins When Rates Move?  (44 characters)
-2. Fix or Tracker? How Far Rates Must Rise Before Fixing Pays  (58 characters)
-3. £152.74 a Month: The Real Price of a Fixed-Rate Mortgage, Drawn Out  (67 characters)
+### Title (Darran's choice, 7 Dec 2026 21:28: script option A)
+Fixed or Variable: Who Wins When Rates Move?  (44 characters)
 
 ### Description
 Same £200,000 mortgage, same day: the tracker starts £152.74 a month cheaper than a two-year fix. So how far would rates have to rise before fixing pays? We run the same loan through five futures and find the break-even: a rise of nearly one and three-quarter points, six months in.
@@ -64,24 +59,17 @@ fixed or variable mortgage, fixed rate vs tracker, tracker mortgage, mortgage ra
 ### Pinned comment (script section 8, word for word)
 In a mortgage, which matters more, certainty or flexibility, and why?
 
-## Decisions for Darran
-1. Thumbnail A: its 1.73 first appears in scene 7 (3:11), not in the first 30 seconds as the locked thumbnail rule requires (the hook says only "one number shows how far is far enough"). Run A and B in Test & Compare anyway, or upload B alone? Producer recommends B alone, or a Script writer fix to A.
-2. Title: choose option 1, 2 or 3 (the Proposed Learnings row "put the thumbnail number in the title" is not met by any option; no change made).
-
 ## Not in this pack
 Shorts, Facebook Reel and posts: not built yet (Producer and Social, later stage).
 
 ## Producer checks (QA-1 checklist, items that apply to this pack)
 | Check | Result |
 | --- | --- |
-| Figures | PASS: thumbnails take 1.73 and £3,666 from build/figures.py (all figures re-asserted: ALL FIGURES OK); every £ figure in the captions is a spoken figure turned back word for word |
-| Thumbnail text = script section 6 | PASS: top line, number, stamp and assumption line word for word |
-| Thumbnails: Stamp style, assumption shown, bottom-right empty, nothing touching text | PASS, asserted in code: corner x 1440-1920, y 830-1080 empty; picture 40 px clear of cards, text and F mark; no text touching text; stamp inside the card with 30 px margin, not touching the number; equal 32 px gaps tape-number-stamp; number about 40 px tall at 250 px wide; PNGs under 2 MB |
-| Fresh pictures, new styling (THUMB-1) | PASS: new brass scale and padlock, cut out, stray specks removed; same look as the E22 final thumbnail |
-| Thumbnail number in the first 30 s (locked) | B PASS (spoken 0:15, on screen in the hook). A FAIL as scripted: 1.73 first appears at 3:11 (scene 7) (decision for Darran) |
+| Figures | PASS: the thumbnail's £152.74 matches build/figures.py (all figures re-asserted: ALL FIGURES OK); every £ figure in the captions is a spoken figure turned back word for word |
+| Thumbnail number in the first 30 s (locked) | PASS: £152.74 on screen from frame 1, spoken 0:09 (C2 made by the thumbnail helper; its own checks are in thumbs_v2/) |
 | Captions = narration word for word | PASS, asserted per cue and per scene (1,323 words, every word once); timed from the same alignment as the master; at most two lines; "per cent", no "%", no "pounds" |
 | AI-narration disclosure | PASS: description, end card (in the video), captions (last cue) |
 | Chapters | PASS: start 0:00, 14 chapters, each at least 10 s, each inside its scene |
 | £ and "pounds"; no ISA, SIPP or 401(k); no personal questions | PASS |
-| 1 Nov 2026 figures kept and dated (Darran, 23 Nov) | PASS: description says "as of 1 Nov 2026"; thumbnail B "early-Nov 2026 average rates" |
+| 1 Nov 2026 figures kept and dated (Darran, 23 Nov) | PASS: description says "as of 1 Nov 2026"; thumbnail C2 "early-Nov 2026 average rates" |
 | No internal business name in any public text or image | PASS |

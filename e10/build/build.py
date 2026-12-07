@@ -372,7 +372,12 @@ def s_futures(base, d, lt, cam):
     pa = panel(base, lt, DB_BOX, .6, seed=14)
     if pa < 1: return
     graph(d, DB_BOX, a=fa(lt, 1.0, .25))
-    T(d, 150, 322, "TOTAL PAID OVER 2 YEARS", 28, "o", MUTED, a=fa(lt, 1.1), on=CARD)
+    T(d, 150, 322, "DIFFERENCE OVER 2 YEARS", 28, "o", MUTED, a=fa(lt, 1.1), on=CARD)         # Darran 7 Dec 21:28: bars are differences
+    # Darran 7 Dec 21:28: readable with sound off -- which side of the line is which (direction asserted in figures.py: + = tracker ahead)
+    assert all((FG.AHEAD[dl] > 0) == (dl != .02) for dl, _, _ in FUTS)
+    la = fa(lt, 1.2, .3)
+    for txt, yy, col in (("TRACKER", DB_BASE - 118, BLUE), ("CHEAPER BY", DB_BASE - 72, BLUE), ("FIX", DB_BASE + 72, (214, 104, 8)), ("CHEAPER BY", DB_BASE + 118, (214, 104, 8))):
+        halo(d, 1675, yy, txt, 40, "o", col, "mm", la, CARD)
     if lt >= 1.1:                                                                     # the labelled baseline
         d.line([X(DB_PX0 - 50), X(DB_BASE), X(DB_PX1 + 40), X(DB_BASE)], fill=mix(CARD, INK, fa(lt, 1.1, .3)), width=int(4 * S))
         T(d, DB_PX1 + 60, DB_BASE, "FIX = TRACKER", 28, "o", INK, "lm", fa(lt, 1.2), CARD)
@@ -401,6 +406,10 @@ def s_futures(base, d, lt, cam):
             halo(d, x, yy, ps, 28 * (pulse(lt, [c(PAY_END[i])], .12) if PAY_END[i] else 1), "o", INK, "mm", ap, CARD)
         if i != 3:                                                                    # item 11: the callout marks all four tracker-ahead bars
             tickmark(d, x + tw(vs, 46, "a") / 2 + 30, vy + 10, appear(lt, t_callout + .4 + .18 * [0, 1, 2, 0, 3][i], .3, "marker"), BLUE, 6, .6, 60 + i)
+    kp = fa(lt, c(FUT_PAY[0]) + .9, .3)                                              # key: the boxed figures are the tracker's monthly payment
+    if kp > .03:
+        km = mix(CARD, MUTED, kp); d.rounded_rectangle([X(150), X(888), X(206), X(918)], radius=int(8 * S), outline=km, width=int(2 * S))
+        halo(d, 222, 903, "= TRACKER'S MONTHLY PAYMENT", 26, "o", INK, "lm", kp, CARD)
     note(d, lt, 1640, 330, "4 of 5:", 52, t_callout, INK, CARD, "ma"); note(d, lt, 1640, 380, "tracker ahead", 52, t_callout + .15, INK, CARD, "ma")
 def charts_bar(base, lt, box, t0, fill, seed):
     a = appear(lt, t0, .36, "pop")
@@ -467,6 +476,7 @@ def s_upfront(base, d, lt, cam):
         LAB = "TRACKER MATCHES THE FIX AFTER A RISE OF"
         T(d, 260, 330, write_on(LAB, lt, t_lab, 9), fit_size(LAB, 40, "o", 960) * pulse(lt, [t_card + .1], .05), "o", MUTED, a=1, on=CARD)
         fig = S_("about " + PEQ + " points"); size = fit_size(fig, 170, "a", 820) * pulse(lt, [c("of about one point three in advance"), c("already paid for")], .05); fx = (CB[0] + CB[2]) / 2
+        cut(base, lt, "lock", fx, 600, 190, t_land + .4, rot=-4, disc=("o", 118), sfx=None, t1=t_fig - .35)   # Darran 7 Dec: picture until the figure lands
         bx = reveals._fig(d, lt, fx, 470, fig, size, t_fig, None, None, "a", INK, CARD, "m")
         T(d, 260, 800, "example deals", 26, "r", MUTED, a=fa(lt, c("from day one")), on=CARD)
         rb = (max(CB[0] + 40, bx[0] - 46), bx[1] - 44, min(CB[2] - 40, bx[2] + 46), bx[3] + 50)
@@ -679,6 +689,7 @@ def s_inshort(base, d, lt, cam):
     if a > .02:
         T(d, 260, 330, write_on("BREAK-EVEN RISE", lt, c("a month more than"), 6), 42 * pulse(lt, [t_card], .06), "o", MUTED, a=1, on=CARD)
         fig = S_("about " + BE + " points"); size = fit_size(fig, 170, "a", 820) * pulse(lt, [c("stress case not a forecast")], .05)
+        cut(base, lt, "house", (CB[0] + CB[2]) / 2, 600, 190, c("a two year fix costs") + 1.3, rot=4, disc=("b", 118), sfx=None, t1=t_fig - .65)   # Darran 7 Dec
         bx = reveals._fig(d, lt, (CB[0] + CB[2]) / 2, 470, fig, size, t_fig - .3, None, None, "a", INK, CARD, "m")
         T(d, 260, 800, "Example deals, 2 years", 26, "r", MUTED, a=fa(lt, c("a two year fix costs") + 1.4), on=CARD)
         rb = (max(CB[0] + 40, bx[0] - 46), bx[1] - 44, min(CB[2] - 40, bx[2] + 46), bx[3] + 50)
@@ -822,6 +833,7 @@ def drawn_texts():
         out[sh["name"]] = [n for k_, b_, n in V.FIT if k_ == "t" and n]; V.FIT = None
     return out
 def _nz(s): return re.sub(r"\s+", " ", s.replace("\u2019", "'")).strip()
+DARRAN_721 = {"DIFFERENCE OVER 2 YEARS"}   # Darran's change in chat, Mon 7 Dec 2026 21:28 (noted on the Script tab)
 def figures_report():
     """(1) every on-screen figure the script lists is drawn, word for word; (2) every drawn string carrying a digit or a
     pound sign appears word for word in the script's scene plan (ruler tick labels excepted: generated from the asserted scale)."""
@@ -831,7 +843,7 @@ def figures_report():
     ticks = {g(v) for v in range(1000, 1401, 100)}; n = 0
     for k, v in dt.items():
         for s in v:
-            if re.search(r"[0-9£]", s) and s not in ticks:
+            if re.search(r"[0-9£]", s) and s not in ticks and s not in DARRAN_721:
                 assert _nz(s) in plan, f"{k}: drawn text not in the script: {s!r}"; n += 1
     for s in (LBL_RATES, LBL_ILL): assert s in plan
     return len(SCRIPT_SCREEN), n
