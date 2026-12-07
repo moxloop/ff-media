@@ -1,5 +1,7 @@
 # E10 full video, QA report (independent check, round 1 of 2 as requested by the caller)
 
+> **Scope warning (added after pushing):** my local clone was at bea6d7e, the head named in the hub. Remote branch e10 had already moved on (1cf4843 "E10 QA round 2: fixes 2-14, scene 4 re-voiced (item 1), opening review cut", plus thumbnails and pack commits, 7 Dec). This report checks the build at bea6d7e only (the 30 Nov master). I did NOT check the build in 1cf4843. Items below may already be fixed there; do not treat this file as a verdict on the current head.
+
 Build checked: branch e10, head bea6d7e. Master rejoined from the five parts: sha256 969f8231...6ab matches e10_full.mp4.sha256; every file in out/SHA256SUMS and audio/SHA256SUMS verifies. Review copy is 511.5 s, same length as the master.
 
 **VERDICT: FAIL.** Seven fixes below (1 to 7). Two flags (8, 9) need Darran's decision, not a rebuild.
