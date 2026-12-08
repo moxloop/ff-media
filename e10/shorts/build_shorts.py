@@ -42,9 +42,9 @@ assert (ERCP, ERC0, FB12P, FB12R) == ("£3,928.48", "£3,928", "£196,423.95", "
 _fb = lambda x, ytop, v, size: (x - tw(v, size, "a") / 2, ytop + 4, x + tw(v, size, "a") / 2, ytop + cap("a", size)[1])
 HEAD0 = g(FG.HEAD); assert HEAD0 == "£916"                                                   # 6-month head start, whole pounds
 assert round(FG.BE7 / .25) == 7 and FG.BE7 / .25 < 7                                           # "nearly seven quarter-point rises"
-A_FIG = _fb(540, 600, f"{FG.BE7:.2f}", 250); A_TOP, A_BOT, A_SIDE = 568, 858, 108                  # opening: 1.73 (ABOUT above, POINTS below)
-C_HS_Y, C_FIG_Y, C_FIG_SZ = 480, 590, 190
-C_FIG = _fb(540, C_FIG_Y, HEAD0, C_FIG_SZ); C_TOP, C_BOT, C_SIDE = 556, 790, 72               # ending: £916 (HEAD START above)
+A_FIG = _fb(540, 600, f"{FG.BE7:.2f}", 250); A_TOP, A_BOT, A_SIDE = 527, 904, 116; A_RISE = 50                  # opening: 1.73 (ABOUT above, POINTS below)
+C_HS_Y, C_FIG_Y, C_FIG_SZ = 462, 620, 190
+C_FIG = _fb(540, C_FIG_Y, HEAD0, C_FIG_SZ); C_TOP, C_BOT, C_SIDE = 565, 845, 115; C_RISE = 48               # ending: £916 (HEAD START above)
 SMALL = "Example deals: 5.97% fix vs 4.68% tracker, £200,000, early-Nov 2026 averages \u00b7 one move, then held \u00b7 a stress case, not a forecast"
 assert "5.97%" in SMALL and "4.68%" in SMALL and "£200,000" in SMALL
 TITLE = "Fixed or Variable: Who Wins When Rates Move?"                                       # title A, chosen by Darran 7 Dec 21:28
@@ -167,56 +167,58 @@ def hcard(base, d, t, box, t0, role, head, seed, hsize=40, note=None):
         TB(d, box[0] + 28, box[1] + 20, head, hsize, "o", CARD if role == "b" else INK, "l", fa(t, t0 + .3, .2), fill, maxw=mw)
     return a
 
-def _hloop(fbox, top, bot, side, seed):
-    """Stage points (and angles) of a hand-drawn highlighter loop round the text box fbox, stroke centre at y=top above and y=bot
-    below: a rounded-rectangle (superellipse) path, slightly tilted, that starts top-left, goes clockwise and carries on past its
-    start while spiralling outwards, so the tail rides over and beyond the start instead of closing. Low-frequency wobble, fixed
-    per seed (no frame-to-frame jitter)."""
-    r = __import__("random").Random(seed); ph = [r.uniform(0, 6.3) for _ in range(3)]
-    cx, cy = (fbox[0] + fbox[2]) / 2, (top + bot) / 2; ry = (bot - top) / 2; rx = (fbox[2] - fbox[0]) / 2 + side; n = 4.0; tilt = math.radians(-1.6)
-    pts, ang = [], []
-    for i in range(141):
-        u = i / 140; deg = -152 + 392 * u; a = math.radians(deg)
-        k = .99 + .05 * u ** 1.5 + .016 * math.sin(2 * a + ph[0]) + .009 * math.sin(3 * a + ph[1])
-        c, s_ = math.cos(a), math.sin(a); ex = 2 / n
-        x, y = rx * k * math.copysign(abs(c) ** ex, c), ry * k * math.copysign(abs(s_) ** ex, s_) + 2.5 * math.sin(a + ph[2])
+def _hloop(fbox, top, bot, side, seed, rise=60):
+    """Stage points, angles and width factors of a hand-drawn highlighter loop round the text box fbox: an irregular, lopsided,
+    slightly tilted oval (stroke centre about y=top above and y=bot below, side px beyond the box at the sides). It starts at the
+    top right, goes clockwise round once and finishes outside and above its start with a clear gap, flicking off: the ends never
+    meet, as when a person circles something. Wobble and pressure are low-frequency and fixed per seed (no frame-to-frame jitter)."""
+    r = __import__("random").Random(seed); ph = [r.uniform(0, 6.3) for _ in range(5)]
+    cx, cy = (fbox[0] + fbox[2]) / 2, (top + bot) / 2; ry0 = (bot - top) / 2; rx0 = (fbox[2] - fbox[0]) / 2 + side; tilt = math.radians(-3.5)
+    A0, SW, N = -50.0, 390.0, 160
+    pts, ang, wf = [], [], []
+    for i in range(N + 1):
+        u = i / N; deg = A0 + SW * u; a = math.radians(deg); c, s_ = math.cos(a), math.sin(a)
+        rx = rx0 * (1.02 if c > 0 else 1.0); ry = ry0 * (1.0 if s_ < 0 else .985)                  # lopsided: fuller right, flatter bottom
+        k = .99 + .018 * math.sin(2 * a + ph[0]) + .011 * math.sin(3 * a + ph[1])
+        x, y = rx * k * c, ry * k * s_
+        f = clamp((deg - 282) / 58); f = 1 - (1 - f) ** 2; x += 10 * f; y -= rise * f                               # second time round: rides above the start
+        if u > .95: fl = (u - .95) / .05; x += 16 * fl * fl; y -= 24 * fl * fl                    # flick off, up and out
         pts.append((cx + x * math.cos(tilt) - y * math.sin(tilt), cy + x * math.sin(tilt) + y * math.cos(tilt))); ang.append(deg)
-    return pts, ang
-HRING_ALPHA, HRING_OVER = .70, .35
-def hring(base, fbox, top, bot, side, p, col=ORANGE, w=22, seed=11):
+        wf.append((1 + .10 * math.sin(1.7 * a + ph[2]) + .05 * math.sin(4.3 * a + ph[3])) * (.8 + .2 * clamp(u / .03)) * (1 - .5 * clamp((u - .94) / .06)))
+    return pts, ang, wf
+HRING_ALPHA = .70
+def hring(base, fbox, top, bot, side, p, col=ORANGE, w=22, seed=11, rise=60):
     """Highlighter-pen loop (Darran 8 Dec: thicker, like a highlighter, not quite joined, as if a person drew it). Drawn on over p
-    like the old ring, multiplied onto the paper (HRING_ALPHA) so ink under it stays black. Where the tail crosses the start the
-    colour builds up (HRING_OVER), as a second highlighter pass does."""
+    like the old ring; pressure varies along the stroke and tapers at the flick. Multiplied onto the paper (HRING_ALPHA) so the ink
+    under it stays black."""
     if p <= .01: return
-    pts, ang = _hloop(fbox, top, bot, side, seed); n = max(2, int(round(len(pts) * clamp(p)))); wp = max(2, int(w * S))
-    def mask(seg):
-        m = Image.new("L", base.size, 0)
-        if len(seg) >= 2:
-            md = ImageDraw.Draw(m); xy = [(X(a), X(b)) for a, b in seg]; md.line(xy, fill=255, width=wp, joint="curve")
-            for q in (xy[0], xy[-1]): md.ellipse([q[0] - wp / 2, q[1] - wp / 2, q[0] + wp / 2, q[1] + wp / 2], fill=255)
-        return np.asarray(m.filter(ImageFilter.GaussianBlur(1.3))).astype(np.float32) / 255
-    drawn = pts[:n]; full = mask(drawn)
-    head = [q for q, g_ in zip(drawn, ang) if g_ < -90]; tail = [q for q, g_ in zip(drawn, ang) if g_ > 200]
-    over = np.minimum(mask(head), mask(tail)) if len(tail) >= 2 else 0
-    a = (full * HRING_ALPHA + over * HRING_OVER)[..., None]; tint = np.array(col, np.float32) / 255
+    pts, ang, wf = _hloop(fbox, top, bot, side, seed, rise); n = max(2, int(round(len(pts) * clamp(p))))
+    m = Image.new("L", base.size, 0); md = ImageDraw.Draw(m)
+    for (a0, b0), (a1, b1), f in zip(pts[:n - 1], pts[1:n], wf[1:n]):
+        wp = max(2, w * f * S); x0, y0, x1, y1 = X(a0), X(b0), X(a1), X(b1)
+        md.line([(x0, y0), (x1, y1)], fill=255, width=int(round(wp)))
+        md.ellipse([x1 - wp / 2, y1 - wp / 2, x1 + wp / 2, y1 + wp / 2], fill=255)
+    q = pts[0]; wp = w * wf[0] * S; md.ellipse([X(q[0]) - wp / 2, X(q[1]) - wp / 2, X(q[0]) + wp / 2, X(q[1]) + wp / 2], fill=255)
+    a = (np.asarray(m.filter(ImageFilter.GaussianBlur(1.3))).astype(np.float32) / 255 * HRING_ALPHA)[..., None]
+    tint = np.array(col, np.float32) / 255
     arr = np.asarray(base).astype(np.float32) * (1 - a + a * tint)
     base.paste(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)))
-def hring_clear(fbox, top, bot, side, w, seed, boxes, gap=6):
+def hring_clear(fbox, top, bot, side, w, seed, boxes, gap=6, rise=60):
     """Fit check for the loop: smallest distance (stage px) from the stroke edge to any text box; asserted >= gap."""
-    pts, _ = _hloop(fbox, top, bot, side, seed); best = 1e9
-    for x, y in pts:
+    pts, _, wf = _hloop(fbox, top, bot, side, seed, rise); best = 1e9
+    for (x, y), f in zip(pts, wf):
         for b in boxes:
-            dx = max(b[0] - x, 0, x - b[2]); dy = max(b[1] - y, 0, y - b[3]); best = min(best, math.hypot(dx, dy) - w / 2)
+            dx = max(b[0] - x, 0, x - b[2]); dy = max(b[1] - y, 0, y - b[3]); best = min(best, math.hypot(dx, dy) - w * f / 2 - 1.5)   # 1.5 px for the soft edge
     assert best >= gap, (round(best, 1), fbox); return round(best, 1)
 
 # =============================== Short A: the break-even rise (scenes 1 and 7) ===============================
 def a_open(base, d, t):
     TC(d, 320, "THE BREAK-EVEN RISE", 84)
     box = (LA, 430, RA, 1000); panel(base, t, box, -1, CARD, seed=17, sfx=None); tape(base, CA, 430, 1.0)
-    TB(d, CA, 490, "ABOUT", 60, "o", MUTED, "m", 1.0, CARD)
+    TB(d, CA, 452, "ABOUT", 60, "o", MUTED, "m", 1.0, CARD)                    # 38 px higher (room for the loop)
     TB(d, CA, 600, BE, 250, "a", INK, "m", 1.0, CARD); ch = cap("a", 250)[1]
-    TB(d, CA, 600 + ch + 66, "POINTS", 76, "o", INK, "m", 1.0, CARD)          # 26 px lower than before, to clear the highlighter loop
-    hring(base, A_FIG, A_TOP, A_BOT, A_SIDE, appear(t, G["h_far"], .6, "marker"), ORANGE, 22, 11)
+    TB(d, CA, 600 + ch + 100, "POINTS", 76, "o", INK, "m", 1.0, CARD)          # 60 px lower than before (room for the loop)
+    hring(base, A_FIG, A_TOP, A_BOT, A_SIDE, appear(t, G["h_far"], .6, "marker"), ORANGE, 22, 11, A_RISE)
     for x, txt, fill, fg, t0, rot in ((380, f"{RATE_F} FIX", ORANGE, INK, .85, -2), (700, f"{RATE_T} TRACKER", BLUE, CARD, 1.05, 2)):
         tag(base, t, x, 1090, ((txt, 46, "a"), ("example deal", 32, "c")), 46, t0, fill, fg, rot)
     TB(d, CA, 1190, "below: tracker; above: fix", 56, "c", INK, "m", fa(t, G["h_before"], .3), PAPER)
@@ -271,18 +273,16 @@ def a_head(base, d, t):
     for y0, lab, val, tt in rows:
         TB(d, LA + 40, y0, lab, 38, "o", MUTED, "l", fa(t, tt - .1), CARD); fig(d, t, LA + 40, y0 + 56, val, 76, tt + .1, INK, "l", CARD, snd=True)
     cut(base, t, "coin", RA - 105 + 8 * bump(t, G["nine"]), 832, 110, G["nine"] - .2, rot=-8, duo=False, disc=("k", 70), sfx="pop")
-    d.line([X(LA + 40), X(905), X(RA - 40), X(905)], fill=mix(CARD, INK, fa(t, G["hs_end"])), width=int(3 * S))
-    TB(d, LA + 40, 930, "Break-even rise", 38, "o", MUTED, "l", fa(t, G["hs_end"] - .1), CARD)
-    fig(d, t, LA + 40, 984, f"about {BE} points", 80, G["hs_end"], DORANGE, "l", CARD, hk="o", t_hk=G["hs_end"] + .35, maxw=480)
+    # (8 Dec QA must-fix: the "Break-even rise / about 1.73 points" row came in on the last word and flashed before the slide; dropped)
     TB(d, CA, 1095, FOOT, 38, "c", MUTED, "m", 1.0, CARD)
     label(d, t, LAB_RATES, -1)
 def a_close(base, d, t):
     """Ending 'The cushion' (Darran 8 Dec 16:37): head start circled, then the quarter-point rises, then the small print."""
-    t0 = BEATS_T[4]; TC(d, 320, "THE BREAK-EVEN RISE", 84)
+    t0 = BEATS_T[4]; TC(d, 320, "THE CUSHION", 84)                       # heading per coordinator 8 Dec
     box = (LA, 430, RA, 1060); panel(base, t, box, t0 - .3, CARD, seed=51); tape(base, CA, 430, fa(t, t0))
     TB(d, CA, C_HS_Y, "6-MONTH HEAD START", 54, "o", INK, "m", fa(t, t0 - .2), CARD)
     TB(d, CA, C_FIG_Y, HEAD0, C_FIG_SZ, "a", INK, "m", fa(t, t0 - .2), CARD)
-    hring(base, C_FIG, C_TOP, C_BOT, C_SIDE, appear(t, G["c_cush"], .6, "marker"), ORANGE, 20, 23)
+    hring(base, C_FIG, C_TOP, C_BOT, C_SIDE, appear(t, G["c_cush"], .6, "marker"), ORANGE, 20, 23, C_RISE)
     p7 = fa(t, G["c_seven"] - .1, .3)
     TB(d, CA, 870, "\u2248 7 QUARTER-POINT RISES", 62, "a", DORANGE, "m", p7, CARD, dy=-18 * (1 - p7), maxw=600)
     TB(d, CA, 950, "IN 6 MONTHS", 62, "a", DORANGE, "m", fa(t, G["c_seven"] + .25, .3), CARD, maxw=600)

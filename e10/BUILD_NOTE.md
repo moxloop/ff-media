@@ -78,3 +78,17 @@ Status: full episode built, Producer's own checks pass. Not QA'd, not reviewed b
 - "example deal" note added on the right of the 5.97% and 4.68% header strips (scene 7.3-21.9 s, QA minor).
 - Result: e10_shortA.mp4 59.32 s (was 57.7), -16.1 LUFS, TP -2.0; fit check PASS (297 samples); still scan none over 3 s;
   .srt and SHA256SUMS updated; circle stills in shorts/review_circle/.
+
+## Short A revision 2 (Tue 8 Dec 2026, evening) — coordinator's three fixes
+- QA must-fix: the "Break-even rise / about 1.73 points" row on the calculation sheet (it faded in on the last word at about 43.7 s
+  and flashed before the slide) is removed from Short A.
+- Circle redrawn (the first version read as a closed rounded rectangle): now an irregular oval, tilted -3.5 degrees and lopsided
+  (fuller right, flatter bottom), with low-frequency wobble and pressure (width varies about +/-15%). It starts top right, goes
+  round once and finishes above and outside its start with a clear gap, then flicks off up and out with a tapered end; the ends never
+  meet. Same 0.6 s draw-on timing. Clearance asserted at least 6 px from every text box (opening 6.1 px, end card 8.5 px). To make room,
+  "ABOUT" on the opening card moved up 38 px and "POINTS" down 60 px (from the original); on the end card "6-MONTH HEAD START"
+  moved up 18 px and £916 down 30 px.
+- End card heading "THE CUSHION" (was "THE BREAK-EVEN RISE").
+- Re-rendered: 59.32 s, -16.1 LUFS, TP -2.0, fit PASS, still scan none. Frame comparison with revision 1: scenes from 7 s to 43.7 s
+  are unchanged (differences are encoder noise only); changes are on the opening card, the end of the calculation sheet, and
+  the end card. The join still has about 0.47 s voice to voice.
