@@ -113,3 +113,11 @@ Status: full episode built, Producer's own checks pass. Not QA'd, not reviewed b
   samples); still scan none over 3 s in both; .srt, frame sheets, qa_B/qa_C, SHA256SUMS updated.
 - Note: the caption orphan fix is in shared code; Short A was not re-rendered, so A's burned-in captions still show "jump." and
   "start." on their own. A re-render of A would pick the fix up (nothing else in A changes).
+
+## Short B v3 (Tue 8 Dec 2026, after Darran's 20:36 note on bare "-1" / "+2") — Short A untouched (scheduled)
+- Rate moves now say what moves and by how much: opening cards "BANK RATE FALLS 1 POINT" / "BANK RATE RISES 2 POINTS"; the second
+  card shows "£600" large with "TRACKER BEHIND" below (matching "TRACKER AHEAD"). Five-futures bar labels "NO CHANGE", "+0.5 POINT",
+  "+1 POINT", "+2 POINTS", "-1 POINT" (number over unit), with the axis label "BAR LABELS: CHANGE IN BANK RATE, SIX MONTHS IN"
+  under the key ("4 of 5: tracker ahead" moved 20 px lower). Ending cards "BANK RATE -1 POINT" / "BANK RATE +2 POINTS" with
+  "TRACKER AHEAD" / "TRACKER BEHIND". No new audio.
+- e10_shortB.mp4 77.77 s, -16.1 LUFS, TP -2.0; fit check PASS (389 samples); still scan none; stills in shorts/review_B/.

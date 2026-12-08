@@ -53,6 +53,8 @@ LAB_RATES, LAB_ILL = "Example figures, not today's rates", "Illustration, not re
 SUBLINE = "£200,000 · 25 years · two example deals"
 C_SMALL = "Example 2% charge on a £200,000 loan"                                                        # Short C ending on-screen text (8 Dec)
 assert FB12R == "£196,424" and FG.P == 200000
+B_FALL1, B_RISE2 = "BANK RATE FALLS 1 POINT", "BANK RATE RISES 2 POINTS"                            # rate moves in words (8 Dec 20:36)
+B_FUTL = {0: ("NO", "CHANGE"), .005: ("+0.5", "POINT"), .01: ("+1", "POINT"), .02: ("+2", "POINTS"), -.01: ("\u22121", "POINT")}
 B_SMALL1, B_SMALL2 = "Over 2 years \u00b7 £200,000 example", "one move six months in, then held"           # Short B ending on-screen text (8 Dec)                                           # scene 1 subtitle
 FOOT = "Example deals at early-Nov 2026 averages"                                             # scene 1 footer
 
@@ -312,14 +314,14 @@ def a_close(base, d, t):
 # =============================== Short B: five futures (scene 6) ===============================
 FUTS = [(0, "NO CHANGE"), (.005, "+0.5"), (.01, "+1.0"), (.02, "+2.0"), (-.01, "\u22121.0")]
 def b_open(base, d, t):
-    for (y0, role, head, val, sub, t0, mk) in ((330, "b", "RATES \u22121", g(AH[-.01]), "TRACKER AHEAD", -1, G["h_ahead"]),
-                                              (800, "o", "RATES +2", f"{g(-AH[.02])} BEHIND", None, .55, G["h_behind"])):
+    for (y0, role, head, val, sub, t0, mk) in ((330, "b", B_FALL1, g(AH[-.01]), "TRACKER AHEAD", -1, G["h_ahead"]),          # Darran 8 Dec 20:36:
+                                              (800, "o", B_RISE2, g(-AH[.02]), "TRACKER BEHIND", .55, G["h_behind"])):       # say what moves, and by how much
         box = (LA, y0, RA, y0 + 420); a = panel(base, t, box, t0, CARD, seed=60 + y0 % 7, sfx=None if t0 < 0 else "slide")
         if a < .5: continue
         fill = BLUE if role == "b" else ORANGE; strip(base, t, (LA, y0, RA, y0 + 76), t0, fill, .01 if t0 < 0 else .3, y0, None)
         TB(d, LA + 30, y0 + 22, head, 44, "o", CARD if role == "b" else INK, "l", 1.0 if t0 < 0 else fa(t, t0 + .2, .2), fill)
         size = 190 if sub else 130; TB(d, CA, y0 + 130, val, size * pulse(t, [mk] + ([G["h_tracker"] + .2, G["h_tracker"] + 1.7] if sub else []), .06), "a", INK, "m", 1.0 if t0 < 0 else fa(t, t0 + .25, .2), CARD, maxw=600)
-        if sub: TB(d, CA, y0 + 130 + cap("a", 190)[1] + 30, sub, 58, "o", BLUE, "m", 1.0, CARD)
+        if sub: TB(d, CA, y0 + 130 + cap("a", 190)[1] + 30, sub, 58, "o", BLUE if role == "b" else DORANGE, "m", 1.0 if t0 < 0 else fa(t, t0 + .3, .2), CARD)
         yy = y0 + 130 + cap("a", size)[1] + (110 if sub else 40)
         underline(d, CA - 220, CA + 220, yy, appear(t, mk + .2, .5, "marker"), BLUE if role == "b" else ORANGE, 6)
     label(d, t, LAB_ILL, -1)
@@ -365,10 +367,11 @@ def b_chart(base, d, t):
         else:
             TB(d, x, bot + 12, vs, vsz * pulse(t, vp, .1), "a", INK, "m", fa(t, tv, .25), CARD)
             TB(d, x, bot + 12 + cap("a", vsz)[1] + 10, "FIX AHEAD", 20, "o", DORANGE, "m", fa(t, tv, .25), CARD)
-        nl = name.split(" ") if name == "NO CHANGE" else [name]; nz = fz("CHANGE", 22, "o", slot - 12) if len(nl) > 1 else 28
+        nl = B_FUTL[dl]; nz = fz("CHANGE", 22, "o", slot - 12); nz1 = 28 if nl[0] != "NO" else nz
         for j, s_ in enumerate(nl):
-            ny = (B_BASE + 16 + j * (nz + 6)) if up else (B_BASE - 16 - cap("o", nz)[1])
-            TB(d, x, ny, s_, nz * pulse(t, [tm + 2.0], .12), "o", INK, "m", fa(t, tm + .3, .25), CARD, maxw=slot - 10)
+            zz = nz1 if j == 0 else nz
+            ny = (B_BASE + 16 + (0 if j == 0 else cap("o", nz1)[1] + 8)) if up else (B_BASE - 16 - cap("o", nz)[1] - (cap("o", nz)[1] + 8 if j == 0 else 0))
+            TB(d, x, ny, s_, zz * pulse(t, [tm + 2.0], .12), "o", INK, "m", fa(t, tm + .3, .25), CARD, maxw=slot - 10)
         tp = max(tm + .5, pay[i] + (.9 if i in (0, 4) else 0)); ap = fa(t, tp, .3)
         if ap > .03:
             ps = PAYS[dl]; psz = fz(ps, 27, "o", slot - 26); hh = cap("o", psz)[1] / 2 + 9                # enlarged 8 Dec (was 20)
@@ -381,16 +384,17 @@ def b_chart(base, d, t):
     if kp > .03:
         km = mix(CARD, MUTED, kp); d.rounded_rectangle([X(246), X(1112), X(294), X(1144)], radius=int(6 * S), outline=km, width=int(2 * S))
         TB(d, 308, 1128 - cap("o", 30)[1] / 2, "= TRACKER'S MONTHLY PAYMENT", 30, "o", INK, "l", kp, CARD)                   # enlarged 8 Dec (was 24)
-    TB(d, CA, 1180, "4 of 5: tracker ahead", 54, "c", INK, "m", fa(t, G["four"], .4), CARD)
+    TB(d, 250, 1160, "BAR LABELS: CHANGE IN BANK RATE, SIX MONTHS IN", 26, "o", INK, "l", fa(t, t0 + .5), CARD, maxw=600)   # axis label (8 Dec 20:36)
+    TB(d, CA, 1200, "4 of 5: tracker ahead", 50, "c", INK, "m", fa(t, G["four"], .4), CARD)
     label(d, t, LAB_ILL, -1)
 def tickmark(d, x, y, p, col=INK, w=6, k=.6, seed=31): stroke(d, [(x - 15 * k, y - 13 * k), (x, y), (x + 30 * k, y - 36 * k)], p, col, w, seed, .6)
 def b_close(base, d, t):
     """Ending (Darran 8 Dec 20:17): the small print moves on screen; the line says what the fix's extra cost buys."""
     t0 = BEATS_T[3]
-    for (x0, x1, role, head, val, sub) in ((LA, 525, "b", "RATES \u22121", g(AH[-.01]), "AHEAD"), (555, RA, "o", "RATES +2", g(-AH[.02]), "BEHIND")):
-        box = (x0, 330, x1, 740); a = hcard(base, d, t, box, t0 - .3, role, head, 90 + x0 % 7)
+    for (x0, x1, role, head, val, sub) in ((LA, 525, "b", "BANK RATE \u22121 POINT", g(AH[-.01]), "TRACKER AHEAD"), (555, RA, "o", "BANK RATE +2 POINTS", g(-AH[.02]), "TRACKER BEHIND")):
+        box = (x0, 330, x1, 740); a = hcard(base, d, t, box, t0 - .3, role, head, 90 + x0 % 7, hsize=34)
         if a < .5: continue
-        cx = (x0 + x1) / 2; TB(d, cx, 450, val, 110, "a", INK, "m", 1.0, CARD, maxw=280); TB(d, cx, 600, sub, 60, "o", BLUE if role == "b" else DORANGE, "m", 1.0, CARD)
+        cx = (x0 + x1) / 2; TB(d, cx, 450, val, 110, "a", INK, "m", 1.0, CARD, maxw=280); TB(d, cx, 600, sub, 60, "o", BLUE if role == "b" else DORANGE, "m", 1.0, CARD, maxw=270)
     TB(d, CA, 780, B_SMALL1, 48, "o", INK, "m", fa(t, t0 - .2), PAPER, maxw=640)
     TB(d, CA, 846, B_SMALL2, 44, "c", MUTED, "m", fa(t, t0 - .1), PAPER, maxw=640)
     tag(base, t, CA, 990, (("the fix's extra cost buys", 34, "c"), ("A PAYMENT THAT CAN'T JUMP", 50, "a")), 50, G["c_pay"] - .1, DISC["o"], INK, -1.5)
