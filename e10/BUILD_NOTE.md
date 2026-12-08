@@ -57,3 +57,24 @@ Status: full episode built, Producer's own checks pass. Not QA'd, not reviewed b
 - Open for Darran: hook A voiced "one point seven three points" as the table's hook line (QA note says spoken "nearly one and
   three-quarter points"); endings voiced as standalone lines (table shows them as continuations); B is 77 s; voice tone by ear;
   Facebook phone-screenshot logo check not done (logo as E08 A / E22, visible top y 168).
+
+## Short A revision (Tue 8 Dec 2026, evening) — highlighter circle + ending "The cushion"; B and C NOT re-rendered
+- Circle (Darran: "that orange line is crap ... like a highlighter pen ... doesn't completely join"): new hring() in build_shorts.py
+  replaces the kit's thin ring() in the Shorts only (kit and the approved long video untouched; build/build.py still uses kit ring()
+  at its lines 483 and 696). 22 px (20 px at the end card) house-orange stroke, multiplied onto the paper at 70% so the ink under
+  it stays black; rounded-rectangle path, slight tilt, low-frequency wobble fixed per seed; starts top-left, runs 392 degrees and
+  spirals out, so the tail crosses over and past the start (colour builds up where they cross). Same draw-on timing (0.6 s from
+  h_far). hring_clear() asserts at least 6 px between the stroke edge and every text box (opening 10.0 px, end card 13.5 px).
+  "POINTS" on the opening card moved 26 px lower to make room for the loop. Shorts B and C use no circle (B: underlines, swipes,
+  ticks; C: underline), so they need no change.
+- Ending: shA_close replaced by shA_cushion, voiced word for word "That head start is a cushion. Wiping it out takes nearly seven
+  quarter-point rises in half a year. So the fix only pays off after a big, fast jump." (Alistair l30f87tf05uxyknGdDw6, Eleven v4
+  defaults, Runway task 2d0cb0c5-9f9d-4480-a6d0-b4752829775b, about 1 credit). End card: "6-MONTH HEAD START" over £916 (the new
+  circle at "a cushion"), then "≈ 7 QUARTER-POINT RISES" / "IN 6 MONTHS" at "nearly seven" (asserted: 1.73 / 0.25 = 6.92 rounds to 7),
+  then the kraft small-print strip "Example deals: 5.97% fix vs 4.68% tracker, £200,000, early-Nov 2026 averages · one move, then
+  held · a stress case, not a forecast" at "So the fix", underline at "big, fast jump". AI disclosure end card unchanged.
+- Join at about 44 s: the head-start -> cushion scene change is a bridge (BRIDGE in build_shorts.py): 0.05 s dwell, slide lands
+  0.1 s into the first word; voice to voice about 0.47 s, music bed continues underneath (no dead air). All other joins keep 0.85 s.
+- "example deal" note added on the right of the 5.97% and 4.68% header strips (scene 7.3-21.9 s, QA minor).
+- Result: e10_shortA.mp4 59.32 s (was 57.7), -16.1 LUFS, TP -2.0; fit check PASS (297 samples); still scan none over 3 s;
+  .srt and SHA256SUMS updated; circle stills in shorts/review_circle/.

@@ -1,6 +1,6 @@
 """E10 Shorts A, B and C: audio cut points, caption cues and word marks -> cuts.json.
 Narration = the long video's own final voice clips (../audio/sNN.mp3, scene 4 re-voiced 7 Dec; not used here) cut at pauses,
-plus six new clips voiced from the script's section 5 Shorts table (hook line and ending, Alistair l30f87tf05uxyknGdDw6, Eleven v4
+plus seven new clips (shA_cushion added 8 Dec, Short A's new ending) voiced from the script's section 5 Shorts table (hook line and ending, Alistair l30f87tf05uxyknGdDw6, Eleven v4
 defaults). Word times: build.py's alignment (same method as the long video). Captions for reused audio are the long video's own
 caption cues (pack/e10.srt), split to one line; captions for new clips follow the voiced line word for word.
 Run: FF_KIT=<house-style kit> python3 short_cuts.py
@@ -14,6 +14,7 @@ import build as B
 NEW = {
     "shA_hook": ("bdbcc459-1099-4bd4-8cbc-6ba4ecd27009", "One point seven three points. That's how far rates must rise before a fix beats a tracker."),
     "shA_close": ("5c9eee6c-ced1-4865-b57b-c9db704937ad", "On example deals at early-November averages, one move six months in. A stress case, not a forecast."),
+    "shA_cushion": ("2d0cb0c5-9f9d-4480-a6d0-b4752829775b", "That head start is a cushion. Wiping it out takes nearly seven quarter-point rises in half a year. So the fix only pays off after a big, fast jump."),
     "shB_hook": ("457bf3d8-48ae-428a-893b-d3d58f641abe", "Same mortgage, five futures. The tracker ends five thousand, six hundred and forty-three pounds ahead, or six hundred pounds behind."),
     "shB_close": ("2d0d54b5-6af8-497b-a185-9386255e5992", "Over two years on a two hundred thousand pound example. Nobody knows which future arrives."),
     "shC_hook": ("704f41f7-a601-4127-b98d-e9e479d83128", "Three thousand, nine hundred and twenty-eight pounds to leave a fixed mortgage after one year."),
@@ -23,6 +24,7 @@ NEW = {
 SCRIPT_LINE = {
     "shA_hook": "1.73 points. That's how far rates must rise before a fix beats a tracker.",
     "shA_close": "On example deals at early-November averages, one move six months in. A stress case, not a forecast.",
+    "shA_cushion": "That head start is a cushion. Wiping it out takes nearly seven quarter-point rises in half a year. So the fix only pays off after a big, fast jump.",   # Darran 8 Dec 16:37
     "shB_hook": "Same mortgage, five futures. The tracker ends £5,643 ahead, or £600 behind.",
     "shB_close": "Over two years on a £200,000 example. Nobody knows which future arrives.",
     "shC_hook": "£3,928 to leave a fixed mortgage after one year.",
@@ -71,12 +73,12 @@ def caps_for(clip):
 
 SHORTS = {
     "A": dict(clips=[seg("shA_hook"), seg("s01", "same loan", "a month cheaper"), seg("s01", "if rates jump", "rise a long way"),
-                     seg("s07", None, "six months in"), seg("s07", "below that", "the fix is"), seg("s07", "that's more than", "head start"), seg("shA_close")],
+                     seg("s07", None, "six months in"), seg("s07", "below that", "the fix is"), seg("s07", "that's more than", "head start"), seg("shA_cushion")],   # ending "The cushion" (Darran 8 Dec 16:37) replaces shA_close
               marks=dict(h_far=w("shA_hook", "that's how far"), h_before=w("shA_hook", "before a fix"), gap=w("s01", "one hundred and fifty two"), cheaper=w("s01", "a month cheaper"), trk=w("s01", "the tracker starts"), jump=w("s01", "if rates jump"), jumps=w("s01", "jumps with them"),
                          fixwins=w("s01", "so the fix only wins"), longway=w("s01", "a long way"), tip=w("s07", "so where's"), be=w("s07", "nearly one and three"),
                          sixm=w("s07", "six months in"), below=w("s07", "below that"), above=w("s07", "above it"), gap13=w("s07", "the gap between"),
                          head=w("s07", "six cheaper months"), nine=w("s07", "nine hundred"), hs_end=e("s07", "head start"),
-                         c_deals=w("shA_close", "example deals"), c_move=w("shA_close", "one move"), c_stress=w("shA_close", "a stress case"))),
+                         c_cush=w("shA_cushion", "a cushion"), c_seven=w("shA_cushion", "nearly seven"), c_jump=w("shA_cushion", "so the fix"), c_big=w("shA_cushion", "big fast jump"))),
     "B": dict(clips=[seg("shB_hook"), seg("s01", "if rates never move", "more over two years"), seg("s06"), seg("shB_close")],
               marks=dict(h_behind=w("shB_hook", "or six hundred"), h_tracker=w("shB_hook", "the tracker ends"), h_ahead=w("shB_hook", "ahead"), never=w("s01", "if rates never move"), fixcosts=w("s01", "the fix costs"),
                          k3666=w("s01", "three thousand six hundred"),

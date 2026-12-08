@@ -18,7 +18,7 @@ from kit import *
 import shorts as SH
 from shorts import TB, fig, cap, fz, tape, _stamp_sprite, INKC, notes
 import transitions as TRN
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 import numpy as np, inspect
 import importlib.util as _ilu
 _sp = _ilu.spec_from_file_location("e10figures", os.path.join(BD, "figures.py")); FG = _ilu.module_from_spec(_sp); _sp.loader.exec_module(FG)
@@ -38,6 +38,15 @@ AH = {d: round(FG.AHEAD[d]) for d in FG.FUT}; assert AH == {0: 3666, .005: 2637,
 PAYS = {d: g(FG.PAYS[d], 2) for d in FG.FUT}; assert list(PAYS.values()) == ["£1,132.20", "£1,189.34", "£1,247.91", "£1,369.16", "£1,022.36"]
 ERCP, ERC0, FB12P, FB12R = g(FG.ERC, 2), g(FG.ERC), g(FG.FB12, 2), g(FG.FB12)
 assert (ERCP, ERC0, FB12P, FB12R) == ("£3,928.48", "£3,928", "£196,423.95", "£196,424") and FG.P == 200000
+# Short A highlighter loops (stage px): text box of the circled figure, stroke-centre line above and below, side room
+_fb = lambda x, ytop, v, size: (x - tw(v, size, "a") / 2, ytop + 4, x + tw(v, size, "a") / 2, ytop + cap("a", size)[1])
+HEAD0 = g(FG.HEAD); assert HEAD0 == "£916"                                                   # 6-month head start, whole pounds
+assert round(FG.BE7 / .25) == 7 and FG.BE7 / .25 < 7                                           # "nearly seven quarter-point rises"
+A_FIG = _fb(540, 600, f"{FG.BE7:.2f}", 250); A_TOP, A_BOT, A_SIDE = 568, 858, 108                  # opening: 1.73 (ABOUT above, POINTS below)
+C_HS_Y, C_FIG_Y, C_FIG_SZ = 480, 590, 190
+C_FIG = _fb(540, C_FIG_Y, HEAD0, C_FIG_SZ); C_TOP, C_BOT, C_SIDE = 556, 790, 72               # ending: £916 (HEAD START above)
+SMALL = "Example deals: 5.97% fix vs 4.68% tracker, £200,000, early-Nov 2026 averages \u00b7 one move, then held \u00b7 a stress case, not a forecast"
+assert "5.97%" in SMALL and "4.68%" in SMALL and "£200,000" in SMALL
 TITLE = "Fixed or Variable: Who Wins When Rates Move?"                                       # title A, chosen by Darran 7 Dec 21:28
 DISCLOSURE = "The narration is an AI-generated voice. General information only, not financial advice."   # script section 7, word for word
 LAB_RATES, LAB_ILL = "Example figures, not today's rates", "Illustration, not real returns"     # LABEL-RATES (approved 30 Nov) / standard
@@ -53,15 +62,19 @@ GROUPS = {"A": [[0], [1, 2], [3, 4], [5], [6]], "B": [[0], [1], [2], [3]], "C": 
 JG, JF, END_DUR = .3, .05, 3.6
 DWELL, TR_, LAND = .85, .4, .3                    # scene change: dwell after the last word, paper slide, land before the next first word
 SC_GAP = DWELL + TR_ + LAND                       # 1.55 s between the last word of one scene and the first word of the next
+# Darran 8 Dec: Short A's head-start -> cushion join must run straight on (voice to voice under about 0.7 s): short dwell, and the
+# slide lands just as the first word starts (land < 0 lets the slide finish 0.1 s into the word).
+BRIDGE = {("A", 4)}; BRIDGE_DW, BRIDGE_LAND = .05, -.1
 OFF = [0.0] * len(CLIPS); CLIP_END = [0.0] * len(CLIPS); t = 0.0; BEATS_T = [0.0]
 for gi, grp in enumerate(GROUPS):
     for j, i in enumerate(grp):
         OFF[i] = t; t += CLIPS[i][2] - CLIPS[i][1]; CLIP_END[i] = t
         if j < len(grp) - 1: t += JG
-    BEATS_T.append(t + DWELL + TR_)                # next scene fully landed
-    t += SC_GAP
+    dw, ld = (BRIDGE_DW, BRIDGE_LAND) if (WHICH, gi + 1) in BRIDGE else (DWELL, LAND)
+    BEATS_T.append(t + dw + TR_)                   # next scene fully landed
+    t += dw + TR_ + ld
 NARR_END = CLIP_END[-1]; T_END = BEATS_T[-1]; TOTAL = round(T_END + END_DUR, 2)
-MK_KEY = {"A": lambda n: "shA_hook" if n.startswith("h_") else "shA_close" if n.startswith("c_") else "s01" if n in ("gap", "cheaper", "trk", "jump", "jumps", "fixwins", "longway") else "s07",
+MK_KEY = {"A": lambda n: "shA_hook" if n.startswith("h_") else "shA_cushion" if n.startswith("c_") else "s01" if n in ("gap", "cheaper", "trk", "jump", "jumps", "fixwins", "longway") else "s07",
           "B": lambda n: "shB_hook" if n.startswith("h_") else "shB_close" if n.startswith("c_") else "s01" if n in ("never", "fixcosts", "k3666") else "s06",
           "C": lambda n: "shC_hook" if n.startswith("h_") else "shC_close" if n.startswith("c_") else "s10"}[WHICH]
 def ci(k, s):
@@ -143,13 +156,58 @@ def stampv(base, t, text, size, role, x, y, t0, rot=-8, a_=1.0):
     appear(t, t0, .2, "pop"); u = clamp((t - t0) / .16); sc = 1 + .28 * (1 - eout(u))
     bb = rot_paste(base, _stamp_sprite(text, size, INKC[role], rot), x, y, 0, sc, min(1, .35 + u) * a_); rec("t", bb, text)
 def write_on(s, t, t0, cps=28): n = int(clamp((t - t0) * cps / max(1, len(s))) * len(s)); return s[:n]
-def hcard(base, d, t, box, t0, role, head, seed, hsize=40):
+def hcard(base, d, t, box, t0, role, head, seed, hsize=40, note=None):
     """Card with a coloured header strip (fix orange / tracker blue / kraft)."""
     a = panel(base, t, box, t0, CARD, seed=seed)
     if a > .5:
         fill = {"o": ORANGE, "b": BLUE, "k": KRAFT}[role]; strip(base, t, (box[0], box[1], box[2], box[1] + 70), t0 + .1, fill, .3, seed, None)
-        TB(d, box[0] + 28, box[1] + 20, head, hsize, "o", CARD if role == "b" else INK, "l", fa(t, t0 + .3, .2), fill, maxw=box[2] - box[0] - 60)
+        mw = box[2] - box[0] - 60
+        if note:                                    # small "example deal" note at the right of the header strip (QA minor, 8 Dec)
+            TB(d, box[2] - 28, box[1] + 24, note, 32, "c", CARD if role == "b" else INK, "r", fa(t, t0 + .4, .2), fill); mw -= tw(note, 32, "c") + 30
+        TB(d, box[0] + 28, box[1] + 20, head, hsize, "o", CARD if role == "b" else INK, "l", fa(t, t0 + .3, .2), fill, maxw=mw)
     return a
+
+def _hloop(fbox, top, bot, side, seed):
+    """Stage points (and angles) of a hand-drawn highlighter loop round the text box fbox, stroke centre at y=top above and y=bot
+    below: a rounded-rectangle (superellipse) path, slightly tilted, that starts top-left, goes clockwise and carries on past its
+    start while spiralling outwards, so the tail rides over and beyond the start instead of closing. Low-frequency wobble, fixed
+    per seed (no frame-to-frame jitter)."""
+    r = __import__("random").Random(seed); ph = [r.uniform(0, 6.3) for _ in range(3)]
+    cx, cy = (fbox[0] + fbox[2]) / 2, (top + bot) / 2; ry = (bot - top) / 2; rx = (fbox[2] - fbox[0]) / 2 + side; n = 4.0; tilt = math.radians(-1.6)
+    pts, ang = [], []
+    for i in range(141):
+        u = i / 140; deg = -152 + 392 * u; a = math.radians(deg)
+        k = .99 + .05 * u ** 1.5 + .016 * math.sin(2 * a + ph[0]) + .009 * math.sin(3 * a + ph[1])
+        c, s_ = math.cos(a), math.sin(a); ex = 2 / n
+        x, y = rx * k * math.copysign(abs(c) ** ex, c), ry * k * math.copysign(abs(s_) ** ex, s_) + 2.5 * math.sin(a + ph[2])
+        pts.append((cx + x * math.cos(tilt) - y * math.sin(tilt), cy + x * math.sin(tilt) + y * math.cos(tilt))); ang.append(deg)
+    return pts, ang
+HRING_ALPHA, HRING_OVER = .70, .35
+def hring(base, fbox, top, bot, side, p, col=ORANGE, w=22, seed=11):
+    """Highlighter-pen loop (Darran 8 Dec: thicker, like a highlighter, not quite joined, as if a person drew it). Drawn on over p
+    like the old ring, multiplied onto the paper (HRING_ALPHA) so ink under it stays black. Where the tail crosses the start the
+    colour builds up (HRING_OVER), as a second highlighter pass does."""
+    if p <= .01: return
+    pts, ang = _hloop(fbox, top, bot, side, seed); n = max(2, int(round(len(pts) * clamp(p)))); wp = max(2, int(w * S))
+    def mask(seg):
+        m = Image.new("L", base.size, 0)
+        if len(seg) >= 2:
+            md = ImageDraw.Draw(m); xy = [(X(a), X(b)) for a, b in seg]; md.line(xy, fill=255, width=wp, joint="curve")
+            for q in (xy[0], xy[-1]): md.ellipse([q[0] - wp / 2, q[1] - wp / 2, q[0] + wp / 2, q[1] + wp / 2], fill=255)
+        return np.asarray(m.filter(ImageFilter.GaussianBlur(1.3))).astype(np.float32) / 255
+    drawn = pts[:n]; full = mask(drawn)
+    head = [q for q, g_ in zip(drawn, ang) if g_ < -90]; tail = [q for q, g_ in zip(drawn, ang) if g_ > 200]
+    over = np.minimum(mask(head), mask(tail)) if len(tail) >= 2 else 0
+    a = (full * HRING_ALPHA + over * HRING_OVER)[..., None]; tint = np.array(col, np.float32) / 255
+    arr = np.asarray(base).astype(np.float32) * (1 - a + a * tint)
+    base.paste(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)))
+def hring_clear(fbox, top, bot, side, w, seed, boxes, gap=6):
+    """Fit check for the loop: smallest distance (stage px) from the stroke edge to any text box; asserted >= gap."""
+    pts, _ = _hloop(fbox, top, bot, side, seed); best = 1e9
+    for x, y in pts:
+        for b in boxes:
+            dx = max(b[0] - x, 0, x - b[2]); dy = max(b[1] - y, 0, y - b[3]); best = min(best, math.hypot(dx, dy) - w / 2)
+    assert best >= gap, (round(best, 1), fbox); return round(best, 1)
 
 # =============================== Short A: the break-even rise (scenes 1 and 7) ===============================
 def a_open(base, d, t):
@@ -157,8 +215,8 @@ def a_open(base, d, t):
     box = (LA, 430, RA, 1000); panel(base, t, box, -1, CARD, seed=17, sfx=None); tape(base, CA, 430, 1.0)
     TB(d, CA, 490, "ABOUT", 60, "o", MUTED, "m", 1.0, CARD)
     TB(d, CA, 600, BE, 250, "a", INK, "m", 1.0, CARD); ch = cap("a", 250)[1]
-    TB(d, CA, 600 + ch + 40, "POINTS", 76, "o", INK, "m", 1.0, CARD)
-    w_ = tw(BE, 250, "a"); ring(d, (CA - w_ / 2 - 46, 570, CA + w_ / 2 + 46, 600 + ch + 30), appear(t, G["h_far"], .6, "marker"), ORANGE, 7)
+    TB(d, CA, 600 + ch + 66, "POINTS", 76, "o", INK, "m", 1.0, CARD)          # 26 px lower than before, to clear the highlighter loop
+    hring(base, A_FIG, A_TOP, A_BOT, A_SIDE, appear(t, G["h_far"], .6, "marker"), ORANGE, 22, 11)
     for x, txt, fill, fg, t0, rot in ((380, f"{RATE_F} FIX", ORANGE, INK, .85, -2), (700, f"{RATE_T} TRACKER", BLUE, CARD, 1.05, 2)):
         tag(base, t, x, 1090, ((txt, 46, "a"), ("example deal", 32, "c")), 46, t0, fill, fg, rot)
     TB(d, CA, 1190, "below: tracker; above: fix", 56, "c", INK, "m", fa(t, G["h_before"], .3), PAPER)
@@ -167,7 +225,7 @@ def a_deals(base, d, t):
     TB(d, CA, 318, SUBLINE, 44, "o", INK, "m", 1.0, PAPER, maxw=640)
     for (y0, role, head, val, pic, disc, t0, pt) in ((380, "o", f"2-YEAR FIX {RATE_F}", FIXP, "padlock", "o", BEATS_T[1] - .2, [G["fixwins"], G["longway"]]),
                                                      (780, "b", f"TRACKER {RATE_T}", TRKP, "house3d", "b", BEATS_T[1] - .2, [G["trk"], G["cheaper"], G["jumps"]])):
-        box = (LA, y0, RA, y0 + 260); a = hcard(base, d, t, box, t0, role, head, 21 + y0 % 9)
+        box = (LA, y0, RA, y0 + 260); a = hcard(base, d, t, box, t0, role, head, 21 + y0 % 9, note="example deal")
         if a < .5: continue
         z = pulse(t, pt, .1); vt = y0 + 95; TB(d, LA + 30, vt, val, 96 * z, "a", INK, "l", 1.0, CARD); ch = cap("a", 96)[1]
         TB(d, LA + 30, vt + ch + 18, "a month", 34, "o", MUTED, "l", 1.0, CARD)
@@ -219,16 +277,19 @@ def a_head(base, d, t):
     TB(d, CA, 1095, FOOT, 38, "c", MUTED, "m", 1.0, CARD)
     label(d, t, LAB_RATES, -1)
 def a_close(base, d, t):
+    """Ending 'The cushion' (Darran 8 Dec 16:37): head start circled, then the quarter-point rises, then the small print."""
     t0 = BEATS_T[4]; TC(d, 320, "THE BREAK-EVEN RISE", 84)
-    box = (LA, 430, RA, 980); panel(base, t, box, t0 - .3, CARD, seed=51); tape(base, CA, 430, fa(t, t0))
-    for x, txt, fill, fg, tt, rot in ((380, f"{RATE_F} FIX", ORANGE, INK, G["c_deals"], -2), (700, f"{RATE_T} TRACKER", BLUE, CARD, G["c_deals"] + .25, 2)):
-        tag(base, t, x, 540, ((txt, 42, "a"), ("example deal", 30, "c")), 42, tt, fill, fg, rot)
-    TB(d, CA, 640, "ABOUT", 46, "o", MUTED, "m", fa(t, t0 - .2), CARD)
-    TB(d, CA, 705, BE, 150, "a", INK, "m", fa(t, t0 - .2), CARD); ch = cap("a", 150)[1]
-    TB(d, CA, 705 + ch + 24, "POINTS", 54, "o", INK, "m", fa(t, t0 - .2), CARD)
-    TB(d, CA, 920, "Example deals; one move, then held", 40, "c", MUTED, "m", fa(t, G["c_move"], .3), CARD)
-    stampv(base, t, "STRESS CASE", 76, "o", CA, 1120, G["c_stress"] + .1, -5)
-    w_ = tw(BE, 150, "a"); ring(d, (CA - w_ / 2 - 40, 682, CA + w_ / 2 + 40, 705 + ch + 18), appear(t, G["c_stress"] + 1.5, .6, "marker"), ORANGE, 6)
+    box = (LA, 430, RA, 1060); panel(base, t, box, t0 - .3, CARD, seed=51); tape(base, CA, 430, fa(t, t0))
+    TB(d, CA, C_HS_Y, "6-MONTH HEAD START", 54, "o", INK, "m", fa(t, t0 - .2), CARD)
+    TB(d, CA, C_FIG_Y, HEAD0, C_FIG_SZ, "a", INK, "m", fa(t, t0 - .2), CARD)
+    hring(base, C_FIG, C_TOP, C_BOT, C_SIDE, appear(t, G["c_cush"], .6, "marker"), ORANGE, 20, 23)
+    p7 = fa(t, G["c_seven"] - .1, .3)
+    TB(d, CA, 870, "\u2248 7 QUARTER-POINT RISES", 62, "a", DORANGE, "m", p7, CARD, dy=-18 * (1 - p7), maxw=600)
+    TB(d, CA, 950, "IN 6 MONTHS", 62, "a", DORANGE, "m", fa(t, G["c_seven"] + .25, .3), CARD, maxw=600)
+    w6 = tw("IN 6 MONTHS", 62, "a"); underline(d, CA - w6 / 2, CA + w6 / 2, 1024, appear(t, G["c_big"], .5, "marker"), ORANGE, 6)   # on "big, fast jump"
+    if fa(t, G["c_jump"] + .2) > .03:
+        a = panel(base, t, (LA, 1090, RA, 1240), G["c_jump"] + .2, KRAFT, seed=57, sfx=None)
+        for k, ln in enumerate(V.wrap(SMALL, 28, "o", 600)): TB(d, CA, 1106 + 40 * k, ln, 28, "o", INK, "m", fa(t, G["c_jump"] + .4, .3), KRAFT)
     label(d, t, LAB_RATES, -1)
 
 # =============================== Short B: five futures (scene 6) ===============================
