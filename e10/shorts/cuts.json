@@ -223,7 +223,7 @@
      null
     ],
     [
-     "shB_close",
+     "shB_pay",
      0.0,
      null
     ]
@@ -258,9 +258,9 @@
     ],
     "fixwins": 33.3249,
     "four": 42.8004,
-    "c_two": 0.0,
-    "c_200": 1.3333350000000002,
-    "c_nobody": 4.04277
+    "c_cost": 1.0094731395348837,
+    "c_pay": 3.34435,
+    "c_nobody": 5.62673
    },
    "caps": [
     [
@@ -400,14 +400,14 @@
     [
      [
       0.0,
-      3.5018556666666667,
+      5.254470701754386,
       [
-       "Over two years on a \u00a3200,000 example."
+       "So the fix's extra cost buys one thing: a payment that can't jump."
       ]
      ],
      [
-      4.04277,
-      6.426122,
+      5.62673,
+      8.124082,
       [
        "Nobody knows which future arrives."
       ]
@@ -438,7 +438,7 @@
      37.566
     ],
     [
-     "shC_close",
+     "shC_trade",
      0.0,
      null
     ]
@@ -460,9 +460,10 @@
     "lump": 34.10037159090909,
     "switch": 34.85953181818182,
     "cost": 36.32161818181818,
-    "c_2": 0.9142765624999998,
-    "c_200": 2.3771190625,
-    "c_real": 4.71741
+    "c_trade": 0.3970398648648648,
+    "c_steady": 2.1019819642857143,
+    "c_price": 4.396803488372093,
+    "c_real": 5.8315
    },
    "caps": [
     [
@@ -552,16 +553,16 @@
     [
      [
       0.0,
-      4.342205937499999,
+      5.526424883720931,
       [
-       "With an example 2 per cent charge on a \u00a3200,000 loan."
+       "That's the trade: a fix buys a steady rate, and leaving early is part of the price."
       ]
      ],
      [
-      4.71741,
-      7.157551,
+      5.8315,
+      8.437551,
       [
-       "The real charge is in the mortgage offer."
+       "The real charge is in each mortgage offer."
       ]
      ]
     ]
@@ -574,6 +575,8 @@
   "shA_cushion": "2d0cb0c5-9f9d-4480-a6d0-b4752829775b",
   "shB_hook": "457bf3d8-48ae-428a-893b-d3d58f641abe",
   "shB_close": "2d0d54b5-6af8-497b-a185-9386255e5992",
+  "shB_pay": "a45d103f-8658-4a9d-b539-43ec7138b948",
+  "shC_trade": "e32d97e4-9b3d-469f-b995-daf0d15214aa",
   "shC_hook": "704f41f7-a601-4127-b98d-e9e479d83128",
   "shC_close": "fd1de44e-e3e3-4478-a721-a490bf4238dc"
  },
@@ -583,6 +586,8 @@
   "shA_cushion": "That head start is a cushion. Wiping it out takes nearly seven quarter-point rises in half a year. So the fix only pays off after a big, fast jump.",
   "shB_hook": "Same mortgage, five futures. The tracker ends five thousand, six hundred and forty-three pounds ahead, or six hundred pounds behind.",
   "shB_close": "Over two years on a two hundred thousand pound example. Nobody knows which future arrives.",
+  "shB_pay": "So the fix's extra cost buys one thing: a payment that can't jump. Nobody knows which future arrives.",
+  "shC_trade": "That's the trade: a fix buys a steady rate, and leaving early is part of the price. The real charge is in each mortgage offer.",
   "shC_hook": "Three thousand, nine hundred and twenty-eight pounds to leave a fixed mortgage after one year.",
   "shC_close": "With an example two per cent charge on a two hundred thousand pound loan. The real charge is in the mortgage offer."
  },
@@ -592,6 +597,8 @@
   "shA_cushion": "That head start is a cushion. Wiping it out takes nearly seven quarter-point rises in half a year. So the fix only pays off after a big, fast jump.",
   "shB_hook": "Same mortgage, five futures. The tracker ends \u00a35,643 ahead, or \u00a3600 behind.",
   "shB_close": "Over two years on a \u00a3200,000 example. Nobody knows which future arrives.",
+  "shB_pay": "So the fix's extra cost buys one thing: a payment that can't jump. Nobody knows which future arrives.",
+  "shC_trade": "That's the trade: a fix buys a steady rate, and leaving early is part of the price. The real charge is in each mortgage offer.",
   "shC_hook": "\u00a33,928 to leave a fixed mortgage after one year.",
   "shC_close": "With an example 2% charge on a \u00a3200,000 loan. The real charge is in the mortgage offer."
  }

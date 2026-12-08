@@ -50,7 +50,10 @@ assert "5.97%" in SMALL and "4.68%" in SMALL and "£200,000" in SMALL
 TITLE = "Fixed or Variable: Who Wins When Rates Move?"                                       # title A, chosen by Darran 7 Dec 21:28
 DISCLOSURE = "The narration is an AI-generated voice. General information only, not financial advice."   # script section 7, word for word
 LAB_RATES, LAB_ILL = "Example figures, not today's rates", "Illustration, not real returns"     # LABEL-RATES (approved 30 Nov) / standard
-SUBLINE = "£200,000 · 25 years · two example deals"                                           # scene 1 subtitle
+SUBLINE = "£200,000 · 25 years · two example deals"
+C_SMALL = "Example 2% charge on a £200,000 loan"                                                        # Short C ending on-screen text (8 Dec)
+assert FB12R == "£196,424" and FG.P == 200000
+B_SMALL1, B_SMALL2 = "Over 2 years \u00b7 £200,000 example", "one move six months in, then held"           # Short B ending on-screen text (8 Dec)                                           # scene 1 subtitle
 FOOT = "Example deals at early-Nov 2026 averages"                                             # scene 1 footer
 
 # ---------------- audio plan ----------------
@@ -64,7 +67,7 @@ DWELL, TR_, LAND = .85, .4, .3                    # scene change: dwell after th
 SC_GAP = DWELL + TR_ + LAND                       # 1.55 s between the last word of one scene and the first word of the next
 # Darran 8 Dec: Short A's head-start -> cushion join must run straight on (voice to voice under about 0.7 s): short dwell, and the
 # slide lands just as the first word starts (land < 0 lets the slide finish 0.1 s into the word).
-BRIDGE = {("A", 4)}; BRIDGE_DW, BRIDGE_LAND = .05, -.1
+BRIDGE = {("A", 4), ("B", 3), ("C", 3)}; BRIDGE_DW, BRIDGE_LAND = .05, -.1    # B and C endings bridged too (Darran 8 Dec 20:17)
 OFF = [0.0] * len(CLIPS); CLIP_END = [0.0] * len(CLIPS); t = 0.0; BEATS_T = [0.0]
 for gi, grp in enumerate(GROUPS):
     for j, i in enumerate(grp):
@@ -75,8 +78,8 @@ for gi, grp in enumerate(GROUPS):
     t += dw + TR_ + ld
 NARR_END = CLIP_END[-1]; T_END = BEATS_T[-1]; TOTAL = round(T_END + END_DUR, 2)
 MK_KEY = {"A": lambda n: "shA_hook" if n.startswith("h_") else "shA_cushion" if n.startswith("c_") else "s01" if n in ("gap", "cheaper", "trk", "jump", "jumps", "fixwins", "longway") else "s07",
-          "B": lambda n: "shB_hook" if n.startswith("h_") else "shB_close" if n.startswith("c_") else "s01" if n in ("never", "fixcosts", "k3666") else "s06",
-          "C": lambda n: "shC_hook" if n.startswith("h_") else "shC_close" if n.startswith("c_") else "s10"}[WHICH]
+          "B": lambda n: "shB_hook" if n.startswith("h_") else "shB_pay" if n.startswith("c_") else "s01" if n in ("never", "fixcosts", "k3666") else "s06",
+          "C": lambda n: "shC_hook" if n.startswith("h_") else "shC_trade" if n.startswith("c_") else "s10"}[WHICH]
 def ci(k, s):
     for i, (kk, a, b) in enumerate(CLIPS):
         if kk == k and a - .01 <= s <= b + .25: return OFF[i] + min(s, b) - a
@@ -97,12 +100,26 @@ def _fit_lines(s):
         if _cfont().getlength(t2) <= CAPW: cur = t2
         else: out.append(cur); cur = wd
     return out + [cur]
+def _no_orphans(parts):
+    """No one-word caption line (8 Dec): pull words from the line before while it fits, or join the word onto it."""
+    parts = list(parts)
+    for j in range(1, len(parts)):
+        if len(parts[j].split()) == 1:
+            prev = parts[j - 1].split()
+            if _cfont().getlength(parts[j - 1] + " " + parts[j]) <= CAPW: parts[j - 1] = parts[j - 1] + " " + parts[j]; parts[j] = ""
+            else:
+                while len(parts[j].split()) < 3 and len(prev) > 2 and _cfont().getlength(prev[-1] + " " + parts[j]) <= CAPW:
+                    parts[j] = prev.pop() + " " + parts[j]
+                parts[j - 1] = " ".join(prev)
+    parts = [q for q in parts if q]
+    if len(parts) == 1 and len(parts[0].split()) == 1: pass
+    return parts
 CAPS = []
 for i, cues in enumerate(SP["caps"]):
     k, a, b = CLIPS[i]
     for ca, cb, lines in cues:
         ca, cb = OFF[i] + max(ca, a) - a, OFF[i] + min(cb, b) - a
-        parts = [p for ln in lines for p in _fit_lines(ln)]; tot = sum(len(p) for p in parts); tt = ca
+        parts = _no_orphans([p for ln in lines for p in _fit_lines(ln)]); tot = sum(len(p) for p in parts); tt = ca
         for p in parts: CAPS.append([tt, p, i]); tt += (cb - ca) * len(p) / tot
 CAPROWS = []
 for j, (a, s, i) in enumerate(CAPS):
@@ -354,28 +371,31 @@ def b_chart(base, d, t):
             TB(d, x, ny, s_, nz * pulse(t, [tm + 2.0], .12), "o", INK, "m", fa(t, tm + .3, .25), CARD, maxw=slot - 10)
         tp = max(tm + .5, pay[i] + (.9 if i in (0, 4) else 0)); ap = fa(t, tp, .3)
         if ap > .03:
-            py = (B_BASE + 96) if up else (bot + 12 + cap("a", vsz)[1] + 10 + 24 + 30); ps = PAYS[dl]; hw = tw(ps, 20, "o") / 2 + 8; col = mix(CARD, MUTED, ap)
-            d.rounded_rectangle([X(x - hw), X(py - 16), X(x + hw), X(py + 16)], radius=int(7 * S), outline=col, width=int(2 * S))
-            TB(d, x, py - cap("o", 20)[1] / 2, ps, 20 * pulse(t, [tp + 2.0], .1), "o", INK, "m", ap, CARD)
+            ps = PAYS[dl]; psz = fz(ps, 27, "o", slot - 26); hh = cap("o", psz)[1] / 2 + 9                # enlarged 8 Dec (was 20)
+            py = (B_BASE + 100) if up else (bot + 12 + cap("a", vsz)[1] + 10 + 24 + 34); hw = tw(ps, psz, "o") / 2 + 9; col = mix(CARD, MUTED, ap)
+            d.rounded_rectangle([X(x - hw), X(py - hh), X(x + hw), X(py + hh)], radius=int(7 * S), outline=col, width=int(2 * S))
+            TB(d, x, py - cap("o", psz)[1] / 2, ps, psz * pulse(t, [tp + 2.0], .1), "o", INK, "m", ap, CARD)
         if i != 3 and up:
             tickmark(d, x, top - 12 - cap("a", vsz)[1] - 22, appear(t, G["four"] + .4 + .18 * [0, 1, 2, 0, 3][i], .3, "marker"), BLUE)
     kp = fa(t, pay[0] + .9, .3)
     if kp > .03:
-        km = mix(CARD, MUTED, kp); d.rounded_rectangle([X(250), X(1118), X(290), X(1142)], radius=int(6 * S), outline=km, width=int(2 * S))
-        TB(d, 304, 1130 - cap("o", 24)[1] / 2, "= TRACKER'S MONTHLY PAYMENT", 24, "o", INK, "l", kp, CARD)
+        km = mix(CARD, MUTED, kp); d.rounded_rectangle([X(246), X(1112), X(294), X(1144)], radius=int(6 * S), outline=km, width=int(2 * S))
+        TB(d, 308, 1128 - cap("o", 30)[1] / 2, "= TRACKER'S MONTHLY PAYMENT", 30, "o", INK, "l", kp, CARD)                   # enlarged 8 Dec (was 24)
     TB(d, CA, 1180, "4 of 5: tracker ahead", 54, "c", INK, "m", fa(t, G["four"], .4), CARD)
     label(d, t, LAB_ILL, -1)
 def tickmark(d, x, y, p, col=INK, w=6, k=.6, seed=31): stroke(d, [(x - 15 * k, y - 13 * k), (x, y), (x + 30 * k, y - 36 * k)], p, col, w, seed, .6)
 def b_close(base, d, t):
+    """Ending (Darran 8 Dec 20:17): the small print moves on screen; the line says what the fix's extra cost buys."""
     t0 = BEATS_T[3]
     for (x0, x1, role, head, val, sub) in ((LA, 525, "b", "RATES \u22121", g(AH[-.01]), "AHEAD"), (555, RA, "o", "RATES +2", g(-AH[.02]), "BEHIND")):
-        box = (x0, 330, x1, 780); a = hcard(base, d, t, box, t0 - .3, role, head, 90 + x0 % 7)
+        box = (x0, 330, x1, 740); a = hcard(base, d, t, box, t0 - .3, role, head, 90 + x0 % 7)
         if a < .5: continue
-        cx = (x0 + x1) / 2; TB(d, cx, 470, val, 110, "a", INK, "m", 1.0, CARD, maxw=280); TB(d, cx, 620, sub, 60, "o", BLUE if role == "b" else DORANGE, "m", 1.0, CARD)
-    TB(d, CA, 830, "over 2 years", 60, "o", INK, "m", fa(t, G["c_two"] + .1), PAPER)
-    TB(d, CA, 920, SUBLINE, 44, "o", MUTED, "m", fa(t, G["c_200"]), PAPER, maxw=640)
+        cx = (x0 + x1) / 2; TB(d, cx, 450, val, 110, "a", INK, "m", 1.0, CARD, maxw=280); TB(d, cx, 600, sub, 60, "o", BLUE if role == "b" else DORANGE, "m", 1.0, CARD)
+    TB(d, CA, 780, B_SMALL1, 48, "o", INK, "m", fa(t, t0 - .2), PAPER, maxw=640)
+    TB(d, CA, 846, B_SMALL2, 44, "c", MUTED, "m", fa(t, t0 - .1), PAPER, maxw=640)
+    tag(base, t, CA, 990, (("the fix's extra cost buys", 34, "c"), ("A PAYMENT THAT CAN'T JUMP", 50, "a")), 50, G["c_pay"] - .1, DISC["o"], INK, -1.5)
     rk = round(5 * math.sin(2.2 * (t - G["c_nobody"]))) if t > G["c_nobody"] else -3
-    cut(base, t, "scale_brass", CA, 1150, 200, G["c_200"] + .4, rot=rk, duo=False, disc=("k", 120), sfx="pop")
+    cut(base, t, "scale_brass", CA, 1200, 120, G["c_nobody"] - .2, rot=rk, duo=False, disc=("k", 76), sfx="pop")
     label(d, t, LAB_ILL, -1)
 
 # =============================== Short C: the exit charge (scene 10) ===============================
@@ -394,8 +414,10 @@ def c_open(base, d, t):
     label(d, t, LAB_RATES, -1)
 def c_exit(base, d, t):
     t0 = BEATS_T[1]; TC(d, 318, "THE EXIT", 96)
-    box = (LA, 440, RA, 730); a = hcard(base, d, t, box, G["say"] - .35, "o", "LEAVE THE FIX AFTER A YEAR", 101, 38)
+    box = (LA, 440, RA, 730); a = hcard(base, d, t, box, G["leave"] - .1, "o", "LEAVE THE FIX AFTER A YEAR", 101, 38)
     if a > .5:
+        pe = fa(t, G["leave"] + .3, .3) * (1 - fa(t, G["say"] - .3, .3))                          # 8 Dec: no bare card 7-11 s
+        if pe > .03: TB(d, CA, 560, "EARLY REPAYMENT", 64, "a", DORANGE, "m", pe, CARD); TB(d, CA, 640, "CHARGE", 64, "a", DORANGE, "m", pe, CARD)
         p1 = "example: 2% of "; s1 = write_on(p1, t, G["say"], 22); TB(d, LA + 40, 540, s1, 50, "c", INK, "l", 1.0, CARD)
         if t >= G["c196"]: TB(d, LA + 40 + tw(p1, 50, "c"), 540, FB12P, 50 * pulse(t, [G["owed"]], .1), "c", INK, "l", fa(t, G["c196"], .3), CARD)
         # number transformation (house style): the balance still owed, then the 2% charge on it
@@ -418,15 +440,22 @@ def c_trade(base, d, t):
     for x, pic, disc, tt in ((330, "house", "b", G["house"]), (540, "coins", "k", G["lump"]), (750, "chart", "o", G["switch"])):
         cut(base, t, pic, x, 1160 + hop(t, [G["cost"] + .1]), 120, tt - .1, rot=(-5 if x < 540 else 5 if x > 540 else 0), duo=True, disc=(disc, 74), sfx="pop")
 def c_close(base, d, t):
+    """Ending (Darran 8 Dec 20:17): the charge's basis moves on screen; the line names the trade."""
     t0 = BEATS_T[3]
-    box = (LA, 360, RA, 960); a = hcard(base, d, t, box, t0 - .3, "o", "LEAVE THE FIX AFTER A YEAR", 121, 38)
+    box = (LA, 360, RA, 900); a = hcard(base, d, t, box, t0 - .3, "o", "LEAVE THE FIX AFTER A YEAR", 121, 38)
     if a > .5:
-        TB(d, CA, 470, "EXAMPLE 2% CHARGE", 46, "o", MUTED, "m", 1.0, CARD)
-        TB(d, CA, 560, ERCP, 150 * pulse(t, [G["c_2"]], .06), "a", INK, "m", 1.0, CARD, maxw=600)
-        TB(d, CA, 760, f"example: 2% of {FB12P}", 44, "c", MUTED, "m", 1.0, CARD)
-        TB(d, CA, 862, SUBLINE, 40, "o", INK, "m", fa(t, G["c_200"] - .1), CARD, maxw=600)
-    tag(base, t, CA, 1022, (("overpayment allowance:", 34, "c"), ("see the mortgage offer", 42, "o")), 42, G["c_real"], KRAFT, INK, -1.5)
-    cut(base, t, "locked_house", CA, 1196 + hop(t, [G["c_real"] + .3], 4), 140, t0 + .2, rot=3, duo=False, sfx=None)
+        TB(d, CA, 462, C_SMALL, 40, "o", MUTED, "m", 1.0, CARD, maxw=600)
+        TB(d, CA, 540, ERCP, 150, "a", INK, "m", 1.0, CARD, maxw=600)
+        TB(d, CA, 730, "charged on what's still owed:", 38, "c", MUTED, "m", 1.0, CARD)
+        TB(d, CA, 790, f"2% of {FB12P}", 50, "c", INK, "m", 1.0, CARD)
+    for x, fill, fg, top_, big, tt in ((375, ORANGE, INK, "a fix buys", "A STEADY RATE", G["c_steady"] - .1), (705, KRAFT, INK, "leaving early is", "PART OF THE PRICE", G["c_price"] - .1)):
+        tag(base, t, x, 1000, ((top_, 32, "c"), (big, 44, "a")), 44, tt, fill, fg, -1.5 if x < CA else 1.5)
+    if t >= G["c_real"] - .1:
+        a2 = panel(base, t, (LA, 1110, RA, 1250), G["c_real"] - .1, CARD, seed=127, sfx="slide")
+        if a2 > .5: TB(d, CA, 1150, "The real charge is in each mortgage offer", 44, "c", INK, "m", fa(t, G["c_real"] + .1, .3), CARD, maxw=600)
+        if a2 > .5:                                                                               # keeps the last 3 s moving
+            sz_ = fz("The real charge is in each mortgage offer", 44, "c", 600); wl = tw("each mortgage offer", sz_, "c"); xr = CA + tw("The real charge is in each mortgage offer", sz_, "c") / 2
+            underline(d, xr - wl, xr, 1150 + cap("c", sz_)[1] + 16, appear(t, G["c_real"] + 1.4, .5, "marker"), ORANGE, 6)
     label(d, t, LAB_RATES, -1)
 
 # =============================== end card ===============================

@@ -2,7 +2,7 @@ Short C: still spells over 3 s (camera removed, captions masked): none
 pacing (slide, start, end, last word, transition start, dwell):
    (1, 0.0, 6.58, 5.33, 6.18, 0.85)
    (2, 6.58, 25.96, 24.71, 25.56, 0.85)
-   (3, 25.96, 39.72, 38.47, 39.32, 0.85)
-   (4, 39.72, 48.42, 47.17, 48.02, 0.85)
-   ('end', 48.42, 52.02, '-', '-', '-')
+   (3, 25.96, 38.92, 38.47, 38.52, 0.05)
+   (4, 38.92, 48.5, 47.25, 48.1, 0.85)
+   ('end', 48.5, 52.1, '-', '-', '-')
 /tmp/shorts_e10/repo/e10/shorts/e10_shortC_frames.jpg

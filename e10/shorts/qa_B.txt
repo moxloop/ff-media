@@ -2,7 +2,7 @@ Short B: still spells over 3 s (camera removed, captions masked): none
 pacing (slide, start, end, last word, transition start, dwell):
    (1, 0.0, 10.0, 8.75, 9.6, 0.85)
    (2, 10.0, 18.12, 16.87, 17.72, 0.85)
-   (3, 18.12, 65.7, 64.45, 65.3, 0.85)
-   (4, 65.7, 73.68, 72.43, 73.28, 0.85)
-   ('end', 73.68, 77.28, '-', '-', '-')
+   (3, 18.12, 64.9, 64.45, 64.5, 0.05)
+   (4, 64.9, 74.17, 72.92, 73.77, 0.85)
+   ('end', 74.17, 77.77, '-', '-', '-')
 /tmp/shorts_e10/repo/e10/shorts/e10_shortB_frames.jpg

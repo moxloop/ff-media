@@ -67,21 +67,25 @@ or switching if rates
 fall can all cost more.
 
 18
-00:00:40,016 --> 00:00:43,002
-With an example 2 per cent charge on
+00:00:38,816 --> 00:00:41,320
+That's the trade: a fix buys a steady
 
 19
-00:00:43,022 --> 00:00:44,713
-a £200,000 loan.
+00:00:41,340 --> 00:00:43,435
+rate, and leaving early is part
 
 20
-00:00:44,733 --> 00:00:46,788
-The real charge is in the mortgage
+00:00:43,455 --> 00:00:44,627
+of the price.
 
 21
-00:00:46,808 --> 00:00:47,154
-offer.
+00:00:44,647 --> 00:00:45,962
+The real charge is in
 
 22
-00:00:48,424 --> 00:00:51,970
+00:00:45,982 --> 00:00:47,234
+each mortgage offer.
+
+23
+00:00:48,504 --> 00:00:52,050
 The narration is an AI-generated voice. General information only, not financial advice.

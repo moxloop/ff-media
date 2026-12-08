@@ -92,3 +92,24 @@ Status: full episode built, Producer's own checks pass. Not QA'd, not reviewed b
 - Re-rendered: 59.32 s, -16.1 LUFS, TP -2.0, fit PASS, still scan none. Frame comparison with revision 1: scenes from 7 s to 43.7 s
   are unchanged (differences are encoder noise only); changes are on the opening card, the end of the calculation sheet, and
   the end card. The join still has about 0.47 s voice to voice.
+
+## Shorts B and C new endings (Tue 8 Dec 2026, after Darran's 20:17 "b and c can be changed")
+- Voice (Alistair l30f87tf05uxyknGdDw6, Eleven v4 defaults, about 2 Runway credits), word for word:
+  shB_pay "So the fix's extra cost buys one thing: a payment that can't jump. Nobody knows which future arrives." (task a45d103f-...)
+  shC_trade "That's the trade: a fix buys a steady rate, and leaving early is part of the price. The real charge is in each mortgage
+  offer." (task e32d97e4-...). They replace shB_close / shC_close (spoken small print).
+- B ending card: RATES -1 £5,643 AHEAD / RATES +2 £600 BEHIND cards, on-screen "Over 2 years · £200,000 example" and "one move
+  six months in, then held", tag "the fix's extra cost buys / A PAYMENT THAT CAN'T JUMP" at "a payment that", scales at "Nobody knows".
+- C ending card: "LEAVE THE FIX AFTER A YEAR", "Example 2% charge on a £200,000 loan", £3,928.48, "charged on what's still owed:
+  2% of £196,423.95" (basis kept clear), tags "a fix buys / A STEADY RATE" and "leaving early is / PART OF THE PRICE" on the words,
+  card "The real charge is in each mortgage offer" with an underline on "each mortgage offer" (keeps the last 3 s moving).
+- Lessons from A applied: both endings bridged (BRIDGE: 0.05 s dwell, slide lands 0.1 s into the first word), voice to voice
+  about 0.59 s (B, s06's own tail) and 0.48 s (C), music under, no dead air; no element enters within 1 s of any slide-out;
+  one-word caption lines removed by _no_orphans() in the caption splitter (B had "£1,189.34," / "ahead." / "example.", C had
+  "offer."); C's bare stretch 7-11 s fixed (the exit card arrives at "leaving a fixed deal" with "EARLY REPAYMENT CHARGE" until the
+  example starts); B's chart payment tags enlarged (20 -> up to 27, sized to the bar slot) and the key (24 -> 30). Rates on screen
+  already carry "example deal" (B context cards); C shows no rates.
+- Results: e10_shortB.mp4 77.77 s (-16.1 LUFS, TP -2.0), e10_shortC.mp4 52.1 s (-16.0 LUFS, TP -2.0); fit check PASS (B 389, C 261
+  samples); still scan none over 3 s in both; .srt, frame sheets, qa_B/qa_C, SHA256SUMS updated.
+- Note: the caption orphan fix is in shared code; Short A was not re-rendered, so A's burned-in captions still show "jump." and
+  "start." on their own. A re-render of A would pick the fix up (nothing else in A changes).

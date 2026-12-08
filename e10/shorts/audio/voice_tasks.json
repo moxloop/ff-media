@@ -10,7 +10,9 @@
   "shB_close": "2d0d54b5-6af8-497b-a185-9386255e5992",
   "shC_hook": "704f41f7-a601-4127-b98d-e9e479d83128",
   "shC_close": "fd1de44e-e3e3-4478-a721-a490bf4238dc",
-  "shA_cushion": "2d0cb0c5-9f9d-4480-a6d0-b4752829775b"
+  "shA_cushion": "2d0cb0c5-9f9d-4480-a6d0-b4752829775b",
+  "shB_pay": "a45d103f-8658-4a9d-b539-43ec7138b948",
+  "shC_trade": "e32d97e4-9b3d-469f-b995-daf0d15214aa"
  },
  "voiced_text": {
   "shA_hook": "One point seven three points. That's how far rates must rise before a fix beats a tracker.",
@@ -19,7 +21,9 @@
   "shB_close": "Over two years on a two hundred thousand pound example. Nobody knows which future arrives.",
   "shC_hook": "Three thousand, nine hundred and twenty-eight pounds to leave a fixed mortgage after one year.",
   "shC_close": "With an example two per cent charge on a two hundred thousand pound loan. The real charge is in the mortgage offer.",
-  "shA_cushion": "That head start is a cushion. Wiping it out takes nearly seven quarter-point rises in half a year. So the fix only pays off after a big, fast jump."
+  "shA_cushion": "That head start is a cushion. Wiping it out takes nearly seven quarter-point rises in half a year. So the fix only pays off after a big, fast jump.",
+  "shB_pay": "So the fix's extra cost buys one thing: a payment that can't jump. Nobody knows which future arrives.",
+  "shC_trade": "That's the trade: a fix buys a steady rate, and leaving early is part of the price. The real charge is in each mortgage offer."
  },
- "note": "shA_cushion added 8 Dec 2026 (Short A ending 'The cushion', Darran 16:37); replaces shA_close in Short A. Same voice, model and default settings."
+ "note": "shA_cushion added 8 Dec 2026 (Short A ending 'The cushion', Darran 16:37); replaces shA_close in Short A. Same voice, model and default settings. shB_pay and shC_trade added 8 Dec 2026 (Darran 20:17); they replace shB_close and shC_close."
 }

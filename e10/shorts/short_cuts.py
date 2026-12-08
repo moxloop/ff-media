@@ -1,6 +1,6 @@
 """E10 Shorts A, B and C: audio cut points, caption cues and word marks -> cuts.json.
 Narration = the long video's own final voice clips (../audio/sNN.mp3, scene 4 re-voiced 7 Dec; not used here) cut at pauses,
-plus seven new clips (shA_cushion added 8 Dec, Short A's new ending) voiced from the script's section 5 Shorts table (hook line and ending, Alistair l30f87tf05uxyknGdDw6, Eleven v4
+plus nine new clips (8 Dec: shA_cushion, shB_pay, shC_trade are the new endings) voiced from the script's section 5 Shorts table (hook line and ending, Alistair l30f87tf05uxyknGdDw6, Eleven v4
 defaults). Word times: build.py's alignment (same method as the long video). Captions for reused audio are the long video's own
 caption cues (pack/e10.srt), split to one line; captions for new clips follow the voiced line word for word.
 Run: FF_KIT=<house-style kit> python3 short_cuts.py
@@ -17,6 +17,8 @@ NEW = {
     "shA_cushion": ("2d0cb0c5-9f9d-4480-a6d0-b4752829775b", "That head start is a cushion. Wiping it out takes nearly seven quarter-point rises in half a year. So the fix only pays off after a big, fast jump."),
     "shB_hook": ("457bf3d8-48ae-428a-893b-d3d58f641abe", "Same mortgage, five futures. The tracker ends five thousand, six hundred and forty-three pounds ahead, or six hundred pounds behind."),
     "shB_close": ("2d0d54b5-6af8-497b-a185-9386255e5992", "Over two years on a two hundred thousand pound example. Nobody knows which future arrives."),
+    "shB_pay": ("a45d103f-8658-4a9d-b539-43ec7138b948", "So the fix's extra cost buys one thing: a payment that can't jump. Nobody knows which future arrives."),
+    "shC_trade": ("e32d97e4-9b3d-469f-b995-daf0d15214aa", "That's the trade: a fix buys a steady rate, and leaving early is part of the price. The real charge is in each mortgage offer."),
     "shC_hook": ("704f41f7-a601-4127-b98d-e9e479d83128", "Three thousand, nine hundred and twenty-eight pounds to leave a fixed mortgage after one year."),
     "shC_close": ("fd1de44e-e3e3-4478-a721-a490bf4238dc", "With an example two per cent charge on a two hundred thousand pound loan. The real charge is in the mortgage offer."),
 }
@@ -27,6 +29,8 @@ SCRIPT_LINE = {
     "shA_cushion": "That head start is a cushion. Wiping it out takes nearly seven quarter-point rises in half a year. So the fix only pays off after a big, fast jump.",   # Darran 8 Dec 16:37
     "shB_hook": "Same mortgage, five futures. The tracker ends £5,643 ahead, or £600 behind.",
     "shB_close": "Over two years on a £200,000 example. Nobody knows which future arrives.",
+    "shB_pay": "So the fix's extra cost buys one thing: a payment that can't jump. Nobody knows which future arrives.",   # Darran 8 Dec 20:17
+    "shC_trade": "That's the trade: a fix buys a steady rate, and leaving early is part of the price. The real charge is in each mortgage offer.",   # Darran 8 Dec 20:17
     "shC_hook": "£3,928 to leave a fixed mortgage after one year.",
     "shC_close": "With an example 2% charge on a £200,000 loan. The real charge is in the mortgage offer.",
 }
@@ -79,7 +83,7 @@ SHORTS = {
                          sixm=w("s07", "six months in"), below=w("s07", "below that"), above=w("s07", "above it"), gap13=w("s07", "the gap between"),
                          head=w("s07", "six cheaper months"), nine=w("s07", "nine hundred"), hs_end=e("s07", "head start"),
                          c_cush=w("shA_cushion", "a cushion"), c_seven=w("shA_cushion", "nearly seven"), c_jump=w("shA_cushion", "so the fix"), c_big=w("shA_cushion", "big fast jump"))),
-    "B": dict(clips=[seg("shB_hook"), seg("s01", "if rates never move", "more over two years"), seg("s06"), seg("shB_close")],
+    "B": dict(clips=[seg("shB_hook"), seg("s01", "if rates never move", "more over two years"), seg("s06"), seg("shB_pay")],
               marks=dict(h_behind=w("shB_hook", "or six hundred"), h_tracker=w("shB_hook", "the tracker ends"), h_ahead=w("shB_hook", "ahead"), never=w("s01", "if rates never move"), fixcosts=w("s01", "the fix costs"),
                          k3666=w("s01", "three thousand six hundred"),
                          f=[w("s06", "future one"), w("s06", "future two"), w("s06", "future three"), w("s06", "future four"), w("s06", "future five")],
@@ -88,14 +92,14 @@ SHORTS = {
                          val=[w("s06", "tracker wins by that"), w("s06", "two thousand six hundred and thirty"), w("s06", "still below the fix"),
                               w("s06", "by about six hundred"), w("s06", "five thousand six hundred and forty")],
                          fixwins=w("s06", "and the fix wins"), four=w("s06", "four futures out of five"),
-                         c_two=w("shB_close", "over two years"), c_200=w("shB_close", "two hundred thousand"), c_nobody=w("shB_close", "nobody knows"))),
+                         c_cost=w("shB_pay", "extra cost"), c_pay=w("shB_pay", "a payment that"), c_nobody=w("shB_pay", "nobody knows"))),
     "C": dict(clips=[seg("shC_hook"), seg("s10", "leaving a fixed deal", "repayment charge"), seg("s10", "say it's two", "walk away"),
-                     seg("s10", "trackers usually", "can all cost more"), seg("shC_close")],
+                     seg("s10", "trackers usually", "can all cost more"), seg("shC_trade")],
               marks=dict(h_leave=w("shC_hook", "to leave a fixed"), leave=w("s10", "leaving a fixed deal"), erc=w("s10", "early repayment charge"), say=w("s10", "say it's two"), year=w("s10", "a year into our fix"), c196=w("s10", "about one hundred and ninety"),
                          owed=w("s10", "is still owed"), charge=w("s10", "so the charge is"), walk=w("s10", "just to walk away"),
                          tie=w("s10", "trackers usually"), cert=w("s10", "buys certainty"), flex=w("s10", "some flexibility"), house=w("s10", "moving house"),
                          lump=w("s10", "lump sum"), switch=w("s10", "switching if rates"), cost=w("s10", "can all cost more"),
-                         c_2=w("shC_close", "two per cent"), c_200=w("shC_close", "two hundred thousand"), c_real=w("shC_close", "the real charge"))),
+                         c_trade=w("shC_trade", "the trade"), c_steady=w("shC_trade", "a steady rate"), c_price=w("shC_trade", "part of the price"), c_real=w("shC_trade", "the real charge"))),
 }
 for name, sp in SHORTS.items():
     sp["caps"] = [caps_for(c) for c in sp["clips"]]
