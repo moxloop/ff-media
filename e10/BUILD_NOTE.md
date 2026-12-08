@@ -39,3 +39,21 @@ Status: full episode built, Producer's own checks pass. Not QA'd, not reviewed b
 6. Tone check against an Episode 01 clip not possible (no Episode 01 audio in the repo or hub); median pitch matches an earlier channel clip (137 Hz vs 134 Hz).
 7. The script tab header still reads "draft awaiting Darran's approval"; built on the coordinator's word that Darran approved it in chat 30 Nov 19:37.
 8. Repo branch is e10 / folder e10/ (as e08), while the STORE-1 row text says ep<N>.
+
+## Shorts A, B, C (Tue 8 Dec 2026) — built for Darran's review, nothing approved, uploaded or scheduled
+- Files (folder e10/shorts/): e10_shortA.mp4 (57.7 s, break-even 1.73 points), e10_shortB.mp4 (77.3 s, five futures £5,643 / £600),
+  e10_shortC.mp4 (52.0 s, £3,928 exit charge); 1080x1920, 30 fps, captions burned in, .srt beside each; SHA256SUMS.
+- Build: short_cuts.py -> cuts.json (cut points in pauses of the final long-video clips s01/s06/s07/s10, long-video caption cues),
+  build_shorts.py A|B|C check|preview|render, qa_shorts.py (still-spell scan, pacing table, frames e10_shortX_frames.jpg).
+- Voice: six new lines from script section 5 (hook + ending per Short), Alistair l30f87tf05uxyknGdDw6, Eleven v4 defaults,
+  audio/voice_tasks.json (about 6 Runway credits). Everything else is the long video's final audio.
+- Look: current Vox paper style (E22 Short template), colour cut-outs + E10 thumbnail artwork (assets/). Darran's notes: 0.85 s dwell
+  after the last word + 0.4 s slide-up + 0.3 s land at every scene change; still scan (camera removed, captions masked) finds no spell
+  over 3 s in any Short; Short A's chart says "ABOVE THE LINE: FIX CHEAPER" / "BELOW THE LINE: TRACKER CHEAPER"; Short B's chart
+  "TRACKER CHEAPER BY" above / "FIX CHEAPER BY" below (as the approved long video).
+- Checks: figures asserted from figures.py; fit check PASS (A 289, B 387, C 261 samples); -16.1/-16.1/-16.0 LUFS, TP -2.0/-1.9/-2.0;
+  frame 0 shows the figure + noun label, first change by 1.0-1.5 s; FOC-1 focus only in Short C (aside 1.0-2.5 s);
+  labels "Example figures, not today's rates" / "Illustration, not real returns"; AI disclosure on each end card and last caption.
+- Open for Darran: hook A voiced "one point seven three points" as the table's hook line (QA note says spoken "nearly one and
+  three-quarter points"); endings voiced as standalone lines (table shows them as continuations); B is 77 s; voice tone by ear;
+  Facebook phone-screenshot logo check not done (logo as E08 A / E22, visible top y 168).

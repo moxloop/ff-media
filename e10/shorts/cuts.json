@@ -1,0 +1,587 @@
+{
+ "shorts": {
+  "A": {
+   "clips": [
+    [
+     "shA_hook",
+     0.0,
+     null
+    ],
+    [
+     "s01",
+     5.695,
+     11.857
+    ],
+    [
+     "s01",
+     18.884,
+     25.508
+    ],
+    [
+     "s07",
+     0.0,
+     6.661
+    ],
+    [
+     "s07",
+     6.941,
+     11.974
+    ],
+    [
+     "s07",
+     12.146,
+     20.133
+    ],
+    [
+     "shA_close",
+     0.0,
+     null
+    ]
+   ],
+   "marks": {
+    "h_far": 2.26095,
+    "h_before": 4.204789757575757,
+    "gap": 8.678514488636363,
+    "cheaper": 10.944281534090909,
+    "trk": 7.74955,
+    "jump": 18.9842,
+    "jumps": 20.976582300884957,
+    "fixwins": 22.2137,
+    "longway": 24.617387378640775,
+    "tip": 0.0,
+    "be": 3.863312528089888,
+    "sixm": 5.779470168539325,
+    "below": 7.04073,
+    "above": 10.3493,
+    "gap13": 13.181361481481481,
+    "head": 16.038922222222222,
+    "nine": 17.80909259259259,
+    "hs_end": 20.183409569377993,
+    "c_deals": 0.20649263157894732,
+    "c_move": 3.00091,
+    "c_stress": 4.96891
+   },
+   "caps": [
+    [
+     [
+      0.0,
+      1.891142857142857,
+      [
+       "1.73 points."
+      ]
+     ],
+     [
+      2.26095,
+      6.034286,
+      [
+       "That's how far rates must rise before a fix beats a tracker."
+      ]
+     ]
+    ],
+    [
+     [
+      5.795,
+      7.7,
+      [
+       "Same loan, same day:"
+      ]
+     ],
+     [
+      7.750000000000001,
+      11.857,
+      [
+       "the tracker starts",
+       "\u00a3152.74 a month cheaper."
+      ]
+     ]
+    ],
+    [
+     [
+      18.983999999999998,
+      22.163999999999998,
+      [
+       "If rates jump, the tracker's",
+       "payment jumps with them."
+      ]
+     ],
+     [
+      22.214,
+      25.508,
+      [
+       "So the fix only wins if",
+       "rates rise a long way."
+      ]
+     ]
+    ],
+    [
+     [
+      0.0019999999999925078,
+      2.1209999999999924,
+      [
+       "So where's the tipping point?"
+      ]
+     ],
+     [
+      2.171000000000004,
+      2.981000000000006,
+      [
+       "In this example,"
+      ]
+     ],
+     [
+      3.0310000000000175,
+      5.732000000000011,
+      [
+       "it's a rise of nearly one",
+       "and three-quarter points,"
+      ]
+     ],
+     [
+      5.781999999999994,
+      6.661,
+      [
+       "six months in."
+      ]
+     ]
+    ],
+    [
+     [
+      7.043000000000018,
+      10.302000000000003,
+      [
+       "Below that, the tracker is",
+       "cheaper over the two years."
+      ]
+     ],
+     [
+      10.352000000000015,
+      11.974,
+      [
+       "Above it, the fix is."
+      ]
+     ]
+    ],
+    [
+     [
+      12.248000000000001,
+      14.803000000000008,
+      [
+       "That's more than the gap",
+       "between the two rates,"
+      ]
+     ],
+     [
+      14.85299999999999,
+      20.133,
+      [
+       "because the tracker's six cheaper",
+       "months bank it over \u00a3900 of head start."
+      ]
+     ]
+    ],
+    [
+     [
+      0.0,
+      4.789786862745098,
+      [
+       "On example deals at early-November averages, one move six months in."
+      ]
+     ],
+     [
+      4.96891,
+      7.549388,
+      [
+       "A stress case, not a forecast."
+      ]
+     ]
+    ]
+   ]
+  },
+  "B": {
+   "clips": [
+    [
+     "shB_hook",
+     0.0,
+     null
+    ],
+    [
+     "s01",
+     12.08,
+     18.651
+    ],
+    [
+     "s06",
+     0.0,
+     null
+    ],
+    [
+     "shB_close",
+     0.0,
+     null
+    ]
+   ],
+   "marks": {
+    "h_behind": 6.68297,
+    "h_tracker": 2.60388,
+    "h_ahead": 6.0461375,
+    "never": 12.1802,
+    "fixcosts": 13.5862,
+    "k3666": 14.719360416666666,
+    "f": [
+     0.0,
+     6.64116,
+     18.8832,
+     27.0823,
+     36.5159
+    ],
+    "pay": [
+     1.1685,
+     11.137126130653266,
+     22.10827777777778,
+     30.087184905660376,
+     37.6991
+    ],
+    "val": [
+     2.3691157575757575,
+     15.650062777777778,
+     25.3065,
+     34.35458484848485,
+     40.300814572864326
+    ],
+    "fixwins": 33.3249,
+    "four": 42.8004,
+    "c_two": 0.0,
+    "c_200": 1.3333350000000002,
+    "c_nobody": 4.04277
+   },
+   "caps": [
+    [
+     [
+      0.0,
+      1.99331,
+      [
+       "Same mortgage, five futures."
+      ]
+     ],
+     [
+      2.60388,
+      8.75102,
+      [
+       "The tracker ends \u00a35,643 ahead, or \u00a3600 behind."
+      ]
+     ]
+    ],
+    [
+     [
+      12.18,
+      13.536,
+      [
+       "If rates never move,"
+      ]
+     ],
+     [
+      13.585999999999999,
+      18.651,
+      [
+       "the fix costs about \u00a33,666",
+       "more over two years."
+      ]
+     ]
+    ],
+    [
+     [
+      0.005000000000006832,
+      1.8740000000000065,
+      [
+       "Future one: nothing moves,"
+      ]
+     ],
+     [
+      1.924000000000018,
+      6.596000000000015,
+      [
+       "and the tracker wins by that \u00a33,666."
+      ]
+     ],
+     [
+      6.645999999999998,
+      9.591000000000019,
+      [
+       "Future two: rates rise half a point."
+      ]
+     ],
+     [
+      9.641000000000002,
+      14.23200000000001,
+      [
+       "The tracker's payment climbs to \u00a31,189.34,"
+      ]
+     ],
+     [
+      14.281999999999993,
+      18.838000000000005,
+      [
+       "and it still finishes about \u00a32,637 ahead."
+      ]
+     ],
+     [
+      18.888000000000016,
+      21.073000000000018,
+      [
+       "Future three: a full point."
+      ]
+     ],
+     [
+      21.123,
+      25.261000000000006,
+      [
+       "The payment reaches \u00a31,247.91."
+      ]
+     ],
+     [
+      25.311000000000018,
+      27.037000000000017,
+      [
+       "Still below the fix."
+      ]
+     ],
+     [
+      27.087,
+      29.156000000000017,
+      [
+       "Future four: two points."
+      ]
+     ],
+     [
+      29.206,
+      33.280000000000015,
+      [
+       "Now it jumps to \u00a31,369.16,"
+      ]
+     ],
+     [
+      33.33,
+      36.47100000000002,
+      [
+       "and the fix wins, by about \u00a3600."
+      ]
+     ],
+     [
+      36.521,
+      38.66600000000001,
+      [
+       "Future five: rates fall a point,"
+      ]
+     ],
+     [
+      38.71600000000002,
+      42.75500000000001,
+      [
+       "and the tracker wins by about \u00a35,643."
+      ]
+     ],
+     [
+      42.80500000000002,
+      45.98200000000001,
+      [
+       "Four futures out of five,",
+       "the tracker comes out ahead."
+      ]
+     ]
+    ],
+    [
+     [
+      0.0,
+      3.5018556666666667,
+      [
+       "Over two years on a \u00a3200,000 example."
+      ]
+     ],
+     [
+      4.04277,
+      6.426122,
+      [
+       "Nobody knows which future arrives."
+      ]
+     ]
+    ]
+   ]
+  },
+  "C": {
+   "clips": [
+    [
+     "shC_hook",
+     0.0,
+     null
+    ],
+    [
+     "s10",
+     3.063,
+     6.784
+    ],
+    [
+     "s10",
+     6.976,
+     20.789
+    ],
+    [
+     "s10",
+     25.363,
+     37.566
+    ],
+    [
+     "shC_close",
+     0.0,
+     null
+    ]
+   ],
+   "marks": {
+    "h_leave": 2.8178756435643564,
+    "leave": 3.16272,
+    "erc": 5.392954814814814,
+    "say": 7.07646,
+    "year": 9.97875,
+    "c196": 11.117625,
+    "owed": 14.508941666666665,
+    "charge": 15.5496,
+    "walk": 19.6321,
+    "tie": 25.4633,
+    "cert": 28.43796860465116,
+    "flex": 31.23883846153846,
+    "house": 32.4977,
+    "lump": 34.10037159090909,
+    "switch": 34.85953181818182,
+    "cost": 36.32161818181818,
+    "c_2": 0.9142765624999998,
+    "c_200": 2.3771190625,
+    "c_real": 4.71741
+   },
+   "caps": [
+    [
+     [
+      0.0,
+      5.32898,
+      [
+       "\u00a33,928 to leave a fixed mortgage after one year."
+      ]
+     ]
+    ],
+    [
+     [
+      3.15799999999997,
+      6.784,
+      [
+       "Leaving a fixed deal early can",
+       "mean an early repayment charge."
+      ]
+     ]
+    ],
+    [
+     [
+      7.072000000000014,
+      9.923999999999989,
+      [
+       "Say it's 2 per cent of the",
+       "balance, as an example."
+      ]
+     ],
+     [
+      9.974,
+      15.495000000000015,
+      [
+       "A year into our fix, about",
+       "\u00a3196,400 is still owed,"
+      ]
+     ],
+     [
+      15.54499999999997,
+      20.789,
+      [
+       "so the charge is \u00a33,928.48,",
+       "just to walk away."
+      ]
+     ]
+    ],
+    [
+     [
+      25.459000000000014,
+      27.777999999999974,
+      [
+       "Trackers usually have no tie-in."
+      ]
+     ],
+     [
+      27.827999999999985,
+      30.44599999999998,
+      [
+       "So a fix buys certainty about the rate,"
+      ]
+     ],
+     [
+      30.49599999999999,
+      33.229999999999976,
+      [
+       "and gives up some",
+       "flexibility: moving house,"
+      ]
+     ],
+     [
+      33.27999999999999,
+      34.60800000000002,
+      [
+       "paying off a lump sum,"
+      ]
+     ],
+     [
+      34.65799999999997,
+      37.566,
+      [
+       "or switching if rates",
+       "fall can all cost more."
+      ]
+     ]
+    ],
+    [
+     [
+      0.0,
+      4.342205937499999,
+      [
+       "With an example 2 per cent charge on a \u00a3200,000 loan."
+      ]
+     ],
+     [
+      4.71741,
+      7.157551,
+      [
+       "The real charge is in the mortgage offer."
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "voice": {
+  "shA_hook": "bdbcc459-1099-4bd4-8cbc-6ba4ecd27009",
+  "shA_close": "5c9eee6c-ced1-4865-b57b-c9db704937ad",
+  "shB_hook": "457bf3d8-48ae-428a-893b-d3d58f641abe",
+  "shB_close": "2d0d54b5-6af8-497b-a185-9386255e5992",
+  "shC_hook": "704f41f7-a601-4127-b98d-e9e479d83128",
+  "shC_close": "fd1de44e-e3e3-4478-a721-a490bf4238dc"
+ },
+ "voiced_text": {
+  "shA_hook": "One point seven three points. That's how far rates must rise before a fix beats a tracker.",
+  "shA_close": "On example deals at early-November averages, one move six months in. A stress case, not a forecast.",
+  "shB_hook": "Same mortgage, five futures. The tracker ends five thousand, six hundred and forty-three pounds ahead, or six hundred pounds behind.",
+  "shB_close": "Over two years on a two hundred thousand pound example. Nobody knows which future arrives.",
+  "shC_hook": "Three thousand, nine hundred and twenty-eight pounds to leave a fixed mortgage after one year.",
+  "shC_close": "With an example two per cent charge on a two hundred thousand pound loan. The real charge is in the mortgage offer."
+ },
+ "script_line": {
+  "shA_hook": "1.73 points. That's how far rates must rise before a fix beats a tracker.",
+  "shA_close": "On example deals at early-November averages, one move six months in. A stress case, not a forecast.",
+  "shB_hook": "Same mortgage, five futures. The tracker ends \u00a35,643 ahead, or \u00a3600 behind.",
+  "shB_close": "Over two years on a \u00a3200,000 example. Nobody knows which future arrives.",
+  "shC_hook": "\u00a33,928 to leave a fixed mortgage after one year.",
+  "shC_close": "With an example 2% charge on a \u00a3200,000 loan. The real charge is in the mortgage offer."
+ }
+}

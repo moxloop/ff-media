@@ -1,0 +1,22 @@
+{
+ "voice_id": "l30f87tf05uxyknGdDw6",
+ "model": "eleven_v4",
+ "settings": "defaults",
+ "generated": "2026-12-08",
+ "tasks": {
+  "shA_hook": "bdbcc459-1099-4bd4-8cbc-6ba4ecd27009",
+  "shA_close": "5c9eee6c-ced1-4865-b57b-c9db704937ad",
+  "shB_hook": "457bf3d8-48ae-428a-893b-d3d58f641abe",
+  "shB_close": "2d0d54b5-6af8-497b-a185-9386255e5992",
+  "shC_hook": "704f41f7-a601-4127-b98d-e9e479d83128",
+  "shC_close": "fd1de44e-e3e3-4478-a721-a490bf4238dc"
+ },
+ "voiced_text": {
+  "shA_hook": "One point seven three points. That's how far rates must rise before a fix beats a tracker.",
+  "shA_close": "On example deals at early-November averages, one move six months in. A stress case, not a forecast.",
+  "shB_hook": "Same mortgage, five futures. The tracker ends five thousand, six hundred and forty-three pounds ahead, or six hundred pounds behind.",
+  "shB_close": "Over two years on a two hundred thousand pound example. Nobody knows which future arrives.",
+  "shC_hook": "Three thousand, nine hundred and twenty-eight pounds to leave a fixed mortgage after one year.",
+  "shC_close": "With an example two per cent charge on a two hundred thousand pound loan. The real charge is in the mortgage offer."
+ }
+}

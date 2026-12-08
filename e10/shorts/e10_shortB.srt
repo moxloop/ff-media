@@ -1,0 +1,107 @@
+1
+00:00:00,000 --> 00:00:02,584
+Same mortgage, five futures.
+
+2
+00:00:02,604 --> 00:00:07,092
+The tracker ends £5,643 ahead, or
+
+3
+00:00:07,112 --> 00:00:08,901
+£600 behind.
+
+4
+00:00:10,401 --> 00:00:11,787
+If rates never move,
+
+5
+00:00:11,807 --> 00:00:14,650
+the fix costs about £3,666
+
+6
+00:00:14,670 --> 00:00:17,022
+more over two years.
+
+7
+00:00:18,427 --> 00:00:20,326
+Future one: nothing moves,
+
+8
+00:00:20,346 --> 00:00:25,048
+and the tracker wins by that £3,666.
+
+9
+00:00:25,068 --> 00:00:28,043
+Future two: rates rise half a point.
+
+10
+00:00:28,063 --> 00:00:31,514
+The tracker's payment climbs to
+
+11
+00:00:31,534 --> 00:00:32,684
+£1,189.34,
+
+12
+00:00:32,704 --> 00:00:36,557
+and it still finishes about £2,637
+
+13
+00:00:36,577 --> 00:00:37,290
+ahead.
+
+14
+00:00:37,310 --> 00:00:39,525
+Future three: a full point.
+
+15
+00:00:39,545 --> 00:00:43,713
+The payment reaches £1,247.91.
+
+16
+00:00:43,733 --> 00:00:45,489
+Still below the fix.
+
+17
+00:00:45,509 --> 00:00:47,608
+Future four: two points.
+
+18
+00:00:47,628 --> 00:00:51,732
+Now it jumps to £1,369.16,
+
+19
+00:00:51,752 --> 00:00:54,923
+and the fix wins, by about £600.
+
+20
+00:00:54,943 --> 00:00:57,118
+Future five: rates fall a point,
+
+21
+00:00:57,138 --> 00:01:01,207
+and the tracker wins by about £5,643.
+
+22
+00:01:01,227 --> 00:01:02,706
+Four futures out of five,
+
+23
+00:01:02,726 --> 00:01:04,600
+the tracker comes out ahead.
+
+24
+00:01:06,000 --> 00:01:08,703
+Over two years on a £200,000
+
+25
+00:01:08,723 --> 00:01:10,023
+example.
+
+26
+00:01:10,043 --> 00:01:12,406
+Nobody knows which future arrives.
+
+27
+00:01:13,676 --> 00:01:17,230
+The narration is an AI-generated voice. General information only, not financial advice.
