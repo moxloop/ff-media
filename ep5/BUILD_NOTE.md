@@ -143,3 +143,17 @@ smallest text-in-card margin 7.4 px. Paid generations in this batch: none.
 - Thumbnails: pack/thumbs/e05_thumb_{A_pounds,B_percent,C_picture}.png (+ _1280 upload, _250 preview), thumbs.py, thumb_checks.json, src/ (3 Runway
   images, seedream-5-pro 2K). Bottom-right corner empty on all three; text 41.2 / 28.0 / 143.9 px clear of the picture; uploads 0.77 / 0.66 / 0.54 MB.
   Numbers in the first 30 s: £9,101 (0:00.6), 3.5% and 2.53% (calc sheet 0:11), £12,838 (0:11).
+
+## Stage 2 QA round 2 of 2 hand-off (Mon 14 Dec 2026, late): A (video) and B (Shorts) fixed in one batch; thumbnail A stamp moved (C1)
+Changed: video stills 31, 32, 34 (only); all 15 Shorts frames; thumbnail A. Opening, other video stills and thumbnails B and C unchanged.
+- A1 still 34: focus card 245-1685 px wide (clears the dimmed row's value past x 1665). A2: "this is the line to find" is a paper tag
+  (ink on card) at x 336-793, left of the statement (x 1060+). A3 still 31: limit note raised 32 px: underline at y 950 (56 px above the
+  disclaimer top 1006), "Example" tag y 892-934. A4: the kit's blue blob behind card 3 is drawn kraft (no blue in scene 12).
+  A5: scene 12's two shots share one still camera: headline cap top y 178 in stills 31 and 32.
+- B1: Shorts HUD moved to the approved position (Learnings row 188): logo y 168-232, disclaimer label centred on the logo's line.
+  B2: layouts centred on x 540 (content centre 525-540 px in all frames) and filled from frame one; largest empty band in y 290-1340:
+  A 114/52/65/65, B 144/144/133/132, C 124/124/52/52 px at 0/1/1.5/3 s, 10 px on end cards (all <= 150). The picture on screen from frame one
+  slides aside as the first change lands. B3: the standard label "Example figures, not today's rates" on all three from frame one and on the
+  end cards (the handwritten "example figures" removed). Fit check 0 problems on all 15 frames.
+- C1 thumbnail A: stamp moved 45 px down: 41 px clear of the £9,101 ink, 30 px clear of its drop shadow. B and C byte-identical.
+- Video fit check PASS (4,538 samples every 0.1 s); text check passes. No paid generation in this batch.

@@ -41,38 +41,87 @@ def thick_ring(base, box, p, col=ORANGE, w=22, strength=.72, gap=(40, 40, 46, 46
     reg = np.asarray(base.crop((bx0, by0, bx1, by1)), np.float32); tint = np.array(col, np.float32)[None, None, :] / 255
     base.paste(Image.fromarray((reg * (1 - a + a * tint)).astype(np.uint8)), (bx0, by0))
 
-# ---- Short A: shorts.stamp; frame one "£9,101" with its label; at 1.0 s the stamp "BALANCE: £12,838"
+# ---- QA round 1 (stage 2): HUD at the approved Shorts position (Learnings row 188, 30 Nov: logo y 168-232), layouts centred on x 540,
+# the safe area filled from frame one, the standard label on every Short by 3.0 s and on the end card.
+def _move_hud():
+    lg, ds, lbox, dbox, tbox, txt = kit.hud(); dy = 168 - lbox[1]; ddy = (168 + (lbox[3] - lbox[1]) / 2) - (dbox[1] + dbox[3]) / 2
+    kit._HUD = ((lg[0], int(lg[1] + dy), lg[2], lg[3]), (ds[0], int(ds[1] + ddy), ds[2], ds[3]), (lbox[0], lbox[1] + dy, lbox[2], lbox[3] + dy),
+                (dbox[0], dbox[1] + ddy, dbox[2], dbox[3] + ddy), (tbox[0], tbox[1] + ddy, tbox[2], tbox[3] + ddy), txt)
+_move_hud()
+CX = 540; LBL = "Example figures, not today's rates"
+def label(base, d, lt, y=1294, t0=-2):
+    a = fa(lt, t0, .3)
+    if a <= .03: return
+    w = tw(LBL, 28, "sb") + 36; box = (CX - w / 2, y - 24, CX + w / 2, y + 24)
+    paste(base, panel_sprite(int(w * S), int(48 * S), CARD, 79), X(box[0]) - PAD, X(box[1]) - PAD, a); rec("c", box, "label")
+    T(d, CX, y, LBL, 28, "sb", MUTED, "mm", a, CARD)
+def mover(base, lt, name, p0, p1, t0, dur=.5, disc=("k", 110), rot=4):
+    """A picture on screen from frame one that slides and shrinks out of the way when the first change lands. p = (x, y, size)."""
+    u = ease((lt - t0) / dur); x, y, sz = (p0[i] + (p1[i] - p0[i]) * u for i in range(3)); appear(lt, t0, dur, "slide")
+    sp, bb = cut_sprite(name, int(p0[2]), rot, True, (disc[0], int(disc[1])), False); k = sz / p0[2]
+    rot_paste(base, sp, x, y, 0, k); rec("i", (x + bb[0] * k, y + bb[1] * k, x + bb[2] * k, y + bb[3] * k), name)
+def stamp_v(base, lt, text, cx, cy, t0, size=78, col=BROWN, rot=-6):
+    appear(lt, t0, .2, "pop")
+    if lt < t0: return
+    while size > 50 and tw(text, size, "a") + 88 > 470: size -= 4
+    u = clamp((lt - t0) / .16); sc = 1 + .28 * (1 - eout(u)); b = rot_paste(base, shorts._stamp_sprite(text, size, col, rot), cx, cy, 0, sc, min(1, .35 + u)); rec("t", b, text)
+# ---- Short A: frame one "£9,101" with its label; at 1.0 s the stamp "BALANCE: £12,838"
 def short_a(base, d, lt, cam):
-    shorts.stamp(base, d, lt, cam, label="", value=g(FG.BUYS[10]), sub="", stamp_text="BALANCE: " + g(FG.BAL[10]), stamp_role="k",
-                 note_text="example figures", t_card=-2, t_fig=-2, t_stamp=1.0, t_note=2.2)
-    shorts.TB(d, shorts.CXS, 404, "WHAT " + g(FG.P) + " IN SAVINGS", 44, "o", MUTED, "m", 1, CARD, maxw=620)
-    shorts.TB(d, shorts.CXS, 462, "BUYS AFTER 10 YEARS", 44, "o", MUTED, "m", 1, CARD, maxw=620)
-# ---- Short B: shorts.circled_figure; frame one "£97 SHORT" + "AFTER A YEAR OF INTEREST"; at 1.0 s the row "Interest earned / £253"
+    shorts.blob(base, cam, "blobK", 760, 1100, .12)
+    panel(base, lt, (130, 300, 950, 770), -2, CARD, seed=17)
+    shorts.TB(d, CX, 340, "WHAT " + g(FG.P) + " IN SAVINGS", 46, "o", MUTED, "m", 1, CARD, maxw=660)
+    shorts.TB(d, CX, 402, "BUYS AFTER 10 YEARS", 46, "o", MUTED, "m", 1, CARD, maxw=660)
+    shorts.fig(d, lt, CX, 490, g(FG.BUYS[10]), 210, -2, INK, "m", CARD, maxw=660, snd=False)
+    mover(base, lt, "coins", (CX, 985, 330), (745, 1140, 150), .55, .4)
+    stamp_v(base, lt, "BALANCE: " + g(FG.BAL[10]), CX, 905, 1.0)
+    label(base, d, lt)
+# ---- Short B: frame one "£97 SHORT" + "AFTER A YEAR OF INTEREST"; at 1.0 s the row "Interest earned / £253"; headline at 1.6, ring 1.9
 B_FIG = {}
 def short_b(base, d, lt, cam):
-    shorts.circled_figure(base, d, lt, cam, headline=(("EARNED " + g(FG.INT1) + ", STILL", None),), value=g(FG.SHORT1) + " SHORT",
-                          sub="AFTER A YEAR OF INTEREST", note_lines=("short of where", "you started"), picture="calculator", role="o",
-                          t_head=1.6, t_fig=-2, t_ring=99, t_sub=-2, t_note=2.3, t_pic=2.7)
-    size = shorts.fz(g(FG.SHORT1) + " SHORT", 230, "a", 560); w = tw(g(FG.SHORT1) + " SHORT", size, "a"); ct, ch = shorts.cap("a", size)
-    box = (shorts.CXS - w / 2, 610, shorts.CXS + w / 2, 610 + ch); B_FIG["box"] = box
-    thick_ring(base, box, appear(lt, 1.9, .6, "marker"))
-    tag(base, lt, shorts.CXS, 1010, (("Interest earned", 36, "o"), (g(FG.INT1), 56, "a")), 0, 1.0, CARD, INK, -2, "o", "pop", (24, 12))
-# ---- Short C: shorts.myth_vs_reality; frame one the myth; at 1.0 s the myth is crossed out and "£14.18" drops in
+    shorts.blob(base, cam, "blobO", 300, 1150, .12)
+    shorts.head(d, lt, 300, (("EARNED " + g(FG.INT1) + ", STILL", None),), 80, 1.3, x=CX, maxw=660)
+    bx = shorts.fig(d, lt, CX, 436, g(FG.SHORT1) + " SHORT", 200, -2, INK, "m", maxw=600, snd=False); B_FIG["box"] = bx
+    thick_ring(base, bx, appear(lt, 1.9, .6, "marker"), gap=(44, 44, 38, 38))
+    shorts.TB(d, CX, 690, "AFTER A YEAR OF INTEREST", 52, "o", INK, "m", 1, maxw=660)
+    mover(base, lt, "calculator", (CX, 930, 300), (720, 950, 190), 1.0)
+    tag(base, lt, 360, 820, (("Interest earned", 36, "o"), (g(FG.INT1), 60, "a")), 0, 1.0, CARD, INK, -2, "o", "pop", (24, 12))
+    shorts.notes(d, lt, 360, 950, ("short of where", "you started"), 56, 2.3, INK, al="m", maxw=330)
+    label(base, d, lt, 1186)
+# ---- Short C: frame one the myth; at 1.0 s the myth is crossed out and £14.18 drops in
 def short_c(base, d, lt, cam):
-    shorts.myth_vs_reality(base, d, lt, cam, myth_kicker="PEOPLE SAY", myth="A £20 NOTE IS ALWAYS WORTH £20", myth_tag="MYTH", reality_tag="10 YEARS LATER",
-                           reality_lead="WHAT IT BUYS, IN TODAY'S MONEY", figure=g(FG.NOTE, 2), figure_sub="", note_text="at 3.5% a year", picture="coins", role="o",
-                           t_card=-2, t_myth=-2, t_cross=1.0, t_tag=-2, t_reality=1.0, t_lead=1.0, t_fig=1.0, t_pic=2.0, t_note=2.4)
+    shorts.blob(base, cam, "blobO", 760, 1150, .12)
+    box = (130, 300, 950, 700); panel(base, lt, box, -2, CARD, seed=14)
+    shorts.TB(d, 170, 336, "PEOPLE SAY", 42, "o", MUTED, "l", 1, CARD)
+    y = 414; dim = ease((lt - 1.3) / .5)
+    for i, s_ in enumerate(("A £20 NOTE IS", "ALWAYS WORTH £20")):
+        shorts.TB(d, 170, y, s_, 92, "a", mix(INK, LIGHT, dim * .8), "l", 1, CARD); ct, ch = shorts.cap("a", 92)
+        stroke(d, [(160, y + ch * .56), (170 + tw(s_, 92, "a") / 2, y + ch * .44), (182 + tw(s_, 92, "a"), y + ch * .52)], appear(lt, 1.0 + i * .16, .3, "marker" if i == 0 else None), ORANGE, 10, 30 + i, 1.6)
+        y += ch * 1.34
+    tag(base, lt, 770, 340, "MYTH", 56, -2, ORANGE, INK, -7, "a", None, (20, 12))
+    mover(base, lt, "coins", (CX, 975, 330), (760, 1130, 170), 1.0)
+    tag(base, lt, 150 + tw("10 YEARS LATER", 50, "a") / 2 + 24, 772, "10 YEARS LATER", 50, 1.0, ORANGE, INK, 3, "a", "pop", (24, 12))
+    kline(d, lt, 150, 820, [("WHAT IT BUYS, IN TODAY'S MONEY", 1.15, INK, None)], shorts.fz("WHAT IT BUYS, IN TODAY'S MONEY", 54, "a", 520), "a")
+    shorts.fig(d, lt, 160, 900, g(FG.NOTE, 2), 190, 1.25, INK, "l", maxw=480, hk="o", snd=True)
+    shorts.notes(d, lt, 160, 1110, "at 3.5% a year", 54, 2.3, MUTED, maxw=440)
+    label(base, d, lt)
 NEXT = {"A": "Next: the one sum that checks any account", "B": "Next: what ten years of this does", "C": "Next: can a savings rate keep up?"}
 def end_card(key):
     def fn(base, d, lt, cam):
-        shorts.blob(base, cam, "blobO", 490, 900)
-        a = panel(base, lt, (130, 560, 850, 1340), -2, CARD, seed=55)
-        ls = wrap(NEXT[key], 64, "o", 620); y = 640
-        for s in ls: shorts.TB(d, shorts.CXS, y, s, 64, "o", INK, "m", 1, CARD); y += 84
-        d.line([X(190), X(y + 30), X(790), X(y + 30)], fill=mix(CARD, LIGHT, .9), width=int(3 * S)); y += 80
-        for s in wrap(DISCLOSURE, 36, "sb", 600): shorts.TB(d, shorts.CXS, y, s, 36, "sb", MUTED, "m", 1, CARD); y += 52
+        panel(base, lt, (130, 300, 950, 1330), -2, CARD, seed=55)
+        y = 420
+        for s_ in wrap(NEXT[key], 70, "o", 640): shorts.TB(d, CX, y, s_, 70, "o", INK, "m", 1, CARD); y += 92
+        d.line([X(200), X(y + 40), X(880), X(y + 40)], fill=mix(CARD, LIGHT, .9), width=int(3 * S)); y += 110
+        for s_ in wrap(DISCLOSURE, 40, "sb", 640): shorts.TB(d, CX, y, s_, 40, "sb", INK, "m", 1, CARD); y += 60
+        label(base, d, lt, 1230)
     return fn
 CAM = [(0, MX, MY, 1.0), (10, MX, MY, 1.0)]
+def band(items):
+    """Largest vertical gap with no card, text or picture inside the safe area (y 290-1340), and the content's x centre (HUD excluded)."""
+    hud = kit.hud(); bs = [b for k, b, n in items if k in "cti" and n not in ("logo", "disclaimer", hud[5]) and b[3] > 290 and b[1] < 1340]
+    ys = sorted((max(290, b[1]), min(1340, b[3])) for b in bs); gap = 0; cur = 290
+    for y0, y1 in ys: gap = max(gap, y0 - cur); cur = max(cur, y1)
+    gap = max(gap, 1340 - cur); xs = [b[0] for b in bs] + [b[2] for b in bs]
+    return (round(gap), round((min(xs) + max(xs)) / 2) if xs else None)
 def render(fn, t, fit=True):
     out, items = kit.stage(fn, t, kit.cam_at(CAM, t, 10), None, True); out = kit.finish(out, 1.0, items); return out, items
 if __name__ == "__main__":
@@ -81,10 +130,10 @@ if __name__ == "__main__":
         for t in (0.0, 1.0, 1.5, 3.0):
             out, items = render(fn, t); bad = kit.fit_items(items)
             p = os.path.join(OUT, f"e05_short{key}_t{t:.1f}s.jpg"); Image.fromarray(out).save(p, quality=93)
-            rows.append((os.path.basename(p), len(bad), [b for b in bad][:3], sorted({s for k_, b_, s in items if k_ == "t" and s})))
+            rows.append((os.path.basename(p), len(bad), [b for b in bad][:3], sorted({s for k_, b_, s in items if k_ == "t" and s})) + band(items))
         out, items = render(end_card(key), 5.0); bad = kit.fit_items(items); p = os.path.join(OUT, f"e05_short{key}_endcard.jpg"); Image.fromarray(out).save(p, quality=93)
-        rows.append((os.path.basename(p), len(bad), bad[:3], sorted({s for k_, b_, s in items if k_ == "t" and s})))
-    for r in rows: print(r[0], "fit problems:", r[1], r[2]); print("   text:", r[3])
+        rows.append((os.path.basename(p), len(bad), bad[:3], sorted({s for k_, b_, s in items if k_ == "t" and s})) + band(items))
+    for r in rows: print(r[0], "fit problems:", r[1], r[2], "| largest empty band (y 290-1340):", r[4], "| content x-centre:", r[5], "| label:", LBL in r[3])
     ims = [Image.open(os.path.join(OUT, r[0])).resize((270, 480), Image.LANCZOS) for r in rows]
     sh = Image.new("RGB", (270 * 5, 480 * 3), INK)
     for j, im in enumerate(ims): sh.paste(im, ((j % 5) * 270, (j // 5) * 480))

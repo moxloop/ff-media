@@ -57,7 +57,7 @@ REP = {}
 BOXES.clear(); can, bgc = bg_from("A_melting_cash.png", .78, 330, 40); pm = picture_mask(can, bgc); d = ImageDraw.Draw(can)
 text(d, (90, 110), "£10,000 IN SAVINGS", "xb", 72, CREAM)
 bb = big(can, (80, 220), "£9,101", 330)
-stamp(can, 470, 700, "WHAT IT BUYS IN 10 YEARS", 64, CREAM, -6)
+stamp(can, 470, 745, "WHAT IT BUYS IN 10 YEARS", 64, CREAM, -6)          # QA r1 C1: 45 px lower, clear of the comma tail
 text(d, (96, 860), "Example: 2.53% interest, prices up 3.5% a year", "sb", 34, (200, 196, 186))
 REP["A_pounds"] = finish(can, "A_pounds", pm)
 # ---- B (percentage): price tag outruns the jar; 3.5% vs 2.53%

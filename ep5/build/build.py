@@ -518,6 +518,9 @@ def s_question(base, d, lt, cam):
 def cam_question(L): return camseq((0, 860, 520, 1.06), [(1.0, 960, 540, 1.0, 1.2)], L, .02)
 
 # ---- 12 some honest limits: endcards.recap_cards, per-figure tags; then the fixed-debt tag
+_ec_deco = endcards.deco
+def _deco_noblue(base, cam, kind, x, y, par=.25): return _ec_deco(base, cam, "blobK" if kind == "blobB" else kind, x, y, par)
+endcards.deco = _deco_noblue                                            # QA r1 A4: the kit's blue blob behind card 3 becomes kraft
 def s_limits(base, d, lt, cam):
     c = C("s12")
     endcards.recap_cards(base, d, lt, cam, headline="SOME HONEST", key_word="LIMITS", hk=None,
@@ -526,13 +529,13 @@ def s_limits(base, d, lt, cam):
                          t_cards=(c("one inflation"), c("two rates"), c("three tax")), t_note=c("at two per cent"))
     pill(base, d, lt, 175, 300, TAG_TARGET, c("the bank's target") + .2)
     LN = "at 2% inflation the average account is slightly ahead"; wn = tw(LN, 54, "c")     # the limit note, set below the cards' entrance path
-    note(d, lt, 1000, 912, LN, 54, c("at two per cent"), INK, anchor="ma")
-    underline(d, 1000 - wn / 2, 1000 + wn / 2, 982, appear(lt, c("at two per cent") + .4, .45, "marker"), ORANGE, 6)
-    pill(base, d, lt, 1000 - wn / 2 - 18, 942, TAG_EX, c("at two per cent") + .2, anchor="r")
+    note(d, lt, 1000, 880, LN, 54, c("at two per cent"), INK, anchor="ma")                       # QA r1 A3: raised 32 px
+    underline(d, 1000 - wn / 2, 1000 + wn / 2, 950, appear(lt, c("at two per cent") + .4, .45, "marker"), ORANGE, 6)
+    pill(base, d, lt, 1000 - wn / 2 - 18, 910, TAG_EX, c("at two per cent") + .2, anchor="r")
     dev(c("a rate that wins"), c("unless the money"), c("at two per cent"), c("the bank's target") + .2, c("three and a half per cent is"))
 def cam_limits(L):
     c = C("s12")
-    return camseq((0, 700, 450, 1.1), [(1.3, 960, 540, 1.0, 1.2), (c("two rates") - .2, 960, 540, 1.02, 1.0), (c("three tax") - .2, 1000, 540, 1.02, 1.0)], L, .01)
+    return camseq((0, 700, 450, 1.1), [(1.3, 960, 540, 1.0, 1.2)], L, 0)                       # QA r1 A5: headline holds one position
 def s_debt(base, d, lt, cam):
     c = C("s12"); t0 = c("and inflation isn't")
     head(d, lt, [("SOME HONEST", -1, INK, None), ("LIMITS", -1, INK, None)], 84)
@@ -540,7 +543,7 @@ def s_debt(base, d, lt, cam):
     tag(base, lt, 1280, 560, "A fixed debt shrinks in real terms too", 44, c("if you owe"), CARD, INK, -2, "o", "pop", (26, 16))
     dev(c("the same force"))
 def cam_debt(L):
-    c = C("s12"); return camseq((c("and inflation isn't") - .2, 900, 540, 1.04), [(c("if you owe"), 960, 540, 1.0, 1.2), (c("the same force"), 1000, 560, 1.03, 1.2)], L, .01)
+    c = C("s12"); return camseq((c("and inflation isn't") - .2, 960, 540, 1.0), [], L, 0)
 
 # ---- 13 where you stand: evidence.payslip as an example statement; FOCUS 2 on the interest-rate line
 ST_LINES = (("Balance", g(FG.BAL1, 2), "pay"), ("Interest rate", RATE, "pay"), ("Inflation (example)", INF, "ded"))
@@ -560,11 +563,11 @@ def s_stand(base, d, lt, cam):
     if u > .001:
         dim = Image.new("L", base.size, int(255 * .42 * u)); base.paste(INK, (0, 0, base.size[0], base.size[1]), dim)
         if u > .02 and V.FIT is not None: V.FIT[:] = [it for it in V.FIT if it[0] == "z"]
-        sc = 1 + 1.0 * u; w, h = 640 * sc, 74 * sc; cx, cy = 1380 + (960 - 1380) * u, 503 + (520 - 503) * u
+        sc = 1 + 1.0 * u; w, h = 640 * sc + 160 * u, 74 * sc; cx, cy = 1380 + (960 - 1380) * u, 503 + (520 - 503) * u   # QA r1 A1: wider than the dimmed row
         box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
         paste(base, panel_sprite(int(w * S), int(h * S), CARD, 95), X(box[0]) - PAD, X(box[1]) - PAD, 1); rec("c", box, "focus line")
         T(d, box[0] + 30 * sc, cy, "Interest rate", 30 * sc, "sb", INK, "lm", 1, CARD); T(d, box[2] - 30 * sc, cy, RATE, 32 * sc, "b", INK, "rm", 1, CARD)
-        if u > .9: note(d, lt, 960, box[3] + 30, "this is the line to find", 64, f0 + .8, CREAM, INK, "ma")
+        if u > .9: tag(base, lt, 560, box[3] + 90, "this is the line to find", 54, f0 + .8, CARD, INK, -2, "c", "pop", (26, 12))   # QA r1 A2
 def cam_stand(L):
     c = C("s13"); f0, f1 = focus2_times()
     return camseq((0, 940, 520, 1.03), [(1.4, 960, 540, 1.0, 1.2), (f0, 960, 540, 1.0, .6), (c("take one from"), 1010, 550, 1.02, 1.2),
