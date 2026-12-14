@@ -100,7 +100,20 @@ Changed stills only: 09 (scene 3), 11 (scene 4 basket), 14-15 (scene 5 loaf), 17
 4. Stills 14-15: the 0.18 part slice is a thin slice seen side-on (0.18 x the slice width = 56 px, crust both edges, rounded top, no lobes or notch),
    standing 14 px clear of the front face; 14 whole slices + 0.18 at year 10, 20 at year 0 (asserted). Loaf in colour, approved by Darran (14 Dec ~16:17);
    no duotone version made.
-5. Stills 17 and 19: "Example" tag on both example cards (above the picture, beside the header): 37-38 px below the header strip, 151-154 px clear of the
+5. Stills 17 and 19: "Example" tag on both example cards (above the picture, beside the header): about 19 px below the header strip (QA measured; my
+   37-38 px figure was wrong), 151-154 px clear of the
    line above on card A; picture 40+ px clear (fit check).
 Checks: fit check PASS, 1,774 samples every 0.1 s; on-screen text check passes (new tag strings allowed: Example, Real, dated, Real, standing target);
 smallest text-in-card margin 7.4 px. Paid generations in this batch: none.
+
+## Opening render (Mon 14 Dec 2026, after the stills GO): ep5/out/e05_opening.mp4
+- Stills 03, 04, 12, 13, 16 restored from 75e93ec; 01-08, 10, 12, 13, 16 byte-identical to 75e93ec. The build now forces PYTHONHASHSEED=0
+  (the kit seeds tag paper shapes with hash()), so every run draws the same frames.
+- Render: build/render.py all (reuses audio/s01-s06 clips; no new paid generation). H.264 preset veryfast crf 19, 1920x1080 30 fps yuv420p,
+  AAC 192k 48 kHz; 177.34 s (0:00-2:57.34, scenes 1-6). Measured results in out/e05_opening_checks.json:
+  loudness -16.0 LUFS integrated, true peak -2.0 dBTP (two-pass linear loudnorm + limiter); 58 effects (pop 21, marker 11, slide 10, whoosh 9,
+  chime 3, ticks 3 trimmed to their counts, sting 1); every one of the 19 stills matches the render at its timestamp (PSNR 35.3-41.1 dB, i.e. same
+  picture, only codec/JPEG noise); frame 0 disclaimer and logo regions match still 01 (35.9 / 34.6 dB).
+- Captions: out/e05_opening.srt, 41 cues, word for word the narration (asserted), timed from the word alignment, "per cent" as spoken;
+  the last cue (2:56.14-2:57.34) is the AI disclosure line word for word. In the full episode it also goes on the end card and in the description.
+- Longest spell with nothing new (build event scan): 5.7 s (scene 6); hook <= 3.8 s.

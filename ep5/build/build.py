@@ -10,6 +10,8 @@ python3 build.py stills               key-frame stills (out/stills/) and the con
 python3 build.py preview t1 t2 ...    quick contact sheet of frames (out/preview.jpg)
 """
 import os, sys, json, math, re
+if os.environ.get("PYTHONHASHSEED") != "0" and __name__ == "__main__":     # tag paper shapes are seeded by hash(): fix it so every run draws the same
+    os.environ["PYTHONHASHSEED"] = "0"; os.execv(sys.executable, [sys.executable] + sys.argv)
 sys.dont_write_bytecode = True
 BD = os.path.dirname(os.path.abspath(__file__)); EP = os.path.dirname(BD)
 KIT = os.environ.get("FF_KIT", os.path.join(os.path.dirname(EP), "house-style"))

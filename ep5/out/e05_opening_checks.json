@@ -1,0 +1,41 @@
+{
+ "duration_s": 177.34,
+ "video": "h264 1920x1080 30/1 yuv420p",
+ "audio": "aac 48000 Hz 2 ch",
+ "loudness_LUFS": -16.0,
+ "true_peak_dBTP": -2.0,
+ "disclaimer_frame0_psnr": 35.9,
+ "logo_frame0_psnr": 34.6,
+ "stills_vs_render_psnr_dB": {
+  "s01_hook_t0": 40.8,
+  "s01_hook_t1": 40.4,
+  "s01_hook_t3": 39.8,
+  "s01_hook_swipe_9101": 38.9,
+  "s01_sheet_12838": 39.9,
+  "s01_sheet_rates": 39.3,
+  "s01_sheet_total_push": 39.1,
+  "s02_sting": 41.1,
+  "s03_circled_7089": 35.3,
+  "s03_roadmap": 39.3,
+  "s04_basket": 37.7,
+  "s04_counter_10350": 38.8,
+  "s05_note_1418": 38.9,
+  "s05_loaf_14_slices": 38.8,
+  "s05_loaf_end": 38.6,
+  "s06_bank_rate": 38.7,
+  "s06_versus": 39.4,
+  "s06_FOCUS1": 40.5,
+  "s06_end": 38.3
+ },
+ "effects": 58,
+ "by_kind": {
+  "slide": 10,
+  "marker": 11,
+  "pop": 21,
+  "whoosh": 9,
+  "chime": 3,
+  "sting": 1,
+  "ticks": 3
+ },
+ "caption_cues": 41
+}
