@@ -92,7 +92,8 @@ def pic(base, lt, name, cx, cy, size, t0, rot=0.0, disc=None, t1=None, scale=1.0
 
 # ---------------------------------------------------------------- Darran decision 2 (14 Dec, QA round 1): per-figure tags where example and real figures share a screen
 TAG_EX, TAG_REAL = "Example", "Real, dated"
-PILL = {TAG_EX: ((255, 214, 170), INK), TAG_REAL: ((214, 216, 220), INK)}
+TAG_TARGET = "Real, standing target"                                  # Darran, 14 Dec 2026 ~16:16 (QA round 2)
+PILL = {TAG_EX: ((255, 214, 170), INK), TAG_REAL: ((214, 216, 220), INK), TAG_TARGET: ((214, 216, 220), INK)}
 def pill(base, d, lt, x, y, txt, t0, sc=1.0, anchor="l", a_all=1.0):
     """Small paper tag naming what a figure is. (x, y) = left (or right) end, vertical centre."""
     a = fa(lt, t0, .3) * a_all
@@ -170,12 +171,13 @@ RING_W = 22
 def ring_path(box):
     """Hand-drawn loop round the box (rounded-rectangle oval, slight wobble): starts top right, goes round once and
     finishes above and outside its start, so the ends never meet. Kept clear of the card label above and the footer below."""
-    x0, y0, x1, y1 = box; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; rx = (x1 - x0) / 2 + 92; rt, rb = cy - 455, 760 - cy
+    x0, y0, x1, y1 = box; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; rx = (x1 - x0) / 2 + 92; rxr = (x1 - x0) / 2 + 40; rt, rb = cy - 455, 760 - cy
     pts = []
     for i in range(2001):
         u = i / 2000; a = math.radians(-55 - 340 * u); k = 1 + .045 * u + .012 * math.sin(3 * a + .7)
         c, s_ = math.cos(a), math.sin(a); ex = .5
-        pts.append((cx + rx * k * math.copysign(abs(c) ** ex, c), cy + (rb if s_ > 0 else rt) * (k if s_ < 0 else 1 + .012 * math.sin(3 * a)) * math.copysign(abs(s_) ** ex, s_) - 4 * u))
+        pts.append((cx + (rx if c < 0 else rxr) * k * math.copysign(abs(c) ** ex, c),   # QA r2 item 3: narrower on the right, clear of the note arrow
+                    cy + (rb if s_ > 0 else rt) * (k if s_ < 0 else 1 + .012 * math.sin(3 * a)) * math.copysign(abs(s_) ** ex, s_) - 4 * u))
     lift = lambda x: 16 * ease((x - 560) / 130)                      # the bottom run drops past the footer's end, to clear the comma's tail
     pts = [(x, y + (lift(x) * clamp((y - cy) / 40) if y > cy else 0)) for x, y in pts]
     out = [pts[0]]; acc = 0.0                                          # even 4 px spacing along the stroke, so the marker never breaks up
@@ -209,7 +211,15 @@ def ring_clearance():
     im = Image.new("L", (int((glyphs[2] - x0g + 4) * S), int((glyphs[3] - 446 + 4) * S)), 0); ImageDraw.Draw(im).text((0, 0), ZERO10, font=fo, fill=255, anchor="la")
     ys, xs = np.nonzero(np.asarray(im) > 128); ink = np.stack([x0g + xs / S, 446 + ys / S], 1)[::7]
     P_ = np.array(pts); dmin = float(np.sqrt(((P_[:, None, :] - ink[None, :, :]) ** 2).sum(-1)).min()) - RING_W / 2
-    return dict(figure_ink=round(dmin, 1), figure_box=round(dist(glyphs), 1), label=round(dist(lab), 1), footer=round(dist(foot), 1), open_gap=round(ends, 1), inside_card=inside)
+    # the note's arrow (reveals.circled_figure): same geometry as the kit draws it
+    bx = ZERO_BOX(); rb = (max(250 + 44, bx[0] - 56), bx[1] - 44, min(1250 - 44, bx[2] + 56), bx[3] + 50)
+    nl = len(wrap("what it buys after 10 years", 68, "c", 470)); p0 = (1400, 372 + nl * 65 + 34); p1 = (rb[2] + 34, (rb[1] + rb[3]) / 2 + 30)
+    mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2; dx, dy = p1[0] - p0[0], p1[1] - p0[1]; c_ = (mx - dy * -.25, my + dx * -.25)
+    ap = [((1 - u) ** 2 * p0[0] + 2 * u * (1 - u) * c_[0] + u * u * p1[0], (1 - u) ** 2 * p0[1] + 2 * u * (1 - u) * c_[1] + u * u * p1[1]) for u in [i / 60 for i in range(61)]]
+    ang = math.atan2(p1[1] - ap[-6][1], p1[0] - ap[-6][0]); ap += [(p1[0] - t * 22 * math.cos(ang + sg * .5), p1[1] - t * 22 * math.sin(ang + sg * .5)) for sg in (-1, 1) for t in (.25, .5, .75, 1)]
+    A_ = np.array(ap); arrow_gap = float(np.sqrt(((P_[:, None, :] - A_[None, :, :]) ** 2).sum(-1)).min()) - RING_W / 2 - 3
+    ring_right = float(P_[:, 0].max() + RING_W / 2)
+    return dict(arrow_tip_x=round(p1[0], 1), ring_right_edge=round(ring_right, 1), arrow_to_ring=round(arrow_gap, 1), figure_ink=round(dmin, 1), figure_box=round(dist(glyphs), 1), label=round(dist(lab), 1), footer=round(dist(foot), 1), open_gap=round(ends, 1), inside_card=inside)
 
 # ======================================================================== 3a what's ahead: reveals.circled_figure
 def s_zero(base, d, lt, cam):
@@ -255,10 +265,12 @@ def s_basket(base, d, lt, cam):
     t_card = c("three and a half per cent more"); dev(c("prices the whole"), c("same basket a year"), c("the real one") + .1, c("the bank of england's") + .1, t_h1, t_h2)
     a = panel(base, lt, BOX4, t_card - .1, CARD, seed=44, frm=(60, 0))
     if a > .02:
-        pill(base, d, lt, BOX4[0] + 30, 358, TAG_EX, c("three and a half per cent more") + .1)
-        pill(base, d, lt, BOX4[0] + 30, 452, TAG_REAL, c("the real one") + .1)
+        # QA r2 items 1-2: one tag per line, each with >= 16 px clear above it so it reads with the line below it
+        pill(base, d, lt, BOX4[0] + 30, 360, TAG_EX, c("three and a half per cent more") + .1)
+        pill(base, d, lt, BOX4[0] + 30, 462, TAG_REAL, c("the real one") + .1)
+        pill(base, d, lt, BOX4[0] + 30, 564, TAG_TARGET, c("the bank of england's") + .1)
         for i, (s, cue) in enumerate(zip(CARD4, ["three and a half per cent more", "the real one", "the bank of england's"])):
-            T(d, BOX4[0] + 32, (404, 500, 566)[i], s, CS4 * (1 if i else pulse(lt, [c("that's the figure")], .06, .8)), "sb", INK if i else (232, 112, 12), "lm", fa(lt, c(cue) + .1), CARD)
+            T(d, BOX4[0] + 32, (400, 502, 604)[i], s, CS4 * (1 if i else pulse(lt, [c("that's the figure")], .06, .8)), "sb", INK if i else (232, 112, 12), "lm", fa(lt, c(cue) + .1), CARD)
         dev(c("that's the figure"))
         T(d, BOX4[0], BOX4[3] + 34, "ONS, consumer price inflation, released 18 Nov 2026", 22, "r", MUTED, "lm", fa(lt, c("the real one") + .3))
 def cam_basket(L):
@@ -300,13 +312,13 @@ def cam_note(L):
                    (c("a twenty pound note") - .3, 960, 540, 1.0, .8), (c("fourteen pounds") - .3, 960, 560, 1.03, 1.0), (c("think of") - 1.2, 960, 560, 1.0, 1.0)], L, .0)
 
 # ======================================================================== 5b shrinking pound: the loaf (new picture, drawn in code)
-LOAF_DUO = os.environ.get("LOAF_DUO", "0") == "1"           # the loaf reads as bread only in colour (house cut-out border and shadow kept)
+LOAF_DUO = False                                             # loaf in colour, approved by Darran 14 Dec 2026 ~16:17
 def s_loaf(base, d, lt, cam):
     c = C("s05"); t_loaf, t_shr, t_after = c("twenty slice loaf"), c("shrinks a little"), c("just over fourteen")
     deco(base, cam, "blobO", 820, 560, .3); deco(base, cam, "dots", 1740, 900, .15)
     k = int(min(10, max(0, math.floor(10 * (lt - t_shr) / (t_after - t_shr))))) if lt > t_shr else 0       # one step a year, landing on "just over fourteen"
     appear(lt, t_shr, t_after - t_shr, "ticks"); dev(t_after + .2, t_after + .75, c("less in the bag"), c("just a smaller"))
-    pic(base, lt, f"loaf_y{k:02d}", 780, 520, 1000, t_loaf - .2, rot=-1.5, disc=None, sfx="pop", duo=LOAF_DUO)
+    pic(base, lt, f"loaf_y{k:02d}", 780, 520, 1000, t_loaf - .2, rot=-1.5, disc=None, sfx="pop", duo=False)
     # handwritten note; Caveat has no arrow glyph, so the arrow is a marker stroke between the two halves
     a = fa(lt, t_after + .2)
     if a > .03:
@@ -337,6 +349,7 @@ def _vcard(base, d, lt, box, label, sub, val, role, picn, t0, t_val, seed, frm, 
         rec("c", hb, "header"); T(d, cx, (hb[1] + hb[3]) / 2, label, 40, "o", CARD if role == "m" else INK, "mm", ah, fill)
     cut(base, lt, picn, cx, 505, 128, t0 + .35, rot=-4 if box[0] < 700 else 4, disc=(role, 76), sfx=None)
     T(d, cx, 618, sub, 28, "o", MUTED, "mm", fa(lt, t0 + .4), CARD)
+    pill(base, d, lt, box[0] + 20, 420, TAG_EX, t0 + .45)                # QA r2 item 5: the "Example" tag on both example cards
     u = clamp((lt - t_val) / .3); appear(lt, t_val, .3, "pop")
     if u > 0: T(d, cx, 708, val, 110 * (.7 + .3 * back(u)) * pulse(lt, pulse_ts, .06), "a", (232, 112, 12) if role == "o" else (120, 124, 132), "mm", min(1, u * 2), CARD)
 def _real(base, d, lt, t0, cue_lines, cx, cy, sc, a_all=1.0):
@@ -470,7 +483,7 @@ def margins():
     """Smallest measured clearances over the sampled frames (fit-check boxes): text inside cards, picture-text, picture-card."""
     pass
 # exact on-screen strings the scene plan gives for scenes 1-6 (each must be drawn word for word)
-SCRIPT_SCREEN = ["Example", "Real, dated", "PEOPLE SAY", "MONEY IN THE BANK IS SAFE", "MYTH", "WHAT THE SUMS SAY", "£10,000 AFTER 10 YEARS BUYS", "£9,101", "in today's money",
+SCRIPT_SCREEN = ["Example", "Real, dated", "Real, standing target", "PEOPLE SAY", "MONEY IN THE BANK IS SAFE", "MYTH", "WHAT THE SUMS SAY", "£10,000 AFTER 10 YEARS BUYS", "£9,101", "in today's money",
                  "£10,000 in an average easy-access account", "Interest rate", "2.53%", "Prices rising", "3.5% a year", "Balance after 10 years", "£12,838",
                  "What it buys, in today's money", "Example figures, not today's rates", "Illustration, not real returns",
                  "SAME £10,000, ACCOUNT PAYING 0%", "£7,089", "what it buys after 10 years", "INFLATION, DRAWN OUT",
@@ -502,7 +515,7 @@ def texts_report():
     for k, v in dt.items():
         for s in v:
             s2 = _nz(s).strip()
-            if s2 in STING_TXT or s2 in ("VS", TAG_EX, TAG_REAL): continue
+            if s2 in STING_TXT or s2 in ("VS", TAG_EX, TAG_REAL, TAG_TARGET): continue
             if s2 not in plan: extra.append((k, s2))
     return missing, extra, sum(len(v) for v in dt.values())
 def cues():

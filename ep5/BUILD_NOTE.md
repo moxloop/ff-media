@@ -90,3 +90,17 @@ Measured (changed stills): fit check PASS, 1,774 samples every 0.1 s, camera app
 0 strings outside the scene plan except the two new tags; smallest text-in-card margin 7.4 px (the new tags), picture-text 26.6 px,
 picture-card 48.2 px; pacing unchanged (longest gap 5.7 s).
 Paid generations this round: 1 Runway image (seedream-5-pro, 1K, transparent). No video, no vidIQ.
+
+## Extra fix batch after QA round 2 (Darran authorised, Mon 14 Dec 2026, about 16:30)
+Changed stills only: 09 (scene 3), 11 (scene 4 basket), 14-15 (scene 5 loaf), 17 and 19 (scene 6; 18 shows the same new tags under the focus dim).
+1-2. Still 11: three tags, one per line: "Example" / "Real, dated" / "Real, standing target" (the 2% line; Darran, 14 Dec ~16:16). Measured: tag to the
+     line above 22.7 px (both lower tags; the top tag has only the card edge above it), tag to its own line below 7.8 / 7.8 / 6.2 px.
+3. Still 09: ring narrowed on the right only (thickness 22 px and open ends kept): ring right edge x 1127.4, arrow tip x 1149.5, arrow to ring 19.1 px;
+   glyph ink clearance 17.5 px; open gap 47.1 px; footer 17.0 px.
+4. Stills 14-15: the 0.18 part slice is a thin slice seen side-on (0.18 x the slice width = 56 px, crust both edges, rounded top, no lobes or notch),
+   standing 14 px clear of the front face; 14 whole slices + 0.18 at year 10, 20 at year 0 (asserted). Loaf in colour, approved by Darran (14 Dec ~16:17);
+   no duotone version made.
+5. Stills 17 and 19: "Example" tag on both example cards (above the picture, beside the header): 37-38 px below the header strip, 151-154 px clear of the
+   line above on card A; picture 40+ px clear (fit check).
+Checks: fit check PASS, 1,774 samples every 0.1 s; on-screen text check passes (new tag strings allowed: Example, Real, dated, Real, standing target);
+smallest text-in-card margin 7.4 px. Paid generations in this batch: none.
