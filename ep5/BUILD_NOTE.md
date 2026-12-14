@@ -157,3 +157,15 @@ Changed: video stills 31, 32, 34 (only); all 15 Shorts frames; thumbnail A. Open
   end cards (the handwritten "example figures" removed). Fit check 0 problems on all 15 frames.
 - C1 thumbnail A: stamp moved 45 px down: 41 px clear of the £9,101 ink, 30 px clear of its drop shadow. B and C byte-identical.
 - Video fit check PASS (4,538 samples every 0.1 s); text check passes. No paid generation in this batch.
+
+## Full video render (Mon 14 Dec 2026, after the GO): out/e05_full.mp4.part0-2 (rejoin: cat e05_full.mp4.part* > e05_full.mp4; sha256 in e05_full.mp4.sha256)
+- build/render.py all (prefix f, 24 segments), PYTHONHASHSEED=0. H.264 veryfast crf 19, 1920x1080 30 fps yuv420p, AAC 192k 48 kHz; 453.77 s (7:33.77).
+  Review copy out/e05_full_review.mp4 (crf 30, 27 MB). Voice: the 14 existing clips (no new generation). Checks: out/e05_full_checks.json,
+  out/e05_full_voice_alignment.json.
+- Loudness -16.0 LUFS, true peak -1.7 dBTP. 112 effects (pop 39, marker 22, slide 22, whoosh 20, chime 5, ticks 3, sting 1).
+- All 38 stills match the render at their timestamps (PSNR 35.2-41.6 dB; scene 8 ring 40.4, scene 13 FOCUS 2 41.6, end card start/last 40.8/40.9).
+  Frame 0 disclaimer / logo regions 35.9 / 34.6 dB against still 01. The opening part matches the approved opening render (identical to 10 s, then
+  41-44 dB: encoder segment boundaries only).
+- Voice: each clip starts at scene start + 0.30 s; measured onsets on a voice-only stem 0.03-0.09 s after that (the clips' own lead-in).
+  Captions: out/e05_full.srt, 102 cues, word for word the narration (asserted); each scene's first cue at the planned voice start (0.03-0.09 s
+  before the measured onset); last cue = the AI disclosure line word for word, 7:21.77-7:33.77 (the whole 12 s end card).

@@ -1,0 +1,100 @@
+{
+ "s01": {
+  "scene_start": 0.0,
+  "voice_planned": 0.3,
+  "voice_onset_measured": 0.33,
+  "first_caption": 0.3,
+  "clip_s": 20.43
+ },
+ "s03": {
+  "scene_start": 24.53,
+  "voice_planned": 24.83,
+  "voice_onset_measured": 24.9,
+  "first_caption": 24.83,
+  "clip_s": 24.53
+ },
+ "s04": {
+  "scene_start": 50.56,
+  "voice_planned": 50.86,
+  "voice_onset_measured": 50.94,
+  "first_caption": 50.86,
+  "clip_s": 43.55
+ },
+ "s05": {
+  "scene_start": 95.6,
+  "voice_planned": 95.9,
+  "voice_onset_measured": 95.94,
+  "first_caption": 95.9,
+  "clip_s": 33.65
+ },
+ "s06": {
+  "scene_start": 130.75,
+  "voice_planned": 131.05,
+  "voice_onset_measured": 131.09,
+  "first_caption": 131.05,
+  "clip_s": 45.09
+ },
+ "s07": {
+  "scene_start": 177.34,
+  "voice_planned": 177.64,
+  "voice_onset_measured": 177.68,
+  "first_caption": 177.64,
+  "clip_s": 46.29
+ },
+ "s08": {
+  "scene_start": 225.12,
+  "voice_planned": 225.42,
+  "voice_onset_measured": 225.46,
+  "first_caption": 225.43,
+  "clip_s": 19.33
+ },
+ "s09": {
+  "scene_start": 245.96,
+  "voice_planned": 246.26,
+  "voice_onset_measured": 246.32,
+  "first_caption": 246.26,
+  "clip_s": 47.65
+ },
+ "s10": {
+  "scene_start": 295.1,
+  "voice_planned": 295.4,
+  "voice_onset_measured": 295.49,
+  "first_caption": 295.4,
+  "clip_s": 39.55
+ },
+ "s11": {
+  "scene_start": 336.15,
+  "voice_planned": 336.45,
+  "voice_onset_measured": 336.52,
+  "first_caption": 336.45,
+  "clip_s": 6.11
+ },
+ "s12": {
+  "scene_start": 343.76,
+  "voice_planned": 344.06,
+  "voice_onset_measured": 344.13,
+  "first_caption": 344.06,
+  "clip_s": 36.75
+ },
+ "s13": {
+  "scene_start": 382.02,
+  "voice_planned": 382.32,
+  "voice_onset_measured": 382.37,
+  "first_caption": 382.32,
+  "clip_s": 32.29
+ },
+ "s14": {
+  "scene_start": 415.81,
+  "voice_planned": 416.11,
+  "voice_onset_measured": 416.18,
+  "first_caption": 416.11,
+  "clip_s": 21.97
+ },
+ "s15": {
+  "scene_start": 439.28,
+  "voice_planned": 439.58,
+  "voice_onset_measured": 439.63,
+  "first_caption": 439.58,
+  "clip_s": 2.19
+ }
+}

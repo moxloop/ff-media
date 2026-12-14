@@ -11,12 +11,12 @@ import numpy as np
 from PIL import Image, ImageDraw
 SEG, OUT, KIT = B.SEG if hasattr(B, "SEG") else os.path.join(B.BD, "seg"), B.OUT, B.KIT
 os.makedirs(SEG, exist_ok=True)
-TOTAL, FPS = B.TOTAL, B.FPS; NFR = round(TOTAL * FPS); NCH = 12
-MASTER = os.path.join(OUT, "e05_opening.mp4"); SRT = os.path.join(OUT, "e05_opening.srt")
+TOTAL, FPS = B.TOTAL, B.FPS; NFR = round(TOTAL * FPS); NCH = 24; PFX = "f"          # full video (14 Dec GO); the opening render used prefix r
+MASTER = os.path.join(OUT, "e05_full.mp4"); SRT = os.path.join(OUT, "e05_full.srt")
 DISCLOSURE = "The narration is an AI-generated voice. General information only, not financial advice."
 def run(a): return subprocess.run(a, capture_output=True, text=True)
 def chunk(j):
-    f0, f1 = NFR * j // NCH, NFR * (j + 1) // NCH; out = os.path.join(SEG, f"r{j:02d}.mp4")
+    f0, f1 = NFR * j // NCH, NFR * (j + 1) // NCH; out = os.path.join(SEG, f"{PFX}{j:02d}.mp4")
     if os.path.exists(out + ".done"): return out
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{B.W}x{B.H}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-threads", "1", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
@@ -26,8 +26,8 @@ def frames():
     from multiprocessing import Pool
     B.tile2()
     with Pool(2) as p: segs = p.map(chunk, range(NCH), chunksize=1)
-    open(os.path.join(SEG, "rlist.txt"), "w").write("".join(f"file '{x}'\n" for x in segs))
-    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(SEG, "rlist.txt"), "-c", "copy", os.path.join(SEG, "silent.mp4")])
+    open(os.path.join(SEG, PFX + "list.txt"), "w").write("".join(f"file '{x}'\n" for x in segs))
+    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(SEG, PFX + "list.txt"), "-c", "copy", os.path.join(SEG, PFX + "silent.mp4")])
 VOL = dict(whoosh=.5, pop=.45, ticks=.4, chime=.55, sting=.9, marker=.5, slide=.45)
 def sfx_events():
     ev = []
@@ -71,7 +71,7 @@ def mix():
           f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     fin = f"{sd}/final_audio.wav"
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", pre, "-af", f"{ln},aresample=192000,alimiter=limit=0.79:attack=1:release=60:level=false,aresample=48000", "-ar", "48000", fin])
-    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(SEG, "silent.mp4"), "-i", fin, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(SEG, PFX + "silent.mp4"), "-i", fin, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                            "-ar", "48000", "-t", f"{TOTAL:.2f}", "-movflags", "+faststart", MASTER])
     from collections import Counter
     json.dump(dict(effects=len(ev), by_kind=dict(Counter(e_[1] for e_ in ev))), open(os.path.join(SEG, "sfx_count.json"), "w"))
@@ -93,7 +93,7 @@ def captions():
                 t0 = st + times[cur[0]]; t1 = st + (times[i + 1] if i + 1 < len(words) else AUD[k]) - .02
                 cues.append([t0, t1, txt]); cur = []
     for a, b_ in zip(cues, cues[1:]): a[1] = min(a[1], b_[0] - .02)
-    cues.append([max(cues[-1][1] + .02, TOTAL - 2.6), TOTAL, DISCLOSURE])          # disclosure on the last caption
+    cues.append([max(cues[-1][1] + .02, TOTAL - 12.0), TOTAL, DISCLOSURE])         # disclosure over the whole 12 s end card
     def two(t):
         if len(t) <= 42: return t
         best = min(range(1, len(t.split())), key=lambda n: abs(len(" ".join(t.split()[:n])) - len(t) / 2)); w = t.split()
@@ -111,10 +111,10 @@ def check():
     rep["loudness_LUFS"] = float(re.search(r"I:\s+(-?[0-9.]+) LUFS", tail).group(1)); rep["true_peak_dBTP"] = float(re.search(r"Peak:\s+(-?[0-9.]+) dBFS", tail).group(1))
     # every still against the same time in the render (PSNR, dB)
     ps = {}
-    for nm, t in B.still_list():
-        f = [x for x in os.listdir(os.path.join(OUT, "stills")) if f"_{nm}_" in x][0]
+    for nm, t, sd in [(n, t, "stills") for n, t in B.still_list()] + [(n, t, "stills_full") for n, t in B.still_list2()]:
+        f = [x for x in os.listdir(os.path.join(OUT, sd)) if f"_{nm}_" in x][0]
         raw = run_bytes(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", MASTER, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
-        fr = np.frombuffer(raw, np.uint8).reshape(B.H, B.W, 3).astype(np.float32); st = np.asarray(Image.open(os.path.join(OUT, "stills", f)), np.float32)
+        fr = np.frombuffer(raw, np.uint8).reshape(B.H, B.W, 3).astype(np.float32); st = np.asarray(Image.open(os.path.join(OUT, sd, f)), np.float32)
         mse = ((fr - st) ** 2).mean(); ps[nm] = round(10 * math.log10(255 ** 2 / max(mse, 1e-9)), 1)
         if nm == "s01_hook_t0":
             hud = B.kit.hud(); db = hud[3]; lb = hud[2]
@@ -123,7 +123,7 @@ def check():
     rep["stills_vs_render_psnr_dB"] = ps
     rep.update(json.load(open(os.path.join(SEG, "sfx_count.json"))))
     n = sum(1 for l in open(SRT) if "-->" in l); rep["caption_cues"] = n
-    json.dump(rep, open(os.path.join(OUT, "e05_opening_checks.json"), "w"), indent=1); print(json.dumps(rep, indent=1))
+    json.dump(rep, open(os.path.join(OUT, "e05_full_checks.json"), "w"), indent=1); print(json.dumps(rep, indent=1))
 def run_bytes(a): return subprocess.run(a, capture_output=True).stdout
 if __name__ == "__main__":
     m = (sys.argv[1:] or ["all"])[0]
