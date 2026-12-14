@@ -1,0 +1,114 @@
+## 3. Scene plan
+House style throughout (Video design standard, approved 16 Nov 2026). Hook gear for scene 1, body gear after. Logo Option C top-left on every scene except the sting and end card. Disclaimer "General information, not financial advice" from the first frame. Colour roles: orange = cost or loss to inflation (emphasis); green = positive; blue not used (no invest option here); greys for context. Transitions: transitions.paper_slide, alternating direction. Labels (30 Nov rule): every scene that shows the 2.53% or 3.5% example rates carries "Example figures, not today's rates" on the same beats; every scene that shows pots or values after years also carries "Illustration, not real returns"; no year labels on projected charts. One highlighted moment per body scene; the hook is exempt. Focus moments (item grows to centre, rest dims): exactly two in the video, marked FOCUS below; the Producer adds no others.
+ | 
+# | 
+Scene | 
+Component | 
+On screen (exact text in quotes) | 
+Moment or FOCUS | 
+About
+ | 
+1 | 
+hook | 
+hooks.myth_vs_reality then hooks.calc_sheet_zoom | 
+Myth label "PEOPLE SAY", myth "MONEY IN THE BANK IS SAFE", tag "MYTH" crossed out on "But". Reality label "WHAT THE SUMS SAY", reality "£10,000 AFTER 10 YEARS BUYS", figure "£9,101", aside "in today's money". Picture piggybank. Then calculation sheet: subtitle "£10,000 in an average easy-access account", rows "Interest rate / 2.53%", "Prices rising / 3.5% a year", "Balance after 10 years / £12,838", total "What it buys, in today's money / £9,101", footer "Example figures, not today's rates" and "Illustration, not real returns". | 
+£9,101 on screen inside 2.6 s; highlighter swipe on £9,101 as "nine thousand, one hundred and one" is spoken (about 9 s); rate rows carried by highlighter and caption only (HK-6); "£12,838" highlighted on "never once goes down" with its own camera | 
+25 s
+ | 
+2 | 
+sting | 
+Logo sting, unchanged | 
+Mark and wordmark only | 
+none | 
+2.6 s
+ | 
+3 | 
+what's ahead | 
+reveals.circled_figure, then four picture cards (roadmap layout from the Ep04 reference) | 
+Circled figure: label "SAME £10,000, ACCOUNT PAYING 0%", figure "£7,089", note "what it buys after 10 years", footer "Illustration, not real returns". Then title "INFLATION, DRAWN OUT". Cards: coins "What it is" / "and who measures it"; piggybank "Why savings lose" / "without ever falling"; calendar "Our example" / "1 year and 10"; calculator "The one number" / "to check". Line: "A simple example, not advice." | 
+Marker ring on "£7,089" as spoken | 
+27 s
+ | 
+4 | 
+basket | 
+Cut-out collage plus reveals.rolling_counter | 
+Headline "PRICES" + key word "RISING". Picture trolley on an orange disc with paper tags "bread", "bus fare", "broadband". Tag "Measured by the Office for National Statistics". Small card, three lines: "Our example: 3.5%" / "Real CPI, 12 months to Oct 2026: 3.6%" (REFRESH) / "Bank of England target: 2%". Counter: label "SAME WEEKLY SHOP", figure "£103.50", sub "WAS £100 A YEAR AGO", tag "at 3.5%". Source line "ONS, consumer price inflation, released 18 Nov 2026". | 
+Counter roll on "one hundred and three pounds fifty" | 
+55 s
+ | 
+5 | 
+shrinking pound | 
+hooks.number_transform used in body gear (calm timing) | 
+Start "£20", start label "IN A DRAWER", title "10 YEARS" / "LATER", result "£14.18", result label "WHAT IT BUYS, IN TODAY'S MONEY", aside "at 3.5% a year", footer "Illustration, not real returns". Then, after the numbers, picture loaf (new) with paper tag "SAME PRICE, SMALLER LOAF" and handwritten note "20 slices → just over 14". | 
+Number transform on "fourteen pounds eighteen" | 
+42 s
+ | 
+6 | 
+bank rate | 
+comparisons.versus_card | 
+Headline "BANK RATE IS NOT" + key word "YOUR RATE". Paper tag with bank: "Bank Rate 3.75% → 4.00% (5 Nov 2026)" (REFRESH). A: label "INFLATION", value "3.5%", sub "EXAMPLE", picture trolley, orange. B: label "EASY-ACCESS RATE", value "2.53%", sub "EXAMPLE", picture piggybank, grey. Winner tag on A: "AHEAD". Real-figures tag (grey card, REFRESH): "Real figures" / "Average easy access 2.68% (Moneyfacts, Dec 2026)" / "CPI 3.6% (ONS, 12 months to Oct 2026)". Handwritten note: "the gap is where the money goes". Footer "Example figures, not today's rates". No tag or text about the 17 Dec decision. | 
+FOCUS 1: real-figures tag, cue "By the start of December" (about 3:05); small and essential, it carries the real rates beside the example. This is the scene's one moment. | 
+54 s
+ | 
+7 | 
+one year | 
+evidence.calc_sheet (the episode's key figure) | 
+Title "FIGURES FORWARD CALCULATION", tagline "worked example", subtitle "£10,000 for one year at 2.53%". Rows "Interest earned / £253", "Balance after a year / £10,253", "Same goods now cost / £10,350". Total "Short by / £97". Footnote "Example: prices up 3.5%". Side picture calculator, side note "£350 needed just to stand still". Footer "Example figures, not today's rates". On the next-video line: paper tag with coins "NEXT: WHAT TO SORT FIRST" (REFRESH; the video's only cross-episode reference). | 
+Highlighter on "£97" as "ninety-seven pounds short" is spoken; calm push to 1.12 | 
+56 s
+ | 
+8 | 
+real rate | 
+reveals.circled_figure | 
+Title "THE NUMBER" / "THAT MATTERS", label "INTEREST RATE MINUS INFLATION", figure "−1%", note "about: 2.53% − 3.5% = −0.97%", footer "The real rate, example figures". | 
+Marker ring on "−1%" | 
+24 s
+ | 
+9 | 
+ten years | 
+charts.line_race | 
+Title "THE BALANCE" + key "NEVER FALLS". Series "BALANCE ON THE STATEMENT" grey, £10,000 rising to £12,838; "WHAT IT BUYS" orange, £10,000 falling to £9,101. x label "10 YEARS". End values shown for both; callout on the orange line "£899 of buying power gone". Grey side tag on "Run it with the real figures" (REFRESH): "Real figures, 2.68% vs 3.6%: £9,147". Labels "Illustration, not real returns" and "Example figures, not today's rates". No year labels. | 
+Callout as "almost nine hundred pounds" is spoken (T5, second reveal) | 
+55 s
+ | 
+10 | 
+three homes | 
+Three whole bars on graph paper (bar chart from the library, bars appear whole) then reveals.stamp | 
+Title "SAME £10,000," + key "THREE HOMES". Bars, value after 10 years in today's money: "PAYS 0%" £7,089 orange; "AVERAGE 2.53%" £9,101 orange tint; "EXAMPLE 4.5%" £11,009 green. Dashed line at £10,000 labelled "where you started". Stamp card: label "GAP IN BUYING POWER", figure "£3,920", stamp word "ONE NUMBER", aside "0% against 4.5%, 10 years". Labels "Illustration, not real returns" and "Example figures, not today's rates". | 
+Stamp lands on "decided by one number" | 
+45 s
+ | 
+11 | 
+question | 
+Paper card with handwritten note | 
+"A savings statement can show one extra line next to the balance." and "What should it say, and why? Tell us in the comments." Picture calendar. | 
+none | 
+9 s
+ | 
+12 | 
+some honest limits | 
+endcards.recap_cards layout reused as three numbered cards | 
+Headline "SOME HONEST" + key "LIMITS". Cards "Inflation moves" / "2% TARGET"; "Rates move too" / "CAN BE CUT"; "Tax can take a slice" / "OF INTEREST". Then a fourth tag with house: "A fixed debt shrinks in real terms too". Limit note: "at 2% inflation the average account is slightly ahead". | 
+none | 
+43 s
+ | 
+13 | 
+where you stand | 
+evidence.payslip restyled as an example savings statement | 
+Headline "WHERE DOES IT" + key "STAND?". Title "EXAMPLE SAVINGS STATEMENT", sub "Example provider · example month". Lines "Balance / £10,253.00", "Interest rate / 2.53%", "Inflation (example) / 3.5%". Net line "RATE MINUS INFLATION / −0.97%". Stamp "EXAMPLE", footer "Illustration only · not a real document". Ring note "this is the line to find". Later tag: "Cash is for safety and near-term plans". | 
+FOCUS 2: the "Interest rate / 2.53%" line, cue "The interest rate on the savings" (about 7:21); small statement text that must be read on a phone. This is the scene's one moment. | 
+42 s
+ | 
+14 | 
+in short | 
+endcards.recap_checklist | 
+Headline "THE SHORT" + key "VERSION". Lines "Inflation means" "each £1" "buys less"; "Average rate" "2.53%" "against 3.5% inflation"; "£10,000 buys" "£9,101" "after 10 years". Key line 3. Side picture piggybank. Final handwritten line "watch the rate minus inflation". Footer "Example figures, not today's rates". | 
+none | 
+27 s
+ | 
+15 | 
+end screen | 
+endcards.end_card for the last 12 s (no next-time card) | 
+"Click the logo to subscribe" and the disclosure line word for word: "The narration is an AI-generated voice. General information only, not financial advice." Left half empty (nothing drawn at x below 960). | 
+none | 
+2 s + 12 s

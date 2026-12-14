@@ -1,0 +1,59 @@
+{
+ "text_in_card": [
+  10.6,
+  [
+   111.5,
+   "IN A DRAWER",
+   ""
+  ]
+ ],
+ "pic_text": [
+  26.6,
+  [
+   149.5,
+   "piggybank",
+   "EXAMPLE"
+  ]
+ ],
+ "pic_card_outside": [
+  48.2,
+  [
+   152.5,
+   "piggybank",
+   "header"
+  ]
+ ],
+ "text_frame_edge": [
+  27.9,
+  [
+   74.0,
+   "PRICES"
+  ]
+ ],
+ "text_logo": [
+  17.6,
+  [
+   92.25,
+   "PRICES"
+  ]
+ ],
+ "text_disclaimer": [
+  120.2,
+  [
+   127.25,
+   "\u00a320"
+  ]
+ ],
+ "logo_box": [
+  44,
+  26,
+  332,
+  124
+ ],
+ "disclaimer_box": [
+  1367,
+  1006,
+  1876,
+  1054
+ ]
+}

@@ -1,0 +1,70 @@
+# E05 "Why your savings are quietly shrinking" — Producer build note, OPENING, STAGE 1 STILLS (Mon 14 Dec 2026)
+
+Status: opening stills built and self-checked; handed to QA (QA round 1 of 2 for the opening). No video rendered, no mix, nothing uploaded,
+nothing marked Approved. Built from hub tab "Script: E05 inflation" (approved by Darran 14 Dec 2026 15:28).
+Scope (Darran, 14 Dec): first three minutes only, stills only. Render only after QA passes the stills and the coordinator says go.
+
+## Where the cut ends
+Scenes 1 to 6. The cut ends at the end of scene 6 (bank rate) at **2:57.34** ("...Your rate is another." + 1.2 s hold).
+Scene 5 ends at 2:10.75; scene 7 would end at about 3:44 (est.), so scene 6 is the scene end nearest 3:00.
+
+## Files (branch ep5, folder ep5/)
+- Stills: `out/stills/e05_open_NN_<scene>_<moment>_<m>m<ss.ss>s.jpg` (19 stills, 1920x1080, timestamp in the name) + `out/e05_open_stills_contact_sheet.jpg`; `out/SHA256SUMS`.
+- Build: `build/build.py` (cues | check | texts | stills | preview), `build/timing.py` (word alignment), `build/figures.py`, `build/figures_check.py`
+  (the script's, unchanged), `build/measure.py` (clearances), `build/pacing.py` (gaps between developments, glyph cover), `build/make_pictures.py`
+  (new pictures), `build/narration.json` (voiced text, REFRESH markers removed), `build/script_scene_plan.txt`, `build/timeline.json`, `build/measured_margins.json`.
+- Kit: branch house-style, commit 8f07f90, imported unchanged (FF_KIT defaults to ../house-style).
+- Voice clips: `audio/s01.mp3, s03.mp3, s04.mp3, s05.mp3, s06.mp3` + `voice_tasks.json`, `SHA256SUMS`.
+- New pictures (drawn in code, 0 image credits): `assets/trolley.png`, `assets/loaf_y00.png` ... `loaf_y10.png` (year 0 to 10).
+
+## Stills (absolute time in the opening)
+| # | Still | Time |
+|---|---|---|
+| 01-03 | Hook sound-off frames | 0.00, 1.00, 3.00 s |
+| 04 | Hook: highlighter on £9,101 | 0:10.14 |
+| 05 | Calc sheet: £12,838 highlighted ("never once goes down"), own camera | 0:12.99 |
+| 06 | Calc sheet: rate rows highlighted (HK-6) | 0:16.31 |
+| 07 | Calc sheet: push on the total | 0:20.45 |
+| 08 | Sting | 0:23.53 |
+| 09 | Scene 3: ring on £7,089 | 0:33.62 |
+| 10 | Scene 3: roadmap, four picture cards | 0:48.92 |
+| 11 | Scene 4: basket collage, three-line card, ONS source | 1:22.99 |
+| 12 | Scene 4: counter £103.50 after the roll | 1:33.88 |
+| 13 | Scene 5: number transform £20 -> £14.18 | 1:55.35 |
+| 14-15 | Scene 5: loaf at just over 14 slices; with the £20 tag | 2:05.24, 2:09.75 |
+| 16 | Scene 6: Bank Rate tag, headline | 2:28.38 |
+| 17 | Scene 6: versus cards before the focus | 2:39.16 |
+| 18 | Scene 6: FOCUS 1 (real-figures tag) | 2:45.36 |
+| 19 | Scene 6: end state (AHEAD, note) | 2:56.44 |
+
+## Producer self-check (measured; QA-1 list)
+| Check | Result |
+|---|---|
+| Figures | PASS. Script's `figures_check.py` re-run unchanged (python3 -I): "Episode 05 figures: all pass". `figures.py` asserts every on-screen figure: £10,000, £12,838, £9,101, £7,089, £103.50, £14.18, 2.53%, 3.5%, 3.6%, 2.68%, 3.75% -> 4.00%; loaf 20/1.035^10 = 14.18 slices drawn to scale (asserted in make_pictures.py). |
+| On-screen text = scene plan | PASS. 62 scripted strings for scenes 1-6 all drawn word for word; 117 drawn strings, 0 not in the scene plan (sting tagline and the component's "VS" disc excepted). |
+| Narration = script | 5 clips voiced from narration.json (script tab text, REFRESH markers removed): 58 / 62 / 129 / 97 / 126 words = 472; whole narration 1,173 words as the script. No digits, £ or % in the narration text (asserted). Durations 20.43 / 24.53 / 43.55 / 33.65 / 45.09 s. |
+| Voice | Alistair l30f87tf05uxyknGdDw6, Eleven v4, default settings (Runway task ids in audio/voice_tasks.json). Tone check against an Episode 01 clip NOT possible (no E01 audio on the hub or file host), as for E10. |
+| Timings / cues | Scenes: s01 0:00-0:21.93, sting 0:21.93-0:24.53, s03 0:24.53-0:50.56, s04 0:50.56-1:35.60, s05 1:35.60-2:10.75, s06 2:10.75-2:57.34. T1 £9,101 drops in at 0.6 s, fully on screen 0.9 s (script: inside 2.6 s), spoken 7.97 s, swipe 8.1 s. T2 hook end 0:20.73 (script ~0:24). T3 roadmap end 0:49.36 (~0:54). T4 £103.50 roll 1:30.16-1:31.4 (~1:44). FOCUS 1 2:39.56-2:47.8 (script ~3:05; the voice reads faster than 145 wpm). |
+| Fit check | PASS: 1,774 samples every 0.1 s, camera applied (also PASS at 0.25 s, 710 samples). Slides are not sampled (as E10). |
+| Margins (min measured) | text inside card 10.6 px (rule 6); picture to text 26.6 px (20); picture to card it sits outside 48.2 px (40); text to frame edge 27.9 px; text to logo 17.6 px; text to disclaimer 120.2 px. No text on a picture; no card over a chart (no charts in the opening). |
+| Logo option C | Kit hud(): on-dark lockup on an ink label, 1.5 deg tilt, soft shadow, tape top right; box x 44-332, y 26-124, same size every shot; hidden on the sting (still 08). |
+| Disclaimer | "General information, not financial advice" from frame 0 (still 01) on every frame, box x 1367-1876, y 1006-1054. |
+| Labels (30 Nov rule) | Hook myth part: "Illustration, not real returns" + "Example figures, not today's rates" (corner, from 0.0 s); calc sheet: both as the sheet footer (as scene plan); s03 circled card footer "Illustration, not real returns"; s04: "Example figures..." corner; s05 number transform: both (its aside shows 3.5%); s05 loaf: "Illustration..."; s06: "Example figures..." corner. No year labels anywhere. |
+| REFRESH | As in the script, dated: CPI 3.6% "12 months to Oct 2026" + "ONS, consumer price inflation, released 18 Nov 2026" (s04), "CPI 3.6% (ONS, 12 months to Oct 2026)" (s06); Moneyfacts 2.68% "(Moneyfacts, Dec 2026)"; Bank Rate "3.75% -> 4.00% (5 Nov 2026)". Nothing about the 17 Dec decision. Not re-checked live (instruction: as in the script). |
+| Moments / focus | One per body scene: s03 marker ring on £7,089; s04 counter roll (component underline removed from the sub line); s05 number transform with its swipe; s06 FOCUS 1 only (headline key word coloured, no highlighter). Hook exempt. Focus count in the opening: 1 (scene 13 has the second). |
+| Pacing (no development longer than) | myth 3.8 s, sheet 2.8, s03 5.0, roadmap 4.2, basket 4.5, counter 2.1, note 5.4, loaf 4.0, bank 5.7 s (all <= 6 s; hook <= 3.8 s). |
+| Wording | £ on screen, "pounds" in the narration; no ISA, SIPP or 401(k); no personal question to viewers; no Moxloop anywhere in ep5/. |
+| Glyphs ("digits issues") | Oswald and Caveat have no "->" glyph: the Bank Rate tag is set in Inter Bold; the loaf note "20 slices -> just over 14" has its arrow drawn as a marker stroke. All other characters on screen are in their fonts. |
+| Not applicable at this stage | AI-voice disclosure (end card, description: later stages); loudness (-16 LUFS / TP): no mix yet; captions; Shorts; thumbnails (later, locked approach). |
+| Learnings log | Not re-read in this run (coordinator limited the tabs). Rules the script names (HK-1/5/6/11/12, FOC-1, 30 Nov labels, QA-1, QA-3, STORE-1) applied. QA checks the full Approved list. |
+
+## Paid generations
+Runway: 5 speech generations (scene narration, Eleven v4, about 15 credits by the published rate: 2+2+4+3+4). No image or video generation. vidIQ: none.
+
+## Interpretations for QA / Darran
+1. Hook frame 0 shows the myth card (myth_vs_reality opener); £9,101 lands at 0.6 s. The scene plan asks for it inside 2.6 s; the skill's generic "number in the first frames" is met from 0.6 s, not frame 0.
+2. Loaf drawn in code in colour (duotone made it read as a grey block); trolley drawn in code, duotone like the library pictures. Bag stays the same size, bread shrinks one year at a time to 14.18 slices.
+3. Pictures without text added for pacing: shrinking coins (s05 opening), trolley (s06 part one, s04 "Same trolley").
+4. Focus: while the real-figures tag grows and returns, the rest is dimmed and treated as background in the fit check.
+5. Highlighter colours on the calc sheet: green on 2.53% and £12,838, orange on 3.5% a year and £9,101.
+6. Picture index on the hub: trolley and loaf still to be added (script hand-off asks for it).
