@@ -89,6 +89,18 @@ def pic(base, lt, name, cx, cy, size, t0, rot=0.0, disc=None, t1=None, scale=1.0
     if e <= .05: return
     rot_paste(base, sp, cx, cy, 0, e); rec("i", (cx + bb[0] * e, cy + bb[1] * e, cx + bb[2] * e, cy + bb[3] * e), name)
 
+
+# ---------------------------------------------------------------- Darran decision 2 (14 Dec, QA round 1): per-figure tags where example and real figures share a screen
+TAG_EX, TAG_REAL = "Example", "Real, dated"
+PILL = {TAG_EX: ((255, 214, 170), INK), TAG_REAL: ((214, 216, 220), INK)}
+def pill(base, d, lt, x, y, txt, t0, sc=1.0, anchor="l", a_all=1.0):
+    """Small paper tag naming what a figure is. (x, y) = left (or right) end, vertical centre."""
+    a = fa(lt, t0, .3) * a_all
+    if a <= .03: return
+    size = 22 * sc; w = tw(txt, size, "sb") + 28 * sc; h = 42 * sc; x0 = x - w if anchor == "r" else x
+    fill, fg = PILL[txt]; paste(base, panel_sprite(int(w * S), int(h * S), fill, 7, False, .2), X(x0) - PAD, X(y - h / 2) - PAD, a)
+    rec("c", (x0, y - h / 2, x0 + w, y + h / 2), "pill"); T(d, x0 + w / 2, y, txt, size, "sb", fg, "mm", a, fill)
+
 # ======================================================================== 1a hook: hooks.myth_vs_reality
 def s_myth(base, d, lt, cam):
     c = C("s01")
@@ -96,7 +108,7 @@ def s_myth(base, d, lt, cam):
                           reality_label="WHAT THE SUMS SAY", reality=P0 + " AFTER 10 YEARS BUYS", figure=BP10, link=None,
                           aside="in today's money", picture="piggybank", role="o",
                           t_myth=-.6, t_cross=c("but"), t_tag=c("but") + .35, t_reality=.35, t_figure=.6,
-                          t_swipe=c("nine thousand") + .1, t_link=99, t_pic=c("average easy access"), t_aside=c("buys today"))
+                          t_swipe=c("nine thousand") + .1, t_link=99, t_pic=c("average easy access"), t_aside=.9)   # QA r1 fix 2: aside with the figure
 def cam_myth(L):
     c = C("s01")
     return camseq((0, 900, 520, 1.04), [(.3, 960, 540, 1.0, .5), (c("but") - .1, 960, 540, 1.0, .8), (c("left for ten years"), 980, 560, 1.02, 1.0),
@@ -149,11 +161,62 @@ def s_sting(base, d, lt, cam):
     b = ease((lt - .6) / .6); wm = _wordmark(92); paste(base, wm, X(960) - wm.size[0] / 2, X(628 - 30 * (1 - b)), b)
     T(d, 960, 790, "Where your money is heading, drawn out.", 40, "r", LIGHT, "ma", ease((lt - 1.2) / .6), INK)
 
+
+# ---------------------------------------------------------------- CIRCLE-1 ring: thick translucent marker, open ends, clear of the glyphs
+def ZERO_BOX():
+    """Cap box of £7,089 as reveals.circled_figure draws it (FX 750, FY 446, Anton 230, centred)."""
+    fo = F("a", 230); w = fo.getlength(ZERO10) / S; bb = fo.getbbox("H0"); return (750 - w / 2, 446 + bb[1] / S, 750 + w / 2, 446 + bb[3] / S)
+RING_W = 22
+def ring_path(box):
+    """Hand-drawn loop round the box (rounded-rectangle oval, slight wobble): starts top right, goes round once and
+    finishes above and outside its start, so the ends never meet. Kept clear of the card label above and the footer below."""
+    x0, y0, x1, y1 = box; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; rx = (x1 - x0) / 2 + 92; rt, rb = cy - 455, 760 - cy
+    pts = []
+    for i in range(2001):
+        u = i / 2000; a = math.radians(-55 - 340 * u); k = 1 + .045 * u + .012 * math.sin(3 * a + .7)
+        c, s_ = math.cos(a), math.sin(a); ex = .5
+        pts.append((cx + rx * k * math.copysign(abs(c) ** ex, c), cy + (rb if s_ > 0 else rt) * (k if s_ < 0 else 1 + .012 * math.sin(3 * a)) * math.copysign(abs(s_) ** ex, s_) - 4 * u))
+    lift = lambda x: 16 * ease((x - 560) / 130)                      # the bottom run drops past the footer's end, to clear the comma's tail
+    pts = [(x, y + (lift(x) * clamp((y - cy) / 40) if y > cy else 0)) for x, y in pts]
+    out = [pts[0]]; acc = 0.0                                          # even 4 px spacing along the stroke, so the marker never breaks up
+    for p0, p1 in zip(pts, pts[1:]):
+        L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); t = 4 - acc
+        while t <= L: out.append((p0[0] + (p1[0] - p0[0]) * t / L, p0[1] + (p1[1] - p0[1]) * t / L)); t += 4
+        acc = (acc + L) % 4 if L < 4 - acc else L - (t - 4)
+    return out
+def hring(base, box, p, col=ORANGE, strength=.72):
+    if p <= .01: return
+    pts = ring_path(box); n = max(2, int(len(pts) * clamp(p))); pts = pts[:n]
+    xs = [q[0] for q in pts]; ys = [q[1] for q in pts]; pad = RING_W + 6
+    bx0, by0, bx1, by1 = int(X(min(xs) - pad)), int(X(min(ys) - pad)), int(X(max(xs) + pad)), int(X(max(ys) + pad))
+    m = Image.new("L", (bx1 - bx0, by1 - by0), 0); dm = ImageDraw.Draw(m)
+    for i, (x, y) in enumerate(pts):
+        u = i / max(1, len(ring_path(box)) - 1); taper = min(1, u / .04, (1 - u) / .08 + .25)      # pressure: tapered start and flick-off end
+        r = RING_W / 2 * S * (1 + .12 * math.sin(i * .37)) * max(.35, taper)
+        dm.ellipse([X(x) - bx0 - r, X(y) - by0 - r, X(x) - bx0 + r, X(y) - by0 + r], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(1.0)); a = np.asarray(m, np.float32)[:, :, None] / 255 * strength
+    reg = np.asarray(base.crop((bx0, by0, bx1, by1)), np.float32); tint = np.array(col, np.float32)[None, None, :] / 255
+    base.paste(Image.fromarray((reg * (1 - a + a * tint)).astype(np.uint8)), (bx0, by0))       # multiply: the ink under the stroke stays dark
+def ring_clearance():
+    """(smallest distance from the stroke edge to the figure's glyph box, to the card label and to the footer; gap between the ends)."""
+    box = ZERO_BOX(); pts = ring_path(box)
+    def dist(b): return min(max(b[0] - x, 0, x - b[2]) ** 2 + max(b[1] - y, 0, y - b[3]) ** 2 for x, y in pts) ** .5 - RING_W / 2
+    fo = F("a", 230); w = fo.getlength(ZERO10) / S; gb = fo.getbbox(ZERO10, anchor="la"); x0g = 750 - w / 2
+    glyphs = (x0g + gb[0] / S, 446 + gb[1] / S, x0g + gb[2] / S, 446 + gb[3] / S)              # real ink box, comma tail included
+    lab = (310, 322, 310 + tw("SAME " + P0 + ", ACCOUNT PAYING 0%", 42, "o"), 322 + cap("o", 42) + 8); foot = (310, 790, 310 + tw(LBL_ILL, 24, "r"), 806)
+    ends = math.hypot(pts[0][0] - pts[-1][0], pts[0][1] - pts[-1][1]) - RING_W
+    inside = all(260 < x < 1240 and 300 < y < 840 for x, y in pts)
+    im = Image.new("L", (int((glyphs[2] - x0g + 4) * S), int((glyphs[3] - 446 + 4) * S)), 0); ImageDraw.Draw(im).text((0, 0), ZERO10, font=fo, fill=255, anchor="la")
+    ys, xs = np.nonzero(np.asarray(im) > 128); ink = np.stack([x0g + xs / S, 446 + ys / S], 1)[::7]
+    P_ = np.array(pts); dmin = float(np.sqrt(((P_[:, None, :] - ink[None, :, :]) ** 2).sum(-1)).min()) - RING_W / 2
+    return dict(figure_ink=round(dmin, 1), figure_box=round(dist(glyphs), 1), label=round(dist(lab), 1), footer=round(dist(foot), 1), open_gap=round(ends, 1), inside_card=inside)
+
 # ======================================================================== 3a what's ahead: reveals.circled_figure
 def s_zero(base, d, lt, cam):
     c = C("s03"); t7 = c("seven thousand")
     reveals.circled_figure(base, d, lt, cam, title=None, label="SAME " + P0 + ", ACCOUNT PAYING 0%", figure=ZERO10, note_text="what it buys after 10 years",
-                           footer=LBL_ILL, role="o", t_card=c("in one paying") - .3, t_figure=t7, t_ring=t7 + .35, t_note=t7 + .7)
+                           footer=LBL_ILL, role="o", t_card=c("in one paying") - .3, t_figure=t7, t_ring=99, t_note=t7 + .7)
+    hring(base, ZERO_BOX(), appear(lt, t7 + .35, .6, "marker"))      # QA r1 fix 1 (CIRCLE-1): thick translucent open-ended ring
 def cam_zero(L):
     c = C("s03")
     return camseq((0, 860, 470, 1.1), [(c("in one paying") - .35, 900, 540, 1.0, 1.1), (c("seven thousand") - .2, 960, 560, 1.04, 1.0), (c("pounds' worth") + .2, 960, 540, 1.0, .8)], L, .02)
@@ -192,8 +255,10 @@ def s_basket(base, d, lt, cam):
     t_card = c("three and a half per cent more"); dev(c("prices the whole"), c("same basket a year"), c("the real one") + .1, c("the bank of england's") + .1, t_h1, t_h2)
     a = panel(base, lt, BOX4, t_card - .1, CARD, seed=44, frm=(60, 0))
     if a > .02:
+        pill(base, d, lt, BOX4[0] + 30, 358, TAG_EX, c("three and a half per cent more") + .1)
+        pill(base, d, lt, BOX4[0] + 30, 452, TAG_REAL, c("the real one") + .1)
         for i, (s, cue) in enumerate(zip(CARD4, ["three and a half per cent more", "the real one", "the bank of england's"])):
-            T(d, BOX4[0] + 32, 410 + i * 82, s, CS4 * (1 if i else pulse(lt, [c("that's the figure")], .06, .8)), "sb", INK if i else (232, 112, 12), "lm", fa(lt, c(cue) + .1), CARD)
+            T(d, BOX4[0] + 32, (404, 500, 566)[i], s, CS4 * (1 if i else pulse(lt, [c("that's the figure")], .06, .8)), "sb", INK if i else (232, 112, 12), "lm", fa(lt, c(cue) + .1), CARD)
         dev(c("that's the figure"))
         T(d, BOX4[0], BOX4[3] + 34, "ONS, consumer price inflation, released 18 Nov 2026", 22, "r", MUTED, "lm", fa(lt, c("the real one") + .3))
 def cam_basket(L):
@@ -280,7 +345,7 @@ def _real(base, d, lt, t0, cue_lines, cx, cy, sc, a_all=1.0):
     a = appear(lt, t0, .4, "pop") * a_all
     if a <= .02: return
     paste(base, panel_sprite(int(w * S), int(h * S), GREYCARD, 90), X(box[0]) - PAD, X(box[1]) - PAD, min(1, a * 1.6)); rec("c", box, "real")
-    y = box[1] + 46 * sc
+    y = box[1] + 46 * sc; pill(base, d, lt, box[2] - 24 * sc, y, TAG_REAL, t0 + .2, sc, "r", a_all)
     for (s, size, f, col), tq in zip(REAL, cue_lines):
         T(d, box[0] + 30 * sc, y, s, size * sc, f, col, "lm", fa(lt, tq) * a_all, GREYCARD); y += (54 if f == "o" else 50) * sc + (10 * sc if s.startswith("(") else 0)
 def focus_times():
@@ -294,6 +359,7 @@ def s_bank(base, d, lt, cam):
     pic(base, lt, "bank", 640, 560, 300, .55, rot=-3, disc=("k", 185), t1=t_cards - .3, scale=pulse(lt, [c("whatever the bank")], .06, .8))
     pic(base, lt, "trolley", 1300, 380 + hop(lt, [c("rise too fast")], 16, .6), 170, c("when prices rise"), rot=4, disc=("o", 105), t1=t_cards - .3)
     tag(base, lt, 1300, 640, BANKTAG, 34, c("in november"), CARD, INK, -2, "b", "pop", t1=t_cards - .3)
+    pill(base, d, lt, 1300 - tw(BANKTAG, 34, "b") / 2, 575, TAG_REAL, c("in november") + .3, a_all=1 - ease((lt - t_cards + .3) / .25))
     # part two: the example rates head to head
     _vcard(base, d, lt, CA, "INFLATION", "EXAMPLE", INF, "o", "trolley", t_cards, t_cards + .6, 41, (-70, 0), [c("below inflation")])
     _vcard(base, d, lt, CB6, "EASY-ACCESS RATE", "EXAMPLE", RATE, "m", "piggybank", t_cards + .25, t_b, 43, (70, 0))
@@ -329,9 +395,9 @@ R_, I_ = LBL_RATES, LBL_ILL
 # shot: (scene key, draw fn, camera fn, start offset in the scene (s or cue phrase), labels, logo)
 SHOTDEF = [("s01", s_myth, cam_myth, 0, (I_, R_), True), ("s01", s_sheet, cam_sheet, ("the balance", -.15), (), True), ("sting", s_sting, None, 0, (), False),
            ("s03", s_zero, cam_zero, 0, (), True), ("s03", s_roadmap, cam_roadmap, ("first what", .45), (), True),
-           ("s04", s_basket, cam_basket, 0, (R_,), True), ("s04", s_counter, cam_counter, ("put simply", -.15), (R_,), True),
+           ("s04", s_basket, cam_basket, 0, (), True), ("s04", s_counter, cam_counter, ("put simply", -.15), (R_,), True),
            ("s05", s_note, cam_note, 0, (I_, R_), True), ("s05", s_loaf, cam_loaf, ("think of", .9), (I_,), True),
-           ("s06", s_bank, cam_bank, 0, (R_,), True)]
+           ("s06", s_bank, cam_bank, 0, (), True)]
 SHOTS = []
 for k, fn, cf, off, labs, logo in SHOTDEF:
     sc = SBY[k]; o = off if isinstance(off, (int, float)) else Wt(k, off[0]) + off[1]
@@ -404,7 +470,7 @@ def margins():
     """Smallest measured clearances over the sampled frames (fit-check boxes): text inside cards, picture-text, picture-card."""
     pass
 # exact on-screen strings the scene plan gives for scenes 1-6 (each must be drawn word for word)
-SCRIPT_SCREEN = ["PEOPLE SAY", "MONEY IN THE BANK IS SAFE", "MYTH", "WHAT THE SUMS SAY", "£10,000 AFTER 10 YEARS BUYS", "£9,101", "in today's money",
+SCRIPT_SCREEN = ["Example", "Real, dated", "PEOPLE SAY", "MONEY IN THE BANK IS SAFE", "MYTH", "WHAT THE SUMS SAY", "£10,000 AFTER 10 YEARS BUYS", "£9,101", "in today's money",
                  "£10,000 in an average easy-access account", "Interest rate", "2.53%", "Prices rising", "3.5% a year", "Balance after 10 years", "£12,838",
                  "What it buys, in today's money", "Example figures, not today's rates", "Illustration, not real returns",
                  "SAME £10,000, ACCOUNT PAYING 0%", "£7,089", "what it buys after 10 years", "INFLATION, DRAWN OUT",
@@ -436,7 +502,7 @@ def texts_report():
     for k, v in dt.items():
         for s in v:
             s2 = _nz(s).strip()
-            if s2 in STING_TXT or s2 == "VS": continue
+            if s2 in STING_TXT or s2 in ("VS", TAG_EX, TAG_REAL): continue
             if s2 not in plan: extra.append((k, s2))
     return missing, extra, sum(len(v) for v in dt.values())
 def cues():

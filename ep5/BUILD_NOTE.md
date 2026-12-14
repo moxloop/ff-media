@@ -68,3 +68,25 @@ Runway: 5 speech generations (scene narration, Eleven v4, about 15 credits by th
 4. Focus: while the real-figures tag grows and returns, the rest is dimmed and treated as background in the fit check.
 5. Highlighter colours on the calc sheet: green on 2.53% and £12,838, orange on 3.5% a year and £9,101.
 6. Picture index on the hub: trolley and loaf still to be added (script hand-off asks for it).
+
+## QA round 2 of 2 hand-off (Mon 14 Dec 2026, evening): fixes for QA round 1 + Darran decisions 1 and 2
+Changed scenes only (everything else unchanged; timings unchanged; previous stills are in commit 56e57bb for comparison):
+- FIX 1 (scene 3, still 09, 0:24.53-0:34.52): the kit ring is replaced by `hring()` in build.py: 22 px house-orange marker multiplied onto the
+  paper at 72% (ink under it stays dark), rounded-oval path with wobble and pressure taper, starts top right, runs about 340 deg and ends
+  above and outside its start (open gap 54.7 px between the stroke ends). Clearance measured on the glyph ink (comma tail included):
+  17.5 px from the stroke edge to the nearest ink; 76.0 px to the card label; 17.0 px to the footer; stroke inside the card.
+- FIX 2 (hook, stills 02-04, 0:00-0:11.16): "in today's money" now fades in with the figure (0.9 s), so it is on screen by the swipe (8.1 s).
+- DECISION 1 (scene 5 loaf shot, stills 14-15, 1:56.40-2:10.75): loaf rebuilt as a fanned sliced loaf on a bread board. Each slice is one
+  Runway picture of a bread slice (`build/runway_src/bread_slice.png`, task 16313acc-2b00-47c9-99bd-3c74107ff108); the loaf is assembled in
+  `build/make_loaf.py`: year k shows floor(n) whole slices + a part slice frac(n) x slice thick, n = 20 / 1.035**k (year 0: 20, year 10:
+  14 + 0.18 = 14.18; asserted). The board keeps its length, so the empty board shows what has gone. Colour cut-out with the house border.
+- DECISION 2 (scene 4 basket shot, still 11, 0:50.56-1:23.99; scene 6, stills 16-19, 2:10.75-2:57.34): the corner label
+  "Example figures, not today's rates" is removed from those two shots; each figure is tagged instead with a small paper tag:
+  **"Example"** (peach) on example figures and **"Real, dated"** (grey) on real figures. Scene 4 card: "Example" over "Our example: 3.5%";
+  "Real, dated" over "Real CPI, 12 months to Oct 2026: 3.6%" and "Bank of England target: 2%". Scene 6: "Real, dated" on the Bank Rate tag
+  and on the real-figures tag; the example cards keep their "EXAMPLE" sub-line. The corner label stays on the hook, the scene 4 counter
+  shot (example figures only) and scene 5.
+Measured (changed stills): fit check PASS, 1,774 samples every 0.1 s, camera applied; on-screen text check: all scripted strings drawn,
+0 strings outside the scene plan except the two new tags; smallest text-in-card margin 7.4 px (the new tags), picture-text 26.6 px,
+picture-card 48.2 px; pacing unchanged (longest gap 5.7 s).
+Paid generations this round: 1 Runway image (seedream-5-pro, 1K, transparent). No video, no vidIQ.
