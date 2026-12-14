@@ -17,7 +17,7 @@ BD = os.path.dirname(os.path.abspath(__file__)); EP = os.path.dirname(BD)
 KIT = os.environ.get("FF_KIT", os.path.join(os.path.dirname(EP), "house-style"))
 sys.path.insert(0, os.path.join(KIT, "components")); sys.path.insert(0, BD)
 from kit import *                                         # noqa: F401,F403
-import kit, hooks, reveals, transitions as TR
+import kit, hooks, reveals, transitions as TR, evidence, charts, endcards
 import figures as FG
 from timing import VOICED, TEXT, AUD, LEAD, Wt, We
 from PIL import Image, ImageDraw
@@ -188,14 +188,14 @@ def ring_path(box):
         while t <= L: out.append((p0[0] + (p1[0] - p0[0]) * t / L, p0[1] + (p1[1] - p0[1]) * t / L)); t += 4
         acc = (acc + L) % 4 if L < 4 - acc else L - (t - 4)
     return out
-def hring(base, box, p, col=ORANGE, strength=.72):
+def hring(base, box, p, col=ORANGE, strength=.72, path=None):
     if p <= .01: return
-    pts = ring_path(box); n = max(2, int(len(pts) * clamp(p))); pts = pts[:n]
+    full = path or ring_path(box); n = max(2, int(len(full) * clamp(p))); pts = full[:n]
     xs = [q[0] for q in pts]; ys = [q[1] for q in pts]; pad = RING_W + 6
     bx0, by0, bx1, by1 = int(X(min(xs) - pad)), int(X(min(ys) - pad)), int(X(max(xs) + pad)), int(X(max(ys) + pad))
     m = Image.new("L", (bx1 - bx0, by1 - by0), 0); dm = ImageDraw.Draw(m)
     for i, (x, y) in enumerate(pts):
-        u = i / max(1, len(ring_path(box)) - 1); taper = min(1, u / .04, (1 - u) / .08 + .25)      # pressure: tapered start and flick-off end
+        u = i / max(1, len(full) - 1); taper = min(1, u / .04, (1 - u) / .08 + .25)      # pressure: tapered start and flick-off end
         r = RING_W / 2 * S * (1 + .12 * math.sin(i * .37)) * max(.35, taper)
         dm.ellipse([X(x) - bx0 - r, X(y) - by0 - r, X(x) - bx0 + r, X(y) - by0 + r], fill=255)
     m = m.filter(ImageFilter.GaussianBlur(1.0)); a = np.asarray(m, np.float32)[:, :, None] / 255 * strength
@@ -400,10 +400,200 @@ def cam_bank(L):
                    (c("our example uses") - .2, 900, 560, 1.03, 1.2), (f0, 960, 540, 1.0, .7), (c("either way"), 900, 560, 1.02, 1.0),
                    (c("that gap"), 980, 555, 1.02, 1.0), (c("bank rate is one"), 960, 540, 1.0, 1.2)], L, .01)
 
-# ---------------------------------------------------------------- timeline: scenes and shots (the opening ends at the end of scene 6)
+# ======================================================================== STAGE 2 (14 Dec 2026, evening): scenes 7 to 15
+EX_CORNER = LBL_RATES
+def gen_ring(box, lgap=70, rgap=40, top=None, bot=None):
+    """CIRCLE-1 ring round any figure box: same marker as scene 3 (22 px, translucent, open ends), with set gaps."""
+    x0, y0, x1, y1 = box; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; rxl, rxr = (x1 - x0) / 2 + lgap, (x1 - x0) / 2 + rgap
+    rt = cy - (top if top is not None else y0 - 60); rb = (bot if bot is not None else y1 + 40) - cy; pts = []
+    for i in range(2001):
+        u = i / 2000; a = math.radians(-55 - 340 * u); k = 1 + .045 * u + .012 * math.sin(3 * a + .7); c, s_ = math.cos(a), math.sin(a)
+        pts.append((cx + (rxl if c < 0 else rxr) * k * math.copysign(abs(c) ** .5, c), cy + (rb if s_ > 0 else rt) * (k if s_ < 0 else 1) * math.copysign(abs(s_) ** .5, s_) - 4 * u))
+    out = [pts[0]]; acc = 0.0
+    for p0, p1 in zip(pts, pts[1:]):
+        L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); t = 4 - acc
+        while t <= L: out.append((p0[0] + (p1[0] - p0[0]) * t / L, p0[1] + (p1[1] - p0[1]) * t / L)); t += 4
+        acc = (acc + L) % 4 if L < 4 - acc else L - (t - 4)
+    return out
+
+# ---- 7 one year: evidence.calc_sheet (the episode's key figure)
+def s_year(base, d, lt, cam):
+    c = C("s07"); t_next, t_still = c("the next video"), c("just to stand still")
+    evidence.calc_sheet(base, d, lt, cam, title="FIGURES FORWARD CALCULATION", tagline="worked example", subtitle=P0 + " for one year at " + RATE,
+                        rows=(("Interest earned", g(FG.INT1)), ("Balance after a year", g(FG.BAL1)), ("Same goods now cost", g(FG.GOODS1))),
+                        total=("Short by", g(FG.SHORT1)), key_row="total", hk="o", footnote="Example: prices up " + INF, side_pic=None, side_note=None,
+                        t_sheet=.15, t_rows=[c("you have earned"), c("the balance reads"), c("the things ten thousand")], t_total=c("you are ninety seven") - .2,
+                        t_hl=c("ninety seven pounds short") + .2)
+    pic(base, lt, "calculator", 1560, 500, 190, .8, rot=5, disc=("k", 118), t1=t_next - .3)
+    pic(base, lt, "coins", 1560, 470, 180, t_next, rot=-4, disc=("k", 112), t1=t_still - .35)
+    tag(base, lt, 1560, 680, ("NEXT:", 30, "o"), 0, t_next + .3, CARD, INK, -2, "o", "pop", t1=t_still - .35) if False else None
+    tag(base, lt, 1560, 690, (("NEXT: WHAT TO", 34, "o"), ("SORT FIRST", 34, "o")), 0, t_next + .3, KRAFT, INK, -2, "o", "pop", (22, 14), t_still - .35)
+    pic(base, lt, "calculator", 1560, 500, 190, t_still, rot=5, disc=("k", 118), sfx=None)
+    if lt >= t_still + .4: lines(d, lt, 1560, 660, "£350 needed just to stand still", 50, t_still + .4, 320, MUTED, PAPER, "ma")
+    dev(c("it feels like"), c("subscribe and"), c("you earned interest"), c("you have earned"), c("the balance reads"), c("but over that"), c("the things ten thousand"), c("you are ninety seven"), c("it'll be waiting"), c("in an account paying"), t_still, t_still + .4)
+def cam_year(L):
+    c = C("s07")
+    return camseq((0, 960, 540, 1.0), [(c("in an account paying"), 930, 530, 1.02, 1.2), (c("you have earned"), 900, 520, 1.04, 1.2), (c("the things ten thousand"), 900, 560, 1.06, 1.0),
+                   (c("you are ninety seven") - .3, 900, 600, 1.12, 1.4), (c("the next video") - .3, 1000, 540, 1.02, 1.2), (c("it'll be waiting"), 1040, 530, 1.03, 1.2), (c("just to stand still"), 980, 560, 1.04, 1.2)], L, .01)
+
+# ---- 8 real rate: reveals.circled_figure with the CIRCLE-1 ring
+FIG8 = "−1%"
+def FIG8_BOX():
+    fo = F("a", 230); w = fo.getlength(FIG8) / S; bb = fo.getbbox("H0"); return (750 - w / 2, 446 + bb[1] / S, 750 + w / 2, 446 + bb[3] / S)
+def s_realrate(base, d, lt, cam):
+    c = C("s08"); tf = c("about minus one")
+    reveals.circled_figure(base, d, lt, cam, title=("THE NUMBER", "THAT MATTERS"), label="INTEREST RATE MINUS INFLATION", figure=FIG8,
+                           note_text="about: 2.53% − 3.5% = −0.97%", footer="The real rate, example figures", role="o",
+                           t_title=c("the number that"), t_card=c("the interest rate minus") - .2, t_figure=tf, t_ring=99, t_note=c("in our example"))
+    hring(base, FIG8_BOX(), appear(lt, tf + .35, .6, "marker"), path=gen_ring(FIG8_BOX(), 80, 44, 455, 760))
+    dev(c("the balance moves"), c("the buying power"))
+def cam_realrate(L):
+    c = C("s08")
+    return camseq((0, 860, 470, 1.08), [(c("the interest rate minus") - .3, 960, 540, 1.0, 1.0), (c("about minus one") - .2, 900, 560, 1.04, 1.0),
+                   (c("the balance moves"), 960, 540, 1.0, 1.2)], L, .02)
+
+# ---- 9 ten years: charts.line_race, per-figure tags (example series, real side tag)
+def s_ten(base, d, lt, cam):
+    c = C("s09"); t_run = c("so let it run"); t_bal = c("twelve thousand"); t_real = c("run it with the real")
+    charts.line_race(base, d, lt, cam, title="THE BALANCE", title_key="NEVER FALLS", key_role=None,
+                     series=(("BALANCE ON THE STATEMENT", "m", tuple(FG.BAL)), ("WHAT IT BUYS", "o", tuple(FG.BUYS))), winner=1,
+                     callout="", x_label="10 YEARS", label=LBL_ILL,
+                     t_title=.15, t_panel=t_run - .2, t_race=c("ten years the same"), race_dur=t_bal - c("ten years the same") - .2, t_end=t_bal,
+                     t_callout=999)                                       # the kit's callout and arrow are replaced by the note below
+    pill(base, d, lt, 110 + tw("THE BALANCE NEVER FALLS", 88, "a") + 34, 195, TAG_EX, t_run + .2)
+    t_co = c("almost nine hundred")                                   # the callout, under the orange end value (the kit would put it on the grey tag)
+    lines(d, lt, 1660, 668, g(FG.P - FG.BUYS[10]) + " of buying power gone", 44, t_co, 300, (232, 112, 12), PAPER, "ma")
+    tag(base, lt, 1680, 880, (("Real figures, 2.68% vs 3.6%:", 26, "o"), (g(FG.REAL10), 46, "a")), 0, t_real, (214, 216, 220), INK, 2, "o", "pop", (20, 12))
+    pill(base, d, lt, 1592, 806, TAG_REAL, t_real + .2)
+    dev(c("it has never"), c("but prices have"), c("nine thousand one hundred and forty"), c("and notice"), c("there is no line"), c("just a quiet"),
+        c("ten years the same"), c("an example not"), t_bal, c("in today's money"), c("from an account"), c("no alarm"), c("almost nine hundred"), c("buys now"), c("on screen instead"), c("barely moves"))
+def cam_ten(L):
+    c = C("s09")
+    return camseq((0, 900, 520, 1.04), [(c("so let it run") - .2, 960, 540, 1.0, 1.4), (c("it has never"), 940, 545, 1.015, 1.2), (c("but prices have"), 960, 555, 1.02, 1.2),
+                   (c("almost nine hundred"), 975, 550, 1.02, 1.2), (c("run it with the real"), 970, 560, 1.015, 1.2), (c("barely moves"), 985, 565, 1.02, 1.2), (c("and notice"), 960, 540, 1.0, 1.4),
+                   (c("no alarm"), 950, 545, 1.015, 1.4)], L, .005)
+
+# ---- 10 three homes: whole bars on graph paper, then reveals.stamp
+BOX10 = (110, 290, 1460, 900); BASE10, TOP10 = 820, 400
+def ybar(v): return BASE10 - (BASE10 - TOP10) * v / FG.GOOD10
+BARS = [("PAYS 0%", FG.ZERO10, ORANGE, "first an account"), ("AVERAGE " + RATE, FG.BUYS[10], mix(CARD, ORANGE, .5), "second the average"),
+        ("EXAMPLE 4.5%", FG.GOOD10, GREEN, "third an example")]
+def s_homes(base, d, lt, cam):
+    c = C("s10"); t_line = c("take three homes")
+    deco(base, cam, "dots", 1740, 900, .15)
+    head(d, lt, [("SAME " + P0 + ",", .15, INK, None), ("THREE HOMES", .45, ORANGE, None)], 84)
+    pa = panel(base, lt, BOX10, .5, CARD, seed=18)
+    if pa >= 1:
+        graph(d, BOX10, a=fa(lt, .8, .25)); d.line([X(BOX10[0] + 60), X(BASE10), X(BOX10[2] - 40), X(BASE10)], fill=INK, width=int(4 * S))
+        y10 = ybar(FG.P); charts._dash(d, BOX10[0] + 60, BOX10[2] - 40, y10, appear(lt, t_line, .6, "marker"), INK, 3)
+        if lt >= t_line + .3: charts._halo(d, BOX10[2] - 46, y10 - 26, "where you started", 34, "c", INK, "rm", fa(lt, t_line + .3), CARD)
+        for i, (lab, v, col, cue) in enumerate(BARS):
+            cx = 330 + i * 380; t0 = c(cue); vt = c(("seven thousand and eighty", "nine thousand one hundred", "eleven thousand")[i])
+            charts._bar(base, lt, (cx - 110, ybar(v), cx + 110, BASE10), vt, col, 60 + i)
+            T(d, cx, BASE10 + 38, lab, 30, "o", INK, "mm", fa(lt, t0), CARD)
+            if lt >= vt: charts._halo(d, cx, ybar(v) - 36, g(v), 52, "a", INK, "mm", fa(lt, vt + .1), CARD)
+    pic(base, lt, "house", 1680, 600, 210, c("take three homes") + .3, rot=4, disc=("k", 130))
+    dev(c("nearly three thousand"), c("that one beats"), c("take three homes") + .3, c("first an account"), c("second the average"), c("third an example"), c("same ten thousand pounds same"))
+def cam_homes(L):
+    c = C("s10")
+    return camseq((0, 940, 520, 1.03), [(1.0, 960, 540, 1.0, 1.2), (c("first an account"), 930, 550, 1.015, 1.0), (c("second the average"), 950, 550, 1.015, 1.0),
+                   (c("third an example"), 975, 545, 1.015, 1.0), (c("same ten thousand pounds same"), 960, 540, 1.0, 1.0)], L, .005)
+def s_gap(base, d, lt, cam):
+    c = C("s10")
+    reveals.stamp(base, d, lt, cam, title=("SAME " + P0 + ",", "THREE HOMES"), label="GAP IN BUYING POWER", figure=g(FG.GAP), word="ONE NUMBER", role="o",
+                  aside="0% against 4.5%, 10 years", t_title=-1, t_card=c("a gap of nearly") - .5, t_figure=c("nearly four thousand"), t_stamp=c("decided by one"),
+                  t_aside=c("decided by one") + .8)
+def cam_gap(L):
+    c = C("s10"); return camseq((c("a gap of nearly") - .6, 960, 540, 1.04), [(c("nearly four thousand"), 960, 540, 1.0, 1.0)], L, .03)
+
+# ---- 11 question: paper card with a handwritten note
+def s_question(base, d, lt, cam):
+    c = C("s11"); box = (360, 300, 1360, 800)
+    deco(base, cam, "blobO", 860, 560, .3)
+    a = panel(base, lt, box, .2, CARD, seed=33)
+    if a > .02:
+        n = lines(d, lt, 420, 360, "A savings statement can show one extra line next to the balance.", 64, .5, 880, INK, CARD)
+        lines(d, lt, 420, 360 + n * 64 * .95 + 50, "What should it say, and why? Tell us in the comments.", 64, c("what should it"), 880, (232, 112, 12), CARD)
+    pic(base, lt, "calendar", 1620, 560, 220, .6, rot=4, disc=("k", 135)); dev(c("what should it"), c("next to the"))
+def cam_question(L): return camseq((0, 860, 520, 1.06), [(1.0, 960, 540, 1.0, 1.2)], L, .02)
+
+# ---- 12 some honest limits: endcards.recap_cards, per-figure tags; then the fixed-debt tag
+def s_limits(base, d, lt, cam):
+    c = C("s12")
+    endcards.recap_cards(base, d, lt, cam, headline="SOME HONEST", key_word="LIMITS", hk=None,
+                         cards=(("Inflation moves", "2% TARGET", "o"), ("Rates move too", "CAN BE CUT", "k"), ("Tax can take a slice", "OF INTEREST", "n")),
+                         limit_note=None, t_head=.15,
+                         t_cards=(c("one inflation"), c("two rates"), c("three tax")), t_note=c("at two per cent"))
+    pill(base, d, lt, 175, 300, TAG_TARGET, c("the bank's target") + .2)
+    LN = "at 2% inflation the average account is slightly ahead"; wn = tw(LN, 54, "c")     # the limit note, set below the cards' entrance path
+    note(d, lt, 1000, 912, LN, 54, c("at two per cent"), INK, anchor="ma")
+    underline(d, 1000 - wn / 2, 1000 + wn / 2, 982, appear(lt, c("at two per cent") + .4, .45, "marker"), ORANGE, 6)
+    pill(base, d, lt, 1000 - wn / 2 - 18, 942, TAG_EX, c("at two per cent") + .2, anchor="r")
+    dev(c("a rate that wins"), c("unless the money"), c("at two per cent"), c("the bank's target") + .2, c("three and a half per cent is"))
+def cam_limits(L):
+    c = C("s12")
+    return camseq((0, 700, 450, 1.1), [(1.3, 960, 540, 1.0, 1.2), (c("two rates") - .2, 960, 540, 1.02, 1.0), (c("three tax") - .2, 1000, 540, 1.02, 1.0)], L, .01)
+def s_debt(base, d, lt, cam):
+    c = C("s12"); t0 = c("and inflation isn't")
+    head(d, lt, [("SOME HONEST", -1, INK, None), ("LIMITS", -1, INK, None)], 84)
+    pic(base, lt, "house", 640, 580, 300, t0 + .1, rot=-4, disc=("k", 185))
+    tag(base, lt, 1280, 560, "A fixed debt shrinks in real terms too", 44, c("if you owe"), CARD, INK, -2, "o", "pop", (26, 16))
+    dev(c("the same force"))
+def cam_debt(L):
+    c = C("s12"); return camseq((c("and inflation isn't") - .2, 900, 540, 1.04), [(c("if you owe"), 960, 540, 1.0, 1.2), (c("the same force"), 1000, 560, 1.03, 1.2)], L, .01)
+
+# ---- 13 where you stand: evidence.payslip as an example statement; FOCUS 2 on the interest-rate line
+ST_LINES = (("Balance", g(FG.BAL1, 2), "pay"), ("Interest rate", RATE, "pay"), ("Inflation (example)", INF, "ded"))
+def focus2_times():
+    c = C("s13"); return c("the interest rate on"), We("s13", "banking app") + .5
+def s_stand(base, d, lt, cam):
+    c = C("s13"); f0, f1 = focus2_times()
+    evidence.payslip(base, d, lt, cam, headline="WHERE DOES IT", key_word="STAND?", hk=None, title=" ",
+                     sub="Example provider · example month", lines=ST_LINES, net=("RATE MINUS INFLATION", ""), stamp="EXAMPLE",
+                     footer="Illustration only · not a real document", ring_line=None, ring_note=None, side_pic=None,
+                     t_head=.15, t_slip=.6, t_lines=[c("two numbers"), f0 - .1, c("and the latest")], t_net=c("take one from"))
+    t_net = c("take one from"); T(d, 1654, 695, "−0.97%", 50, "a", INK, "rm", fa(lt, t_net, .3), CARD)          # net value sized to fit beside its label
+    T(d, 1106, 257, "EXAMPLE SAVINGS STATEMENT", 32, "o", INK, "la", fa(lt, .9), CARD)                             # title sized to clear the EXAMPLE stamp
+    tag(base, lt, 560, 700, "Cash is for safety and near-term plans", 40, c("cash is for safety"), KRAFT, INK, -2, "o", "pop", (24, 14))
+    dev(c("published by the ons"), c("if the answer is above"), c("if it's below"), c("it simply helps"), c("two numbers"), c("and the latest"), c("take one from"), c("however healthy"))
+    u = ease((lt - f0 - .2) / .5) * (1 - ease((lt - f1) / .6)); appear(lt, f0 + .2, .5, "slide")
+    if u > .001:
+        dim = Image.new("L", base.size, int(255 * .42 * u)); base.paste(INK, (0, 0, base.size[0], base.size[1]), dim)
+        if u > .02 and V.FIT is not None: V.FIT[:] = [it for it in V.FIT if it[0] == "z"]
+        sc = 1 + 1.0 * u; w, h = 640 * sc, 74 * sc; cx, cy = 1380 + (960 - 1380) * u, 503 + (520 - 503) * u
+        box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+        paste(base, panel_sprite(int(w * S), int(h * S), CARD, 95), X(box[0]) - PAD, X(box[1]) - PAD, 1); rec("c", box, "focus line")
+        T(d, box[0] + 30 * sc, cy, "Interest rate", 30 * sc, "sb", INK, "lm", 1, CARD); T(d, box[2] - 30 * sc, cy, RATE, 32 * sc, "b", INK, "rm", 1, CARD)
+        if u > .9: note(d, lt, 960, box[3] + 30, "this is the line to find", 64, f0 + .8, CREAM, INK, "ma")
+def cam_stand(L):
+    c = C("s13"); f0, f1 = focus2_times()
+    return camseq((0, 940, 520, 1.03), [(1.4, 960, 540, 1.0, 1.2), (f0, 960, 540, 1.0, .6), (c("take one from"), 1010, 550, 1.02, 1.2),
+                   (c("none of this"), 960, 540, 1.0, 1.2)], L, .01)
+
+# ---- 14 in short: endcards.recap_checklist
+def s_short(base, d, lt, cam):
+    c = C("s14"); t_end = c("it's the rate minus")
+    endcards.recap_checklist(base, d, lt, cam, headline="THE SHORT", key_word="VERSION", hk=None,
+                             lines=(("Inflation means", "each £1", "buys less", "o"), ("Average rate", RATE, "against " + INF + " inflation", "k"),
+                                    (P0 + " buys", BP10, "after 10 years", "o")), key_line=2, side_pic="piggybank",
+                             t_head=.15, t_sheet=.5, t_lines=(c("inflation is prices"), c("an average account"), c("turns ten thousand")))
+    note(d, lt, 770, 918, "watch the rate minus inflation", 54, t_end, INK, anchor="ma")
+    dev(c("and the number to watch"), c("inflation is prices"), c("an average account"), c("turns ten thousand"), c("it's the rate minus"))
+def cam_short(L):
+    c = C("s14"); return camseq((0, 930, 520, 1.04), [(1.3, 960, 540, 1.0, 1.2), (c("turns ten thousand"), 950, 555, 1.02, 1.2), (c("and the number"), 960, 545, 1.0, 1.2)], L, .005)
+
+# ---- 15 end screen: endcards.end_card, disclosure word for word from the first frame of the card
+DISCLOSURE = "The narration is an AI-generated voice. General information only, not financial advice."
+def s_end(base, d, lt, cam):
+    l1, l2 = DISCLOSURE.split(". ", 1)
+    endcards.end_card(base, d, lt, cam, cta="Click the logo to subscribe", line1=l1 + ".", line2=l2, t_logo=-1, t_cta=-1, t_arrow=-1, t_lines=-1)
+def cam_end(L): return [(0, 960, 540, 1.0), (L, 960, 540, 1.0)]
+ENDC = 12.0
+
+# ---------------------------------------------------------------- timeline: scenes and shots
 def sdur(k): return LEAD + AUD[k] + HOLD
 SCENES = []; _t = 0.0
-for k, dur in [("s01", sdur("s01")), ("sting", STING)] + [(k, sdur(k)) for k in VOICED[1:]]:
+for k, dur in [("s01", sdur("s01")), ("sting", STING)] + [(k, sdur(k)) for k in VOICED[1:-1]] + [("s15", LEAD + AUD["s15"] + ENDC)]:
     SCENES.append(dict(k=k, start=_t, dur=dur)); _t += dur
 TOTAL = _t; SBY = {s["k"]: s for s in SCENES}
 R_, I_ = LBL_RATES, LBL_ILL
@@ -412,7 +602,13 @@ SHOTDEF = [("s01", s_myth, cam_myth, 0, (I_, R_), True), ("s01", s_sheet, cam_sh
            ("s03", s_zero, cam_zero, 0, (), True), ("s03", s_roadmap, cam_roadmap, ("first what", .45), (), True),
            ("s04", s_basket, cam_basket, 0, (), True), ("s04", s_counter, cam_counter, ("put simply", -.15), (R_,), True),
            ("s05", s_note, cam_note, 0, (I_, R_), True), ("s05", s_loaf, cam_loaf, ("think of", .9), (I_,), True),
-           ("s06", s_bank, cam_bank, 0, (), True)]
+           ("s06", s_bank, cam_bank, 0, (), True),
+           # stage 2
+           ("s07", s_year, cam_year, 0, (R_,), True), ("s08", s_realrate, cam_realrate, 0, (R_,), True), ("s09", s_ten, cam_ten, 0, (), True),
+           ("s10", s_homes, cam_homes, 0, (I_, R_), True), ("s10", s_gap, cam_gap, ("a gap of nearly", -.6), (I_, R_), True),
+           ("s11", s_question, cam_question, 0, (), True), ("s12", s_limits, cam_limits, 0, (), True), ("s12", s_debt, cam_debt, ("and inflation isn't", -.2), (), True),
+           ("s13", s_stand, cam_stand, 0, (), True), ("s14", s_short, cam_short, 0, (R_,), True), ("s15", s_end, cam_end, 0, (), False)]
+OPENING_END = SBY["s06"]["start"] + SBY["s06"]["dur"]
 SHOTS = []
 for k, fn, cf, off, labs, logo in SHOTDEF:
     sc = SBY[k]; o = off if isinstance(off, (int, float)) else Wt(k, off[0]) + off[1]
@@ -544,7 +740,24 @@ def still_list():
             ("s04_basket", a("s04", "put simply", -1.15)), ("s04_counter_10350", a("s04", "bigger bill", .3)), ("s05_note_1418", a("s05", "think of", -.15)),
             ("s05_loaf_14_slices", a("s05", "same price on the label", .9)), ("s05_loaf_end", round(SBY["s05"]["start"] + SBY["s05"]["dur"] - 1.0, 2)),
             ("s06_bank_rate", a("s06", "your rate", .9)), ("s06_versus", a("s06", "by the start", -.4)), ("s06_FOCUS1", a("s06", "three point six", .3)),
-            ("s06_end", round(TOTAL - .9, 2))]
+            ("s06_end", round(OPENING_END - .9, 2))]
+def still_list2():
+    """Stage 2 key frames (scenes 7-15): one per moment, the focus, the end card at its start and end."""
+    a = lambda k, ph, d=0.0: round(SBY[k]["start"] + Wt(k, ph) + d, 2); f0, f1 = focus2_times()
+    return [("s07_rows", a("s07", "it feels like", .5)), ("s07_swipe_97", a("s07", "the next video", -.6)), ("s07_next_tag", a("s07", "subscribe and", .8)),
+            ("s07_350", a("s07", "and still fell", .6)), ("s08_ring_minus1", a("s08", "the buying power", .5)),
+            ("s09_end_values", a("s09", "but prices have", .3)), ("s09_callout_899", a("s09", "run it with the real", -.3)), ("s09_real_tag", a("s09", "just a quiet", .3)),
+            ("s10_bars", a("s10", "a gap of nearly", -1.6)), ("s10_stamp_3920", a("s10", "decided by one", 1.6)), ("s11_question", a("s11", "and why", .8)),
+            ("s12_limits", a("s12", "and inflation isn't", -1.2)), ("s12_fixed_debt", a("s12", "also eats debts", .5)),
+            ("s13_statement", a("s13", "the interest rate on", -.3)), ("s13_FOCUS2", a("s13", "banking app", -.2)), ("s13_cash_tag", a("s13", "what holding it", .6)),
+            ("s14_recap", a("s14", "it's the rate minus", 1.6)), ("s15_end_card_start", round(SBY["s15"]["start"] + .5, 2)), ("s15_end_card_last", round(TOTAL - .2, 2))]
+def stills2():
+    sd = os.path.join(OUT, "stills_full"); os.makedirs(sd, exist_ok=True); rows = []
+    for j, (nm, t) in enumerate(still_list2()):
+        m, s = divmod(t, 60); fn = f"e05_full_{j + 20:02d}_{nm}_{int(m)}m{s:05.2f}s.jpg"
+        Image.fromarray(frame(t)).save(os.path.join(sd, fn), quality=93); rows.append((fn, t))
+    sheet([t for _, t in rows], os.path.join(OUT, "e05_full_stills_contact_sheet.jpg"), cols=3, w=640)
+    return rows
 def stills():
     sd = os.path.join(OUT, "stills"); os.makedirs(sd, exist_ok=True); rows = []
     for j, (nm, t) in enumerate(still_list()):
@@ -562,5 +775,7 @@ if __name__ == "__main__":
     elif mode == "texts":
         miss, extra, n = texts_report(); print("drawn strings:", n); print("missing from screen:", miss); print("drawn but not in the scene plan:", extra)
     elif mode == "cues": print(json.dumps(cues(), indent=1))
+    elif mode == "stills2":
+        for fn, t in stills2(): print(f"{t:8.2f}  {fn}")
     elif mode == "stills":
         for fn, t in stills(): print(f"{t:8.2f}  {fn}")

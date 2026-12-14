@@ -4,9 +4,9 @@ BD = os.path.dirname(os.path.abspath(__file__)); EP = os.path.dirname(BD); AUD_D
 SEG = os.path.join(BD, "seg"); os.makedirs(SEG, exist_ok=True)
 LEAD = .3
 NARR = json.load(open(os.path.join(BD, "narration.json")))
-VOICED = ["s01", "s03", "s04", "s05", "s06"]                        # the opening cut: scenes 1 to 6 (scene 2 is the sting)
+VOICED = ["s01", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14", "s15"]   # scene 2 is the sting
 TEXT = {k: NARR[str(int(k[1:]))]["text"] for k in VOICED}
-WC = {1: 58, 3: 62, 4: 129, 5: 97, 6: 126}                          # word counts, as in the script tab's narration
+WC = {1: 58, 3: 62, 4: 129, 5: 97, 6: 126, 7: 131, 8: 54, 9: 129, 10: 104, 11: 18, 12: 101, 13: 97, 14: 62, 15: 5}          # word counts, as in the script tab's narration
 for k in VOICED: assert len(TEXT[k].split()) == WC[int(k[1:])], k
 assert sum(len(v["text"].split()) for n, v in NARR.items() if n != "2") == 1173 and not any(re.search(r"[0-9£%]", t) for t in TEXT.values())
 def _run(a): return subprocess.run(a, capture_output=True, text=True)

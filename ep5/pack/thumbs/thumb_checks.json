@@ -1,0 +1,29 @@
+{
+ "A_pounds": {
+  "corner_empty": true,
+  "min_text_to_picture_px": [
+   41.2,
+   "\u00a39,101"
+  ],
+  "all_text_20px_clear": true,
+  "upload_bytes": 768268
+ },
+ "B_percent": {
+  "corner_empty": true,
+  "min_text_to_picture_px": [
+   28.0,
+   "SAVINGS SHRINK"
+  ],
+  "all_text_20px_clear": true,
+  "upload_bytes": 656262
+ },
+ "C_picture": {
+  "corner_empty": true,
+  "min_text_to_picture_px": [
+   143.9,
+   "\u00a310,000 after 10 years at 2.53%,"
+  ],
+  "all_text_20px_clear": true,
+  "upload_bytes": 541015
+ }
+}

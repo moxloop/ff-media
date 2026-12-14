@@ -117,3 +117,29 @@ smallest text-in-card margin 7.4 px. Paid generations in this batch: none.
 - Captions: out/e05_opening.srt, 41 cues, word for word the narration (asserted), timed from the word alignment, "per cent" as spoken;
   the last cue (2:56.14-2:57.34) is the AI disclosure line word for word. In the full episode it also goes on the end card and in the description.
 - Longest spell with nothing new (build event scan): 5.7 s (scene 6); hook <= 3.8 s.
+
+## STAGE 2 stills (Mon 14 Dec 2026, evening): scenes 7-15, end card, Shorts first frames, thumbnails. Opening frozen (approved 19:30).
+- Approved opening untouched: the opening stills, out/e05_opening.mp4 and its build functions are unchanged. The full timeline adds a paper slide
+  out of scene 6 at 2:56.54-2:57.34 (the opening cut simply ended there); the opening part of the full render uses the same seed as the approved render.
+- Voice: s07-s15 voiced (Alistair l30f87tf05uxyknGdDw6, Eleven v4 defaults; tasks in audio/voice_tasks.json; about 24 credits). s01-s06 reused.
+  Narration 1,173 words over 14 clips (asserted, = script). Full runtime 7:33.77 (453.77 s) including the 12 s end card.
+- Stills: out/stills_full/e05_full_20 ... 38 (19 stills, timestamps in the names) + out/e05_full_stills_contact_sheet.jpg.
+- Checks (whole video, measured): fit check PASS, 4,538 samples every 0.1 s, camera applied; on-screen text: every drawn string is in the script's
+  scene plan or is one of the approved tags (Example / Real, dated / Real, standing target), and every stage-2 scripted string is drawn (three are
+  drawn only mid-scene and are checked in their stills: the NEXT tag (still 22), the real-figures tag line 1 (still 27), the focus note (still 34));
+  figures asserted in figures.py (all stage-2 values) and figures_check.py passes; smallest clearances: text in card 7.4 px, picture-text 26.6 px,
+  picture-card 48.2 px, text-logo 13.9 px, text-disclaimer 11.0 px; longest spell without a development per shot <= 5.9 s (end card 12 s plain by
+  standard); focus moments 2 (scene 6, scene 13); CIRCLE-1 ring also on scene 8's -1%.
+- Labels: corner "Example figures, not today's rates" only where only example figures show (scenes 7, 8, 10, 14; 10 also "Illustration, not real
+  returns"). Scene 9: "Example" tag beside the headline, "Real, dated" on the real-figures tag, the chart's own "Illustration, not real returns".
+  Scene 12: "Real, standing target" over the 2% TARGET card, "Example" before the limit note.
+- End card: "Click the logo to subscribe" and the disclosure word for word ("The narration is an AI-generated voice." / "General information only,
+  not financial advice.") from the first frame of the card, 14.5 s in all (2.5 s of "Thanks for watching" + the 12 s end card); nothing at x < 960.
+- Shorts: shorts/stills/e05_short{A,B,C}_t0.0s/1.0s/1.5s/3.0s.jpg and _endcard.jpg (build/shorts_frames.py, FF_ORIENT=v): frame one shows the £ figure
+  with its noun label (A £9,101 "WHAT £10,000 IN SAVINGS / BUYS AFTER 10 YEARS"; B "£97 SHORT" + "AFTER A YEAR OF INTEREST"; C the myth
+  "A £20 NOTE IS ALWAYS WORTH £20"), no count-up; first change from 1.0 s (A stamp "BALANCE: £12,838"; B row "Interest earned £253"; C myth crossed
+  out and £14.18 dropping in), landed by 1.5 s; end cards carry the "Next:" line and the disclosure word for word; fit check 0 problems on all 15 frames.
+  Hook lines (script): A 17, B 16, C 17 words. Captions and voice come at the Shorts render.
+- Thumbnails: pack/thumbs/e05_thumb_{A_pounds,B_percent,C_picture}.png (+ _1280 upload, _250 preview), thumbs.py, thumb_checks.json, src/ (3 Runway
+  images, seedream-5-pro 2K). Bottom-right corner empty on all three; text 41.2 / 28.0 / 143.9 px clear of the picture; uploads 0.77 / 0.66 / 0.54 MB.
+  Numbers in the first 30 s: £9,101 (0:00.6), 3.5% and 2.53% (calc sheet 0:11), £12,838 (0:11).

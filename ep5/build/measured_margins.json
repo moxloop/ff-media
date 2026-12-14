@@ -2,8 +2,8 @@
  "text_in_card": [
   7.4,
   [
-   152.5,
-   "Example",
+   356.0,
+   "Real, standing target",
    "pill"
   ]
  ],
@@ -31,17 +31,17 @@
   ]
  ],
  "text_logo": [
-  17.6,
+  13.9,
   [
-   92.25,
-   "PRICES"
+   241.0,
+   "THE"
   ]
  ],
  "text_disclaimer": [
-  120.2,
+  11.0,
   [
-   127.25,
-   "\u00a320"
+   368.0,
+   "at 2% inflation the average account is slightly ahead"
   ]
  ],
  "logo_box": [
