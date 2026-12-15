@@ -99,9 +99,9 @@
   "join_max_sample_step": 0.0044
  },
  "mix": {
-  "effects": 19,
+  "effects": 18,
   "by_kind": {
-   "pop": 7,
+   "pop": 6,
    "whoosh": 4,
    "slide": 5,
    "marker": 3
@@ -126,15 +126,11 @@
   "samples": 444,
   "problems": [],
   "largest_empty_band_px": [
-   128,
-   518,
-   18.9
+   135,
+   1148,
+   32.6
   ],
-  "band_inside_picture_moves_px": [
-   302,
-   981,
-   12.3
-  ],
+  "band_inside_picture_moves_px": null,
   "block_centres_after_scene1": {
    "card": [
     540.0,
@@ -147,22 +143,30 @@
    "chart card": [
     540.0,
     540.0
+   ],
+   "text OVER 10 YEARS": [
+    539.6,
+    539.6
    ]
   },
   "blocks_off_540_by_more_than_2px": {},
   "min_margins_px": {
    "text_in_card": 7.2,
-   "picture_to_text": 25.9,
+   "picture_to_text": 22.2,
    "text_x_range": [
     220.9,
     856.9
    ],
-   "picture_to_card_outside": 46.0
+   "picture_to_card_outside": 44.6
   },
   "scene1_sway_block_centres": {
    "chart card": [
     535.0,
     543.2
+   ],
+   "text OVER 10 YEARS": [
+    534.6,
+    542.8
    ],
    "text Example figures, not today's rates": [
     535.0,
@@ -170,7 +174,7 @@
    ]
   },
   "scene1_sway_range_px": [
-   535.0,
+   534.6,
    543.2
   ],
   "unlisted_texts": []
@@ -184,9 +188,10 @@
    "still": "e05_shortA_t00.00s_f1_t0.0.jpg",
    "t": 0.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -194,9 +199,10 @@
    "still": "e05_shortA_t01.00s_f1_t1.0.jpg",
    "t": 1.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 537.2,
+    "text OVER 10 YEARS": 536.8,
     "text Example figures, not today's rates": 537.2
    }
   },
@@ -204,9 +210,10 @@
    "still": "e05_shortA_t01.50s_f1_t1.5.jpg",
    "t": 1.5,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 536.1,
+    "text OVER 10 YEARS": 535.7,
     "text Example figures, not today's rates": 536.1
    }
   },
@@ -214,9 +221,10 @@
    "still": "e05_shortA_t03.00s_f1_t3.0.jpg",
    "t": 3.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 535.1,
+    "text OVER 10 YEARS": 534.7,
     "text Example figures, not today's rates": 535.1
    }
   },
@@ -224,9 +232,10 @@
    "still": "e05_shortA_t04.00s_mid_04.0.jpg",
    "t": 4.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 536.6,
+    "text OVER 10 YEARS": 536.2,
     "text Example figures, not today's rates": 536.6
    }
   },
@@ -234,9 +243,10 @@
    "still": "e05_shortA_t06.00s_mid_06.0.jpg",
    "t": 6.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 542.2,
+    "text OVER 10 YEARS": 541.8,
     "text Example figures, not today's rates": 542.2
    }
   },
@@ -244,9 +254,10 @@
    "still": "e05_shortA_t06.37s_slide1_before.jpg",
    "t": 6.373,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 543.2,
+    "text OVER 10 YEARS": 542.8,
     "text Example figures, not today's rates": 543.2
    }
   },
@@ -254,7 +265,7 @@
    "still": "e05_shortA_t06.84s_slide1_after.jpg",
    "t": 6.839,
    "fit_problems": 0,
-   "empty_band_px": 95,
+   "empty_band_px": 58,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -264,7 +275,7 @@
    "still": "e05_shortA_t08.00s_mid_08.0.jpg",
    "t": 8.0,
    "fit_problems": 0,
-   "empty_band_px": 247,
+   "empty_band_px": 65,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -274,7 +285,7 @@
    "still": "e05_shortA_t08.92s_cue_SAVINGS_EARN_2_53_A_YEAR_Examp.jpg",
    "t": 8.92,
    "fit_problems": 0,
-   "empty_band_px": 95,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -284,7 +295,7 @@
    "still": "e05_shortA_t10.00s_mid_10.0.jpg",
    "t": 10.0,
    "fit_problems": 0,
-   "empty_band_px": 95,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -294,7 +305,7 @@
    "still": "e05_shortA_t12.00s_mid_12.0.jpg",
    "t": 12.0,
    "fit_problems": 0,
-   "empty_band_px": 99,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -304,7 +315,7 @@
    "still": "e05_shortA_t13.17s_cue_PRICES_RISE_3_5_A_YEAR_Example.jpg",
    "t": 13.17,
    "fit_problems": 0,
-   "empty_band_px": 77,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -314,7 +325,7 @@
    "still": "e05_shortA_t14.00s_mid_14.0.jpg",
    "t": 14.0,
    "fit_problems": 0,
-   "empty_band_px": 77,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -324,7 +335,7 @@
    "still": "e05_shortA_t16.00s_mid_16.0.jpg",
    "t": 16.0,
    "fit_problems": 0,
-   "empty_band_px": 77,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -334,7 +345,7 @@
    "still": "e05_shortA_t16.18s_slide2_before.jpg",
    "t": 16.184,
    "fit_problems": 0,
-   "empty_band_px": 77,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -347,6 +358,7 @@
    "empty_band_px": 128,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -357,6 +369,7 @@
    "empty_band_px": 128,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -364,9 +377,10 @@
    "still": "e05_shortA_t19.86s_cue_savings_bar_grows_about_128.jpg",
    "t": 19.86,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -374,9 +388,10 @@
    "still": "e05_shortA_t20.00s_mid_20.0.jpg",
    "t": 20.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -384,9 +399,10 @@
    "still": "e05_shortA_t22.00s_mid_22.0.jpg",
    "t": 22.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -394,9 +410,10 @@
    "still": "e05_shortA_t24.00s_mid_24.0.jpg",
    "t": 24.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -404,9 +421,10 @@
    "still": "e05_shortA_t24.27s_cue_shopping_bar_grows_about_141.jpg",
    "t": 24.27,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -414,9 +432,10 @@
    "still": "e05_shortA_t26.00s_mid_26.0.jpg",
    "t": 26.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -424,9 +443,10 @@
    "still": "e05_shortA_t26.81s_cue_shopping_pulls_ahead_guide_bra.jpg",
    "t": 26.81,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -434,9 +454,10 @@
    "still": "e05_shortA_t28.00s_mid_28.0.jpg",
    "t": 28.0,
    "fit_problems": 0,
-   "empty_band_px": 64,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -444,9 +465,10 @@
    "still": "e05_shortA_t28.39s_cue_piggybank_hop.jpg",
    "t": 28.39,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -454,9 +476,10 @@
    "still": "e05_shortA_t30.00s_mid_30.0.jpg",
    "t": 30.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -464,9 +487,10 @@
    "still": "e05_shortA_t30.54s_slide3_before.jpg",
    "t": 30.543,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 75,
    "block_centres": {
     "chart card": 540.0,
+    "text OVER 10 YEARS": 539.6,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -474,7 +498,7 @@
    "still": "e05_shortA_t31.01s_slide3_after.jpg",
    "t": 31.009,
    "fit_problems": 0,
-   "empty_band_px": 187,
+   "empty_band_px": 58,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -484,7 +508,7 @@
    "still": "e05_shortA_t31.83s_cue_BALANCE_up_arrow.jpg",
    "t": 31.83,
    "fit_problems": 0,
-   "empty_band_px": 119,
+   "empty_band_px": 58,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -494,7 +518,7 @@
    "still": "e05_shortA_t32.00s_mid_32.0.jpg",
    "t": 32.0,
    "fit_problems": 0,
-   "empty_band_px": 119,
+   "empty_band_px": 58,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -504,7 +528,7 @@
    "still": "e05_shortA_t33.51s_cue_WHAT_IT_BUYS_down_arrow.jpg",
    "t": 33.51,
    "fit_problems": 0,
-   "empty_band_px": 118,
+   "empty_band_px": 42,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -514,7 +538,7 @@
    "still": "e05_shortA_t34.00s_mid_34.0.jpg",
    "t": 34.0,
    "fit_problems": 0,
-   "empty_band_px": 118,
+   "empty_band_px": 42,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -524,7 +548,7 @@
    "still": "e05_shortA_t36.00s_mid_36.0.jpg",
    "t": 36.0,
    "fit_problems": 0,
-   "empty_band_px": 118,
+   "empty_band_px": 42,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -534,7 +558,7 @@
    "still": "e05_shortA_t38.00s_mid_38.0.jpg",
    "t": 38.0,
    "fit_problems": 0,
-   "empty_band_px": 118,
+   "empty_band_px": 42,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -544,7 +568,7 @@
    "still": "e05_shortA_t39.91s_slide4_before.jpg",
    "t": 39.914,
    "fit_problems": 0,
-   "empty_band_px": 118,
+   "empty_band_px": 42,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0

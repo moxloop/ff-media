@@ -178,18 +178,20 @@ def item_w(it):
 def item_h(it):
     if it["k"] == "pill": return 52
     if it["k"] == "tag": return shorts.cap(it.get("f", "o"), it["size"])[1] + 2 * 15 + 6
-    return shorts.cap(it["f"], it["size"])[1] if it["f"] != "c" else it["size"] * .92        # Caveat: room for its descenders
-def draw_items(base, d, lt, tx, yc, items, gapy=16, al="l"):
+    return shorts.cap(it["f"], it["size"])[1] if it["f"] != "c" else it["size"] * .98        # Caveat: room for its descenders
+def draw_items(base, d, lt, tx, yc, items, gapy=16, al="l", show=None):
     """Text block, vertically centred on yc; al 'l': left-aligned at tx, 'm': every item centred on x tx. Items appear at their cue t."""
     hs = [item_h(it) for it in items]; y = yc - (sum(hs) + gapy * (len(hs) - 1)) / 2
-    for it, h in zip(items, hs):
+    for n_, (it, h) in enumerate(zip(items, hs)):
+        if show is not None and not show[n_]: y += h + gapy; continue
         t0 = it["t"]; a = fa(lt, t0, .3); w_ = item_w(it); xl = tx if al == "l" else tx - w_ / 2
         if it["k"] == "pill": pill(base, d, lt, xl, y + h / 2, it["s"], t0)
-        elif it["k"] == "tag": tag(base, lt, xl + w_ / 2 - (4 if al == "l" else 0), y + h / 2, it["s"], it["size"], t0, it["fill"], it.get("fg", INK), -1.5, it.get("f", "o"), "pop", (22, 15))
+        elif it["k"] == "tag": tag(base, lt, xl + w_ / 2 - (4 if al == "l" else 0), y + h / 2, it["s"], it["size"], t0, it["fill"], it.get("fg", INK), 0, it.get("f", "o"), "pop", (22, 15))
         elif a > .03:
             appear(lt, t0, .3, it.get("snd", "pop")); wt_ = tw(it["s"], it["size"], it["f"])
             if it.get("hk"): hl(d, xl - 6, y + h * .02, xl + wt_ + 6, y + h * 1.1, mix(CARD, HLC[it["hk"]], .95), appear(lt, t0 + .35, .45, "marker"))
             shorts.TB(d, xl, y, it["s"], it["size"], it["f"], it.get("col", INK), "l", a, CARD, dy=10 * (1 - a))
+            if it.get("ul"): underline(d, xl, xl + wt_, y + h + 6, appear(lt, it["ul"], .45, "marker"), ORANGE, 5)
             if it.get("arrow"):
                 ax = xl + wt_ + 40; up = it["arrow"] == "up"
                 arrow_v(d, ax, y + h if up else y, y if up else y + h, appear(lt, t0 + .25, .45, "marker"), DGREEN if up else ORANGE)
@@ -202,23 +204,49 @@ def stackrow(base, d, lt, y, name, s0, s1, disc, rot, t_go, items, hops=(), shri
     s00 = s0; dsc = lambda sz: (disc[0], int(disc[1] * sz / s00)) if disc else None
     _, bb1 = cut_sprite(name, int(s1), rot, True, dsc(s1), False); _, bb0 = cut_sprite(name, int(s0), rot, True, dsc(s0), False)
     th = items_h(items); h1 = bb1[3] - bb1[1]; top = y - (h1 + gp + th) / 2
-    if cap and bb0[3] - bb0[1] > h1 + gp + th:                                        # the big picture never spills out of its own row
-        s0 = s0 * (h1 + gp + th) / (bb0[3] - bb0[1]); _, bb0 = cut_sprite(name, int(s0), rot, True, dsc(s0), False)
-    u = ease((lt - (t_go - .45)) / .4); appear(lt, t_go - .45, .4, "slide"); sz = s0 + (s1 - s0) * u
-    yc0, yc1 = (y if y0 is None else y0) - (bb0[1] + bb0[3]) / 2, top - bb1[1]; sc = 1.0 if not shrink else 1 - (1 - shrink[1]) * ease((lt - shrink[0]) / .5)
-    MOVES.append((t_go - .45, t_go)) if V.FIT is not None else None
-    pic(base, lt, name, CX, yc0 + (yc1 - yc0) * u, sz, -2, hops, dsc(sz) if disc else None, rot, sc)
-    if u >= .999: draw_items(base, d, lt, CX, top + h1 + gp + th / 2, [dict(it, t=t_go - .12 if it["t"] <= t_go + .15 else it["t"] - .06) for it in items], al="m")
+    lim = min(h1 + gp + th, 1226 - top)                                                # the row height, and >= 44 px above the label
+    if cap: s0 = max(s0, 520); _, bb0 = cut_sprite(name, int(s0), rot, True, dsc(s0), False)
+    if cap and bb0[3] - bb0[1] > lim:
+        s0 = s0 * lim / (bb0[3] - bb0[1]); _, bb0 = cut_sprite(name, int(s0), rot, True, dsc(s0), False)
+    t_cue = t_go; ts_ = max([b for b in BEATS_T[:-1] if b <= t_go] or [0.0])
+    if t_go - .45 < ts_ + .05: t_go = ts_ - .01                 # cue within 0.5 s of the scene's first frame: the row is landed from that frame
+    u = ease((lt - (t_go - .45)) / .4); appear(lt, t_go - .45, .4, "slide" if t_go > ts_ else None); sz = s0 + (s1 - s0) * u
+    yc0, yc1 = (top - bb0[1] if y0 is None else y0 - (bb0[1] + bb0[3]) / 2), top - bb1[1]; yc0 = min(yc0, 1226 - bb0[3])   # big picture from the row top
+    sc = 1.0 if not shrink else 1 - (1 - shrink[1]) * ease((lt - shrink[0]) / .5)
+    pb = pic(base, lt, name, CX, yc0 + (yc1 - yc0) * u, sz, -2, hops, dsc(sz) if disc else None, rot, sc)
+    # Round 2 FIX 1: the text lands DURING the move, line by line from the bottom, as soon as the rising picture is clear of it
+    # (20 px for text, 40 px for a tag or pill), so no frame of the move leaves an empty band.
+    hs_, ty = [item_h(it) for it in items], top + h1 + gp; show, its = [], []
+    for it, h_ in zip(items, hs_):
+        early = it["t"] <= t_cue + .15; clr = 40.5 if it["k"] in ("pill", "tag") else 21
+        ok = u > .01 and pb is not None and pb[3] + clr <= ty
+        if early: show.append(ok or u >= .999); its.append(dict(it, t=(t_go - .2) if lt > 9000 else min(t_go - .2, lt - 1)))
+        else: show.append(u >= .999); its.append(dict(it, t=it["t"] - .06))
+        ty += h_ + 16
+    draw_items(base, d, lt, CX, top + h1 + gp + th / 2, its, al="m", show=show)
     return top, top + h1 + gp + th
 MOVES = []
+Y0R, Y1R, GAPR = 326, 1240, 42
+def fitrows(rows, fixed=(), y0=Y0R, y1=Y1R, gap=GAPR):
+    """Round 2 FIX 1: size every row's landed picture with one common factor so the rows (plus any fixed blocks) fill y0..y1 with
+    40 px between them; returns the rows with s1 set and the row centres (in the order rows + fixed)."""
+    hs = lambda k: [row_h(r[0], r[2] * k, r[1], r[3], r[4], r[6]) for r in rows] + list(fixed)
+    lo, hi = .3, 3.0
+    for _ in range(30):
+        k = (lo + hi) / 2
+        if sum(hs(k)) + gap * (len(rows) + len(fixed) - 1) > y1 - y0: hi = k
+        else: lo = k
+    k = lo; out = [tuple(r[:1]) + (max(r[1], r[2] * k), r[2] * k) + tuple(r[3:]) for r in rows]
+    return out, spread(hs(k), y0, y1)
 def row_h(name, s1, s0, disc, rot, items, gp=None):
     gp = gp or (46 if items[0]["k"] in ("pill", "tag") else 26)
     _, bb1 = cut_sprite(name, int(s1), rot, True, (disc[0], int(disc[1] * s1 / s0)) if disc else None, False); return bb1[3] - bb1[1] + gp + items_h(items)
-def spread(hs, y0=312, y1=1236):
-    """Row centres for rows of heights hs spread with equal gaps over y0..y1."""
-    gap = (y1 - y0 - sum(hs)) / (len(hs) + 1); out = []; y = y0 + gap
+def spread(hs, y0=318, y1=1242):
+    """Row centres for rows of heights hs: the first row starts at y0, the last ends at y1, equal gaps between rows (round 2: no
+    empty margin above the first row or below the last, so a row's text can land during its picture's move without a band)."""
+    gap = (y1 - y0 - sum(hs)) / max(1, len(hs) - 1); out = []; y = y0
     for h in hs: out.append(y + h / 2); y += h + gap
-    return out
+    return out if len(hs) > 1 else [(y0 + y1) / 2]
 def slotrow(base, d, lt, y, name, s0, s1, disc, rot, t_go, items, hops=(), gap=None, shrink=None, sprite_y=0):
     """A picture fills the row, centred, from the scene's first frame; at t_go it slides left and shrinks while the text block
     lands beside it. Picture + text are one block centred on x 540 (asserted). shrink=(t, k): the picture shrinks to k at t."""
@@ -247,6 +275,7 @@ def a_chart(base, d, lt, cam, frame_one):
     box = (140, 300, 940, 1245); panel(base, lt, box, -2, CARD, seed=17); graph(d, box, 40, .55); rec("b", box, "chart card")
     d.line([X(190), X(A_Y0), X(890), X(A_Y0)], fill=INK, width=int(4 * S))
     T(d, CX, 1010, "Illustration, not real returns", 24, "r", MUTED, "mt", 1.0, CARD)
+    shorts.TB(d, CX, 1134, "OVER 10 YEARS", 30, "o", INK, "m", 1, CARD)               # Darran's standing rule (round 2): the period, between the two pictures
     for x, nm, final, col, noun, t_g, hops, dsc in ((A_XL, "piggybank", SAV10, GREEN, "SAVINGS", T_A128, (T_AHOP,), "g"),
                                                     (A_XR, "trolley", SHOP10, ORANGE, "SHOPPING", T_A141, (), "o")):
         if frame_one: v = final; base_a = fa(lt, 1.0, .35); appear(lt, 1.0, .35, "pop")
@@ -268,28 +297,30 @@ def a_chart(base, d, lt, cam, frame_one):
             shorts.TB(d, xl_, fb - ch, s_, fsz, "a", INK, "l", 1, CARD)
             if done > .03: shorts.TB(d, xg, fb - shorts.cap("c", 50)[1] - 4, "about", 50, "c", MUTED, "l", done, CARD)
         nc = shorts.cap("o", 44)[1]; shorts.TB(d, x, fb - ch - 16 - nc, noun, 44, "o", MUTED, "m", 1, CARD)
-        pic(base, lt, nm, x, 1148, 116, -2, hops, (dsc, 72), -4 if nm == "trolley" else 4)
+        pic(base, lt, nm, x, 1148, 104, -2, hops, (dsc, 60), -4 if nm == "trolley" else 4)
     if not frame_one:                                                       # 'The shopping pulled ahead': guide + bracket
         p = appear(lt, T_AHEAD, .6, "marker"); ys, yh = A_Y0 - hgt(SAV10), A_Y0 - hgt(SHOP10)
         if p > .01:
-            for xx in range(int(A_XL + A_BW / 2 + 8), int(A_XR + A_BW / 2 + 14), 22): d.line([X(xx), X(ys), X(min(xx + 12, A_XR + A_BW / 2 + 14)), X(ys)], fill=mix(CARD, ORANGE, min(1, p * 2)), width=int(4 * S))
-            bx = A_XR + A_BW / 2 + 30; stroke(d, [(bx - 12, ys), (bx, ys), (bx, yh), (bx - 12, yh)], p, ORANGE, 8, 31, .6); rec("g", (bx - 12, yh, bx + 8, ys), "bracket")
+            for xx in range(int(A_XL + A_BW / 2 + 8), int(A_XR + A_BW / 2 + 44), 22): d.line([X(xx), X(ys), X(min(xx + 12, A_XR + A_BW / 2 + 44)), X(ys)], fill=mix(CARD, ORANGE, min(1, p * 2)), width=int(3 * S))
+            xe = A_XR + A_BW / 2 + 44                                       # round 2 FIX 2: two thin leader lines mark the gap (no bracket)
+            d.line([X(A_XR + A_BW / 2 + 4), X(yh), X(A_XR + A_BW / 2 + 4 + (xe - A_XR - A_BW / 2 - 4) * min(1, p * 1.5)), X(yh)], fill=mix(CARD, ORANGE, min(1, p * 2)), width=int(3 * S))
+            rec("g", (A_XL - A_BW / 2, yh, xe, ys), "leader lines")
     SF.label(base, d, lt)
 def a1(base, d, lt, cam): a_chart(base, d, lt, cam, True)
 A2_ROWS = [("piggybank", 330, 150, ("g", 190), 4, "SAVINGS EARN", "2.53% A YEAR"), ("trolley", 330, 150, ("o", 190), -4, "PRICES RISE", "3.5% A YEAR")]
 def a2_items(r, t): return [dict(k="pill", s="Example", t=t), dict(k="text", s=r[5], size=46, f="o", col=MUTED, t=t), dict(k="text", s=r[6], size=84, f="a", t=t + .1)]
 def a2(base, d, lt, cam):
     shorts.blob(base, cam, "blobO", 300, 1150, .12); card(base, lt, (140, 300, 940, 1250), seed=33)
-    ts_ = (T_A253, T_A35); ys = spread([row_h(r[0], r[2], r[1], r[3], r[4], a2_items(r, 0)) for r in A2_ROWS])
-    for r, y, t in zip(A2_ROWS, ys, ts_): stackrow(base, d, lt, y, r[0], r[1], r[2], r[3], r[4], t, a2_items(r, t))
+    ts_ = (T_A253, T_A35); rows, ys = fitrows([r[:5] + (t, a2_items(r, t)) for r, t in zip(A2_ROWS, ts_)])
+    for r, y in zip(rows, ys): stackrow(base, d, lt, y, *r)
     SF.label(base, d, lt)
 def a3(base, d, lt, cam): a_chart(base, d, lt, cam, False)
 def a4(base, d, lt, cam):
     shorts.blob(base, cam, "blobK", 760, 1150, .12); card(base, lt, (140, 300, 940, 1250), seed=35)
     rows = [("piggybank", 330, 210, ("g", 190), 4, T_AUP, [dict(k="text", s="BALANCE", size=104, f="a", t=T_AUP, arrow="up")], (T_AEP,)),
             ("trolley", 330, 210, ("o", 190), -4, T_ADOWN, [dict(k="text", s="WHAT IT BUYS", size=96, f="a", t=T_ADOWN, arrow="down")], ())]
-    ys = spread([row_h(r[0], r[2], r[1], r[3], r[4], r[6]) for r in rows])
-    for r, y in zip(rows, ys): stackrow(base, d, lt, y, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7])
+    rows, ys = fitrows(rows)
+    for r, y in zip(rows, ys): stackrow(base, d, lt, y, *r)
     SF.label(base, d, lt)
 
 # ---------------- Short B: one year, interest earned and still behind ----------------
@@ -300,17 +331,20 @@ def b3_calc(base, d, lt, cam):
     shorts.TB(d, CX, 410, "Example: " + g(FG.P) + " at " + f"{FG.R * 100:.2f}%", 36, "sb", INK, "m", 1, CARD)
     slotrow(base, d, lt, 580, "coins", 180, 130, ("k", 112), 5, T_B253, [dict(k="text", s="Interest earned", size=40, f="o", col=MUTED, t=T_B253),
             dict(k="text", s="+" + g(FG.INT1), size=84, f="a", col=DGREEN, t=T_B253 + .1)])
-    slotrow(base, d, lt, 830, "trolley", 180, 130, ("o", 112), -4, T_B350, [dict(k="text", s="Same shopping now costs", size=40, f="o", col=MUTED, t=T_B350),
+    slotrow(base, d, lt, 812, "trolley", 180, 130, ("o", 112), -4, T_B350, [dict(k="text", s="Same shopping now costs", size=40, f="o", col=MUTED, t=T_B350),
             dict(k="text", s="+" + g(FG.P * FG.I), size=84, f="a", col=ORANGE, t=T_B350 + .1), dict(k="text", s="prices up " + f"{FG.I * 100:.1f}%", size=46, f="c", col=ORANGE, t=T_B350 + .35)])
     # total row: the calculator holds the slot, then leaves as 'Worse off by / £97' lands; ring on £97 at 'That's the number that counts'
-    MOVES.append((T_B97 - .42, T_B97 - .1)) if V.FIT is not None else None; ex = 1 - ease((lt - (T_B97 - .4)) / .3)
-    if ex > .05: pb = pic(base, lt, "calculator", CX, 1090, 180, -2, (), ("k", 112), 5, scale=ex); rec("b", pb, "picture calculator (total slot)") if ex > .999 else None
-    a = fa(lt, T_B97 - .12, .3)
+    ex = 1 - ease((lt - (T_B97 - .4)) / .3)
+    pb = pic(base, lt, "calculator", CX, 1090, 180, -2, (), ("k", 84), 5, scale=ex) if ex > .05 else None
+    if pb and ex > .999: rec("b", pb, "picture calculator (total slot)")
+    wl, wv = tw("Worse off by", 62, "c"), tw(g(FG.SHORT1), 150, "a"); gp = 170; left = CX - (wl + gp + wv) / 2
+    clear = pb is None or (pb[0] >= left + wl + 28 and pb[2] <= left + wl + gp - 28)           # round 2 FIX 1: lands as soon as the calculator is clear
+    t_t = (T_B97 - .3) if lt > 9000 else min(T_B97 - .12, lt - 1)
+    a = fa(lt, t_t, .3) if ((clear and ex < .999) or lt >= T_B97 - .12) else 0.0
     if a > .03:
-        appear(lt, T_B97 - .12, .3, "pop"); d.line([X(200), X(948 - 20), X(880), X(948 - 20)], fill=mix(CARD, INK, a), width=int(3 * S))
-        wl, wv = tw("Worse off by", 62, "c"), tw(g(FG.SHORT1), 150, "a"); gp = 150; left = CX - (wl + gp + wv) / 2; ch = shorts.cap("a", 150)[1]
+        appear(lt, T_B97 - .3, .3, "pop"); d.line([X(200), X(950), X(880), X(950)], fill=mix(CARD, INK, a), width=int(3 * S)); ch = shorts.cap("a", 150)[1]
         cw_ = shorts.cap("c", 62)[1]; shorts.TB(d, left, 1090 - cw_ / 2, "Worse off by", 62, "c", ORANGE, "l", a, CARD); B_BOX["worse"] = (left, 1090 - cw_ / 2, left + wl, 1090 + cw_ / 2)
-        sc = .7 + .3 * back((lt - T_B97) / .3); T(d, left + wl + gp + wv / 2, 1090 + ch * sc / 2, g(FG.SHORT1), 150 * sc, "a", INK, "ms", a, CARD)
+        sc = 1.0; T(d, left + wl + gp + wv / 2, 1090 + ch * sc / 2, g(FG.SHORT1), 150 * sc, "a", INK, "ms", a, CARD)
         bx = (left + wl + gp, 1090 - ch / 2, left + wl + gp + wv, 1090 + ch / 2)
         if a > .99: rec("b", (left, bx[1], bx[2], bx[3]), "total row")
         if lt >= T_BRING: SF.thick_ring(base, bx, appear(lt, T_BRING, .6, "marker"), gap=(54, 54, 42, 42))
@@ -319,12 +353,13 @@ def b3_calc(base, d, lt, cam):
 B_BOX = {}
 def b3_pay(base, d, lt, cam):
     shorts.blob(base, cam, "blobK", 760, 1150, .12); card(base, lt, (130, 300, 950, 1250), seed=39)
-    rows = [("payslip_generic", 330, 225, None, -3, T_BPAY, [dict(k="tag", s="PAY RISE", size=46, fill=GREEN, t=T_BPAY),
-             dict(k="text", s="more in the account", size=48, f="c", col=INK, t=T_BMORE)], (T_BSTAT, T_BEP)),
-            ("trolley", 330, 215, ("o", 190), -4, T_BPRICE, [dict(k="tag", s="PRICES RISE MORE", size=44, fill=ORANGE, t=T_BPRICE),
-             dict(k="text", s="less in the trolley", size=48, f="c", col=INK, t=T_BLESS)], (T_BNEVER,))]
-    ys = spread([row_h(r[0], r[2], r[1], r[3], r[4], r[6]) for r in rows], 322, 1254)
-    for r, y in zip(rows, ys): stackrow(base, d, lt, y, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7])
+    # round 2 FIX 1: the handwritten note (spoken later) sits between the picture and its tag, so the tag can land during the move
+    rows = [("payslip_generic", 330, 225, None, -3, T_BPAY, [dict(k="text", s="more in the account", size=48, f="c", col=INK, t=T_BMORE),
+             dict(k="tag", s="PAY RISE", size=40, fill=GREEN, t=T_BPAY)], (T_BSTAT, T_BEP)),
+            ("trolley", 330, 215, ("o", 190), -4, T_BPRICE, [dict(k="text", s="less in the trolley", size=48, f="c", col=INK, t=T_BLESS),
+             dict(k="tag", s="PRICES RISE MORE", size=40, fill=ORANGE, t=T_BPRICE)], ())]
+    rows, ys = fitrows(rows, y1=1244)
+    for r, y in zip(rows, ys): stackrow(base, d, lt, y, *r)
     SF.label(base, d, lt)
 
 # ---------------- Short C: the shrinking £20 ----------------
@@ -356,35 +391,32 @@ def c1(base, d, lt, cam):
     SF.label(base, d, lt)
 def c2(base, d, lt, cam):
     shorts.blob(base, cam, "blobK", 760, 1150, .12); card(base, lt, (130, 300, 950, 1250), seed=41)
-    rows = [("trolley", 330, 158, ("o", 190), -4, T_CSHOP, [dict(k="tag", s="WEEKLY SHOP", size=48, fill=KRAFT, t=T_CSHOP)], (T_CMORE,)),
-            ("coins", 330, 158, ("k", 190), 5, T_CEACH, [dict(k="tag", s="EACH £1 BUYS LESS", size=44, fill=ORANGE, t=T_CEACH)], (T_CLESS,))]
-    hs = [row_h(r[0], r[2], r[1], r[3], r[4], r[6]) for r in rows]; chh = shorts.cap("a", 128)[1]; hh = chh + 30 + shorts.cap("c", 50)[1]
-    MOVES.append((T_CINF - .45, T_CINF + .05)) if V.FIT is not None else None
-    up = ease((lt - (T_CINF - .45)) / .45); y0s, y1s = spread(hs, 318, 1262), spread(hs + [hh], 294, 1248); ys = [a_ + (b_ - a_) * up for a_, b_ in zip(y0s, y1s)]
-    for r, y in zip(rows, ys): stackrow(base, d, lt, y, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7])
-    a = fa(lt, T_CINF, .3); ytop = y1s[2] - hh / 2
-    if a > .03:
-        appear(lt, T_CINF, .3, "pop"); sc = .7 + .3 * back((lt - T_CINF) / .32)
-        hw = tw("INFLATION", 128, "a"); hl(d, CX - hw / 2, ytop + chh * .04, CX + hw / 2, ytop + chh * 1.08, mix(CARD, HLC["o"], .95), appear(lt, T_CINF + .35, .45, "marker"))
-        T(d, CX, ytop + chh / 2 + chh * sc / 2, "INFLATION", 128 * sc, "a", INK, "ms", a, CARD)
-        shorts.TB(d, CX, ytop + chh + 30, "prices rising, each £1 buying less", 50, "c", MUTED, "m", fa(lt, T_CINF + .25), CARD, maxw=640)
+    # round 2 FIX 1: three rows from the first frame; the INFLATION row's slot is held by the birthday-card envelope until its line
+    rows = [("trolley", 330, 158, ("o", 190), -4, T_CSHOP, [dict(k="tag", s="WEEKLY SHOP", size=38, fill=KRAFT, t=T_CSHOP)], (T_CMORE,)),
+            ("coins", 330, 158, ("k", 190), 5, T_CEACH, [dict(k="tag", s="EACH £1 BUYS LESS", size=38, fill=ORANGE, t=T_CEACH)], ()),
+            ("envelope_card", 330, 158, None, 0, T_CINF, [dict(k="text", s="INFLATION", size=110, f="a", t=T_CINF, hk="o"),
+             dict(k="text", s="prices rising, each £1 buying less", size=46, f="c", col=MUTED, t=T_CINF + .1)], ())]
+    rows, ys = fitrows(rows, y1=1234)
+    for r, y in zip(rows, ys): stackrow(base, d, lt, y, *r)
     SF.label(base, d, lt)
 def c3(base, d, lt, cam):
     shorts.blob(base, cam, "blobO", 300, 1150, .12); card(base, lt, (130, 300, 950, 1250), seed=43)
-    rows = [("chart", 280, 150, ("b", 175), 4, T_CNEWS, [dict(k="pill", s="Example", t=T_CNEWS), dict(k="tag", s="INFLATION 3.5%", size=64, f="a", fill=ORANGE, t=T_CNEWS + .1),
-             dict(k="text", s="= how fast prices rise", size=48, f="c", col=INK, t=T_CFAST)], (), None),
+    rows = [("chart", 280, 150, ("b", 175), 4, T_CNEWS, [dict(k="pill", s="Example", t=T_CNEWS), dict(k="tag", s="INFLATION 3.5%", size=60, f="a", fill=ORANGE, t=T_CNEWS + .1),
+             dict(k="text", s="= how fast prices rise", size=48, f="c", col=INK, t=T_CNEWS + .12, ul=T_CFAST)], (), None),
             ("piggybank", 280, 160, ("g", 190), 4, T_CSAV, [dict(k="text", s="growing slower than prices", size=48, f="c", col=INK, t=T_CSAV),
-             dict(k="text", s="= shrinking", size=56, f="c", col=ORANGE, t=T_CSHRINK)], (), (T_CSHRINK, .82))]
-    ys = spread([row_h(r[0], r[2], r[1], r[3], r[4], r[6]) for r in rows])
-    for r, y in zip(rows, ys): stackrow(base, d, lt, y, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8])
+             dict(k="text", s="= shrinking", size=56, f="c", col=ORANGE, t=T_CSAV + .1, ul=T_CSHRINK)], (), (T_CSHRINK, .82))]
+    rows, ys = fitrows(rows)
+    for r, y in zip(rows, ys): stackrow(base, d, lt, y, *r)
     SF.label(base, d, lt)
 def c4(base, d, lt, cam):
     shorts.blob(base, cam, "blobK", 760, 1150, .12); card(base, lt, (130, 300, 950, 1250), seed=45)
     r1 = ("envelope_card", 420, 190, None, 0, T_CNOTE, [dict(k="text", s="£20 NOTE", size=104, f="a", t=T_CNOTE)])
     r2 = ("coins", 400, 180, ("k", 230), 5, T_CBUYS, [dict(k="text", s="WORTH " + g(FG.NOTE, 2), size=92, f="a", t=T_CBUYS, hk="o")], (T_CEP,))
-    ah = 120; ys = spread([row_h(*r1[:5], r1[6]) if False else row_h(r1[0], r1[2], r1[1], r1[3], r1[4], r1[6]), ah, row_h(r2[0], r2[2], r2[1], r2[3], r2[4], r2[6])])
-    b1 = stackrow(base, d, lt, ys[0], *r1, y0=575); stackrow(base, d, lt, ys[2], *r2, y0=925, cap=False)
-    arrow_v(d, CX, ys[1] - ah / 2 + 10, ys[1] + ah / 2 - 10, appear(lt, T_CBUYS - .1, .5, "marker"), ORANGE, 10)
+    ah = 110; (r1, r2), ys = fitrows([r1, r2], (ah,)); ys = [ys[0], ys[2], ys[1]]
+    # order on the card: row 1, arrow, row 2 -> recompute centres in that order
+    h1_, h2_ = row_h(r1[0], r1[2], r1[1], r1[3], r1[4], r1[6]), row_h(r2[0], r2[2], r2[1], r2[3], r2[4], r2[6]); ys = spread([h1_, ah, h2_])
+    stackrow(base, d, lt, ys[0], *r1); stackrow(base, d, lt, ys[2], *r2)
+    arrow_v(d, CX, ys[1] - ah / 2 + 10, ys[1] + ah / 2 - 10, appear(lt, BEATS_T[3] - .5, .5, None), ORANGE, 10)   # round 2: on the card from its first frame
     SF.label(base, d, lt)
 
 # ---------------- Short B frame one: the approved round-1 frame (shorts_frames.short_b) with its fit fixes ----------------
@@ -423,7 +455,7 @@ if WHICH == "A":
             ("savings bar grows, about £128", T_A128, "one hundred and twenty eight"), ("shopping bar grows, about £141", T_A141, "one hundred and forty one"),
             ("shopping pulls ahead (guide + bracket)", T_AHEAD, "pulled ahead"), ("piggybank hop", T_AHOP, "same savings now buy less"),
             ("BALANCE + up arrow", T_AUP, "the balance went up"), ("WHAT IT BUYS + down arrow", T_ADOWN, "what it buys went down")]
-    CENTRED = {LBL}
+    CENTRED = {LBL, "OVER 10 YEARS"}
 if WHICH == "B":
     HOPS += [cue("behind rising prices"), cue("here's why")]
     T_B253, T_B350, T_B97, T_BRING = cue("two hundred and fifty three"), cue("three hundred and fifty"), cue("ninety seven pounds worse off"), cue("that's the number that counts")
@@ -449,7 +481,7 @@ if WHICH == "C":
             ("Example + INFLATION 3.5%", T_CNEWS, "inflation is three"), ("= how fast prices rise", T_CFAST, "how fast prices"),
             ("growing slower than prices", T_CSAV, "savings that grow slower"), ("= shrinking, piggybank shrinks", T_CSHRINK, "quietly shrinking"),
             ("£20 NOTE", T_CNOTE, "the note never changes"), ("arrow + WORTH £14.18", T_CBUYS, "what it buys does")]
-    CENTRED = {"WHAT A £20 NOTE IS", "WORTH IN 10 YEARS", "£14.18", "at 3.5% a year", "SAME £20 NOTE", "INFLATION", "prices rising, each £1 buying less", LBL}
+    CENTRED = {"WHAT A £20 NOTE IS", "WORTH IN 10 YEARS", "£14.18", "at 3.5% a year", "SAME £20 NOTE", "INFLATION", LBL}
 assert len(BEATS) == len(BEATS_T) - 1
 EC = SF.end_card(WHICH); CAM = SF.CAM
 def stage_at(i, t, fit=False):
@@ -496,7 +528,7 @@ def margins(items, mg):
     for pb in pics:
         for c in cards:
             if not kit._inside(pb, c, 0): mg["picture_to_card_outside"] = min(mg.get("picture_to_card_outside", 1e9), _dist(pb, c))
-def checks(step=.1):
+def checks(step=float(os.environ.get("FF_STEP", ".1"))):
     bad = {}; n = 0; gaps, txts, cen, s1, mv, mg = [], set(), {}, {}, [], {}
     for t in [round(i * step, 3) for i in range(int(TOTAL / step) + 1) if i * step < TOTAL]:
         out, items = frame(t, True); n += 1
@@ -504,7 +536,6 @@ def checks(step=.1):
         if not in_transition(t): margins(items, mg)
         txts |= {s_ for k_, b_, s_ in items if k_ == "t" and s_}
         if in_transition(t) or t >= T_END: continue
-        if any(a_ <= t < b_ for a_, b_ in set(MOVES)): mv.append(band2(items) + (round(t, 2),)); continue
         gaps.append(band2(items) + (round(t, 2),))
         tgt = s1 if t < BEATS_T[1] - TR_ else cen
         for k_, v in blocks(items).items(): lo, hi = tgt.get(k_, (v, v)); tgt[k_] = (min(lo, v), max(hi, v))
@@ -514,7 +545,7 @@ def checks(step=.1):
                 largest_empty_band_px=max(gaps), band_inside_picture_moves_px=max(mv) if mv else None, block_centres_after_scene1=cen, blocks_off_540_by_more_than_2px=off,
                 min_margins_px={k_: (round(v, 1) if not isinstance(v, list) else [round(x, 1) for x in v]) for k_, v in mg.items()}, scene1_sway_block_centres=s1, scene1_sway_range_px=[lo, hi], texts=sorted(txts))
 ALLOWED = {"General information, not financial advice", LBL, "Example", "Illustration, not real returns"} | {
- "A": {"SAVINGS", "SHOPPING", "+28%", "+41%", "£100", "£128", "£141", "about", "SAVINGS EARN", "2.53% A YEAR", "PRICES RISE", "3.5% A YEAR", "BALANCE", "WHAT IT BUYS"}
+ "A": {"OVER 10 YEARS", "SAVINGS", "SHOPPING", "+28%", "+41%", "£100", "£128", "£141", "about", "SAVINGS EARN", "2.53% A YEAR", "PRICES RISE", "3.5% A YEAR", "BALANCE", "WHAT IT BUYS"}
  | {g(v) for v in range(100, 142)},
  "B": {"EARNED", "£253,", "STILL", "£97 SHORT", "AFTER A YEAR OF INTEREST", "Interest earned", "£253", "short of where", "you started",
        "FIGURES FORWARD CALCULATION", "Example: £10,000 at 2.53%", "+£253", "Same shopping now costs", "+£350", "prices up 3.5%", "Worse off by", "£97",

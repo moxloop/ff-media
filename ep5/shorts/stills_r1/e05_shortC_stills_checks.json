@@ -1,0 +1,958 @@
+{
+ "short": "C",
+ "total_s": 46.91,
+ "end_card_s": 4.0,
+ "scenes_start": [
+  0.0,
+  13.175,
+  22.175,
+  34.092,
+  42.906
+ ],
+ "pacing_SHORTS4_planned": [
+  {
+   "transition": "scene 1 -> scene 2",
+   "last_word_end": 11.775,
+   "slide_start": 12.775,
+   "slide_end": 13.175,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 13.275
+  },
+  {
+   "transition": "scene 2 -> scene 3",
+   "last_word_end": 20.775,
+   "slide_start": 21.775,
+   "slide_end": 22.175,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 22.275
+  },
+  {
+   "transition": "scene 3 -> scene 4",
+   "last_word_end": 32.692,
+   "slide_start": 33.692,
+   "slide_end": 34.092,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 34.192
+  },
+  {
+   "transition": "scene 4 -> end card",
+   "last_word_end": 41.506,
+   "slide_start": 42.506,
+   "slide_end": 42.906,
+   "planned_dwell_s": 1.0,
+   "next_first_word": null
+  }
+ ],
+ "pacing_SHORTS4_measured": {
+  "rows": [
+   {
+    "transition": "scene 1 -> scene 2",
+    "slide_start": 12.775,
+    "voice_stem_last_sound_50dB": 11.75,
+    "voice_stem_dwell_50dB": 1.025,
+    "voice_stem_last_sound_45dB": 11.73,
+    "voice_stem_dwell_45dB": 1.045,
+    "mixed_track_last_sound_50dB": 11.78,
+    "mixed_track_dwell_50dB": 0.995,
+    "mixed_track_last_sound_45dB": 11.74,
+    "mixed_track_dwell_45dB": 1.035
+   },
+   {
+    "transition": "scene 2 -> scene 3",
+    "slide_start": 21.775,
+    "voice_stem_last_sound_50dB": 20.78,
+    "voice_stem_dwell_50dB": 0.995,
+    "voice_stem_last_sound_45dB": 20.77,
+    "voice_stem_dwell_45dB": 1.005,
+    "mixed_track_last_sound_50dB": 20.78,
+    "mixed_track_dwell_50dB": 0.995,
+    "mixed_track_last_sound_45dB": 20.77,
+    "mixed_track_dwell_45dB": 1.005
+   },
+   {
+    "transition": "scene 3 -> scene 4",
+    "slide_start": 33.692,
+    "voice_stem_last_sound_50dB": 32.7,
+    "voice_stem_dwell_50dB": 0.992,
+    "voice_stem_last_sound_45dB": 32.66,
+    "voice_stem_dwell_45dB": 1.032,
+    "mixed_track_last_sound_50dB": 32.7,
+    "mixed_track_dwell_50dB": 0.992,
+    "mixed_track_last_sound_45dB": 32.66,
+    "mixed_track_dwell_45dB": 1.032
+   },
+   {
+    "transition": "scene 4 -> end card",
+    "slide_start": 42.506,
+    "voice_stem_last_sound_50dB": 41.5,
+    "voice_stem_dwell_50dB": 1.006,
+    "voice_stem_last_sound_45dB": 41.49,
+    "voice_stem_dwell_45dB": 1.016,
+    "mixed_track_last_sound_50dB": 41.52,
+    "mixed_track_dwell_50dB": 0.986,
+    "mixed_track_last_sound_45dB": 41.5,
+    "mixed_track_dwell_45dB": 1.006
+   }
+  ],
+  "master_lag_samples": 48,
+  "premix_fit_residual": 0.0671,
+  "join_max_sample_step": 0.0249
+ },
+ "mix": {
+  "effects": 29,
+  "by_kind": {
+   "marker": 4,
+   "slide": 6,
+   "pop": 15,
+   "whoosh": 4
+  },
+  "voice_segment_LUFS_before": [
+   -20.0,
+   -20.2,
+   -18.4,
+   -20.5,
+   -19.3,
+   -18.9,
+   -20.3,
+   -18.3,
+   -20.7,
+   -19.7
+  ],
+  "voice_level_LUFS": -20.0,
+  "mix_loudness_LUFS": -16.0,
+  "mix_true_peak_dBTP": -2.0
+ },
+ "checks_every_0_1s": {
+  "samples": 470,
+  "problems": [],
+  "largest_empty_band_px": [
+   148,
+   1135,
+   18.9
+  ],
+  "band_inside_picture_moves_px": [
+   307,
+   976,
+   19.3
+  ],
+  "block_centres_after_scene1": {
+   "card": [
+    540.0,
+    540.0
+   ],
+   "text Example figures, not today's rates": [
+    540.0,
+    540.0
+   ],
+   "text INFLATION": [
+    540.0,
+    540.4
+   ],
+   "text prices rising, each £1 buying less": [
+    541.6,
+    541.6
+   ]
+  },
+  "blocks_off_540_by_more_than_2px": {},
+  "min_margins_px": {
+   "text_x_range": [
+    225.7,
+    852.1
+   ],
+   "text_in_card": 7.2,
+   "picture_to_text": 22.9,
+   "picture_to_card_outside": 41.4
+  },
+  "scene1_sway_block_centres": {
+   "text WHAT A £20 NOTE IS": [
+    535.0,
+    545.0
+   ],
+   "text WORTH IN 10 YEARS": [
+    534.6,
+    544.6
+   ],
+   "text £14.18": [
+    535.0,
+    545.0
+   ],
+   "text at 3.5% a year": [
+    535.0,
+    545.0
+   ],
+   "text Example figures, not today's rates": [
+    535.0,
+    545.0
+   ],
+   "text SAME £20 NOTE": [
+    535.0,
+    545.0
+   ]
+  },
+  "scene1_sway_range_px": [
+   534.6,
+   545.0
+  ],
+  "unlisted_texts": []
+ },
+ "longest_spell_without_development_s": [
+  4.58,
+  38.33
+ ],
+ "stills": [
+  {
+   "still": "e05_shortC_t00.00s_f1_t0.0.jpg",
+   "t": 0.0,
+   "fit_problems": 0,
+   "empty_band_px": 148,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 540.0,
+    "text WORTH IN 10 YEARS": 539.6,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t01.00s_f1_t1.0.jpg",
+   "t": 1.0,
+   "fit_problems": 0,
+   "empty_band_px": 148,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 537.2,
+    "text WORTH IN 10 YEARS": 536.8,
+    "text £14.18": 537.2,
+    "text at 3.5% a year": 537.2,
+    "text Example figures, not today's rates": 537.2
+   }
+  },
+  {
+   "still": "e05_shortC_t01.50s_f1_t1.5.jpg",
+   "t": 1.5,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 536.1,
+    "text WORTH IN 10 YEARS": 535.7,
+    "text £14.18": 536.1,
+    "text at 3.5% a year": 536.1,
+    "text SAME £20 NOTE": 536.1,
+    "text Example figures, not today's rates": 536.1
+   }
+  },
+  {
+   "still": "e05_shortC_t03.00s_f1_t3.0.jpg",
+   "t": 3.0,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 535.1,
+    "text WORTH IN 10 YEARS": 534.7,
+    "text £14.18": 535.1,
+    "text at 3.5% a year": 535.1,
+    "text SAME £20 NOTE": 535.1,
+    "text Example figures, not today's rates": 535.1
+   }
+  },
+  {
+   "still": "e05_shortC_t04.00s_mid_04.0.jpg",
+   "t": 4.0,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 536.6,
+    "text WORTH IN 10 YEARS": 536.2,
+    "text £14.18": 536.6,
+    "text at 3.5% a year": 536.6,
+    "text SAME £20 NOTE": 536.6,
+    "text Example figures, not today's rates": 536.6
+   }
+  },
+  {
+   "still": "e05_shortC_t05.45s_cue_envelope_hop.jpg",
+   "t": 5.45,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 540.6,
+    "text WORTH IN 10 YEARS": 540.2,
+    "text £14.18": 540.6,
+    "text at 3.5% a year": 540.6,
+    "text SAME £20 NOTE": 540.6,
+    "text Example figures, not today's rates": 540.6
+   }
+  },
+  {
+   "still": "e05_shortC_t06.00s_mid_06.0.jpg",
+   "t": 6.0,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 542.2,
+    "text WORTH IN 10 YEARS": 541.8,
+    "text £14.18": 542.2,
+    "text at 3.5% a year": 542.2,
+    "text SAME £20 NOTE": 542.2,
+    "text Example figures, not today's rates": 542.2
+   }
+  },
+  {
+   "still": "e05_shortC_t08.00s_mid_08.0.jpg",
+   "t": 8.0,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 545.0,
+    "text WORTH IN 10 YEARS": 544.6,
+    "text £14.18": 545.0,
+    "text at 3.5% a year": 545.0,
+    "text SAME £20 NOTE": 545.0,
+    "text Example figures, not today's rates": 545.0
+   }
+  },
+  {
+   "still": "e05_shortC_t08.93s_cue_highlighter_on_14_18.jpg",
+   "t": 8.93,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 544.0,
+    "text WORTH IN 10 YEARS": 543.6,
+    "text £14.18": 544.0,
+    "text at 3.5% a year": 544.0,
+    "text SAME £20 NOTE": 544.0,
+    "text Example figures, not today's rates": 544.0
+   }
+  },
+  {
+   "still": "e05_shortC_t10.00s_mid_10.0.jpg",
+   "t": 10.0,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 541.4,
+    "text WORTH IN 10 YEARS": 541.0,
+    "text £14.18": 541.4,
+    "text at 3.5% a year": 541.4,
+    "text SAME £20 NOTE": 541.4,
+    "text Example figures, not today's rates": 541.4
+   }
+  },
+  {
+   "still": "e05_shortC_t12.00s_mid_12.0.jpg",
+   "t": 12.0,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 536.0,
+    "text WORTH IN 10 YEARS": 535.6,
+    "text £14.18": 536.0,
+    "text at 3.5% a year": 536.0,
+    "text SAME £20 NOTE": 536.0,
+    "text Example figures, not today's rates": 536.0
+   }
+  },
+  {
+   "still": "e05_shortC_t12.74s_slide1_before.jpg",
+   "t": 12.742,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "text WHAT A £20 NOTE IS": 535.1,
+    "text WORTH IN 10 YEARS": 534.7,
+    "text £14.18": 535.1,
+    "text at 3.5% a year": 535.1,
+    "text SAME £20 NOTE": 535.1,
+    "text Example figures, not today's rates": 535.1
+   }
+  },
+  {
+   "still": "e05_shortC_t13.21s_slide1_after.jpg",
+   "t": 13.208,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t14.00s_mid_14.0.jpg",
+   "t": 14.0,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t14.61s_cue_WEEKLY_SHOP.jpg",
+   "t": 14.61,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t16.00s_mid_16.0.jpg",
+   "t": 16.0,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t17.43s_cue_EACH_1_BUYS_LESS.jpg",
+   "t": 17.43,
+   "fit_problems": 0,
+   "empty_band_px": 148,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t18.00s_mid_18.0.jpg",
+   "t": 18.0,
+   "fit_problems": 0,
+   "empty_band_px": 148,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t20.00s_mid_20.0.jpg",
+   "t": 20.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "card": 540.0,
+    "text INFLATION": 540.0,
+    "text prices rising, each £1 buying less": 541.6,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t20.11s_cue_INFLATION_headline.jpg",
+   "t": 20.11,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "card": 540.0,
+    "text INFLATION": 540.0,
+    "text prices rising, each £1 buying less": 541.6,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t21.74s_slide2_before.jpg",
+   "t": 21.742,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "card": 540.0,
+    "text INFLATION": 540.0,
+    "text prices rising, each £1 buying less": 541.6,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t22.21s_slide2_after.jpg",
+   "t": 22.208,
+   "fit_problems": 0,
+   "empty_band_px": 111,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t24.00s_mid_24.0.jpg",
+   "t": 24.0,
+   "fit_problems": 0,
+   "empty_band_px": 112,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t24.03s_cue_Example_INFLATION_3_5.jpg",
+   "t": 24.03,
+   "fit_problems": 0,
+   "empty_band_px": 112,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t26.00s_mid_26.0.jpg",
+   "t": 26.0,
+   "fit_problems": 0,
+   "empty_band_px": 112,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t26.85s_cue_how_fast_prices_rise.jpg",
+   "t": 26.85,
+   "fit_problems": 0,
+   "empty_band_px": 86,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t28.00s_mid_28.0.jpg",
+   "t": 28.0,
+   "fit_problems": 0,
+   "empty_band_px": 86,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t29.43s_cue_growing_slower_than_prices.jpg",
+   "t": 29.43,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t30.00s_mid_30.0.jpg",
+   "t": 30.0,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t32.00s_mid_32.0.jpg",
+   "t": 32.0,
+   "fit_problems": 0,
+   "empty_band_px": 79,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t32.03s_cue_shrinking_piggybank_shrinks.jpg",
+   "t": 32.03,
+   "fit_problems": 0,
+   "empty_band_px": 79,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t33.66s_slide3_before.jpg",
+   "t": 33.659,
+   "fit_problems": 0,
+   "empty_band_px": 79,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t34.12s_slide3_after.jpg",
+   "t": 34.125,
+   "fit_problems": 0,
+   "empty_band_px": 171,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t34.94s_cue_20_NOTE.jpg",
+   "t": 34.94,
+   "fit_problems": 0,
+   "empty_band_px": 126,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t36.00s_mid_36.0.jpg",
+   "t": 36.0,
+   "fit_problems": 0,
+   "empty_band_px": 182,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t36.95s_cue_arrow_WORTH_14_18.jpg",
+   "t": 36.95,
+   "fit_problems": 0,
+   "empty_band_px": 101,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t38.00s_mid_38.0.jpg",
+   "t": 38.0,
+   "fit_problems": 0,
+   "empty_band_px": 101,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t40.00s_mid_40.0.jpg",
+   "t": 40.0,
+   "fit_problems": 0,
+   "empty_band_px": 101,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t42.00s_mid_42.0.jpg",
+   "t": 42.0,
+   "fit_problems": 0,
+   "empty_band_px": 101,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t42.47s_slide4_before.jpg",
+   "t": 42.473,
+   "fit_problems": 0,
+   "empty_band_px": 101,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_t42.94s_slide4_after.jpg",
+   "t": 42.939,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  },
+  {
+   "still": "e05_shortC_t43.91s_endcard.jpg",
+   "t": 43.91,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  }
+ ],
+ "plan": {
+  "total_s": 46.91,
+  "end_card_s": 4.0,
+  "scenes_start": [
+   0.0,
+   13.175,
+   22.175,
+   34.092,
+   42.906
+  ],
+  "segments": [
+   {
+    "key": "C01",
+    "src": "0.00-2.91",
+    "at": 0.1,
+    "first_sound": 0.1,
+    "last_sound": 2.91,
+    "text": "Say prices rise three and a half per cent a year."
+   },
+   {
+    "key": "C02",
+    "src": "0.00-7.52",
+    "at": 3.21,
+    "first_sound": 3.21,
+    "last_sound": 10.631,
+    "text": "A twenty-pound note, kept in a birthday card for ten years, is then worth only fourteen pounds eighteen in today's shop."
+   },
+   {
+    "key": "C03",
+    "src": "0.00-0.89",
+    "at": 10.981,
+    "first_sound": 10.981,
+    "last_sound": 11.775,
+    "text": "Here's why."
+   },
+   {
+    "key": "C04",
+    "src": "0.01-5.80",
+    "at": 13.225,
+    "first_sound": 13.275,
+    "last_sound": 19.012,
+    "text": "Each year, the weekly shop costs a little more, so each pound buys a little less."
+   },
+   {
+    "key": "C05",
+    "src": "0.00-1.51",
+    "at": 19.362,
+    "first_sound": 19.362,
+    "last_sound": 20.775,
+    "text": "That is inflation."
+   },
+   {
+    "key": "C06",
+    "src": "0.00-5.96",
+    "at": 22.275,
+    "first_sound": 22.275,
+    "last_sound": 28.231,
+    "text": "When the news says inflation is three and a half per cent, that's how fast prices are rising."
+   },
+   {
+    "key": "C07",
+    "src": "0.00-4.11",
+    "at": 28.681,
+    "first_sound": 28.681,
+    "last_sound": 32.692,
+    "text": "Savings that grow slower than prices are quietly shrinking too."
+   },
+   {
+    "key": "C08",
+    "src": "0.00-1.81",
+    "at": 34.192,
+    "first_sound": 34.192,
+    "last_sound": 35.902,
+    "text": "The note never changes."
+   },
+   {
+    "key": "C09",
+    "src": "0.00-1.68",
+    "at": 36.202,
+    "first_sound": 36.202,
+    "last_sound": 37.782,
+    "text": "What it buys does."
+   },
+   {
+    "key": "C10",
+    "src": "0.00-3.33",
+    "at": 38.282,
+    "first_sound": 38.332,
+    "last_sound": 41.505,
+    "text": "The full episode shows what this does to a savings pot."
+   }
+  ],
+  "cues": [
+   [
+    "£14.18 block (frame one)",
+    0.0,
+    null
+   ],
+   [
+    "£20 note card slides into the envelope (first change)",
+    1.0,
+    null
+   ],
+   [
+    "tag SAME £20 NOTE",
+    1.1,
+    null
+   ],
+   [
+    "underline at 3.5% a year",
+    0.99,
+    0.99
+   ],
+   [
+    "envelope hop",
+    4.7,
+    4.7
+   ],
+   [
+    "highlighter on £14.18",
+    8.18,
+    8.18
+   ],
+   [
+    "WEEKLY SHOP",
+    13.86,
+    13.86
+   ],
+   [
+    "EACH £1 BUYS LESS",
+    16.68,
+    16.68
+   ],
+   [
+    "INFLATION headline",
+    19.36,
+    19.36
+   ],
+   [
+    "Example + INFLATION 3.5%",
+    23.28,
+    23.28
+   ],
+   [
+    "= how fast prices rise",
+    26.1,
+    26.1
+   ],
+   [
+    "growing slower than prices",
+    28.68,
+    28.68
+   ],
+   [
+    "= shrinking, piggybank shrinks",
+    31.28,
+    31.28
+   ],
+   [
+    "£20 NOTE",
+    34.19,
+    34.19
+   ],
+   [
+    "arrow + WORTH £14.18",
+    36.2,
+    36.2
+   ]
+  ],
+  "captions": [
+   [
+    0.05,
+    0.917,
+    "Say prices rise"
+   ],
+   [
+    0.937,
+    3.14,
+    "three and a half per cent a year."
+   ],
+   [
+    3.16,
+    4.635000000000001,
+    "A twenty-pound note,"
+   ],
+   [
+    4.655,
+    6.955,
+    "kept in a birthday card for ten years,"
+   ],
+   [
+    6.975,
+    7.811000000000001,
+    "is then worth"
+   ],
+   [
+    7.831,
+    9.579,
+    "only fourteen pounds eighteen"
+   ],
+   [
+    9.599,
+    10.911,
+    "in today's shop."
+   ],
+   [
+    10.931,
+    11.855,
+    "Here's why."
+   ],
+   [
+    13.225,
+    14.816,
+    "Each year, the weekly shop"
+   ],
+   [
+    14.836,
+    16.368000000000002,
+    "costs a little more,"
+   ],
+   [
+    16.388,
+    19.292,
+    "so each pound buys a little less."
+   ],
+   [
+    19.312,
+    20.855,
+    "That is inflation."
+   ],
+   [
+    22.225,
+    23.211000000000002,
+    "When the news says"
+   ],
+   [
+    23.231,
+    25.6,
+    "inflation is three and a half per cent,"
+   ],
+   [
+    25.62,
+    28.611,
+    "that's how fast prices are rising."
+   ],
+   [
+    28.631,
+    30.187,
+    "Savings that grow slower"
+   ],
+   [
+    30.207,
+    32.772,
+    "than prices are quietly shrinking too."
+   ],
+   [
+    34.142,
+    36.132,
+    "The note never changes."
+   ],
+   [
+    36.152,
+    38.26199999999999,
+    "What it buys does."
+   ],
+   [
+    38.282,
+    39.61,
+    "The full episode shows"
+   ],
+   [
+    39.63,
+    41.585,
+    "what this does to a savings pot."
+   ],
+   [
+    42.906,
+    46.91,
+    "The narration is an AI-generated voice. General information only, not financial advice."
+   ]
+  ],
+  "logo_box": [
+   110,
+   142,
+   368,
+   232
+  ]
+ }
+}

@@ -74,14 +74,14 @@
    }
   ],
   "master_lag_samples": 48,
-  "premix_fit_residual": 0.0794,
+  "premix_fit_residual": 0.0795,
   "join_max_sample_step": 0.0027
  },
  "mix": {
-  "effects": 24,
+  "effects": 21,
   "by_kind": {
-   "slide": 5,
-   "pop": 14,
+   "slide": 4,
+   "pop": 12,
    "marker": 2,
    "whoosh": 3
   },
@@ -108,14 +108,10 @@
   "problems": [],
   "largest_empty_band_px": [
    146,
-   1136,
-   22.4
+   1137,
+   30.5
   ],
-  "band_inside_picture_moves_px": [
-   236,
-   582,
-   28.7
-  ],
+  "band_inside_picture_moves_px": null,
   "block_centres_after_scene1": {
    "card": [
     540.0,
@@ -162,11 +158,11 @@
   "min_margins_px": {
    "picture_to_text": 23.6,
    "text_x_range": [
-    214.2,
-    859.0
+    212.2,
+    868.2
    ],
    "text_in_card": 7.2,
-   "picture_to_card_outside": 44.3
+   "picture_to_card_outside": 45.4
   },
   "scene1_sway_block_centres": {
    "text £97 SHORT": [
@@ -296,7 +292,7 @@
    "still": "e05_shortB_t10.00s_mid_10.0.jpg",
    "t": 10.0,
    "fit_problems": 0,
-   "empty_band_px": 80,
+   "empty_band_px": 93,
    "block_centres": {
     "card": 540.0,
     "text FIGURES FORWARD CALCULATION": 540.4,
@@ -311,7 +307,7 @@
    "still": "e05_shortB_t10.02s_slide1_after.jpg",
    "t": 10.016,
    "fit_problems": 0,
-   "empty_band_px": 80,
+   "empty_band_px": 93,
    "block_centres": {
     "card": 540.0,
     "text FIGURES FORWARD CALCULATION": 540.4,
@@ -326,7 +322,7 @@
    "still": "e05_shortB_t12.00s_mid_12.0.jpg",
    "t": 12.0,
    "fit_problems": 0,
-   "empty_band_px": 80,
+   "empty_band_px": 93,
    "block_centres": {
     "card": 540.0,
     "text FIGURES FORWARD CALCULATION": 540.4,
@@ -341,7 +337,7 @@
    "still": "e05_shortB_t13.53s_cue_Interest_earned_253.jpg",
    "t": 13.53,
    "fit_problems": 0,
-   "empty_band_px": 80,
+   "empty_band_px": 93,
    "block_centres": {
     "card": 540.0,
     "text FIGURES FORWARD CALCULATION": 540.4,
@@ -356,7 +352,7 @@
    "still": "e05_shortB_t14.00s_mid_14.0.jpg",
    "t": 14.0,
    "fit_problems": 0,
-   "empty_band_px": 80,
+   "empty_band_px": 93,
    "block_centres": {
     "card": 540.0,
     "text FIGURES FORWARD CALCULATION": 540.4,
@@ -371,7 +367,7 @@
    "still": "e05_shortB_t16.00s_mid_16.0.jpg",
    "t": 16.0,
    "fit_problems": 0,
-   "empty_band_px": 80,
+   "empty_band_px": 93,
    "block_centres": {
     "card": 540.0,
     "text FIGURES FORWARD CALCULATION": 540.4,
@@ -386,7 +382,7 @@
    "still": "e05_shortB_t18.00s_mid_18.0.jpg",
    "t": 18.0,
    "fit_problems": 0,
-   "empty_band_px": 80,
+   "empty_band_px": 93,
    "block_centres": {
     "card": 540.0,
     "text FIGURES FORWARD CALCULATION": 540.4,
@@ -400,7 +396,7 @@
    "still": "e05_shortB_t19.07s_cue_Same_shopping_now_costs_350_pr.jpg",
    "t": 19.07,
    "fit_problems": 0,
-   "empty_band_px": 80,
+   "empty_band_px": 93,
    "block_centres": {
     "card": 540.0,
     "text FIGURES FORWARD CALCULATION": 540.4,
@@ -415,7 +411,7 @@
    "still": "e05_shortB_t20.00s_mid_20.0.jpg",
    "t": 20.0,
    "fit_problems": 0,
-   "empty_band_px": 80,
+   "empty_band_px": 93,
    "block_centres": {
     "card": 540.0,
     "text FIGURES FORWARD CALCULATION": 540.4,
@@ -430,7 +426,7 @@
    "still": "e05_shortB_t22.00s_mid_22.0.jpg",
    "t": 22.0,
    "fit_problems": 0,
-   "empty_band_px": 80,
+   "empty_band_px": 93,
    "block_centres": {
     "card": 540.0,
     "text FIGURES FORWARD CALCULATION": 540.4,
@@ -530,7 +526,7 @@
    "still": "e05_shortB_t29.52s_cue_PAY_RISE.jpg",
    "t": 29.52,
    "fit_problems": 0,
-   "empty_band_px": 132,
+   "empty_band_px": 107,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -540,7 +536,7 @@
    "still": "e05_shortB_t30.00s_mid_30.0.jpg",
    "t": 30.0,
    "fit_problems": 0,
-   "empty_band_px": 132,
+   "empty_band_px": 107,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -550,7 +546,7 @@
    "still": "e05_shortB_t31.47s_cue_PRICES_RISE_MORE.jpg",
    "t": 31.47,
    "fit_problems": 0,
-   "empty_band_px": 136,
+   "empty_band_px": 107,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -560,7 +556,7 @@
    "still": "e05_shortB_t32.00s_mid_32.0.jpg",
    "t": 32.0,
    "fit_problems": 0,
-   "empty_band_px": 136,
+   "empty_band_px": 107,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -570,7 +566,7 @@
    "still": "e05_shortB_t32.84s_cue_payslip_hop.jpg",
    "t": 32.84,
    "fit_problems": 0,
-   "empty_band_px": 136,
+   "empty_band_px": 107,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -580,7 +576,7 @@
    "still": "e05_shortB_t34.00s_mid_34.0.jpg",
    "t": 34.0,
    "fit_problems": 0,
-   "empty_band_px": 136,
+   "empty_band_px": 107,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -590,7 +586,7 @@
    "still": "e05_shortB_t34.91s_cue_trolley_hop.jpg",
    "t": 34.91,
    "fit_problems": 0,
-   "empty_band_px": 136,
+   "empty_band_px": 107,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -600,7 +596,7 @@
    "still": "e05_shortB_t36.00s_mid_36.0.jpg",
    "t": 36.0,
    "fit_problems": 0,
-   "empty_band_px": 136,
+   "empty_band_px": 107,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -610,7 +606,7 @@
    "still": "e05_shortB_t37.78s_cue_more_in_the_account.jpg",
    "t": 37.78,
    "fit_problems": 0,
-   "empty_band_px": 136,
+   "empty_band_px": 107,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -620,7 +616,7 @@
    "still": "e05_shortB_t38.00s_mid_38.0.jpg",
    "t": 38.0,
    "fit_problems": 0,
-   "empty_band_px": 136,
+   "empty_band_px": 107,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -630,7 +626,7 @@
    "still": "e05_shortB_t39.33s_cue_less_in_the_trolley.jpg",
    "t": 39.33,
    "fit_problems": 0,
-   "empty_band_px": 66,
+   "empty_band_px": 61,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -640,7 +636,7 @@
    "still": "e05_shortB_t40.00s_mid_40.0.jpg",
    "t": 40.0,
    "fit_problems": 0,
-   "empty_band_px": 66,
+   "empty_band_px": 61,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -650,7 +646,7 @@
    "still": "e05_shortB_t42.00s_mid_42.0.jpg",
    "t": 42.0,
    "fit_problems": 0,
-   "empty_band_px": 66,
+   "empty_band_px": 61,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -660,7 +656,7 @@
    "still": "e05_shortB_t44.00s_mid_44.0.jpg",
    "t": 44.0,
    "fit_problems": 0,
-   "empty_band_px": 66,
+   "empty_band_px": 61,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -670,7 +666,7 @@
    "still": "e05_shortB_t45.25s_slide3_before.jpg",
    "t": 45.25,
    "fit_problems": 0,
-   "empty_band_px": 66,
+   "empty_band_px": 61,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -997,13 +993,13 @@
  "ring_clearance": {
   "26.16": {
    "ring_to_97_ink_px": 23.4,
-   "ring_to_worse_off_by_box_px": 81.0,
-   "ring_pixels": 22920
+   "ring_to_worse_off_by_box_px": 101.0,
+   "ring_pixels": 20590
   },
   "27.82": {
    "ring_to_97_ink_px": 23.4,
-   "ring_to_worse_off_by_box_px": 81.0,
-   "ring_pixels": 22920
+   "ring_to_worse_off_by_box_px": 101.0,
+   "ring_pixels": 20590
   }
  }
 }

@@ -293,3 +293,20 @@ shorts/stills, stills_r2, stills_r2b, the first-frames sheet, and the old build/
   band (text, pictures, drawn graphics; cards count as empty) A 128, B 146, C 148 px; inside the 0.4 s picture moves (motion, excluded
   like slides, reported) A 302, B 236, C 307 px; min margins text-in-card 7.2, picture-text 22.9, picture-to-card outside 41.4 px;
   text x 214-859; B ring 23.4 px from '£97' ink, 81 px from 'Worse off by'; mix -16.0 LUFS, -2.0 dBTP; joins max step 0.025.
+
+## Standalone Shorts: QA round 2 of 2, STILLS (Tue 15 Dec 2026, late); NO video rendered
+QA stills round 1 failed all three (hub, 'Episode 05 production notes'). Whole list fixed in one batch; audio and timeline unchanged
+(same 32 clips, same slide times). Round 1 stills kept for comparison in shorts/stills_r1/; round 2 stills in shorts/stills/.
+- FIX 1 (A, B, C): no motion exception. Every frame now passes the 150 px band rule, checked every 0.1 s and every 1/30 s (A 1344,
+  B 1506, C 1422 frames) with nothing excluded: true maximum A 143, B 148, C 148 px (0.1 s: 135 / 146 / 148). How: each row's text lands
+  DURING its picture's move, line by line from the bottom as soon as the rising picture is 21 px (text) / 40.5 px (tag, pill) clear;
+  the row's big picture is anchored to the row's top and fills the row; rows are sized with one factor to fill y 326-1240 with
+  42 px between them; a row whose cue is within 0.5 s of the scene's first frame is landed from that frame; B's total row lands
+  as soon as the shrinking calculator is 28 px clear of both texts. Layout consequences: B scene 3 notes sit between the picture and
+  its tag; C scene 2 has three rows (the INFLATION row's slot is held by the envelope until "That is inflation"); C scene 3
+  '= how fast prices rise' and '= shrinking' land with their rows and get an orange underline on their spoken cue; C scene 4's
+  arrow is on the card from its first frame. SHORTS-4 unchanged: dwell on the mixed track A 1.03/1.00/1.01/1.00, B 1.00/0.99/0.99,
+  C 0.99/0.99/0.99/0.99 s.
+- FIX 2 (A scene 3): bracket removed; two thin (3 px) orange leader lines at the two bar-top heights mark the gap.
+- FIX 3 (B scene 2): total rule moved to y 950: 40.5 px below the 'prices up 3.5%' text box (was 3 px).
+- Decision: 'OVER 10 YEARS' (Oswald 30) on A's bar card, centred between the two pictures, 22 px clear of each.

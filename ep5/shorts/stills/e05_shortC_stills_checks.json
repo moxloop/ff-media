@@ -95,15 +95,15 @@
    }
   ],
   "master_lag_samples": 48,
-  "premix_fit_residual": 0.0671,
+  "premix_fit_residual": 0.0672,
   "join_max_sample_step": 0.0249
  },
  "mix": {
-  "effects": 29,
+  "effects": 28,
   "by_kind": {
-   "marker": 4,
-   "slide": 6,
-   "pop": 15,
+   "marker": 6,
+   "slide": 7,
+   "pop": 11,
    "whoosh": 4
   },
   "voice_segment_LUFS_before": [
@@ -127,14 +127,10 @@
   "problems": [],
   "largest_empty_band_px": [
    148,
-   1135,
-   18.9
+   1133,
+   0.2
   ],
-  "band_inside_picture_moves_px": [
-   307,
-   976,
-   19.3
-  ],
+  "band_inside_picture_moves_px": null,
   "block_centres_after_scene1": {
    "card": [
     540.0,
@@ -145,12 +141,8 @@
     540.0
    ],
    "text INFLATION": [
-    540.0,
-    540.4
-   ],
-   "text prices rising, each £1 buying less": [
-    541.6,
-    541.6
+    540.1,
+    540.1
    ]
   },
   "blocks_off_540_by_more_than_2px": {},
@@ -159,9 +151,9 @@
     225.7,
     852.1
    ],
-   "text_in_card": 7.2,
-   "picture_to_text": 22.9,
-   "picture_to_card_outside": 41.4
+   "text_in_card": 6.5,
+   "picture_to_text": 21.9,
+   "picture_to_card_outside": 41.8
   },
   "scene1_sway_block_centres": {
    "text WHAT A £20 NOTE IS": [
@@ -370,7 +362,7 @@
    "still": "e05_shortC_t13.21s_slide1_after.jpg",
    "t": 13.208,
    "fit_problems": 0,
-   "empty_band_px": 142,
+   "empty_band_px": 57,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -380,7 +372,7 @@
    "still": "e05_shortC_t14.00s_mid_14.0.jpg",
    "t": 14.0,
    "fit_problems": 0,
-   "empty_band_px": 142,
+   "empty_band_px": 64,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -390,7 +382,7 @@
    "still": "e05_shortC_t14.61s_cue_WEEKLY_SHOP.jpg",
    "t": 14.61,
    "fit_problems": 0,
-   "empty_band_px": 142,
+   "empty_band_px": 64,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -400,7 +392,7 @@
    "still": "e05_shortC_t16.00s_mid_16.0.jpg",
    "t": 16.0,
    "fit_problems": 0,
-   "empty_band_px": 142,
+   "empty_band_px": 64,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -410,7 +402,7 @@
    "still": "e05_shortC_t17.43s_cue_EACH_1_BUYS_LESS.jpg",
    "t": 17.43,
    "fit_problems": 0,
-   "empty_band_px": 148,
+   "empty_band_px": 64,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -420,7 +412,7 @@
    "still": "e05_shortC_t18.00s_mid_18.0.jpg",
    "t": 18.0,
    "fit_problems": 0,
-   "empty_band_px": 148,
+   "empty_band_px": 64,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -430,11 +422,10 @@
    "still": "e05_shortC_t20.00s_mid_20.0.jpg",
    "t": 20.0,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 64,
    "block_centres": {
     "card": 540.0,
-    "text INFLATION": 540.0,
-    "text prices rising, each £1 buying less": 541.6,
+    "text INFLATION": 540.1,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -442,11 +433,10 @@
    "still": "e05_shortC_t20.11s_cue_INFLATION_headline.jpg",
    "t": 20.11,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 64,
    "block_centres": {
     "card": 540.0,
-    "text INFLATION": 540.0,
-    "text prices rising, each £1 buying less": 541.6,
+    "text INFLATION": 540.1,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -454,11 +444,10 @@
    "still": "e05_shortC_t21.74s_slide2_before.jpg",
    "t": 21.742,
    "fit_problems": 0,
-   "empty_band_px": 63,
+   "empty_band_px": 64,
    "block_centres": {
     "card": 540.0,
-    "text INFLATION": 540.0,
-    "text prices rising, each £1 buying less": 541.6,
+    "text INFLATION": 540.1,
     "text Example figures, not today's rates": 540.0
    }
   },
@@ -466,7 +455,7 @@
    "still": "e05_shortC_t22.21s_slide2_after.jpg",
    "t": 22.208,
    "fit_problems": 0,
-   "empty_band_px": 111,
+   "empty_band_px": 57,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -476,7 +465,7 @@
    "still": "e05_shortC_t24.00s_mid_24.0.jpg",
    "t": 24.0,
    "fit_problems": 0,
-   "empty_band_px": 112,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -486,7 +475,7 @@
    "still": "e05_shortC_t24.03s_cue_Example_INFLATION_3_5.jpg",
    "t": 24.03,
    "fit_problems": 0,
-   "empty_band_px": 112,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -496,7 +485,7 @@
    "still": "e05_shortC_t26.00s_mid_26.0.jpg",
    "t": 26.0,
    "fit_problems": 0,
-   "empty_band_px": 112,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -506,7 +495,7 @@
    "still": "e05_shortC_t26.85s_cue_how_fast_prices_rise.jpg",
    "t": 26.85,
    "fit_problems": 0,
-   "empty_band_px": 86,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -516,7 +505,7 @@
    "still": "e05_shortC_t28.00s_mid_28.0.jpg",
    "t": 28.0,
    "fit_problems": 0,
-   "empty_band_px": 86,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -526,7 +515,7 @@
    "still": "e05_shortC_t29.43s_cue_growing_slower_than_prices.jpg",
    "t": 29.43,
    "fit_problems": 0,
-   "empty_band_px": 147,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -536,7 +525,7 @@
    "still": "e05_shortC_t30.00s_mid_30.0.jpg",
    "t": 30.0,
    "fit_problems": 0,
-   "empty_band_px": 147,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -546,7 +535,7 @@
    "still": "e05_shortC_t32.00s_mid_32.0.jpg",
    "t": 32.0,
    "fit_problems": 0,
-   "empty_band_px": 79,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -556,7 +545,7 @@
    "still": "e05_shortC_t32.03s_cue_shrinking_piggybank_shrinks.jpg",
    "t": 32.03,
    "fit_problems": 0,
-   "empty_band_px": 79,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -566,7 +555,7 @@
    "still": "e05_shortC_t33.66s_slide3_before.jpg",
    "t": 33.659,
    "fit_problems": 0,
-   "empty_band_px": 79,
+   "empty_band_px": 62,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -576,7 +565,7 @@
    "still": "e05_shortC_t34.12s_slide3_after.jpg",
    "t": 34.125,
    "fit_problems": 0,
-   "empty_band_px": 171,
+   "empty_band_px": 58,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -586,7 +575,7 @@
    "still": "e05_shortC_t34.94s_cue_20_NOTE.jpg",
    "t": 34.94,
    "fit_problems": 0,
-   "empty_band_px": 126,
+   "empty_band_px": 58,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -596,7 +585,7 @@
    "still": "e05_shortC_t36.00s_mid_36.0.jpg",
    "t": 36.0,
    "fit_problems": 0,
-   "empty_band_px": 182,
+   "empty_band_px": 118,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -606,7 +595,7 @@
    "still": "e05_shortC_t36.95s_cue_arrow_WORTH_14_18.jpg",
    "t": 36.95,
    "fit_problems": 0,
-   "empty_band_px": 101,
+   "empty_band_px": 57,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -616,7 +605,7 @@
    "still": "e05_shortC_t38.00s_mid_38.0.jpg",
    "t": 38.0,
    "fit_problems": 0,
-   "empty_band_px": 101,
+   "empty_band_px": 57,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -626,7 +615,7 @@
    "still": "e05_shortC_t40.00s_mid_40.0.jpg",
    "t": 40.0,
    "fit_problems": 0,
-   "empty_band_px": 101,
+   "empty_band_px": 57,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -636,7 +625,7 @@
    "still": "e05_shortC_t42.00s_mid_42.0.jpg",
    "t": 42.0,
    "fit_problems": 0,
-   "empty_band_px": 101,
+   "empty_band_px": 57,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -646,7 +635,7 @@
    "still": "e05_shortC_t42.47s_slide4_before.jpg",
    "t": 42.473,
    "fit_problems": 0,
-   "empty_band_px": 101,
+   "empty_band_px": 57,
    "block_centres": {
     "card": 540.0,
     "text Example figures, not today's rates": 540.0

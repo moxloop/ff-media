@@ -1,0 +1,1009 @@
+{
+ "short": "B",
+ "total_s": 49.68,
+ "end_card_s": 4.0,
+ "scenes_start": [
+  0.0,
+  9.983,
+  28.315,
+  45.683
+ ],
+ "pacing_SHORTS4_planned": [
+  {
+   "transition": "scene 1 -> scene 2",
+   "last_word_end": 8.583,
+   "slide_start": 9.583,
+   "slide_end": 9.983,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 10.083
+  },
+  {
+   "transition": "scene 2 -> scene 3",
+   "last_word_end": 26.915,
+   "slide_start": 27.915,
+   "slide_end": 28.315,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 28.415
+  },
+  {
+   "transition": "scene 3 -> end card",
+   "last_word_end": 44.283,
+   "slide_start": 45.283,
+   "slide_end": 45.683,
+   "planned_dwell_s": 1.0,
+   "next_first_word": null
+  }
+ ],
+ "pacing_SHORTS4_measured": {
+  "rows": [
+   {
+    "transition": "scene 1 -> scene 2",
+    "slide_start": 9.583,
+    "voice_stem_last_sound_50dB": 8.57,
+    "voice_stem_dwell_50dB": 1.013,
+    "voice_stem_last_sound_45dB": 8.57,
+    "voice_stem_dwell_45dB": 1.013,
+    "mixed_track_last_sound_50dB": 8.58,
+    "mixed_track_dwell_50dB": 1.003,
+    "mixed_track_last_sound_45dB": 8.57,
+    "mixed_track_dwell_45dB": 1.013
+   },
+   {
+    "transition": "scene 2 -> scene 3",
+    "slide_start": 27.915,
+    "voice_stem_last_sound_50dB": 26.92,
+    "voice_stem_dwell_50dB": 0.995,
+    "voice_stem_last_sound_45dB": 26.91,
+    "voice_stem_dwell_45dB": 1.005,
+    "mixed_track_last_sound_50dB": 26.92,
+    "mixed_track_dwell_50dB": 0.995,
+    "mixed_track_last_sound_45dB": 26.91,
+    "mixed_track_dwell_45dB": 1.005
+   },
+   {
+    "transition": "scene 3 -> end card",
+    "slide_start": 45.283,
+    "voice_stem_last_sound_50dB": 44.29,
+    "voice_stem_dwell_50dB": 0.993,
+    "voice_stem_last_sound_45dB": 44.24,
+    "voice_stem_dwell_45dB": 1.043,
+    "mixed_track_last_sound_50dB": 44.29,
+    "mixed_track_dwell_50dB": 0.993,
+    "mixed_track_last_sound_45dB": 44.25,
+    "mixed_track_dwell_45dB": 1.033
+   }
+  ],
+  "master_lag_samples": 48,
+  "premix_fit_residual": 0.0794,
+  "join_max_sample_step": 0.0027
+ },
+ "mix": {
+  "effects": 24,
+  "by_kind": {
+   "slide": 5,
+   "pop": 14,
+   "marker": 2,
+   "whoosh": 3
+  },
+  "voice_segment_LUFS_before": [
+   -19.5,
+   -17.6,
+   -19.9,
+   -19.1,
+   -19.0,
+   -18.9,
+   -19.1,
+   -19.3,
+   -19.6,
+   -18.5,
+   -19.0,
+   -20.6
+  ],
+  "voice_level_LUFS": -20.0,
+  "mix_loudness_LUFS": -16.0,
+  "mix_true_peak_dBTP": -2.0
+ },
+ "checks_every_0_1s": {
+  "samples": 497,
+  "problems": [],
+  "largest_empty_band_px": [
+   146,
+   1136,
+   22.4
+  ],
+  "band_inside_picture_moves_px": [
+   236,
+   582,
+   28.7
+  ],
+  "block_centres_after_scene1": {
+   "card": [
+    540.0,
+    540.0
+   ],
+   "text FIGURES FORWARD CALCULATION": [
+    540.4,
+    540.4
+   ],
+   "text Example: £10,000 at 2.53%": [
+    540.0,
+    540.0
+   ],
+   "row picture coins": [
+    540.0,
+    540.0
+   ],
+   "row picture trolley": [
+    540.0,
+    540.0
+   ],
+   "picture calculator (total slot)": [
+    540.4,
+    540.4
+   ],
+   "text Example figures, not today's rates": [
+    540.0,
+    540.0
+   ],
+   "row coins": [
+    540.0,
+    540.0
+   ],
+   "row trolley": [
+    540.0,
+    540.0
+   ],
+   "total row": [
+    540.0,
+    540.0
+   ]
+  },
+  "blocks_off_540_by_more_than_2px": {},
+  "min_margins_px": {
+   "picture_to_text": 23.6,
+   "text_x_range": [
+    214.2,
+    859.0
+   ],
+   "text_in_card": 7.2,
+   "picture_to_card_outside": 44.3
+  },
+  "scene1_sway_block_centres": {
+   "text £97 SHORT": [
+    535.4,
+    545.4
+   ],
+   "text AFTER A YEAR OF INTEREST": [
+    534.6,
+    544.6
+   ],
+   "text Example figures, not today's rates": [
+    535.0,
+    545.0
+   ]
+  },
+  "scene1_sway_range_px": [
+   534.6,
+   545.4
+  ],
+  "unlisted_texts": []
+ },
+ "longest_spell_without_development_s": [
+  5.41,
+  40.27
+ ],
+ "stills": [
+  {
+   "still": "e05_shortB_t00.00s_f1_t0.0.jpg",
+   "t": 0.0,
+   "fit_problems": 0,
+   "empty_band_px": 144,
+   "block_centres": {
+    "text £97 SHORT": 540.4,
+    "text AFTER A YEAR OF INTEREST": 539.6,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t01.00s_f1_t1.0.jpg",
+   "t": 1.0,
+   "fit_problems": 0,
+   "empty_band_px": 144,
+   "block_centres": {
+    "text £97 SHORT": 537.6,
+    "text AFTER A YEAR OF INTEREST": 536.8,
+    "text Example figures, not today's rates": 537.2
+   }
+  },
+  {
+   "still": "e05_shortB_t01.50s_f1_t1.5.jpg",
+   "t": 1.5,
+   "fit_problems": 0,
+   "empty_band_px": 140,
+   "block_centres": {
+    "text £97 SHORT": 536.5,
+    "text AFTER A YEAR OF INTEREST": 535.7,
+    "text Example figures, not today's rates": 536.1
+   }
+  },
+  {
+   "still": "e05_shortB_t02.65s_cue_ring_on_97_SHORT_frame_one.jpg",
+   "t": 2.65,
+   "fit_problems": 0,
+   "empty_band_px": 140,
+   "block_centres": {
+    "text £97 SHORT": 535.4,
+    "text AFTER A YEAR OF INTEREST": 534.6,
+    "text Example figures, not today's rates": 535.0
+   }
+  },
+  {
+   "still": "e05_shortB_t03.00s_f1_t3.0.jpg",
+   "t": 3.0,
+   "fit_problems": 0,
+   "empty_band_px": 139,
+   "block_centres": {
+    "text £97 SHORT": 535.5,
+    "text AFTER A YEAR OF INTEREST": 534.7,
+    "text Example figures, not today's rates": 535.1
+   }
+  },
+  {
+   "still": "e05_shortB_t04.00s_mid_04.0.jpg",
+   "t": 4.0,
+   "fit_problems": 0,
+   "empty_band_px": 138,
+   "block_centres": {
+    "text £97 SHORT": 537.0,
+    "text AFTER A YEAR OF INTEREST": 536.2,
+    "text Example figures, not today's rates": 536.6
+   }
+  },
+  {
+   "still": "e05_shortB_t06.00s_mid_06.0.jpg",
+   "t": 6.0,
+   "fit_problems": 0,
+   "empty_band_px": 136,
+   "block_centres": {
+    "text £97 SHORT": 542.6,
+    "text AFTER A YEAR OF INTEREST": 541.8,
+    "text Example figures, not today's rates": 542.2
+   }
+  },
+  {
+   "still": "e05_shortB_t08.00s_mid_08.0.jpg",
+   "t": 8.0,
+   "fit_problems": 0,
+   "empty_band_px": 134,
+   "block_centres": {
+    "text £97 SHORT": 545.4,
+    "text AFTER A YEAR OF INTEREST": 544.6,
+    "text Example figures, not today's rates": 545.0
+   }
+  },
+  {
+   "still": "e05_shortB_t09.55s_slide1_before.jpg",
+   "t": 9.55,
+   "fit_problems": 0,
+   "empty_band_px": 134,
+   "block_centres": {
+    "text £97 SHORT": 543.0,
+    "text AFTER A YEAR OF INTEREST": 542.2,
+    "text Example figures, not today's rates": 542.6
+   }
+  },
+  {
+   "still": "e05_shortB_t10.00s_mid_10.0.jpg",
+   "t": 10.0,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row picture coins": 540.0,
+    "row picture trolley": 540.0,
+    "picture calculator (total slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t10.02s_slide1_after.jpg",
+   "t": 10.016,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row picture coins": 540.0,
+    "row picture trolley": 540.0,
+    "picture calculator (total slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t12.00s_mid_12.0.jpg",
+   "t": 12.0,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row picture coins": 540.0,
+    "row picture trolley": 540.0,
+    "picture calculator (total slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t13.53s_cue_Interest_earned_253.jpg",
+   "t": 13.53,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row picture trolley": 540.0,
+    "picture calculator (total slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t14.00s_mid_14.0.jpg",
+   "t": 14.0,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row picture trolley": 540.0,
+    "picture calculator (total slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t16.00s_mid_16.0.jpg",
+   "t": 16.0,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row picture trolley": 540.0,
+    "picture calculator (total slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t18.00s_mid_18.0.jpg",
+   "t": 18.0,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "picture calculator (total slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t19.07s_cue_Same_shopping_now_costs_350_pr.jpg",
+   "t": 19.07,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row trolley": 540.0,
+    "picture calculator (total slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t20.00s_mid_20.0.jpg",
+   "t": 20.0,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row trolley": 540.0,
+    "picture calculator (total slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t22.00s_mid_22.0.jpg",
+   "t": 22.0,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row trolley": 540.0,
+    "picture calculator (total slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t23.22s_cue_Worse_off_by_97.jpg",
+   "t": 23.22,
+   "fit_problems": 0,
+   "empty_band_px": 127,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row trolley": 540.0,
+    "total row": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t24.00s_mid_24.0.jpg",
+   "t": 24.0,
+   "fit_problems": 0,
+   "empty_band_px": 127,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row trolley": 540.0,
+    "total row": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t26.00s_mid_26.0.jpg",
+   "t": 26.0,
+   "fit_problems": 0,
+   "empty_band_px": 127,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row trolley": 540.0,
+    "total row": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t26.11s_cue_ring_on_97.jpg",
+   "t": 26.11,
+   "fit_problems": 0,
+   "empty_band_px": 127,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row trolley": 540.0,
+    "total row": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t27.88s_slide2_before.jpg",
+   "t": 27.882,
+   "fit_problems": 0,
+   "empty_band_px": 127,
+   "block_centres": {
+    "card": 540.0,
+    "text FIGURES FORWARD CALCULATION": 540.4,
+    "text Example: £10,000 at 2.53%": 540.0,
+    "row coins": 540.0,
+    "row trolley": 540.0,
+    "total row": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t28.35s_slide2_after.jpg",
+   "t": 28.348,
+   "fit_problems": 0,
+   "empty_band_px": 107,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t29.52s_cue_PAY_RISE.jpg",
+   "t": 29.52,
+   "fit_problems": 0,
+   "empty_band_px": 132,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t30.00s_mid_30.0.jpg",
+   "t": 30.0,
+   "fit_problems": 0,
+   "empty_band_px": 132,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t31.47s_cue_PRICES_RISE_MORE.jpg",
+   "t": 31.47,
+   "fit_problems": 0,
+   "empty_band_px": 136,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t32.00s_mid_32.0.jpg",
+   "t": 32.0,
+   "fit_problems": 0,
+   "empty_band_px": 136,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t32.84s_cue_payslip_hop.jpg",
+   "t": 32.84,
+   "fit_problems": 0,
+   "empty_band_px": 136,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t34.00s_mid_34.0.jpg",
+   "t": 34.0,
+   "fit_problems": 0,
+   "empty_band_px": 136,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t34.91s_cue_trolley_hop.jpg",
+   "t": 34.91,
+   "fit_problems": 0,
+   "empty_band_px": 136,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t36.00s_mid_36.0.jpg",
+   "t": 36.0,
+   "fit_problems": 0,
+   "empty_band_px": 136,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t37.78s_cue_more_in_the_account.jpg",
+   "t": 37.78,
+   "fit_problems": 0,
+   "empty_band_px": 136,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t38.00s_mid_38.0.jpg",
+   "t": 38.0,
+   "fit_problems": 0,
+   "empty_band_px": 136,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t39.33s_cue_less_in_the_trolley.jpg",
+   "t": 39.33,
+   "fit_problems": 0,
+   "empty_band_px": 66,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t40.00s_mid_40.0.jpg",
+   "t": 40.0,
+   "fit_problems": 0,
+   "empty_band_px": 66,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t42.00s_mid_42.0.jpg",
+   "t": 42.0,
+   "fit_problems": 0,
+   "empty_band_px": 66,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t44.00s_mid_44.0.jpg",
+   "t": 44.0,
+   "fit_problems": 0,
+   "empty_band_px": 66,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t45.25s_slide3_before.jpg",
+   "t": 45.25,
+   "fit_problems": 0,
+   "empty_band_px": 66,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortB_t45.72s_slide3_after.jpg",
+   "t": 45.716,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  },
+  {
+   "still": "e05_shortB_t46.68s_endcard.jpg",
+   "t": 46.68,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  }
+ ],
+ "plan": {
+  "total_s": 49.68,
+  "end_card_s": 4.0,
+  "scenes_start": [
+   0.0,
+   9.983,
+   28.315,
+   45.683
+  ],
+  "segments": [
+   {
+    "key": "B01",
+    "src": "0.02-7.52",
+    "at": 0.05,
+    "first_sound": 0.1,
+    "last_sound": 7.453,
+    "text": "Ten thousand pounds in savings earns interest for a year, and still falls ninety-seven pounds behind rising prices."
+   },
+   {
+    "key": "B02",
+    "src": "0.00-0.88",
+    "at": 7.803,
+    "first_sound": 7.803,
+    "last_sound": 8.584,
+    "text": "Here's why."
+   },
+   {
+    "key": "B03",
+    "src": "0.02-5.40",
+    "at": 10.033,
+    "first_sound": 10.083,
+    "last_sound": 15.312,
+    "text": "Over that year, the ten thousand pounds earns two hundred and fifty-three pounds of interest."
+   },
+   {
+    "key": "B04",
+    "src": "0.04-5.25",
+    "at": 15.662,
+    "first_sound": 15.712,
+    "last_sound": 20.873,
+    "text": "But over the same year, the same shopping costs three hundred and fifty pounds more."
+   },
+   {
+    "key": "B05",
+    "src": "0.00-3.79",
+    "at": 21.272,
+    "first_sound": 21.272,
+    "last_sound": 25.06,
+    "text": "So the saver is ninety-seven pounds worse off."
+   },
+   {
+    "key": "B06",
+    "src": "0.00-1.66",
+    "at": 25.36,
+    "first_sound": 25.36,
+    "last_sound": 26.915,
+    "text": "That's the number that counts."
+   },
+   {
+    "key": "B07",
+    "src": "0.02-3.40",
+    "at": 28.365,
+    "first_sound": 28.415,
+    "last_sound": 31.645,
+    "text": "Like a pay rise that's smaller than the rise in prices."
+   },
+   {
+    "key": "B08",
+    "src": "0.00-1.86",
+    "at": 32.095,
+    "first_sound": 32.095,
+    "last_sound": 33.856,
+    "text": "A statement shows the interest."
+   },
+   {
+    "key": "B09",
+    "src": "0.00-2.43",
+    "at": 34.156,
+    "first_sound": 34.156,
+    "last_sound": 36.585,
+    "text": "It never shows the price rise."
+   },
+   {
+    "key": "B10",
+    "src": "0.00-1.35",
+    "at": 37.035,
+    "first_sound": 37.035,
+    "last_sound": 38.281,
+    "text": "More in the account."
+   },
+   {
+    "key": "B11",
+    "src": "0.00-1.24",
+    "at": 38.581,
+    "first_sound": 38.581,
+    "last_sound": 39.72,
+    "text": "Less in the trolley."
+   },
+   {
+    "key": "B12",
+    "src": "0.00-4.11",
+    "at": 40.27,
+    "first_sound": 40.27,
+    "last_sound": 44.282,
+    "text": "The full episode shows how big that gap grows in ten years."
+   }
+  ],
+  "cues": [
+   [
+    "£97 SHORT + AFTER A YEAR OF INTEREST (frame one)",
+    0.0,
+    null
+   ],
+   [
+    "row Interest earned / £253 (first change)",
+    1.06,
+    null
+   ],
+   [
+    "ring on £97 SHORT (frame one)",
+    1.9,
+    null
+   ],
+   [
+    "Interest earned / +£253",
+    12.78,
+    12.78
+   ],
+   [
+    "Same shopping now costs / +£350 + prices up 3.5%",
+    18.32,
+    18.32
+   ],
+   [
+    "Worse off by / £97",
+    22.47,
+    22.47
+   ],
+   [
+    "ring on £97",
+    25.36,
+    25.36
+   ],
+   [
+    "PAY RISE",
+    28.77,
+    28.77
+   ],
+   [
+    "PRICES RISE MORE",
+    30.72,
+    30.72
+   ],
+   [
+    "payslip hop",
+    32.09,
+    32.09
+   ],
+   [
+    "trolley hop",
+    34.16,
+    34.16
+   ],
+   [
+    "more in the account",
+    37.03,
+    37.03
+   ],
+   [
+    "less in the trolley",
+    38.58,
+    38.58
+   ]
+  ],
+  "captions": [
+   [
+    0.05,
+    1.172,
+    "Ten thousand pounds"
+   ],
+   [
+    1.192,
+    3.745,
+    "in savings earns interest for a year,"
+   ],
+   [
+    3.765,
+    6.133,
+    "and still falls ninety-seven pounds"
+   ],
+   [
+    6.153,
+    7.7330000000000005,
+    "behind rising prices."
+   ],
+   [
+    7.753,
+    8.664,
+    "Here's why."
+   ],
+   [
+    10.033,
+    11.110000000000001,
+    "Over that year,"
+   ],
+   [
+    11.13,
+    12.708,
+    "the ten thousand pounds earns"
+   ],
+   [
+    12.728,
+    14.575000000000001,
+    "two hundred and fifty-three pounds"
+   ],
+   [
+    14.595,
+    15.642000000000001,
+    "of interest."
+   ],
+   [
+    15.662,
+    16.889,
+    "But over the same year,"
+   ],
+   [
+    16.909,
+    18.252,
+    "the same shopping costs"
+   ],
+   [
+    18.272,
+    21.202,
+    "three hundred and fifty pounds more."
+   ],
+   [
+    21.222,
+    22.168,
+    "So the saver"
+   ],
+   [
+    22.188,
+    25.29,
+    "is ninety-seven pounds worse off."
+   ],
+   [
+    25.31,
+    26.995,
+    "That's the number that counts."
+   ],
+   [
+    28.365,
+    29.243000000000002,
+    "Like a pay rise"
+   ],
+   [
+    29.263,
+    32.025,
+    "that's smaller than the rise in prices."
+   ],
+   [
+    32.045,
+    34.086,
+    "A statement shows the interest."
+   ],
+   [
+    34.106,
+    36.964999999999996,
+    "It never shows the price rise."
+   ],
+   [
+    36.985,
+    38.510999999999996,
+    "More in the account."
+   ],
+   [
+    38.531,
+    40.199999999999996,
+    "Less in the trolley."
+   ],
+   [
+    40.22,
+    41.727,
+    "The full episode shows"
+   ],
+   [
+    41.747,
+    44.362,
+    "how big that gap grows in ten years."
+   ],
+   [
+    45.683,
+    49.68,
+    "The narration is an AI-generated voice. General information only, not financial advice."
+   ]
+  ],
+  "logo_box": [
+   110,
+   142,
+   368,
+   232
+  ]
+ },
+ "ring_clearance": {
+  "26.16": {
+   "ring_to_97_ink_px": 23.4,
+   "ring_to_worse_off_by_box_px": 81.0,
+   "ring_pixels": 22920
+  },
+  "27.82": {
+   "ring_to_97_ink_px": 23.4,
+   "ring_to_worse_off_by_box_px": 81.0,
+   "ring_pixels": 22920
+  }
+ }
+}

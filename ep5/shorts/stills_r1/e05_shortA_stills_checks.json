@@ -1,0 +1,816 @@
+{
+ "short": "A",
+ "total_s": 44.35,
+ "end_card_s": 4.0,
+ "scenes_start": [
+  0.0,
+  6.806,
+  16.617,
+  30.976,
+  40.347
+ ],
+ "pacing_SHORTS4_planned": [
+  {
+   "transition": "scene 1 -> scene 2",
+   "last_word_end": 5.406,
+   "slide_start": 6.406,
+   "slide_end": 6.806,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 6.906
+  },
+  {
+   "transition": "scene 2 -> scene 3",
+   "last_word_end": 15.217,
+   "slide_start": 16.217,
+   "slide_end": 16.617,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 16.717
+  },
+  {
+   "transition": "scene 3 -> scene 4",
+   "last_word_end": 29.576,
+   "slide_start": 30.576,
+   "slide_end": 30.976,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 31.076
+  },
+  {
+   "transition": "scene 4 -> end card",
+   "last_word_end": 38.947,
+   "slide_start": 39.947,
+   "slide_end": 40.347,
+   "planned_dwell_s": 1.0,
+   "next_first_word": null
+  }
+ ],
+ "pacing_SHORTS4_measured": {
+  "rows": [
+   {
+    "transition": "scene 1 -> scene 2",
+    "slide_start": 6.406,
+    "voice_stem_last_sound_50dB": 5.38,
+    "voice_stem_dwell_50dB": 1.026,
+    "voice_stem_last_sound_45dB": 5.37,
+    "voice_stem_dwell_45dB": 1.036,
+    "mixed_track_last_sound_50dB": 5.38,
+    "mixed_track_dwell_50dB": 1.026,
+    "mixed_track_last_sound_45dB": 5.37,
+    "mixed_track_dwell_45dB": 1.036
+   },
+   {
+    "transition": "scene 2 -> scene 3",
+    "slide_start": 16.217,
+    "voice_stem_last_sound_50dB": 15.22,
+    "voice_stem_dwell_50dB": 0.997,
+    "voice_stem_last_sound_45dB": 15.2,
+    "voice_stem_dwell_45dB": 1.017,
+    "mixed_track_last_sound_50dB": 15.22,
+    "mixed_track_dwell_50dB": 0.997,
+    "mixed_track_last_sound_45dB": 15.2,
+    "mixed_track_dwell_45dB": 1.017
+   },
+   {
+    "transition": "scene 3 -> scene 4",
+    "slide_start": 30.576,
+    "voice_stem_last_sound_50dB": 29.57,
+    "voice_stem_dwell_50dB": 1.006,
+    "voice_stem_last_sound_45dB": 29.55,
+    "voice_stem_dwell_45dB": 1.026,
+    "mixed_track_last_sound_50dB": 29.57,
+    "mixed_track_dwell_50dB": 1.006,
+    "mixed_track_last_sound_45dB": 29.56,
+    "mixed_track_dwell_45dB": 1.016
+   },
+   {
+    "transition": "scene 4 -> end card",
+    "slide_start": 39.947,
+    "voice_stem_last_sound_50dB": 38.95,
+    "voice_stem_dwell_50dB": 0.997,
+    "voice_stem_last_sound_45dB": 38.92,
+    "voice_stem_dwell_45dB": 1.027,
+    "mixed_track_last_sound_50dB": 38.95,
+    "mixed_track_dwell_50dB": 0.997,
+    "mixed_track_last_sound_45dB": 38.92,
+    "mixed_track_dwell_45dB": 1.027
+   }
+  ],
+  "master_lag_samples": 48,
+  "premix_fit_residual": 0.0676,
+  "join_max_sample_step": 0.0044
+ },
+ "mix": {
+  "effects": 19,
+  "by_kind": {
+   "pop": 7,
+   "whoosh": 4,
+   "slide": 5,
+   "marker": 3
+  },
+  "voice_segment_LUFS_before": [
+   -19.3,
+   -19.2,
+   -20.1,
+   -19.7,
+   -19.3,
+   -18.3,
+   -18.3,
+   -18.9,
+   -20.0,
+   -20.1
+  ],
+  "voice_level_LUFS": -20.0,
+  "mix_loudness_LUFS": -16.0,
+  "mix_true_peak_dBTP": -2.0
+ },
+ "checks_every_0_1s": {
+  "samples": 444,
+  "problems": [],
+  "largest_empty_band_px": [
+   128,
+   518,
+   18.9
+  ],
+  "band_inside_picture_moves_px": [
+   302,
+   981,
+   12.3
+  ],
+  "block_centres_after_scene1": {
+   "card": [
+    540.0,
+    540.0
+   ],
+   "text Example figures, not today's rates": [
+    540.0,
+    540.0
+   ],
+   "chart card": [
+    540.0,
+    540.0
+   ]
+  },
+  "blocks_off_540_by_more_than_2px": {},
+  "min_margins_px": {
+   "text_in_card": 7.2,
+   "picture_to_text": 25.9,
+   "text_x_range": [
+    220.9,
+    856.9
+   ],
+   "picture_to_card_outside": 46.0
+  },
+  "scene1_sway_block_centres": {
+   "chart card": [
+    535.0,
+    543.2
+   ],
+   "text Example figures, not today's rates": [
+    535.0,
+    543.2
+   ]
+  },
+  "scene1_sway_range_px": [
+   535.0,
+   543.2
+  ],
+  "unlisted_texts": []
+ },
+ "longest_spell_without_development_s": [
+  5.81,
+  1.0
+ ],
+ "stills": [
+  {
+   "still": "e05_shortA_t00.00s_f1_t0.0.jpg",
+   "t": 0.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t01.00s_f1_t1.0.jpg",
+   "t": 1.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 537.2,
+    "text Example figures, not today's rates": 537.2
+   }
+  },
+  {
+   "still": "e05_shortA_t01.50s_f1_t1.5.jpg",
+   "t": 1.5,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 536.1,
+    "text Example figures, not today's rates": 536.1
+   }
+  },
+  {
+   "still": "e05_shortA_t03.00s_f1_t3.0.jpg",
+   "t": 3.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 535.1,
+    "text Example figures, not today's rates": 535.1
+   }
+  },
+  {
+   "still": "e05_shortA_t04.00s_mid_04.0.jpg",
+   "t": 4.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 536.6,
+    "text Example figures, not today's rates": 536.6
+   }
+  },
+  {
+   "still": "e05_shortA_t06.00s_mid_06.0.jpg",
+   "t": 6.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 542.2,
+    "text Example figures, not today's rates": 542.2
+   }
+  },
+  {
+   "still": "e05_shortA_t06.37s_slide1_before.jpg",
+   "t": 6.373,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 543.2,
+    "text Example figures, not today's rates": 543.2
+   }
+  },
+  {
+   "still": "e05_shortA_t06.84s_slide1_after.jpg",
+   "t": 6.839,
+   "fit_problems": 0,
+   "empty_band_px": 95,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t08.00s_mid_08.0.jpg",
+   "t": 8.0,
+   "fit_problems": 0,
+   "empty_band_px": 247,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t08.92s_cue_SAVINGS_EARN_2_53_A_YEAR_Examp.jpg",
+   "t": 8.92,
+   "fit_problems": 0,
+   "empty_band_px": 95,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t10.00s_mid_10.0.jpg",
+   "t": 10.0,
+   "fit_problems": 0,
+   "empty_band_px": 95,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t12.00s_mid_12.0.jpg",
+   "t": 12.0,
+   "fit_problems": 0,
+   "empty_band_px": 99,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t13.17s_cue_PRICES_RISE_3_5_A_YEAR_Example.jpg",
+   "t": 13.17,
+   "fit_problems": 0,
+   "empty_band_px": 77,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t14.00s_mid_14.0.jpg",
+   "t": 14.0,
+   "fit_problems": 0,
+   "empty_band_px": 77,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t16.00s_mid_16.0.jpg",
+   "t": 16.0,
+   "fit_problems": 0,
+   "empty_band_px": 77,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t16.18s_slide2_before.jpg",
+   "t": 16.184,
+   "fit_problems": 0,
+   "empty_band_px": 77,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t16.65s_slide2_after.jpg",
+   "t": 16.65,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t18.00s_mid_18.0.jpg",
+   "t": 18.0,
+   "fit_problems": 0,
+   "empty_band_px": 128,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t19.86s_cue_savings_bar_grows_about_128.jpg",
+   "t": 19.86,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t20.00s_mid_20.0.jpg",
+   "t": 20.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t22.00s_mid_22.0.jpg",
+   "t": 22.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t24.00s_mid_24.0.jpg",
+   "t": 24.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t24.27s_cue_shopping_bar_grows_about_141.jpg",
+   "t": 24.27,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t26.00s_mid_26.0.jpg",
+   "t": 26.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t26.81s_cue_shopping_pulls_ahead_guide_bra.jpg",
+   "t": 26.81,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t28.00s_mid_28.0.jpg",
+   "t": 28.0,
+   "fit_problems": 0,
+   "empty_band_px": 64,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t28.39s_cue_piggybank_hop.jpg",
+   "t": 28.39,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t30.00s_mid_30.0.jpg",
+   "t": 30.0,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t30.54s_slide3_before.jpg",
+   "t": 30.543,
+   "fit_problems": 0,
+   "empty_band_px": 63,
+   "block_centres": {
+    "chart card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t31.01s_slide3_after.jpg",
+   "t": 31.009,
+   "fit_problems": 0,
+   "empty_band_px": 187,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t31.83s_cue_BALANCE_up_arrow.jpg",
+   "t": 31.83,
+   "fit_problems": 0,
+   "empty_band_px": 119,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t32.00s_mid_32.0.jpg",
+   "t": 32.0,
+   "fit_problems": 0,
+   "empty_band_px": 119,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t33.51s_cue_WHAT_IT_BUYS_down_arrow.jpg",
+   "t": 33.51,
+   "fit_problems": 0,
+   "empty_band_px": 118,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t34.00s_mid_34.0.jpg",
+   "t": 34.0,
+   "fit_problems": 0,
+   "empty_band_px": 118,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t36.00s_mid_36.0.jpg",
+   "t": 36.0,
+   "fit_problems": 0,
+   "empty_band_px": 118,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t38.00s_mid_38.0.jpg",
+   "t": 38.0,
+   "fit_problems": 0,
+   "empty_band_px": 118,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t39.91s_slide4_before.jpg",
+   "t": 39.914,
+   "fit_problems": 0,
+   "empty_band_px": 118,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortA_t40.38s_slide4_after.jpg",
+   "t": 40.38,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  },
+  {
+   "still": "e05_shortA_t41.35s_endcard.jpg",
+   "t": 41.35,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  }
+ ],
+ "plan": {
+  "total_s": 44.35,
+  "end_card_s": 4.0,
+  "scenes_start": [
+   0.0,
+   6.806,
+   16.617,
+   30.976,
+   40.347
+  ],
+  "segments": [
+   {
+    "key": "A01",
+    "src": "0.00-4.31",
+    "at": 0.1,
+    "first_sound": 0.1,
+    "last_sound": 4.313,
+    "text": "Savings can grow for ten years and still buy less than they can today."
+   },
+   {
+    "key": "A02",
+    "src": "0.00-0.84",
+    "at": 4.663,
+    "first_sound": 4.663,
+    "last_sound": 5.406,
+    "text": "Here's why."
+   },
+   {
+    "key": "A03",
+    "src": "0.00-8.41",
+    "at": 6.906,
+    "first_sound": 6.906,
+    "last_sound": 15.217,
+    "text": "Say your savings earn two point five three per cent a year, while the prices in the shops rise three and a half per cent a year over the same period."
+   },
+   {
+    "key": "A04",
+    "src": "0.00-4.12",
+    "at": 16.717,
+    "first_sound": 16.717,
+    "last_sound": 20.739,
+    "text": "A hundred pounds in savings grows to about one hundred and twenty-eight."
+   },
+   {
+    "key": "A05",
+    "src": "0.00-3.90",
+    "at": 21.139,
+    "first_sound": 21.139,
+    "last_sound": 24.935,
+    "text": "A hundred pounds of shopping grows to about one hundred and forty-one."
+   },
+   {
+    "key": "A06",
+    "src": "0.00-1.57",
+    "at": 25.335,
+    "first_sound": 25.335,
+    "last_sound": 26.8,
+    "text": "The shopping pulled ahead."
+   },
+   {
+    "key": "A07",
+    "src": "0.00-2.58",
+    "at": 27.1,
+    "first_sound": 27.1,
+    "last_sound": 29.576,
+    "text": "So the same savings now buy less."
+   },
+   {
+    "key": "A08",
+    "src": "0.00-1.43",
+    "at": 31.076,
+    "first_sound": 31.076,
+    "last_sound": 32.41,
+    "text": "The balance went up."
+   },
+   {
+    "key": "A09",
+    "src": "0.00-1.81",
+    "at": 32.76,
+    "first_sound": 32.76,
+    "last_sound": 34.475,
+    "text": "What it buys went down."
+   },
+   {
+    "key": "A10",
+    "src": "0.01-4.09",
+    "at": 34.975,
+    "first_sound": 35.025,
+    "last_sound": 38.948,
+    "text": "The full episode shows how to spot this on any savings statement."
+   }
+  ],
+  "cues": [
+   [
+    "bars SAVINGS +28% / SHOPPING +41% (frame one)",
+    0.0,
+    null
+   ],
+   [
+    "£100 bases (first change)",
+    1.0,
+    null
+   ],
+   [
+    "SAVINGS EARN 2.53% A YEAR + Example",
+    8.17,
+    8.17
+   ],
+   [
+    "PRICES RISE 3.5% A YEAR + Example",
+    12.42,
+    12.42
+   ],
+   [
+    "savings bar grows, about £128",
+    19.11,
+    19.11
+   ],
+   [
+    "shopping bar grows, about £141",
+    23.52,
+    23.52
+   ],
+   [
+    "shopping pulls ahead (guide + bracket)",
+    26.06,
+    26.06
+   ],
+   [
+    "piggybank hop",
+    27.64,
+    27.64
+   ],
+   [
+    "BALANCE + up arrow",
+    31.08,
+    31.08
+   ],
+   [
+    "WHAT IT BUYS + down arrow",
+    32.76,
+    32.76
+   ]
+  ],
+  "captions": [
+   [
+    0.05,
+    1.956,
+    "Savings can grow for ten years"
+   ],
+   [
+    1.976,
+    4.593000000000001,
+    "and still buy less than they can today."
+   ],
+   [
+    4.613,
+    5.486,
+    "Here's why."
+   ],
+   [
+    6.856,
+    8.096,
+    "Say your savings earn"
+   ],
+   [
+    8.116,
+    10.574,
+    "two point five three per cent a year,"
+   ],
+   [
+    10.594,
+    12.098,
+    "while the prices in the shops"
+   ],
+   [
+    12.118,
+    14.06,
+    "rise three and a half per cent a year"
+   ],
+   [
+    14.08,
+    15.297,
+    "over the same period."
+   ],
+   [
+    16.667,
+    18.713,
+    "A hundred pounds in savings grows to"
+   ],
+   [
+    18.733,
+    21.069,
+    "about one hundred and twenty-eight."
+   ],
+   [
+    21.089,
+    22.95,
+    "A hundred pounds of shopping grows"
+   ],
+   [
+    22.97,
+    25.265,
+    "to about one hundred and forty-one."
+   ],
+   [
+    25.285,
+    27.03,
+    "The shopping pulled ahead."
+   ],
+   [
+    27.05,
+    29.656,
+    "So the same savings now buy less."
+   ],
+   [
+    31.026,
+    32.69,
+    "The balance went up."
+   ],
+   [
+    32.71,
+    34.955,
+    "What it buys went down."
+   ],
+   [
+    34.975,
+    37.041,
+    "The full episode shows how to spot"
+   ],
+   [
+    37.061,
+    39.028,
+    "this on any savings statement."
+   ],
+   [
+    40.347,
+    44.35,
+    "The narration is an AI-generated voice. General information only, not financial advice."
+   ]
+  ],
+  "logo_box": [
+   110,
+   142,
+   368,
+   232
+  ]
+ }
+}
