@@ -336,7 +336,7 @@ if WHICH == "C":
         # and the bank (Bank of England); each steps right and shrinks as its line is spoken and lands beside it. No new words.
         for nm_, y_, t_, sz0, sz1, x1_, disc_, rot_, hop_ in (("coins", C_Y1, T_EX, 130, 96, C_X1, ("k", 80), 5, cue("these are example figures")),
                                                              ("bank", C_Y2, T_TG, 118, 90, C_X2, ("b", 72), -3, cue("at three and a half"))):
-            u_ = ease((lt - (t_ - .35)) / .35)
+            u_ = ease((lt - (t_ - .35)) / .35); appear(lt, t_ - .35, .35, "slide")             # paper-slide sound on each picture step
             pb = pic(base, lt, nm_, CX + (x1_ - CX) * u_, y_, sz0 + (sz1 - sz0) * u_, -2, (hop_,), (disc_[0], disc_[1] * (sz0 + (sz1 - sz0) * u_) / sz0), rot_)
             if u_ <= .001: rec("b", pb, "picture " + nm_ + " (card slot)")
         wb = tw("Bank of England target: 2%", 46, "sb"); underline(d, 178, 178 + wb, 1102 + shorts.cap("sb", 46)[1] + 14, appear(lt, T_TWO, .45, "marker"), MUTED, 5)

@@ -254,3 +254,15 @@ earlier hand-off range 534.7-540.4 px was wrong (it sampled only 0-3 s). Measure
   (measured on the voice it was 0.79-0.80 s): measured now 0.897 / 0.890 / 1.124 s; C is 34.30 s. Scene 3 checked every 0.01 s: largest empty
   band 137 px, fit PASS. Stills: shorts/stills_r2b/ (21 frames: every 0.5 s 21.5-27.5 s, both sides of the 2->3 slide and of each picture step,
   end slide, end card) + sheet + e05_shortC_r2b_stills_checks.json. C's round 2 stills in stills_r2/ are superseded.
+
+## Short C FINAL render (Tue 15 Dec 2026, about 16:00 UK, after the coordinator's GO; QA passed C's stills_r2b)
+- shorts/e05_shortC.mp4 (34.30 s), .srt, _checks.json REPLACE the superseded 29.95 s round 1 files of the same names (they were deleted; the
+  old version remains only in git history, commit d1aece4). Only change after the passed stills: a paper-slide sound on each scene 3 picture
+  step (23.79 s, 26.02 s); picture frames unchanged (render vs the 21 stills_r2b 34.3-41.3 dB above the caption band; the lowest is the frame
+  in mid-step, a seek of one frame).
+- Loudness -16.1 LUFS, true peak -2.0 dBTP; joins click-free (largest sample step 0.0001); captions 70 words word for word + the AI disclosure as
+  the last cue (14 cues), disclosure also on the end card; logo label y 168-230; fit 0 problems (343 samples); blocks after scene 1 within 2 px of 540;
+  scene 1 sway 535.1-547.4 px (accepted 14:20); largest empty band after scene 1 137 px; 18 effects (marker 3, slide 3, pop 9, whoosh 3).
+- SHORTS-4 measured on the FINAL MIX (build/measure_mix_pacing.py): music and effects rebuilt without the voice and subtracted from the master
+  (48-sample limiter delay corrected; residual fit 7%), voice end at -50 dB: dwell 0.92 s (scene 1->2), 0.91 s (2->3), 1.13 s (3->end card);
+  planned 0.95 s. Files: shorts/e05_shortC_pacing_on_final_mix.json, shorts/e05_shortC_final_checks_extra.json.
