@@ -2,17 +2,21 @@
  "voice_id": "l30f87tf05uxyknGdDw6",
  "voice_name": "Alistair - Clear, Neutral and Informative",
  "model": "eleven_v4",
- "settings": "defaults (same as the E05 long-video clips)",
- "generated": "2026-12-15, about 09:18 UK, after Darran approved the Shorts narration in chat (15 Dec, about 09:15)",
+ "settings": "defaults (no stability/similarity/style/speed set; same as the E05 long-video and earlier Shorts clips). Context only: previousText/nextText = the neighbouring sentence (not spoken), so the sentence clips join naturally.",
+ "generated": "2026-12-15 about 16:10 UK, after Darran approved the standalone Shorts narration in chat (15 Dec 16:06)",
+ "credits": "32 calls, each under 200 characters: eleven_v4 5 credits per 1,000 characters rounded up, minimum 1 = 32 credits",
  "tasks": {
-  "shA_hook": "8368881f-a5b9-40ec-b178-5c602450da72",
-  "shA_end": "f07e6110-266b-4f09-9317-d376a01e1dfe",
-  "shB_hook": "34126feb-5831-4567-ad8b-b63c72945b11",
-  "shB_end": "867b134e-7f3c-4808-8cbd-081c1c35a5e4",
-  "shC_hook": "bf7b1055-4342-43c4-8087-06eee65d2bf0",
-  "shC_end": "d9c3b7d2-91e2-4892-b79c-70b9fd812881",
-  "shA_bridge": "07270f1e-a1d1-4031-a058-f388951bc02e"
- },
- "credits_estimate": "eleven_v4 5 credits per 1,000 characters, rounded up per call, minimum 1: six calls under 200 characters = 6",
- "note_r2": "shA_bridge: reworded bridge 'Here's where the other money goes.' (Darran, chat 15 Dec about 10:55), voiced 15 Dec about 10:57, 1 call, about 1 credit. shA_hook is now used only up to 'worth.' (its old bridge is cut off)."
+  "A01": "e674abb6-0a6a-49f3-9c12-e72d5c2d78f3", "A02": "fe1d370b-230c-494e-bf33-e2272a667371", "A03": "395260b4-df3d-411a-939b-87ddff06b7af",
+  "A04": "1220f2d4-cb60-4b65-bf49-d87edb5d18a6", "A05": "989da8a2-9338-4424-a2a4-be7f12381965", "A06": "12a1bc8a-6d85-417f-9420-65118c0cba77",
+  "A07": "ff3207de-1b39-4b8f-a050-d70e186241f5", "A08": "51b618df-2e5c-4b7b-b785-ef38db0743e7", "A09": "558d0dc5-1183-47cd-a822-cdea4a98e115",
+  "A10": "f71299ce-e4a4-4b68-9da5-3a4eaabb5c0b",
+  "B01": "1ee71abb-93de-4699-a4b2-cef89cc60e22", "B02": "600bea38-2b57-42c2-8a6f-e0f190a3d210", "B03": "85ad8658-ff09-43cc-97a2-26c3394becd1",
+  "B04": "cd36395d-2522-4ed0-9490-f4386a538951", "B05": "c19a1e18-fb6d-41ca-bf18-f5227306d0ae", "B06": "949e3c58-c096-4e36-8702-455c3f0d1478",
+  "B07": "e33207e4-5111-4b01-89f2-15aa8215fb58", "B08": "fdf20868-ce67-4089-8b94-027f9cfcc754", "B09": "25f8a954-35bf-4061-a48d-e0db9c99fdb9",
+  "B10": "d063fc08-fed9-4637-ac90-f5efc01cbc1b", "B11": "a8a2c695-efdd-4559-a51a-5458c69cb474", "B12": "89368c70-15d1-40e4-a837-eb929937d8b6",
+  "C01": "1cff8419-6bb9-424c-874d-5fa772a18273", "C02": "57cbb1de-7aff-4285-93d3-a25820ea4a79", "C03": "9619fec2-a0e7-4d95-9daa-7db96cbd8451",
+  "C04": "54a578bf-c926-45ea-a517-300aaf399604", "C05": "6a228eaa-1b5e-48cc-9c1a-dba3c2a2e174", "C06": "7da4bef3-c3b2-4a56-9d7a-a96600e190a5",
+  "C07": "e012c84d-6f4d-453b-98a2-e656cc887905", "C08": "91d35736-0d3a-4afa-8593-e6e6b86a47bb", "C09": "854bcd64-a3e7-413f-b594-989c81cca5b1",
+  "C10": "85e38102-cbdd-4e1f-a848-1a6b4fd1c396"
+ }
 }

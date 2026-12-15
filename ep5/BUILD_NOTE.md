@@ -266,3 +266,30 @@ earlier hand-off range 534.7-540.4 px was wrong (it sampled only 0-3 s). Measure
 - SHORTS-4 measured on the FINAL MIX (build/measure_mix_pacing.py): music and effects rebuilt without the voice and subtracted from the master
   (48-sample limiter delay corrected; residual fit 7%), voice end at -50 dB: dwell 0.92 s (scene 1->2), 0.91 s (2->3), 1.13 s (3->end card);
   planned 0.95 s. Files: shorts/e05_shortC_pacing_on_final_mix.json, shorts/e05_shortC_final_checks_extra.json.
+
+## STANDALONE Shorts A, B, C: STILLS for QA (Tue 15 Dec 2026, evening): QA round 1 of 2; NO video rendered
+Darran approved new standalone narration in chat 15 Dec 16:06 (A with his two edits; B, C as written; hub 'Script: E05 inflation' section 5,
+'Standalone Shorts rewrite'). He rejected the stitched Shorts (15:32/15:35). **Superseded and removed from the tree (git history only, last in
+commit f9e0bbd):** shorts/e05_short{A,B,C}.mp4/.srt/_checks.json, e05_shortC_*extra/pacing json, shorts/audio/sh*.mp3 (old clips),
+shorts/stills, stills_r2, stills_r2b, the first-frames sheet, and the old build/shorts_build.py (rewritten in place). Current files only:
+- Voice: shorts/audio/A01-A10, B01-B12, C01-C10.mp3 (one clip per sentence; 32 Runway Eleven v4 calls, Alistair l30f87tf05uxyknGdDw6, default
+  settings, neighbouring sentence passed as context only; task ids in shorts/audio/voice_tasks.json; 32 credits). Nothing cut from the long video.
+- Build: build/shorts_build.py (A|B|C plan | check | stills | boxes | ring; render refuses without FF_GO=1), build/make_sa_pictures.py
+  (payslip, birthday-card envelope: drawn in code -> assets/payslip_generic.png, envelope_card.png, envelope_front.png). shorts_frames.py is
+  now a library only (HUD at logo label y 168-230, label, end cards, ring, B's approved frame one); its own still writer exits.
+- Stills: shorts/stills/e05_short{X}_t<time>s_<moment>.jpg (A 39, B 42, C 42), e05_short{X}_sheet.jpg, e05_short{X}_stills_checks.json
+  (pacing planned + measured, mix, every-0.1 s checks, per-still band and block centres, cues, captions).
+- Lengths: A 44.35 s, B 49.68 s, C 46.91 s (end card 4.0 s each). Voice runs slower than the script estimate (A 32 s of speech).
+- Layout: frame one A = whole bars on graph paper 'SAVINGS +28%' / 'SHOPPING +41%' (noun over figure), £100 bases at 1.0 s; B = approved
+  round-1 frame; C = '£14.18' block 'WHAT A £20 NOTE IS / WORTH IN 10 YEARS' + 'at 3.5% a year', £20 note card slides into the envelope at 1.0 s,
+  'SAME £20 NOTE' at 1.1 s. Later scenes: rows are a picture + its text stacked and centred on x 540 (picture fills the row from the scene's
+  first frame, shrinks and rises as its line is spoken; text lands under it). A's bars grow from £100 on their cues ('about £128' / 'about
+  £141'); 'pulled ahead' = dashed guide + orange bracket (no ring in A). B: calc sheet ('Example: £10,000 at 2.53%', +£253, 'Same shopping now
+  costs' +£350 'prices up 3.5%', 'Worse off by £97', CIRCLE-1 ring on £97), then payslip / trolley rows. C: trolley / coins rows + INFLATION,
+  chart / piggybank rows, closing rows '£20 NOTE' -> drawn arrow -> 'WORTH £14.18'.
+- Measured (all asserted in the build): fit 0 problems (A 444, B 497, C 470 samples every 0.1 s); SHORTS-4 on the MIXED track (final.wav,
+  music+effects rebuilt and subtracted, -50 dB): A 1.03/1.00/1.01/1.00, B 1.00/1.00/0.99, C 1.00/1.00/0.99/0.99 s (planned 1.00);
+  blocks after scene 1 within 2 px of 540; scene 1 sway A 535.0-543.2, B 534.6-545.4, C 534.6-545.0 px (asserted 530-550); largest empty
+  band (text, pictures, drawn graphics; cards count as empty) A 128, B 146, C 148 px; inside the 0.4 s picture moves (motion, excluded
+  like slides, reported) A 302, B 236, C 307 px; min margins text-in-card 7.2, picture-text 22.9, picture-to-card outside 41.4 px;
+  text x 214-859; B ring 23.4 px from '£97' ink, 81 px from 'Worse off by'; mix -16.0 LUFS, -2.0 dBTP; joins max step 0.025.

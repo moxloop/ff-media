@@ -138,6 +138,8 @@ def band(items):
 def render(fn, t, fit=True):
     out, items = kit.stage(fn, t, kit.cam_at(CAM, t, 10), None, True); out = kit.finish(out, 1.0, items); return out, items
 if __name__ == "__main__":
+    raise SystemExit("Superseded 15 Dec 2026 (standalone Shorts): frame one and the stills are built by shorts_build.py A|B|C stills. "
+                     "This module stays as the library for the HUD, label, end cards, ring and Short B's approved frame one.")
     rows = []
     for key, fn in (("A", short_a), ("B", short_b), ("C", short_c)):
         for t in (0.0, 1.0, 1.5, 3.0):
