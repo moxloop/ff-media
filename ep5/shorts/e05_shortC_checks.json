@@ -1,0 +1,122 @@
+{
+ "duration_s": 29.95,
+ "video": "h264 1080x1920 30/1 yuv420p",
+ "audio": "aac 48000 Hz 2 ch",
+ "loudness_LUFS": -16.0,
+ "true_peak_dBTP": -2.0,
+ "approved_stills_vs_render_psnr_dB": {
+  "t0.0s": 40.4,
+  "t1.0s": 40.4,
+  "t1.5s": 38.9,
+  "t3.0s": 38.5,
+  "endcard": 41.9
+ },
+ "effects": 15,
+ "by_kind": {
+  "marker": 2,
+  "slide": 1,
+  "pop": 9,
+  "whoosh": 3
+ },
+ "voice_segment_LUFS_before": [
+  -19.7,
+  -20.4,
+  -21.0,
+  -19.7
+ ],
+ "voice_level_LUFS": -20.0,
+ "total_s": 29.95,
+ "end_card_s": 2.25,
+ "beats": [
+  0.0,
+  8.393,
+  20.483,
+  27.7
+ ],
+ "segments": [
+  {
+   "key": "shC_hook",
+   "src": "0.00-7.89",
+   "at": 0.1,
+   "len": 7.89,
+   "text": "This twenty pound note is shrinking. In ten years, it buys what fourteen pounds eighteen buys now. Here's why."
+  },
+  {
+   "key": "s05",
+   "src": "1.64-10.71",
+   "at": 8.44,
+   "len": 9.06,
+   "text": "If the same shop costs more, then each pound buys a little less. That is all inflation really is: the pound, quietly shrinking."
+  },
+  {
+   "key": "s05",
+   "src": "31.14-33.47",
+   "at": 17.76,
+   "len": 2.33,
+   "text": "Still a twenty. Just a smaller one."
+  },
+  {
+   "key": "shC_end",
+   "src": "0.00-6.77",
+   "at": 20.53,
+   "len": 6.77,
+   "text": "These are example figures, at three and a half per cent inflation. The Bank of England's target is two per cent."
+  }
+ ],
+ "cues": [
+  [
+   "myth crossed out, £14.18 lands (frame one)",
+   1.0,
+   null
+  ],
+  [
+   "£20 shrinks 1",
+   11.84,
+   11.84
+  ],
+  [
+   "£20 shrinks 2",
+   16.28,
+   16.28
+  ],
+  [
+   "£20 shrinks 3",
+   19.05,
+   19.05
+  ],
+  [
+   "Example + Our example: 3.5%",
+   22.49,
+   22.49
+  ],
+  [
+   "Real, standing target + Bank of England target: 2%",
+   24.72,
+   24.72
+  ]
+ ],
+ "captions": 14,
+ "logo_box": [
+  110,
+  142,
+  368,
+  232
+ ],
+ "caption_cues_incl_disclosure": 14,
+ "fit_check": {
+  "samples": 300,
+  "problems": 0
+ },
+ "largest_empty_band_px": [
+  120,
+  27.2
+ ],
+ "content_centre_px": [
+  535,
+  545
+ ],
+ "longest_spell_without_development_s": [
+  3.12,
+  13.16
+ ]
+}

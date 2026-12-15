@@ -48,6 +48,18 @@ def _move_hud():
     kit._HUD = ((lg[0], int(lg[1] + dy), lg[2], lg[3]), (ds[0], int(ds[1] + ddy), ds[2], ds[3]), (lbox[0], lbox[1] + dy, lbox[2], lbox[3] + dy),
                 (dbox[0], dbox[1] + ddy, dbox[2], dbox[3] + ddy), (tbox[0], tbox[1] + ddy, tbox[2], tbox[3] + ddy), txt)
 _move_hud()
+def _label_top():
+    """Top y (frame px) of the visible dark ink label of the logo (the tape and shadow above it excluded)."""
+    lg = kit.hud()[0]; rgb, al = lg[2], lg[3][:, :, 0]; ink = (al > .6) & (rgb.sum(axis=2) < 150)
+    return lg[1] + int(np.argmax(ink.sum(axis=1) > 40))
+def _fix_label_y(target=168):
+    """Producer 15 Dec 2026 (Shorts self-check): Learnings row 188 puts the visible logo label at y 168-232 (as the approved E08, E22 and
+    E10 Shorts). _move_hud put the HUD box top (tape included) at 168, which left the visible label at y 194-256; move the HUD up so the
+    label itself starts at y 168. The disclaimer moves with it and stays centred on the logo's line."""
+    dy = target - _label_top(); lg, ds, lbox, dbox, tbox, txt = kit.hud()
+    kit._HUD = ((lg[0], lg[1] + dy, lg[2], lg[3]), (ds[0], ds[1] + dy, ds[2], ds[3]), (lbox[0], lbox[1] + dy, lbox[2], lbox[3] + dy),
+                (dbox[0], dbox[1] + dy, dbox[2], dbox[3] + dy), (tbox[0], tbox[1] + dy, tbox[2], tbox[3] + dy), txt)
+_fix_label_y()
 CX = 540; LBL = "Example figures, not today's rates"
 def label(base, d, lt, y=1294, t0=-2):
     a = fa(lt, t0, .3)

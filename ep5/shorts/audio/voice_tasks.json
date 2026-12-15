@@ -1,0 +1,16 @@
+{
+ "voice_id": "l30f87tf05uxyknGdDw6",
+ "voice_name": "Alistair - Clear, Neutral and Informative",
+ "model": "eleven_v4",
+ "settings": "defaults (same as the E05 long-video clips)",
+ "generated": "2026-12-15, about 09:18 UK, after Darran approved the Shorts narration in chat (15 Dec, about 09:15)",
+ "tasks": {
+  "shA_hook": "8368881f-a5b9-40ec-b178-5c602450da72",
+  "shA_end": "f07e6110-266b-4f09-9317-d376a01e1dfe",
+  "shB_hook": "34126feb-5831-4567-ad8b-b63c72945b11",
+  "shB_end": "867b134e-7f3c-4808-8cbd-081c1c35a5e4",
+  "shC_hook": "bf7b1055-4342-43c4-8087-06eee65d2bf0",
+  "shC_end": "d9c3b7d2-91e2-4892-b79c-70b9fd812881"
+ },
+ "credits_estimate": "eleven_v4 5 credits per 1,000 characters, rounded up per call, minimum 1: six calls under 200 characters = 6"
+}

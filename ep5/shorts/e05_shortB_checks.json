@@ -1,0 +1,131 @@
+{
+ "duration_s": 28.75,
+ "video": "h264 1080x1920 30/1 yuv420p",
+ "audio": "aac 48000 Hz 2 ch",
+ "loudness_LUFS": -16.1,
+ "true_peak_dBTP": -1.9,
+ "approved_stills_vs_render_psnr_dB": {
+  "t0.0s": 40.8,
+  "t1.0s": 40.5,
+  "t1.5s": 40.9,
+  "t3.0s": 39.9,
+  "endcard": 41.5
+ },
+ "effects": 14,
+ "by_kind": {
+  "slide": 1,
+  "pop": 7,
+  "marker": 4,
+  "whoosh": 2
+ },
+ "voice_segment_LUFS_before": [
+  -19.5,
+  -19.9,
+  -19.5,
+  -21.1
+ ],
+ "voice_level_LUFS": -20.0,
+ "total_s": 28.75,
+ "end_card_s": 3.5,
+ "beats": [
+  0.0,
+  7.914,
+  25.25
+ ],
+ "segments": [
+  {
+   "key": "shB_hook",
+   "src": "0.00-7.31",
+   "at": 0.1,
+   "len": 7.31,
+   "text": "You earned two hundred and fifty-three pounds in interest, and still ended up ninety-seven pounds short. Here's the sum."
+  },
+  {
+   "key": "s07",
+   "src": "11.95-15.14",
+   "at": 7.96,
+   "len": 3.19,
+   "text": "The balance reads ten thousand, two hundred and fifty-three."
+  },
+  {
+   "key": "s07",
+   "src": "16.99-25.54",
+   "at": 11.45,
+   "len": 8.55,
+   "text": "But over that same year, prices rose three and a half per cent. The things ten thousand pounds bought now cost ten thousand, three hundred and fifty."
+  },
+  {
+   "key": "shB_end",
+   "src": "0.00-4.44",
+   "at": 20.31,
+   "len": 4.44,
+   "text": "These are example figures, at two point five three per cent interest."
+  }
+ ],
+ "cues": [
+  [
+   "row Interest earned / £253 (frame one)",
+   1.06,
+   null
+  ],
+  [
+   "row Balance after a year / £10,253",
+   8.95,
+   8.95
+  ],
+  [
+   "underline AFTER A YEAR OF INTEREST",
+   11.99,
+   11.99
+  ],
+  [
+   "note Example: prices up 3.5%",
+   12.98,
+   12.98
+  ],
+  [
+   "label Same goods now cost",
+   15.42,
+   15.42
+  ],
+  [
+   "row Same goods now cost / £10,350",
+   17.93,
+   17.93
+  ],
+  [
+   "£97 SHORT (ending)",
+   20.31,
+   20.31
+  ],
+  [
+   "ring on £97 SHORT",
+   22.35,
+   22.35
+  ]
+ ],
+ "captions": 14,
+ "logo_box": [
+  110,
+  142,
+  368,
+  232
+ ],
+ "caption_cues_incl_disclosure": 14,
+ "fit_check": {
+  "samples": 288,
+  "problems": 0
+ },
+ "largest_empty_band_px": [
+  132,
+  3.7
+ ],
+ "content_centre_px": [
+  525,
+  545
+ ],
+ "longest_spell_without_development_s": [
+  3.04,
+  8.95
+ ]
+}

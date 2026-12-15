@@ -182,3 +182,37 @@ Changed: video stills 31, 32, 34 (only); all 15 Shorts frames; thumbnail A. Open
 - BLOCKED: the Shorts' scripted spoken lines (Script tab section 5 hook lines, bridges, endings) are not in any existing voice clip, and the middle
   of each Short is not written out (endings start with "..."). Building from the long-video clips alone would reword the script. Needs Darran's
   decision (new voicing, about 6 Runway credits) and the Script writer's full Short narration. No paid generation made; no Short rendered.
+
+## Shorts A, B, C finished videos (Tue 15 Dec 2026, about 09:45 UK): QA round 1 of 2 for each Short
+Built from "Script: E05 inflation" section 5, "Shorts narration for approval (Script writer, Tue 15 Dec 2026)", approved by Darran in chat 15 Dec ~09:15.
+- Files (shorts/): e05_short{A,B,C}.mp4 (1080x1920, 30 fps, H.264 crf 19, AAC 192k 48 kHz), e05_short{A,B,C}.srt, e05_short{A,B,C}_checks.json,
+  audio/sh{A,B,C}_{hook,end}.mp3 + audio/voice_tasks.json; stills/ and the first-frames sheet rebuilt (logo strip only, see below).
+  Build: build/shorts_build.py (A|B|C plan | check | sheet | render); build/shorts_frames.py (stills; logo fix).
+- Voice: only the NEW lines voiced (hook + bridge as one clip, ending as one clip, per Short): Runway Eleven v4, Alistair l30f87tf05uxyknGdDw6,
+  default settings, 6 calls, about 6 credits. VERBATIM lines cut from the long-video clips inside the pauses around them (A: s09 8.85-12.77,
+  s01 13.31-17.44; B: s07 11.95-15.14 and 16.99-25.54; C: s05 1.64-10.71 and 31.14-33.47); each cut asserted word for word against the
+  scene narration and its word alignment. No other generation; vidIQ none.
+- Lengths: A 28.89 s (end card 3.5 s), B 28.75 s (3.5 s), C 29.95 s (end card 2.25 s: what is left of 30 s).
+- Frame one to 3.0 s and the end cards are the approved still build, unchanged (rendered frames identical to shorts_frames.py at 0.0/1.0/1.5/3.0 s
+  and the end card; render vs still JPEGs 38.5-41.9 dB above the caption band).
+- On screen after frame one (script section 5 on-screen implications): A rows "Prices rising / 3.5% a year" and "Interest rate / 2.53%" on their
+  spoken cues (20.04 s, 22.61 s) under the scene 1 card line "£10,000 in an average easy-access account"; B keeps "AFTER A YEAR OF INTEREST" on
+  screen, rows "Interest earned / £253", "Balance after a year / £10,253" (8.95 s), "Same goods now cost / £10,350" (label 15.42 s, value 17.93 s),
+  scene 7 footnote "Example: prices up 3.5%" (12.98 s), "£97 SHORT" with the CIRCLE-1 ring in the ending; C: trolley, "£20" shrinking on
+  "a little less" / "quietly shrinking" / "just a smaller one", then "10 YEARS LATER / £14.18" with "Example" + "Our example: 3.5%" (22.49 s) and
+  "Real, standing target" + "Bank of England target: 2%" (24.72 s). Standard label "Example figures, not today's rates" throughout (pulses on
+  "These are example figures").
+- Fixes found by the self-check (frame-one animation only, stills unchanged): B calculator slide 1.0-1.1 s (was 1.0-1.5 s) and the
+  "Interest earned / £253" tag pops at 1.06 s (was 1.0 s), so the slide never comes within 40 px of the tag; B headline words drop in no higher
+  than y 296 (were briefly above the safe area at 1.35-1.45 s).
+- Logo: Learnings row 188 puts the visible logo label at y 168-232 (as E08, E22, E10). The 14 Dec stills had the HUD box (tape included) at 168,
+  so the visible label sat at y 194-256. shorts_frames.py now moves the HUD up 26 px: measured visible label y 168-230 in all three renders;
+  disclaimer stays centred on the logo's line. The 15 stills differ from cf830e8 only in rows y 164-264.
+- Self-check (measured): fit check PASS, every 0.1 s (A 289, B 288, C 300 samples) plus frame one every 0.01 s 0-3.2 s (321 each);
+  content centre 525-545 px; largest empty band (y 290-1340) after 3 s: A 80, B 132, C 120 px; frame-one stills 48-144 px (unchanged);
+  loudness A -16.1, B -16.1, C -16.0 LUFS; true peak A -2.0, B -1.9, C -2.0 dBTP; voice segments levelled to -20 LUFS before the mix
+  (raw spread -18.9 to -21.1); captions .srt word for word (asserted), 13 narration cues + the disclosure word for word over the end card;
+  burned-in captions one line, Oswald 40, band y 1352-1436, no one-word lines; longest spell with nothing new A 3.26 s, B 3.04 s, C 3.12 s;
+  effects 14 / 14 / 15 (Episode 01 set); figures from figures.py (asserted) and figures_check.py passes.
+- Not possible here: tone check against an Episode 01 clip (no E01 audio on the hub or file host, as before); automatic speech recognition
+  of the new clips (model host blocked). New clips are the same voice, model and settings; pause structure and length match the text.
