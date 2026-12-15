@@ -238,3 +238,19 @@ Correction to the round 1 note: B's calculator slide was shortened from 1.0-1.5 
 - Empty bands now count text and pictures only (a blank card is empty): A 146 px, B 142 px after frame one; C scenes 2: 103 px; C scene 3
   over 150 px only from 22.0 to 26.3 s (the small card before the 2% line lands; QA round 1 item 8 accepted it; the coins now hold it until 23.9 s).
 - Fit check 0 problems every 0.1 s (A 312, B 306, C 340 samples) and on every still; longest spell without a development 3.23 / 3.04 / 3.12 s.
+
+## Round 2b (Tue 15 Dec 2026, about 15:00 UK): A and B FINAL renders; C card fix as stills (no C render)
+Darran (chat 14:20, recorded by the Chief of staff): (1) scene 1 camera sway ACCEPTED as in the approved frame-one stills. Correction: the
+earlier hand-off range 534.7-540.4 px was wrong (it sampled only 0-3 s). Measured now from 3.0 s to each first slide, every 0.1 s
+(shorts_build.py scene1_blocks(), asserted 530-550): A 535.0-545.4, B 534.7-545.4, C 535.1-547.4 px. (2) C scene 3 card fixed. (3) GO for A and B.
+- A and B final: shorts/e05_shortA.mp4 (31.18 s), shorts/e05_shortB.mp4 (30.60 s), .srt, _checks.json. Rendered from the round 2 stills build,
+  unchanged (render vs stills_r2 38-42 dB above the caption band; one still sits on a caption change). Loudness A -16.1, B -16.0 LUFS; true peak
+  A -1.7, B -1.9 dBTP; captions word for word incl. "Here's where the other money goes." and the AI disclosure as the last cue (14 cues each);
+  joins click-free (largest sample step at any join on the placed voice 0.0008 A / 0.0001 B); fit 0 problems; scene 2 blocks 539.6-540.4 px;
+  empty band after scene 1 A 146, B 142 px; dwell measured on the placed voice (last sound -50 dB to slide start): A 0.838 / 0.990 s,
+  B 0.832 / 0.974 s.
+- C: scene 3 card now holds two picture slots from its first frame: coins (our example) and the bank (Bank of England); each steps right and
+  shrinks as its line is spoken, the line landing beside it (24.14 s, 26.37 s). No new words; audio unchanged. C's dwell widened 0.85 -> 0.95 s
+  (measured on the voice it was 0.79-0.80 s): measured now 0.897 / 0.890 / 1.124 s; C is 34.30 s. Scene 3 checked every 0.01 s: largest empty
+  band 137 px, fit PASS. Stills: shorts/stills_r2b/ (21 frames: every 0.5 s 21.5-27.5 s, both sides of the 2->3 slide and of each picture step,
+  end slide, end card) + sheet + e05_shortC_r2b_stills_checks.json. C's round 2 stills in stills_r2/ are superseded.

@@ -1,0 +1,460 @@
+{
+ "total_s": 34.3,
+ "beats": [
+  0.0,
+  9.243,
+  22.182,
+  30.298
+ ],
+ "pacing_SHORTS4": [
+  {
+   "transition": "scene 1 -> scene 2",
+   "last_word_end": 7.89,
+   "slide_start": 8.84,
+   "slide_end": 9.24,
+   "dwell_s": 0.95,
+   "next_first_word": 9.3
+  },
+  {
+   "transition": "scene 2 -> scene 3",
+   "last_word_end": 20.83,
+   "slide_start": 21.78,
+   "slide_end": 22.18,
+   "dwell_s": 0.95,
+   "next_first_word": 22.18
+  },
+  {
+   "transition": "scene 3 -> end card",
+   "last_word_end": 28.95,
+   "slide_start": 29.9,
+   "slide_end": 30.3,
+   "dwell_s": 0.95,
+   "next_first_word": null
+  }
+ ],
+ "dwell_measured_on_placed_voice": [
+  {
+   "transition": "scene 1 -> scene 2",
+   "last_sound_end": 7.947,
+   "slide_start": 8.843,
+   "dwell_s": 0.897
+  },
+  {
+   "transition": "scene 2 -> scene 3",
+   "last_sound_end": 20.892,
+   "slide_start": 21.782,
+   "dwell_s": 0.89
+  },
+  {
+   "transition": "scene 3 -> end card",
+   "last_sound_end": 28.774,
+   "slide_start": 29.898,
+   "dwell_s": 1.124
+  }
+ ],
+ "join_max_sample_step": 0.0001,
+ "scene3_every_0_01s": {
+  "max_empty_band": [
+   137,
+   1146,
+   26.5
+  ],
+  "fit": "PASS"
+ },
+ "checks_every_0_1s": {
+  "samples": 343,
+  "problems": [],
+  "empty_band_after_frame_one_px": [
+   137,
+   1146,
+   26.5
+  ],
+  "empty_band_scene1_px": [
+   308,
+   601,
+   1.1
+  ],
+  "block_centres_after_frame_one": {
+   "picture trolley": [
+    540.4,
+    540.4
+   ],
+   "text £20": [
+    539.6,
+    540.4
+   ],
+   "picture coins (scene 2)": [
+    540.3,
+    540.4
+   ],
+   "text Example figures, not today's rates": [
+    539.6,
+    540.4
+   ],
+   "text 10 YEARS LATER": [
+    540.0,
+    540.0
+   ],
+   "text WHAT IT BUYS, IN TODAY'S MONEY": [
+    540.4,
+    540.4
+   ],
+   "text £14.18": [
+    540.0,
+    540.0
+   ],
+   "text at 3.5% a year": [
+    540.0,
+    540.0
+   ],
+   "card": [
+    540.0,
+    540.0
+   ],
+   "picture coins (card slot)": [
+    540.4,
+    540.4
+   ],
+   "picture bank (card slot)": [
+    540.4,
+    540.4
+   ]
+  },
+  "blocks_off_540_by_more_than_2px": {}
+ },
+ "scene1_block_centres_px": [
+  535.1,
+  547.4
+ ],
+ "longest_spell_without_development_s": [
+  3.12,
+  13.96
+ ],
+ "cues": [
+  [
+   "myth crossed out, £14.18 lands (frame one)",
+   1.0
+  ],
+  [
+   "£20 shrinks 1",
+   12.64
+  ],
+  [
+   "£20 shrinks 2",
+   17.08
+  ],
+  [
+   "£20 shrinks 3",
+   19.9
+  ],
+  [
+   "Example + Our example: 3.5%",
+   24.14
+  ],
+  [
+   "Real, standing target + Bank of England target: 2%",
+   26.37
+  ],
+  [
+   "underline under the 2% line",
+   28.01
+  ]
+ ],
+ "stills": [
+  {
+   "still": "e05_shortC_every0.5s_21.5_t21.50s.jpg",
+   "t": 21.5,
+   "fit_problems": 0,
+   "empty_band_px": 103,
+   "blocks": {
+    "picture trolley": 540.4,
+    "text £20": 539.6,
+    "picture coins (scene 2)": 540.3,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_slide23_before_t21.75s.jpg",
+   "t": 21.749,
+   "fit_problems": 0,
+   "empty_band_px": 103,
+   "blocks": {
+    "picture trolley": 540.4,
+    "text £20": 539.6,
+    "picture coins (scene 2)": 540.3,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_22.0_t22.00s.jpg",
+   "t": 22.0,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "blocks": {}
+  },
+  {
+   "still": "e05_shortC_slide23_after_t22.22s.jpg",
+   "t": 22.216,
+   "fit_problems": 0,
+   "empty_band_px": 120,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture coins (card slot)": 540.4,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_22.5_t22.50s.jpg",
+   "t": 22.5,
+   "fit_problems": 0,
+   "empty_band_px": 118,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture coins (card slot)": 540.4,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_23.0_t23.00s.jpg",
+   "t": 23.0,
+   "fit_problems": 0,
+   "empty_band_px": 120,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture coins (card slot)": 540.4,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_23.5_t23.50s.jpg",
+   "t": 23.5,
+   "fit_problems": 0,
+   "empty_band_px": 120,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture coins (card slot)": 540.4,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_coins_step_before_t23.75s.jpg",
+   "t": 23.753,
+   "fit_problems": 0,
+   "empty_band_px": 120,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture coins (card slot)": 540.4,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_24.0_t24.00s.jpg",
+   "t": 24.0,
+   "fit_problems": 0,
+   "empty_band_px": 124,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_coins_step_after_t24.17s.jpg",
+   "t": 24.17,
+   "fit_problems": 0,
+   "empty_band_px": 131,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_24.5_t24.50s.jpg",
+   "t": 24.5,
+   "fit_problems": 0,
+   "empty_band_px": 122,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_25.0_t25.00s.jpg",
+   "t": 25.0,
+   "fit_problems": 0,
+   "empty_band_px": 122,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_25.5_t25.50s.jpg",
+   "t": 25.5,
+   "fit_problems": 0,
+   "empty_band_px": 122,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_bank_step_before_t25.99s.jpg",
+   "t": 25.991,
+   "fit_problems": 0,
+   "empty_band_px": 122,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_26.0_t26.00s.jpg",
+   "t": 26.0,
+   "fit_problems": 0,
+   "empty_band_px": 122,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "picture bank (card slot)": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_bank_step_after_t26.41s.jpg",
+   "t": 26.408,
+   "fit_problems": 0,
+   "empty_band_px": 137,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_26.5_t26.50s.jpg",
+   "t": 26.5,
+   "fit_problems": 0,
+   "empty_band_px": 137,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_27.0_t27.00s.jpg",
+   "t": 27.0,
+   "fit_problems": 0,
+   "empty_band_px": 135,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_every0.5s_27.5_t27.50s.jpg",
+   "t": 27.5,
+   "fit_problems": 0,
+   "empty_band_px": 135,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_end_slide_before_t29.86s.jpg",
+   "t": 29.864,
+   "fit_problems": 0,
+   "empty_band_px": 135,
+   "blocks": {
+    "text 10 YEARS LATER": 540.0,
+    "text WHAT IT BUYS, IN TODAY'S MONEY": 540.4,
+    "text £14.18": 540.0,
+    "text at 3.5% a year": 540.0,
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e05_shortC_endcard_t31.30s.jpg",
+   "t": 31.3,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "blocks": {
+    "text Example figures, not today's rates": 539.3
+   }
+  }
+ ]
+}

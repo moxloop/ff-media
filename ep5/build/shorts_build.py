@@ -93,6 +93,7 @@ for k, txt in ORDER:
 
 # ---------------- timeline (SHORTS-4: every slide starts >= 0.8 s after the last spoken word) ----------------
 T0, TR_, DWELL, ECD = .10, .40, .85, 4.0       # first voice; paper slide; dwell after the last word before a slide; end card
+if WHICH == "C": DWELL = .95                   # round 2b: C measured only 0.79-0.80 s on the placed voice at 0.85; widened (audio unchanged)
 JG = {("A", 1): .45}                           # gap inside a scene (default 0.30 s; A hook -> new bridge 0.45 s, near the clip's own 0.58 s pause)
 OFF, BEATS_T, TRANS = [], [0.0], []; t = T0
 for i, s in enumerate(SEGS):
@@ -313,6 +314,7 @@ if WHICH == "C":
     HOPS += [cue("fourteen pounds eighteen"), cue("here's why")]
     S1, S2, S3 = cue("a little less"), cue("quietly shrinking"), cue("just a smaller one")
     T_EX, T_TG = cue("three and a half per cent inflation"), cue("the bank of england's target"); DEV += [S1, S2, cue("that is all inflation")]; T_TWO = cue("is two per cent")
+    C_Y1, C_Y2, C_X1, C_X2 = [float(x) for x in os.environ.get("FF_CL", "938,1092,835,868").split(",")]
     def c2(base, d, lt, cam):
         shorts.blob(base, cam, "blobO", 760, 1150, .12)
         pic(base, lt, "trolley", CX, 470, 250, BEATS_T[1] - .45, (cue("the same shop costs more"),), ("o", 150), -4)
@@ -330,8 +332,13 @@ if WHICH == "C":
         box = (130, 820, 950, 1175); panel(base, lt, box, BEATS_T[2] - .45, CARD, seed=44); rec("b", box, "card")
         pill(base, d, lt, 175, 880, "Example", T_EX); shorts.TB(d, 178, 920, "Our example: 3.5%", 46, "sb", (232, 112, 12), "l", fa(lt, T_EX + .1), CARD)
         pill(base, d, lt, 175, 1062, "Real, standing target", T_TG); shorts.TB(d, 178, 1102, "Bank of England target: 2%", 46, "sb", INK, "l", fa(lt, T_TG + .1), CARD)
-        u_ = ease((lt - (T_EX - .4)) / .35)                           # the coins carry over from scene 2: centred in the card, then aside for the lines
-        pic(base, lt, "coins", CX + (805 - CX) * u_, 985 + (925 - 985) * u_, 170, -2, (), ("k", 104), 5, scale=.85 - .25 * u_)
+        # Round 2b (Darran 14:20 decision 2): one picture per line slot holds the card from the start of the scene: the coins (our example)
+        # and the bank (Bank of England); each steps right and shrinks as its line is spoken and lands beside it. No new words.
+        for nm_, y_, t_, sz0, sz1, x1_, disc_, rot_, hop_ in (("coins", C_Y1, T_EX, 130, 96, C_X1, ("k", 80), 5, cue("these are example figures")),
+                                                             ("bank", C_Y2, T_TG, 118, 90, C_X2, ("b", 72), -3, cue("at three and a half"))):
+            u_ = ease((lt - (t_ - .35)) / .35)
+            pb = pic(base, lt, nm_, CX + (x1_ - CX) * u_, y_, sz0 + (sz1 - sz0) * u_, -2, (hop_,), (disc_[0], disc_[1] * (sz0 + (sz1 - sz0) * u_) / sz0), rot_)
+            if u_ <= .001: rec("b", pb, "picture " + nm_ + " (card slot)")
         wb = tw("Bank of England target: 2%", 46, "sb"); underline(d, 178, 178 + wb, 1102 + shorts.cap("sb", 46)[1] + 14, appear(lt, T_TWO, .45, "marker"), MUTED, 5)
         label_p(base, d, lt)
     BEATS = [SF.short_c, c2, c3]
@@ -396,6 +403,20 @@ def checks(step=.1, times=None):
     return dict(samples=n, problems=[f"{s_!r} {why} @{tt}s" for (s_, why), tt in sorted(bad.items(), key=lambda kv: kv[1])],
                 empty_band_after_frame_one_px=max(gaps2) if gaps2 else None, empty_band_scene1_px=max(gaps1) if gaps1 else None,
                 block_centres_after_frame_one=cen, blocks_off_540_by_more_than_2px=off, texts=sorted(txts))
+def scene1_blocks(step=.1):
+    """Round 2b (Darran 14:20): scene 1 keeps the approved frame-one camera sway; measure its true block-centre range on every frame."""
+    names = {"A": [["WHAT £10,000 IN SAVINGS"], ["BUYS AFTER 10 YEARS"], ["£9,101"], ["BALANCE: £12,838"], [LBL]],
+             "B": [["EARNED", "£253,", "STILL"], ["£97 SHORT"], ["AFTER A YEAR OF INTEREST"], [LBL]],
+             "C": [["£14.18"], ["10 YEARS LATER"], ["WHAT IT BUYS, IN TODAY'S MONEY", "WHAT", "IT", "BUYS,", "IN", "TODAY'S", "MONEY"], ["at 3.5% a year"], [LBL]]}[WHICH]
+    lo, hi = 1e9, -1e9; t = 3.0                                   # from 3.0 s (all frame-one animation landed) to the first slide
+    while t < BEATS_T[1] - TR_:
+        _, items = frame(t, True)
+        for grp in names:
+            bs = [b for k, b, n in items if k in "ti" and n in grp]
+            if bs: c = (min(b[0] for b in bs) + max(b[2] for b in bs)) / 2; lo, hi = min(lo, c), max(hi, c)
+        t = round(t + step, 3)
+    assert 530 <= lo and hi <= 550, (lo, hi)                      # accepted range (Darran 15 Dec 14:20: 535.0-545.4 px) plus the sway's own margin
+    return [round(lo, 1), round(hi, 1)]
 def frame_one_blocks():
     """Frame-one blocks (approved stills; the camera sway of the approved stills applies) at 0.0, 1.0, 1.5, 3.0 s."""
     names = {"A": [["WHAT £10,000 IN SAVINGS"], ["BUYS AFTER 10 YEARS"], ["£9,101"], ["BALANCE: £12,838"], [LBL]],
@@ -492,6 +513,28 @@ def mix_audio():
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"{ln},aresample=192000,alimiter=limit=0.79:attack=1:release=60:level=false,aresample=48000", "-ar", "48000", fin])
     from collections import Counter
     return fin, dict(effects=len(ev), by_kind=dict(Counter(x[1] for x in ev)), voice_segment_LUFS_before=[round(x, 1) for x in lev], voice_level_LUFS=REF)
+def voice_stem():
+    """Voice only, as placed and levelled in the mix (for measuring the dwell and the joins)."""
+    lev = [seg_loudness(x["file"], x["a"], x["b"]) for x in SEGS]; ins, filt, lab = [], [], []
+    for i, x in enumerate(SEGS):
+        ins += ["-ss", f"{x['a']:.3f}", "-to", f"{x['b']:.3f}", "-i", x["file"]]; ms = int(round(OFF[i] * 1000)); L = x["b"] - x["a"]
+        filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=mono,volume={-20.0 - lev[i]:.2f}dB,afade=t=in:d=0.03,afade=t=out:st={L - .05:.3f}:d=0.05,adelay={ms}[c{i}]"); lab.append(f"[c{i}]")
+    filt.append("".join(lab) + f"amix=inputs={len(SEGS)}:normalize=0,apad=whole_dur={TOTAL:.2f}[o]"); out = os.path.join(WORK, "voice_stem.wav")
+    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", ";".join(filt), "-map", "[o]", "-t", f"{TOTAL:.2f}", out]); return out
+def dwell_measured():
+    """SHORTS-4 measured on the placed voice: last sound (-50 dB) before each slide, slide start, dwell; plus the largest sample step at each join."""
+    st = voice_stem(); e = run(["ffmpeg", "-hide_banner", "-i", st, "-af", "silencedetect=noise=-50dB:d=0.15", "-f", "null", "-"]).stderr
+    ss = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", e)]; rows = []
+    for i, tr in enumerate(TRANS):
+        last = max(x for x in ss if x <= tr["slide_start"] + .01); rows.append(dict(transition=pacing_table()[i]["transition"], last_sound_end=round(last, 3),
+                                                                                  slide_start=round(tr["slide_start"], 3), dwell_s=round(tr["slide_start"] - last, 3)))
+    import wave
+    w = wave.open(st); n = w.getnframes(); a = np.frombuffer(w.readframes(n), np.int16).astype(np.float32) / 32768; sr = w.getframerate()
+    steps = []
+    for i, x in enumerate(SEGS):
+        for tt in (OFF[i], OFF[i] + x["b"] - x["a"]):
+            j = int(tt * sr); seg = a[max(0, j - 960): j + 960]; steps.append(round(float(np.abs(np.diff(seg)).max()) if len(seg) > 2 else 0.0, 4))
+    return rows, max(steps)
 KIT_DIR = os.environ.get("FF_KIT", os.path.join(os.path.dirname(EP), "house-style"))
 
 def ts(x): ms = int(round(x * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
@@ -570,6 +613,9 @@ if __name__ == "__main__":
     elif m == "render":
         c = checks(); assert not c["problems"], c["problems"]; ev, mx = pacing()
         mrep = render(); n = srt(); rep = measure(); rep.update(mrep); rep.update(plan()); rep["caption_cues_incl_disclosure"] = n
-        rep["fit_check"] = dict(samples=c["samples"], problems=0); rep["largest_empty_band_px"] = c["largest_empty_band_px"]; rep["content_centre_px"] = c["content_centre_px"]
-        rep["longest_spell_without_development_s"] = mx
+        rep["fit_check"] = dict(samples=c["samples"], problems=0)
+        rep["longest_spell_without_development_s"] = mx; rep["pacing_SHORTS4"] = pacing_table(); dm, js = dwell_measured()
+        rep["dwell_measured_on_placed_voice"] = dm; rep["join_max_sample_step"] = js; rep["scene1_block_centres_px"] = scene1_blocks()
+        rep["empty_band_after_scene1_px"] = c["empty_band_after_frame_one_px"]; rep["blocks_off_540_by_more_than_2px"] = c["blocks_off_540_by_more_than_2px"]
+        rep.pop("largest_empty_band_px", None); rep.pop("content_centre_px", None)
         json.dump(rep, open(os.path.join(SHD, f"e05_short{WHICH}_checks.json"), "w"), indent=1, ensure_ascii=False); print(json.dumps(rep, indent=1, ensure_ascii=False))
