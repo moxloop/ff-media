@@ -686,6 +686,12 @@ def plan():
                 first_sound=round(OFF[i] + s["ss"] - s["a"], 3), last_sound=round(OFF[i] + s["se"] - s["a"], 3), text=s["text"]) for i, s in enumerate(SEGS)],
                 cues=[(n, round(t_, 2), w_ and round(cue(w_), 2)) for n, t_, w_ in CUES], captions=[[a_, b_, s_] for a_, b_, s_ in CAPROWS] + [[T_END, TOTAL, DISCLOSURE]],
                 logo_box=[round(x, 1) for x in kit.hud()[2]])
+def _chunk(args):
+    j, f0, f1 = args; p_ = os.path.join(WORK, f"v{j:02d}.mp4")
+    pr = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-threads", "1", "-pix_fmt", "yuv420p", p_], stdin=subprocess.PIPE)
+    for f in range(f0, f1): pr.stdin.write(np.ascontiguousarray(frame(f / FPS)).tobytes())
+    pr.stdin.close(); assert pr.wait() == 0; return p_
 def ts(x): ms = int(round(x * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 def srt():
     rows = [(a_, b_, s_) for a_, b_, s_ in CAPROWS] + [(T_END, TOTAL, DISCLOSURE)]
@@ -721,4 +727,13 @@ if __name__ == "__main__":
                               ring=rep.get("ring_clearance")), ensure_ascii=False))
     elif m == "render":
         assert os.environ.get("FF_GO") == "1", "STOP: stills first. Render only after QA passes the stills and the coordinator sends a GO (FF_GO=1)."
-        raise SystemExit("render step: reuse the previous render() pattern after the GO")
+        c = checks(); assert not c["problems"] and c["largest_empty_band_px"][0] <= 150, c
+        from multiprocessing import Pool
+        nf = int(round(TOTAL * FPS)); NC = 6; parts = [(j, nf * j // NC, nf * (j + 1) // NC) for j in range(NC)]
+        with Pool(3) as pool: segs = pool.map(_chunk, parts, chunksize=1)
+        lst = os.path.join(WORK, "list.txt"); open(lst, "w").write("".join(f"file '{x}'\n" for x in segs))
+        silent = os.path.join(WORK, "silent.mp4"); subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent])
+        fin, mrep = mix_audio(); n = srt(); tmp = OUTV[:-4] + ".tmp.mp4"
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", fin, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                            "-ar", "48000", "-t", f"{TOTAL:.2f}", "-movflags", "+faststart", tmp])
+        assert r.returncode == 0; os.replace(tmp, OUTV); print(json.dumps(dict(out=OUTV, captions=n, mix=mrep)))

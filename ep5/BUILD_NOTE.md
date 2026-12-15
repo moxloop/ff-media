@@ -310,3 +310,13 @@ QA stills round 1 failed all three (hub, 'Episode 05 production notes'). Whole l
 - FIX 2 (A scene 3): bracket removed; two thin (3 px) orange leader lines at the two bar-top heights mark the gap.
 - FIX 3 (B scene 2): total rule moved to y 950: 40.5 px below the 'prices up 3.5%' text box (was 3 px).
 - Decision: 'OVER 10 YEARS' (Oswald 30) on A's bar card, centred between the two pictures, 22 px clear of each.
+
+## Short A FINAL render (Tue 15 Dec 2026, after the GO for A only, Darran 21:16): QA round 1 of 1 final (render)
+- shorts/e05_shortA.mp4 (44.35 s, 1080x1920 30 fps H.264 veryfast crf 19, AAC 192k 48 kHz; written to .tmp.mp4, renamed on exit 0),
+  shorts/e05_shortA.srt (19 cues), shorts/e05_shortA_render_checks.json, shorts/render_frames/ (0.0, 1.0, 3.0 s from the mp4).
+  Rendered from commit 90ccf17's passed stills build, no layout change (build/shorts_build.py A render; FF_GO=1). B and C not rendered.
+- Measured on the mp4: -16.0 LUFS, true peak -2.0 dBTP; SHORTS-4 on the mp4's own audio (music+effects rebuilt and subtracted, 48-sample
+  limiter lag): 1.03 / 1.00 / 1.01 / 1.00 s at -50 dB; captions word for word + the disclosure as the last cue (40.35-44.35 s, the end card),
+  every sentence's first cue 0.05 s before its voice onset; frames 0.0/1.0/3.0 s vs the build 39.5-39.6 dB; render vs the 39 passed
+  stills 35-40.5 dB (the two lower are stills timed between frames during a bar growth; the exact frames match the build at 39.8-39.9 dB);
+  empty band: 135 px max by the build's boxes every 0.1 s (fit 0 problems); a pixel scan of the decoded frames finds no blank band over 18 px.
