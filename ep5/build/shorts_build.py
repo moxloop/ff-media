@@ -34,28 +34,32 @@ def dur(f): return float(run(["ffprobe", "-v", "error", "-show_entries", "format
 
 # ---------------- narration: hub section 5 lines, word for word ----------------
 NARR = json.load(open(os.path.join(BD, "narration.json")))
-NEW = {   # NEW lines (hook + bridge voiced as one clip; ending its own clip), as approved
+CLIP = {   # NEW clips as voiced (Runway task ids in ../shorts/audio/voice_tasks.json)
     "shA_hook": "Ten thousand pounds saved. Ten years later, it buys nine thousand, one hundred and one pounds' worth. Here's where the rest goes.",
+    "shA_bridge": "Here's where the other money goes.",
     "shA_end": "These are example figures: three and a half per cent inflation, against two point five three per cent interest.",
     "shB_hook": "You earned two hundred and fifty-three pounds in interest, and still ended up ninety-seven pounds short. Here's the sum.",
     "shB_end": "These are example figures, at two point five three per cent interest.",
     "shC_hook": "This twenty pound note is shrinking. In ten years, it buys what fourteen pounds eighteen buys now. Here's why.",
     "shC_end": "These are example figures, at three and a half per cent inflation. The Bank of England's target is two per cent."}
-VERB = {  # VERBATIM lines: (clip, text); the text must sit word for word in that scene's long-video narration
-    "A": [("s09", "Your balance climbs to twelve thousand, eight hundred and thirty-eight pounds."),
-          ("s01", "Prices just rise faster than the interest, and no statement shows it.")],
-    "B": [("s07", "The balance reads ten thousand, two hundred and fifty-three."),
-          ("s07", "But over that same year, prices rose three and a half per cent. The things ten thousand pounds bought now cost ten thousand, three hundred and fifty.")],
-    "C": [("s05", "If the same shop costs more, then each pound buys a little less. That is all inflation really is: the pound, quietly shrinking."),
-          ("s05", "Still a twenty. Just a smaller one.")]}
-for k, s in [x for v in VERB.values() for x in v]: assert s in NARR[str(int(k[1:]))]["text"], (k, s)
-assert len((NEW["shA_hook"].rsplit(" Here's", 1)[0]).split()) == 17 and len(NEW["shB_hook"].rsplit(" Here's", 1)[0].split()) == 16
-assert len(NEW["shC_hook"].rsplit(" Here's", 1)[0].split()) == 17
-assert not any(re.search(r"[0-9£%]", s) for s in list(NEW.values()) + [x[1] for v in VERB.values() for x in v])
-ORDER = {"A": [("shA_hook", None), VERB["A"][0], VERB["A"][1], ("shA_end", None)],
-         "B": [("shB_hook", None), VERB["B"][0], VERB["B"][1], ("shB_end", None)],
-         "C": [("shC_hook", None), VERB["C"][0], VERB["C"][1], ("shC_end", None)]}[WHICH]
-BEAT_OF = {"A": [0, 0, 1, 1], "B": [0, 1, 1, 1], "C": [0, 1, 1, 2]}[WHICH]          # segment -> beat (scene) of the Short
+# Each Short = (clip, text) segments in order. NEW lines as approved (A's bridge reworded by Darran, chat 15 Dec about 10:55: the
+# 15 Dec 09:18 clip shA_hook is used only up to "worth."; its old bridge "Here's where the rest goes." is cut off); VERBATIM lines cut
+# word for word from the long-video clips (the text must sit in that scene's narration).
+ORDER = {"A": [("shA_hook", "Ten thousand pounds saved. Ten years later, it buys nine thousand, one hundred and one pounds' worth."),
+               ("shA_bridge", "Here's where the other money goes."),
+               ("s09", "Your balance climbs to twelve thousand, eight hundred and thirty-eight pounds."),
+               ("s01", "Prices just rise faster than the interest, and no statement shows it."),
+               ("shA_end", CLIP["shA_end"])],
+         "B": [("shB_hook", CLIP["shB_hook"]), ("s07", "The balance reads ten thousand, two hundred and fifty-three."),
+               ("s07", "But over that same year, prices rose three and a half per cent. The things ten thousand pounds bought now cost ten thousand, three hundred and fifty."),
+               ("shB_end", CLIP["shB_end"])],
+         "C": [("shC_hook", CLIP["shC_hook"]), ("s05", "If the same shop costs more, then each pound buys a little less. That is all inflation really is: the pound, quietly shrinking."),
+               ("s05", "Still a twenty. Just a smaller one."), ("shC_end", CLIP["shC_end"])]}[WHICH]
+BEAT_OF = {"A": [0, 0, 0, 1, 1], "B": [0, 1, 1, 1], "C": [0, 1, 1, 2]}[WHICH]          # segment -> beat (scene) of the Short
+for k, t_ in ORDER:
+    full = CLIP[k] if k in CLIP else NARR[str(int(k[1:]))]["text"]; assert t_ in full, (k, t_)
+    assert not re.search(r"[0-9£%]", t_)
+assert len(ORDER[0][1].split()) == {"A": 17, "B": 16, "C": 17}[WHICH] + {"A": 0, "B": 3, "C": 2}[WHICH]
 
 def _norm(w): return re.sub(r"[^a-z0-9']", "", w.lower().replace("\u2019", "'"))
 def _toks(s): return [_norm(w) for w in s.replace("-", " ").split() if _norm(w)]
@@ -69,36 +73,40 @@ def _edges(f, a, b):
     st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", e)]; en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", e)]
     on = en[0] if st and st[0] < .02 and en else 0.0; off = st[-1] if st and (len(en) < len(st) or en[-1] >= b - a - .02) else b - a
     return a + on, a + off
-SEGS = []   # dict(key, file, text, a, b (trimmed source span), words [(token, source time)])
+SEGS = []   # dict(key, file, text, a, b (trimmed source span), ss/se (first/last sound), words [(token, source time)])
 for k, txt in ORDER:
-    if txt is None:                                             # NEW clip: whole clip, aligned with the long video's method
-        f = os.path.join(AUDS, k + ".mp3"); txt = NEW[k]; TM.TEXT[k] = txt; TM.PROBE[k] = _probe(f); TM.AUD[k] = TM.PROBE[k]["dur"]
-        ws, ts = TM._align(k); sil = TM.PROBE[k]["sil"]; d_ = TM.AUD[k]
-        a = max(0.0, sil[0][1] - .06) if sil and sil[0][0] < .02 else 0.0                       # leading silence trimmed
-        b = min(d_, sil[-1][0] + .10) if sil and sil[-1][1] >= d_ - .06 else d_                  # trailing silence trimmed
-    else:                                                       # VERBATIM: the aligned words of the long-video clip, cut at the pauses
-        f = os.path.join(AUDL, k + ".mp3"); allw, allt = TM.ALIGN[k]; tk = _toks(txt)
-        i0 = next(i for i in range(len(allw)) if allw[i:i + len(tk)] == tk); i1 = i0 + len(tk)
-        sil = [s for s in TM.PROBE[k]["sil"]]
-        pre = max([s for s in sil if s[1] <= allt[i0] + .05], key=lambda s: s[1]); post = min([s for s in sil if s[0] >= allt[i1 - 1]], key=lambda s: s[0])
-        a, b = pre[1] - .06, min(post[0] + .10, post[1] - .06)                                  # cut inside the pauses around the line
-        assert i1 == len(allw) or allt[i1] >= b - .02, (k, "cut runs into the next word"); assert i0 == 0 or allt[i0 - 1] < a, (k, "cut starts inside the word before")
-        ws, ts = allw[i0:i1], allt[i0:i1]
-    assert ws == _toks(txt), (k, "alignment words differ from the text")
-    SEGS.append(dict(key=k, file=f, text=txt, a=a, b=b, words=list(zip(ws, ts))))
+    f = os.path.join(AUDS if k in CLIP else AUDL, k + ".mp3")
+    if k not in TM.ALIGN:                                        # NEW clip: aligned with the long video's method
+        TM.TEXT[k] = CLIP[k]; TM.PROBE[k] = _probe(f); TM.AUD[k] = TM.PROBE[k]["dur"]; TM.ALIGN[k] = TM._align(k)
+    allw, allt = TM.ALIGN[k]; tk = _toks(txt); sil = TM.PROBE[k]["sil"]; d_ = TM.AUD[k]
+    i0 = next(i for i in range(len(allw)) if allw[i:i + len(tk)] == tk); i1 = i0 + len(tk)
+    if i0 == 0: ss = sil[0][1] if sil and sil[0][0] < .02 else 0.0
+    else: ss = max([x for x in sil if x[1] <= allt[i0] + .05], key=lambda x: x[1])[1]
+    if i1 == len(allw):
+        se = sil[-1][0] if sil and sil[-1][1] >= d_ - .06 else d_; b = min(d_, se + .10)
+    else:
+        post = min([x for x in sil if x[0] >= allt[i1 - 1]], key=lambda x: x[0]); se = post[0]; b = min(post[0] + .10, post[1] - .06)
+    a = max(0.0, ss - .06)                                       # cut inside the pauses around the line
+    assert i1 == len(allw) or allt[i1] >= b - .02, (k, "cut runs into the next word"); assert i0 == 0 or allt[i0 - 1] < a, (k, "cut starts inside the word before")
+    ws, ts = allw[i0:i1], allt[i0:i1]; assert ws == _toks(txt), (k, "alignment words differ from the text")
+    SEGS.append(dict(key=k, file=f, text=txt, a=a, b=b, ss=ss, se=se, words=list(zip(ws, ts))))
 
-# ---------------- timeline ----------------
-T0, TR_ = .10, .40                             # first voice; paper slide length
-JG, BG, LEAD_EC = (.25, .45, .40) if WHICH == "C" else (.30, .55, .50)   # gap inside a scene, at a scene change (the slide runs in it), before the end card
-ECD = {"A": 3.5, "B": 3.5, "C": None}[WHICH]   # end card length; C: what is left of 30.0 s (Short C end card kept short)
-OFF = []; t = T0
+# ---------------- timeline (SHORTS-4: every slide starts >= 0.8 s after the last spoken word) ----------------
+T0, TR_, DWELL, ECD = .10, .40, .85, 4.0       # first voice; paper slide; dwell after the last word before a slide; end card
+JG = {("A", 1): .45}                           # gap inside a scene (default 0.30 s; A hook -> new bridge 0.45 s, near the clip's own 0.58 s pause)
+OFF, BEATS_T, TRANS = [], [0.0], []; t = T0
 for i, s in enumerate(SEGS):
+    if i and BEAT_OF[i] != BEAT_OF[i - 1]:
+        le = OFF[-1] + SEGS[i - 1]["se"] - SEGS[i - 1]["a"]; t = round(le + DWELL + TR_, 3); TRANS.append(dict(last_word_end=le, slide_start=le + DWELL)); BEATS_T.append(t)
+    elif i: t += JG.get((WHICH, i), .30)
     OFF.append(t); t += s["b"] - s["a"]
-    if i + 1 < len(SEGS): t += JG if BEAT_OF[i + 1] == BEAT_OF[i] else BG
-NARR_END = t; T_END = round(NARR_END + LEAD_EC, 2)
-if ECD is None: ECD = round(min(3.5, 29.95 - T_END), 2)
-TOTAL = round(T_END + ECD, 2); assert TOTAL <= 30.0 and ECD >= 2.0, (TOTAL, ECD)
-BEATS_T = [0.0] + [round(OFF[i] - .05, 3) for i in range(1, len(SEGS)) if BEAT_OF[i] != BEAT_OF[i - 1]] + [T_END]
+LAST_WORD = OFF[-1] + SEGS[-1]["se"] - SEGS[-1]["a"]; T_END = round(LAST_WORD + DWELL + TR_, 3); TRANS.append(dict(last_word_end=LAST_WORD, slide_start=LAST_WORD + DWELL))
+BEATS_T.append(T_END); TOTAL = round(T_END + ECD, 2)
+for i, tr in enumerate(TRANS):
+    nxt = [j for j in range(len(SEGS)) if j and BEAT_OF[j] != BEAT_OF[j - 1]]
+    tr["slide_end"] = tr["slide_start"] + TR_; tr["dwell"] = round(tr["slide_start"] - tr["last_word_end"], 2)
+    tr["next_first_word"] = (OFF[nxt[i]] + SEGS[nxt[i]]["ss"] - SEGS[nxt[i]]["a"]) if i < len(nxt) else None
+    assert tr["dwell"] >= .8
 def cue(phrase, seg=None, nth=1, end=False):
     """Short time at which `phrase` starts (end=True: ends) being spoken."""
     ph = _toks(phrase); c = 0
@@ -110,7 +118,7 @@ def cue(phrase, seg=None, nth=1, end=False):
                 c += 1
                 if c == nth:
                     if not end: return OFF[i] + s["words"][j][1] - s["a"]
-                    jj = j + len(ph); return OFF[i] + ((s["words"][jj][1] if jj < len(ws) else s["b"] - .08) - s["a"])
+                    jj = j + len(ph); return OFF[i] + ((s["words"][jj][1] if jj < len(ws) else s["se"]) - s["a"])
     raise KeyError(phrase)
 
 # ---------------- captions: one line, Oswald 40, at most 620 px; text word for word ----------------
@@ -205,30 +213,46 @@ def row(d, lt, y, lab, val, t0, hk=None, x0=170, x1=860, vsize=66, t_lab=None):
     appear(lt, t0, .3, "pop")
     if hk: hl(d, x1 - vw - 8, y + ch * .02, x1 + 8, y + ch * 1.1, mix(CARD, HLC[hk], .95), appear(lt, t0 + .3, .45, "marker"))
     sc = .7 + .3 * back((lt - t0) / .3); T(d, x1, y + ch / 2 + ch * sc / 2, val, vsize * sc, "a", INK, "rs", a, CARD)
+    if a > .99: rec("b", (x0, y, x1, y + ch), "row " + lab)
 def pic(base, lt, name, x, y, size, t0, hops=(), disc=("k", 110), rot=4, scale=1.0):
     appear(lt, t0, .4, "pop" if t0 > 0 else None)
     if lt < t0: return
     e = back(clamp((lt - t0) / .4)) if t0 > -1 else 1.0; h = -16 * sum(bump(lt, x_) for x_ in hops); [appear(lt, x_, .3, "pop") for x_ in hops]
     sp, bb = cut_sprite(name, int(size), rot, True, (disc[0], int(disc[1])), False); k = max(.05, e * scale)
-    rot_paste(base, sp, x, y + h, 0, k); rec("i", (x + bb[0] * k, y + h + bb[1] * k, x + bb[2] * k, y + h + bb[3] * k), name)
+    box = (x + bb[0] * k, y + h + bb[1] * k, x + bb[2] * k, y + h + bb[3] * k); rot_paste(base, sp, x, y + h, 0, k); rec("i", box, name); return box
+
+def slot(base, d, lt, y, name, size0, size1, disc, rot, lab, val, t_land, hk, hops=()):
+    """Round 2 (A): a picture fills the slot, centred, from the start of the scene; when its figure is spoken the picture slides left and
+    shrinks and the row (label over value) lands beside it. Picture + row are one block centred on x 540."""
+    _, bb1 = cut_sprite(name, int(size1), rot, True, (disc[0], int(disc[1] * size1 / size0)), False); wp = bb1[2] - bb1[0]
+    wt = max(tw(lab, 42, "o"), tw(val, 66, "a")); total = wp + 36 + wt; left = CX - total / 2; x1 = left - bb1[0]; tx = left + wp + 36
+    u = ease((lt - (t_land - .45)) / .45); x = CX + (x1 - CX) * u; sz = size0 + (size1 - size0) * u
+    pic(base, lt, name, x, y, sz, -2, hops, (disc[0], disc[1] * sz / size0), rot)
+    a = fa(lt, t_land, .25)
+    if a > .03:
+        appear(lt, t_land, .3, "pop"); ch = shorts.cap("a", 66)[1]; vw = tw(val, 66, "a")
+        shorts.TB(d, tx, y - 62, lab, 42, "o", MUTED, "l", a, CARD, dy=8 * (1 - a))
+        if hk: hl(d, tx - 8, y - 2 + ch * .02, tx + vw + 8, y - 2 + ch * 1.1, mix(CARD, HLC[hk], .95), appear(lt, t_land + .3, .45, "marker"))
+        T(d, tx, y - 2 + ch, val, 66, "a", INK, "ls", a, CARD)
+    if u >= .999: rec("b", (left, y - 70, left + total, y + 70), "slot " + lab)
+    elif u <= .001: rec("b", (CX - 1, y - 1, CX + 1, y + 1), "slot picture " + name)   # centred on x 540 by construction
 
 # ---------------- the beats ----------------
 if WHICH == "A":
     FIG_HL[g(FG.BUYS[10])] = ("o", cue("nine thousand one hundred and one"))       # swipe on £9,101 as it is spoken
-    HOPS += [cue("here's where the rest goes")]; STAMP_PULSE += [cue("twelve thousand eight hundred")]
+    HOPS += [cue("here's where the other money goes"), cue("thirty eight pounds")]; STAMP_PULSE += [cue("your balance climbs")]
     def a2(base, d, lt, cam):
         shorts.blob(base, cam, "blobK", 760, 1100, .12)
-        box = (130, 320, 950, 1190); panel(base, lt, box, BEATS_T[1] - .45, CARD, seed=31); shorts.tape(base, CX, 320, 1.0)
+        box = (130, 320, 950, 1210); panel(base, lt, box, BEATS_T[1] - .45, CARD, seed=31); shorts.tape(base, CX, 320, 1.0); rec("b", box, "card")
         shorts.TB(d, CX, 366, g(FG.P) + " in an average easy-access account", 44, "o", MUTED, "m", 1, CARD, maxw=620)
-        pic(base, lt, "trolley", 340, 600, 250, BEATS_T[1] - .45, (cue("prices just rise"),), ("o", 150), -4)
-        pic(base, lt, "coins", 745, 600, 220, BEATS_T[1] - .45, (cue("than the interest"),), ("k", 130), 5)
-        d.line([X(180), X(790), X(900), X(790)], fill=mix(CARD, LIGHT, .9), width=int(3 * S))
-        row(d, lt, 840, "Prices rising", f"{FG.I * 100:.1f}% a year", cue("three and a half per cent inflation"), "o")
-        row(d, lt, 990, "Interest rate", f"{FG.R * 100:.2f}%", cue("two point five three per cent interest"), "g")
+        slot(base, d, lt, A_Y1, "trolley", A_S0, A_S1, ("o", 150), -4, "Prices rising", f"{FG.I * 100:.1f}% a year", T_A1, "o", (cue("prices just rise"),))
+        slot(base, d, lt, A_Y2, "coins", A_S0b, A_S1, ("k", 130), 5, "Interest rate", f"{FG.R * 100:.2f}%", T_A2, "g", (cue("than the interest"), cue("no statement shows it")))
         label_p(base, d, lt)
+    T_A1, T_A2 = cue("three and a half per cent inflation"), cue("two point five three per cent interest")
+    A_Y1, A_Y2, A_S0, A_S0b, A_S1 = [float(x) for x in os.environ.get("FF_AL", "620,1020,300,280,250").split(",")]
     BEATS = [SF.short_a, a2]
     CUES = [("stamp BALANCE: £12,838 lands (frame one)", 1.0, None), ("highlighter on £9,101", FIG_HL[g(FG.BUYS[10])][1], "nine thousand"),
-            ("stamp pulse", STAMP_PULSE[0], "twelve thousand eight hundred"),
+            ("stamp pulse", STAMP_PULSE[0], "your balance climbs"),
             ("row Prices rising / 3.5% a year", cue("three and a half per cent inflation"), "three and a half per cent inflation"),
             ("row Interest rate / 2.53%", cue("two point five three per cent interest"), "two point five three per cent interest")]
 if WHICH == "B":
@@ -259,54 +283,69 @@ if WHICH == "B":
         shorts.blob(base, cam, "blobO", 300, 1150, .12)
         shorts.TB(d, CX, 326, "AFTER A YEAR OF INTEREST", 52, "o", INK, "m", 1, maxw=660)             # frame-one label stays on screen
         wl = tw("AFTER A YEAR OF INTEREST", 52, "o"); underline(d, CX - wl / 2, CX + wl / 2, 326 + shorts.cap("o", 52)[1] + 16, appear(lt, T_SAME, .45, "marker"), ORANGE, 6)
-        box = (130, 420, 950, 1200); panel(base, lt, box, BEATS_T[1] - .45, CARD, seed=37); shorts.tape(base, CX, 420, 1.0)
-        row(d, lt, 480, "Interest earned", g(FG.INT1), BEATS_T[1] - .45)
-        row(d, lt, 630, "Balance after a year", g(FG.BAL1), T_BAL)
-        row(d, lt, 780, "Same goods now cost", g(FG.GOODS1), T_GOODS, "o", t_lab=T_THINGS)
-        shorts.notes(d, lt, 175, 1112, "Example: prices up " + f"{FG.I * 100:.1f}%", 46, T_ROSE, MUTED, CARD, "l", maxw=600)
-        d.line([X(180), X(880), X(900), X(880)], fill=mix(CARD, LIGHT, .9), width=int(3 * S))
-        bx = shorts.fig(d, lt, CX, 925, g(FG.SHORT1) + " SHORT", 150, T_END_LINE, INK, "m", CARD, maxw=640, snd=True)
-        if lt >= T_END_LINE: SF.thick_ring(base, bx, appear(lt, T_RING, .6, "marker"), gap=(40, 40, 30, 30))   # CIRCLE-1 ring, as frame one
+        box = (130, 420, 950, 1228); panel(base, lt, box, BEATS_T[1] - .45, CARD, seed=37); shorts.tape(base, CX, 420, 1.0); rec("b", box, "card")
+        row(d, lt, 465, "Interest earned", g(FG.INT1), BEATS_T[1] - .45, x0=220)
+        row(d, lt, 575, "Balance after a year", g(FG.BAL1), T_BAL, x0=220)
+        if lt < T_GOODS:                                                 # slot 3 holds the trolley; it steps right for the label, then leaves for the value
+            u3 = ease((lt - (T_THINGS - .35)) / .35); k = (1 - .2 * u3) * (1 - ease((lt - (T_GOODS - .35)) / .3))
+            if k > .05: pic(base, lt, "trolley", CX + (770 - CX) * u3, 718, 88, -2, (T_ROSE,), ("o", 52), -4, scale=k)
+        row(d, lt, 685, "Same goods now cost", g(FG.GOODS1), T_GOODS, "o", x0=220, t_lab=T_THINGS)
+        d.line([X(180), X(785), X(900), X(785)], fill=mix(CARD, LIGHT, .9), width=int(3 * S))
+        bx = shorts.fig(d, lt, CX, B_FY, g(FG.SHORT1) + " SHORT", 160, -2, INK, "m", CARD, maxw=640, snd=False); rec("b", bx, "£97 SHORT")
+        if lt >= T_RING: SF.thick_ring(base, bx, appear(lt, T_RING, .6, "marker"), gap=B_GAP)       # CIRCLE-1 ring, clear of the glyphs
+        note = "Example: prices up " + f"{FG.I * 100:.1f}%"; wn = tw(note, 46, "c"); _, cb = cut_sprite("calculator", 120, 5, True, ("k", 72), False)
+        wc = cb[2] - cb[0]; total = wn + 30 + wc; left = CX - total / 2; cx1 = left + wn + 30 - cb[0]
+        u = ease((lt - (T_ROSE - .35)) / .35); pic(base, lt, "calculator", CX + (cx1 - CX) * u, B_CY, 120, -2, (T_INT,), ("k", 72), 5)
+        shorts.notes(d, lt, left, B_CY - 30, note, 46, T_ROSE, MUTED, CARD, "l", maxw=600)
+        rec("b", (left, B_CY - 40, left + total, B_CY + 40) if u >= .999 else (CX - 1, B_CY, CX + 1, B_CY), "note + calculator" if u >= .999 else "calculator")
         label_p(base, d, lt)
+    B_FY, B_CY = [float(x) for x in os.environ.get("FF_BL", "845,1140").split(",")]
+    T_INT = cue("per cent interest")
+    B_GAP = tuple(float(x) for x in os.environ.get("FF_BG", "70,70,58,58").split(","))
     BEATS = [SF.short_b, b2]
-    DEV += [T_SAME, T_ROSE, T_THINGS]
+    DEV += [T_SAME, T_ROSE, T_THINGS, T_INT]
     CUES = [("row Interest earned / £253 (frame one)", 1.06, None), ("row Balance after a year / £10,253", T_BAL, "ten thousand two hundred and fifty three"),
             ("underline AFTER A YEAR OF INTEREST", T_SAME, "that same year"), ("note Example: prices up 3.5%", T_ROSE, "prices rose"),
             ("label Same goods now cost", T_THINGS, "the things ten thousand pounds"),
-            ("row Same goods now cost / £10,350", T_GOODS, "ten thousand three hundred and fifty"), ("£97 SHORT (ending)", T_END_LINE, "these are example figures"),
+            ("row Same goods now cost / £10,350", T_GOODS, "ten thousand three hundred and fifty"), ("label pulse (ending)", T_END_LINE, "these are example figures"),
             ("ring on £97 SHORT", T_RING, "two point five three per cent interest")]
 if WHICH == "C":
     HOPS += [cue("fourteen pounds eighteen"), cue("here's why")]
     S1, S2, S3 = cue("a little less"), cue("quietly shrinking"), cue("just a smaller one")
-    T_EX, T_TG = cue("three and a half per cent inflation"), cue("the bank of england's target"); DEV += [S1, S2, cue("that is all inflation")]
+    T_EX, T_TG = cue("three and a half per cent inflation"), cue("the bank of england's target"); DEV += [S1, S2, cue("that is all inflation")]; T_TWO = cue("is two per cent")
     def c2(base, d, lt, cam):
         shorts.blob(base, cam, "blobO", 760, 1150, .12)
         pic(base, lt, "trolley", CX, 470, 250, BEATS_T[1] - .45, (cue("the same shop costs more"),), ("o", 150), -4)
         k = 1 - .1 * ease((lt - S1) / .5) - .1 * ease((lt - S2) / .5) - .1 * ease((lt - S3) / .5); appear(lt, S3, .4, "pop")
         sz = 240 * k; ct, ch = shorts.cap("a", sz); T(d, CX, 790 + ch / 2, "£20", sz, "a", INK, "ms", 1, PAPER)
-        pic(base, lt, "coins", CX, 1075, 200, BEATS_T[1] - .45, (cue("each pound buys"),), ("k", 124), 5, scale=1 - (1 - k) * .5)
+        cb = pic(base, lt, "coins", CX, 1075, 200, BEATS_T[1] - .45, (cue("each pound buys"),), ("k", 124), 5, scale=1 - (1 - k) * .5)
+        if cb: rec("b", cb, "picture coins (scene 2)")
         label_p(base, d, lt)
     def c3(base, d, lt, cam):
         shorts.blob(base, cam, "blobO", 760, 1150, .12)
         tag(base, lt, CX, 362, "10 YEARS LATER", 50, -2, ORANGE, INK, 3, "a", None, (24, 12))
         shorts.TB(d, CX, 410, "WHAT IT BUYS, IN TODAY'S MONEY", shorts.fz("WHAT IT BUYS, IN TODAY'S MONEY", 54, "a", 520), "a", INK, "m", 1)
         shorts.fig(d, lt, CX, 490, g(FG.NOTE, 2), 190, -2, INK, "m", maxw=480, snd=False)
-        shorts.notes(d, lt, CX, 690, "at 3.5% a year", 54, -2, MUTED, al="m", maxw=440)
-        box = (130, 820, 950, 1150); panel(base, lt, box, BEATS_T[2] - .45, CARD, seed=44)
+        shorts.notes(d, lt, CX - 2.4, 690, "at 3.5% a year", 54, -2, MUTED, al="m", maxw=440)      # glyph box centred on 540
+        box = (130, 820, 950, 1175); panel(base, lt, box, BEATS_T[2] - .45, CARD, seed=44); rec("b", box, "card")
         pill(base, d, lt, 175, 880, "Example", T_EX); shorts.TB(d, 178, 920, "Our example: 3.5%", 46, "sb", (232, 112, 12), "l", fa(lt, T_EX + .1), CARD)
-        pill(base, d, lt, 175, 1040, "Real, standing target", T_TG); shorts.TB(d, 178, 1080, "Bank of England target: 2%", 46, "sb", INK, "l", fa(lt, T_TG + .1), CARD)
+        pill(base, d, lt, 175, 1062, "Real, standing target", T_TG); shorts.TB(d, 178, 1102, "Bank of England target: 2%", 46, "sb", INK, "l", fa(lt, T_TG + .1), CARD)
+        u_ = ease((lt - (T_EX - .4)) / .35)                           # the coins carry over from scene 2: centred in the card, then aside for the lines
+        pic(base, lt, "coins", CX + (805 - CX) * u_, 985 + (925 - 985) * u_, 170, -2, (), ("k", 104), 5, scale=.85 - .25 * u_)
+        wb = tw("Bank of England target: 2%", 46, "sb"); underline(d, 178, 178 + wb, 1102 + shorts.cap("sb", 46)[1] + 14, appear(lt, T_TWO, .45, "marker"), MUTED, 5)
         label_p(base, d, lt)
     BEATS = [SF.short_c, c2, c3]
     CUES = [("myth crossed out, £14.18 lands (frame one)", 1.0, None), ("£20 shrinks 1", S1, "a little less"), ("£20 shrinks 2", S2, "quietly shrinking"),
             ("£20 shrinks 3", S3, "just a smaller one"), ("Example + Our example: 3.5%", T_EX, "three and a half per cent inflation"),
-            ("Real, standing target + Bank of England target: 2%", T_TG, "the bank of england's target")]
+            ("Real, standing target + Bank of England target: 2%", T_TG, "the bank of england's target"), ("underline under the 2% line", T_TWO, "is two per cent")]
 LBL_PULSE.append(cue("these are example figures"))
 assert len(BEATS) == len(BEATS_T) - 1
 EC = SF.end_card(WHICH)
 CAM = SF.CAM
 def stage_at(i, t, fit=False):
     fn = EC if i == len(BEATS) else BEATS[i]; lt = 5.0 if i == len(BEATS) else t
-    return stage(fn, lt, kit.cam_at(CAM, (5.0 if i == len(BEATS) else t), 10), None, fit)
+    cam = kit.cam_at(CAM, (5.0 if i == len(BEATS) else t), 10) if i in (0, len(BEATS)) else (MX, MY, 1.0)   # round 2: no sway after frame one
+    return stage(fn, lt, cam, None, fit)
 def frame(t, fit=False, captions=True):
     starts = BEATS_T[:-1] + [T_END]; i = max(j for j, s in enumerate(starts) if t >= s or j == 0)
     nxt = starts[i + 1] if i + 1 < len(starts) else None
@@ -321,17 +360,76 @@ def frame(t, fit=False, captions=True):
     return (out, items) if fit else out
 
 # ---------------- checks ----------------
-def checks(step=.1):
-    bad = {}; n = 0; t = 0.0; gaps, gaps0, cents, txts = [], [], [], set(); starts = BEATS_T[:-1] + [T_END]
-    while t < TOTAL - 1e-6:
+HUDN = None
+CENTRED = {"A": {g(FG.P) + " in an average easy-access account"}, "B": {"AFTER A YEAR OF INTEREST"},
+           "C": {"£20", "trolley", "10 YEARS LATER", "WHAT IT BUYS, IN TODAY'S MONEY", "£14.18", "at 3.5% a year"}}[WHICH] | {LBL}
+def band2(items):
+    """Largest vertical gap (y 290-1340) with no text or picture in it. Cards do not count as content (QA round 1): a blank card is empty."""
+    hud = kit.hud(); bs = [b for k, b, n in items if k in "ti" and n not in ("logo", "disclaimer", hud[5]) and b[3] > 290 and b[1] < 1340 and b[1] < 1345]
+    bs = [b for b in bs if not (b[1] >= 1345)]; ys = sorted((max(290, b[1]), min(1340, b[3])) for b in bs if b[1] < 1340); gap = 0; cur = 290; at = 290
+    for y0, y1 in ys:
+        if y0 - cur > gap: gap, at = y0 - cur, cur
+        cur = max(cur, y1)
+    if 1340 - cur > gap: gap, at = 1340 - cur, cur
+    return round(gap), round(at)
+def blocks(items):
+    """Centre x of every block designed to sit on x 540: explicit block records plus the named centred texts and pictures."""
+    out = {}
+    for k, b, n in items:
+        if k == "b" or (k in "ti" and n in CENTRED): out[n if k == "b" else ("text " if k == "t" else "picture ") + n] = round((b[0] + b[2]) / 2, 1)
+    return out
+def in_transition(t): return any(s0 - TR_ <= t < s0 for s0 in BEATS_T[1:])
+def checks(step=.1, times=None):
+    bad = {}; n = 0; gaps1, gaps2, txts, cen = [], [], set(), {}
+    ts_ = times if times is not None else [round(i * step, 3) for i in range(int(TOTAL / step) + 1) if i * step < TOTAL]
+    for t in ts_:
         out, items = frame(t, True); n += 1
         for s_, why in kit.fit_items(items): bad.setdefault((s_, why), round(t, 2))
         txts |= {s_ for k_, b_, s_ in items if k_ == "t" and s_}
-        in_tr = any(s0 - TR_ <= t < s0 for s0 in starts[1:])
-        if items and not in_tr and t < T_END: gp, cx_ = SF.band(items); (gaps if t >= 3.0 else gaps0).append((gp, round(t, 2))); cents.append(cx_)
-        t = round(t + step, 3)
+        if in_transition(t) or t >= T_END: continue
+        gp = band2(items) + (round(t, 2),)
+        if t < BEATS_T[1]: gaps1.append(gp)
+        else:
+            gaps2.append(gp)
+            for k_, v in blocks(items).items(): lo, hi = cen.get(k_, (v, v)); cen[k_] = (min(lo, v), max(hi, v))
+    off = {k_: v for k_, v in cen.items() if abs(v[0] - CX) > 2 or abs(v[1] - CX) > 2}
     return dict(samples=n, problems=[f"{s_!r} {why} @{tt}s" for (s_, why), tt in sorted(bad.items(), key=lambda kv: kv[1])],
-                largest_empty_band_px=max(gaps), largest_empty_band_frame_one_0_3s_px=max(gaps0), content_centre_px=[min(cents), max(cents)], texts=sorted(txts))
+                empty_band_after_frame_one_px=max(gaps2) if gaps2 else None, empty_band_scene1_px=max(gaps1) if gaps1 else None,
+                block_centres_after_frame_one=cen, blocks_off_540_by_more_than_2px=off, texts=sorted(txts))
+def frame_one_blocks():
+    """Frame-one blocks (approved stills; the camera sway of the approved stills applies) at 0.0, 1.0, 1.5, 3.0 s."""
+    names = {"A": [["WHAT £10,000 IN SAVINGS"], ["BUYS AFTER 10 YEARS"], ["£9,101"], ["BALANCE: £12,838"], [LBL]],
+             "B": [["EARNED", "£253,", "STILL"], ["£97 SHORT"], ["AFTER A YEAR OF INTEREST"], ["Interest earned", "calculator"], [LBL]],
+             "C": [["£14.18"], ["10 YEARS LATER"], ["WHAT IT BUYS, IN TODAY'S MONEY", "WHAT", "IT", "BUYS,", "IN", "TODAY'S", "MONEY"], ["at 3.5% a year"], [LBL]]}[WHICH]
+    out = {}
+    for t in (0.0, 1.0, 1.5, 3.0):
+        _, items = frame(t, True)
+        for grp in names:
+            bs = [b for k, b, n in items if k in "ti" and n in grp]
+            if bs: out.setdefault(" + ".join(grp[:3]), []).append(round((min(b[0] for b in bs) + max(b[2] for b in bs)) / 2, 1))
+    return out
+def ring_clearance(t):
+    """B: smallest distance (px) from the orange ring stroke to the dark ink of "£97 SHORT", measured on the frame."""
+    import cv2
+    out = frame(t, captions=False); bx = [b for k, b, n in frame(t, True)[1] if k == "b" and n == "£97 SHORT"][0]
+    x0, y0, x1, y1 = int(bx[0] - 120), int(max(bx[1] - 110, 792)), int(bx[2] + 120), int(min(bx[3] + 100, 1060)); reg = out[y0:y1, x0:x1].astype(int)
+    gx0, gy0, gx1, gy1 = int(bx[0] - 6 - x0), int(bx[1] - 6 - y0), int(bx[2] + 6 - x0), int(bx[3] + 12 - y0)
+    ink = np.zeros(reg.shape[:2], np.uint8); ink[gy0:gy1, gx0:gx1] = (reg[gy0:gy1, gx0:gx1].sum(axis=2) < 200); ring = (reg[:, :, 0] > 170) & (reg[:, :, 2] < 140) & (reg[:, :, 0] - reg[:, :, 2] > 70)
+    dt = cv2.distanceTransform(1 - ink, cv2.DIST_L2, 5); return round(float(dt[ring].min()), 1), int(ring.sum())
+def pacing_table():
+    return [dict(transition=f"scene {i + 1} -> {'end card' if i == len(TRANS) - 1 else 'scene ' + str(i + 2)}", last_word_end=round(tr["last_word_end"], 2),
+                 slide_start=round(tr["slide_start"], 2), slide_end=round(tr["slide_end"], 2), dwell_s=tr["dwell"],
+                 next_first_word=round(tr["next_first_word"], 2) if tr["next_first_word"] else None) for i, tr in enumerate(TRANS)]
+def still_times():
+    st = {"f1_0.0": 0.0, "f1_1.0": 1.0, "f1_1.5": 1.5, "f1_3.0": 3.0}
+    for i, tr in enumerate(TRANS):
+        st[f"tr{i + 1}_before"] = round(tr["slide_start"] - 1 / 30, 3); st[f"tr{i + 1}_after"] = round(tr["slide_end"] + 1 / 30, 3)
+    t = 4.0
+    while t < T_END - .2:
+        if not in_transition(t): st[f"every2s_{t:.1f}"] = round(t, 2)
+        t += 2.0
+    for n_, tc, _ in CUES: st["cue_" + re.sub(r"[^A-Za-z0-9]+", "_", n_)[:28]] = round(tc + .7, 2)
+    st["endcard"] = round(T_END + 1.0, 2); return dict(sorted(st.items(), key=lambda kv: kv[1]))
 ALLOWED = {"General information, not financial advice", LBL, "Example", "Real, standing target", "AFTER A YEAR OF INTEREST", "Interest earned", "£253",
            "Balance after a year", "£10,253", "Same goods now cost", "£10,350", "£97 SHORT", "Prices rising", "3.5% a year", "Interest rate", "2.53%",
            "£10,000 in an average easy-access account", "WHAT £10,000 IN SAVINGS", "BUYS AFTER 10 YEARS", "£9,101", "BALANCE: £12,838",
@@ -447,6 +545,25 @@ if __name__ == "__main__":
     elif m == "check":
         c = checks(); ev, mx = pacing(); c["unlisted_texts"] = [s_ for s_ in c.pop("texts") if s_ not in ALLOWED and s_ not in {r[2] for r in CAPROWS} and s_ not in DISCLOSURE and s_ not in SF.NEXT[WHICH] and s_ not in " ".join(SF.wrap(DISCLOSURE, 40, "sb", 640))]
         c["longest_spell_without_development_s"] = mx; print(json.dumps(c, indent=1, ensure_ascii=False))
+    elif m == "stills":
+        od = os.path.join(SHD, "stills_r2"); os.makedirs(od, exist_ok=True); st = still_times(); rows_ = []
+        for n_, t in st.items():
+            fr = frame(t); pth = os.path.join(od, f"e05_short{WHICH}_{n_}_t{t:05.2f}s.jpg"); Image.fromarray(fr).save(pth, quality=92)
+            _, items = frame(t, True); rows_.append(dict(still=os.path.basename(pth), t=t, fit_problems=len(kit.fit_items(items)), empty_band_px=band2(items)[0] if not in_transition(t) and t < T_END else None))
+        ims = [Image.open(os.path.join(od, r["still"])).resize((216, 384), Image.LANCZOS) for r in rows_]; cols = 8; rr = (len(ims) + cols - 1) // cols
+        sh = Image.new("RGB", (216 * cols, 384 * rr), INK); dd = ImageDraw.Draw(sh)
+        for j, im in enumerate(ims): sh.paste(im, (216 * (j % cols), 384 * (j // cols))); dd.text((216 * (j % cols) + 4, 384 * (j // cols) + 3), f"{rows_[j]['t']:.2f}s", fill=(255, 60, 60))
+        sh.save(os.path.join(od, f"e05_short{WHICH}_r2_sheet.jpg"), quality=86)
+        c = checks(); ev, mx = pacing()
+        c["unlisted_texts"] = [s_ for s_ in c.pop("texts") if s_ not in ALLOWED and s_ not in {r[2] for r in CAPROWS} and s_ not in DISCLOSURE and s_ not in SF.NEXT[WHICH]]
+        rep = dict(short=WHICH, total_s=TOTAL, end_card_s=ECD, beats=BEATS_T, pacing_SHORTS4=pacing_table(), stills=rows_, checks_every_0_1s=c,
+                   longest_spell_without_development_s=mx, frame_one_block_centres=frame_one_blocks(), logo_box=[round(x, 1) for x in kit.hud()[2]],
+                   cues=[(n_, round(t_, 2), w_ and round(cue(w_), 2)) for n_, t_, w_ in CUES], captions=[[round(a_, 2), round(b_, 2), s_] for a_, b_, s_ in CAPROWS],
+                   segments=plan()["segments"])
+        if WHICH == "B": rep["ring_clearance_px_at"] = {f"{t:.2f}": ring_clearance(t) for t in (T_RING + .7, T_END - .6)}
+        json.dump(rep, open(os.path.join(od, f"e05_short{WHICH}_r2_stills_checks.json"), "w"), indent=1, ensure_ascii=False)
+        print(json.dumps({k_: rep[k_] for k_ in ("total_s", "pacing_SHORTS4", "longest_spell_without_development_s", "frame_one_block_centres")}, ensure_ascii=False))
+        print(json.dumps({k_: v for k_, v in c.items()}, ensure_ascii=False)); print(rep.get("ring_clearance_px_at"))
     elif m == "sheet":
         ts_ = [0.0, 1.0, 1.5, 3.0] + [x for b in BEATS_T[1:-1] for x in (b + .3,)] + [c_[1] + .6 for c_ in CUES[1:]] + [T_END + 1.0]
         print(sheet(os.path.join(WORK, "sheet.jpg"), sorted(set(round(x, 2) for x in ts_))))

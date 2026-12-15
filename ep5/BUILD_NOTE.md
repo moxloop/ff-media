@@ -216,3 +216,25 @@ Built from "Script: E05 inflation" section 5, "Shorts narration for approval (Sc
   effects 14 / 14 / 15 (Episode 01 set); figures from figures.py (asserted) and figures_check.py passes.
 - Not possible here: tone check against an Episode 01 clip (no E01 audio on the hub or file host, as before); automatic speech recognition
   of the new clips (model host blocked). New clips are the same voice, model and settings; pause structure and length match the text.
+
+## Shorts A, B, C round 2 STILLS (Tue 15 Dec 2026, about 11:40 UK): QA round 2 of 2, stills-first (QA-3); NO final render yet
+Darran (chat ~10:55): A's bridge reworded "Here's where the other money goes." (1 new Runway clip shorts/audio/shA_bridge.mp3, about 1 credit;
+shA_hook now used only up to "worth."); 30 s is a guide, not a hard stop, so every slide keeps the full dwell. Darran (~10:57): stills first,
+render only after QA passes the stills. The round 1 renders (e05_short{A,B,C}.mp4, commit d1aece4) stay in shorts/ for comparison; they are superseded.
+Correction to the round 1 note: B's calculator slide was shortened from 1.0-1.5 s to 1.0-1.1 s and the tag pop moved 0.06 s (1.0 -> 1.06 s).
+- Stills: shorts/stills_r2/ (A 26, B 29, C 31 frames, timestamps in names; per Short a sheet and e05_short{X}_r2_stills_checks.json with the
+  pacing table, cues, captions, per-block centres, fit and band values). Frame one 0-3 s and the end cards are unchanged from the approved stills.
+- Fix 1 (SHORTS-4): timeline rebuilt: every slide starts 0.85 s after the last spoken word, lands 0.40 s later; next voice 0.06 s after landing.
+  Lengths: A 31.18 s, B 30.60 s, C 34.00 s (end cards 4.0 s each).
+- Fix 2 (A 14.7-21 s): the trolley and coins fill the two row slots, centred, from the start of scene 2; each slides left and shrinks as its
+  figure is spoken and the row lands beside it (picture + row one block, centred on 540). Hops on "prices just rise", "than the interest",
+  "no statement shows it".
+- Fix 3 (B 8.6-18.5 s): rows at 465/575/685 (x 220-860, centred); the trolley holds slot 3, steps right for the label (16.02 s) and leaves
+  before the value (18.53 s); "£97 SHORT" sits in the lower card from the start of scene 2 (no longer pops in the ending); the calculator
+  fills the bottom slot and slides right when "Example: prices up 3.5%" lands beside it (13.58 s).
+- Fix 4 (B ring): CIRCLE-1 ring gap 70/70/58/58 px: measured 29.2 px from the ring stroke to the "£97 SHORT" ink (frame-one ring 27 px).
+- Fix 5 (centring): every scene-2/3 block recorded and asserted within 2 px of x 540 on every 0.1 s frame; camera sway removed after frame
+  one (frame one keeps the approved stills' sway: centres 534.7-540.4 px).
+- Empty bands now count text and pictures only (a blank card is empty): A 146 px, B 142 px after frame one; C scenes 2: 103 px; C scene 3
+  over 150 px only from 22.0 to 26.3 s (the small card before the 2% line lands; QA round 1 item 8 accepted it; the coins now hold it until 23.9 s).
+- Fit check 0 problems every 0.1 s (A 312, B 306, C 340 samples) and on every still; longest spell without a development 3.23 / 3.04 / 3.12 s.

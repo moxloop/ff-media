@@ -10,7 +10,9 @@
   "shB_hook": "34126feb-5831-4567-ad8b-b63c72945b11",
   "shB_end": "867b134e-7f3c-4808-8cbd-081c1c35a5e4",
   "shC_hook": "bf7b1055-4342-43c4-8087-06eee65d2bf0",
-  "shC_end": "d9c3b7d2-91e2-4892-b79c-70b9fd812881"
+  "shC_end": "d9c3b7d2-91e2-4892-b79c-70b9fd812881",
+  "shA_bridge": "07270f1e-a1d1-4031-a058-f388951bc02e"
  },
- "credits_estimate": "eleven_v4 5 credits per 1,000 characters, rounded up per call, minimum 1: six calls under 200 characters = 6"
+ "credits_estimate": "eleven_v4 5 credits per 1,000 characters, rounded up per call, minimum 1: six calls under 200 characters = 6",
+ "note_r2": "shA_bridge: reworded bridge 'Here's where the other money goes.' (Darran, chat 15 Dec about 10:55), voiced 15 Dec about 10:57, 1 call, about 1 credit. shA_hook is now used only up to 'worth.' (its old bridge is cut off)."
 }
