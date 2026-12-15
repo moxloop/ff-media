@@ -98,11 +98,12 @@ def short_c(base, d, lt, cam):
         stroke(d, [(160, y + ch * .56), (170 + tw(s_, 92, "a") / 2, y + ch * .44), (182 + tw(s_, 92, "a"), y + ch * .52)], appear(lt, 1.0 + i * .16, .3, "marker" if i == 0 else None), ORANGE, 10, 30 + i, 1.6)
         y += ch * 1.34
     tag(base, lt, 770, 340, "MYTH", 56, -2, ORANGE, INK, -7, "a", None, (20, 12))
-    mover(base, lt, "coins", (CX, 975, 330), (760, 1130, 170), 1.0)
-    tag(base, lt, 150 + tw("10 YEARS LATER", 50, "a") / 2 + 24, 772, "10 YEARS LATER", 50, 1.0, ORANGE, INK, 3, "a", "pop", (24, 12))
-    kline(d, lt, 150, 820, [("WHAT IT BUYS, IN TODAY'S MONEY", 1.15, INK, None)], shorts.fz("WHAT IT BUYS, IN TODAY'S MONEY", 54, "a", 520), "a")
-    shorts.fig(d, lt, 160, 900, g(FG.NOTE, 2), 190, 1.25, INK, "l", maxw=480, hk="o", snd=True)
-    shorts.notes(d, lt, 160, 1110, "at 3.5% a year", 54, 2.3, MUTED, maxw=440)
+    # Darran 15 Dec 2026 09:00: the £14.18 block (tag, line, figure, note) centred on x 540, as the other Shorts; coins move to the right of the note.
+    mover(base, lt, "coins", (CX, 975, 330), (825, 1165, 110), 1.0, .25)
+    tag(base, lt, CX, 772, "10 YEARS LATER", 50, 1.1, ORANGE, INK, 3, "a", "pop", (24, 12))
+    kline(d, lt, CX, 820, [("WHAT IT BUYS, IN TODAY'S MONEY", 1.15, INK, None)], shorts.fz("WHAT IT BUYS, IN TODAY'S MONEY", 54, "a", 520), "a", "m")
+    shorts.fig(d, lt, CX, 900, g(FG.NOTE, 2), 190, 1.25, INK, "m", maxw=480, hk="o", snd=True)
+    shorts.notes(d, lt, CX, 1110, "at 3.5% a year", 54, 2.3, MUTED, al="m", maxw=440)
     label(base, d, lt)
 NEXT = {"A": "Next: the one sum that checks any account", "B": "Next: what ten years of this does", "C": "Next: can a savings rate keep up?"}
 def end_card(key):

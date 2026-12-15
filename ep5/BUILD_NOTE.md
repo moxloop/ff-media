@@ -169,3 +169,16 @@ Changed: video stills 31, 32, 34 (only); all 15 Shorts frames; thumbnail A. Open
 - Voice: each clip starts at scene start + 0.30 s; measured onsets on a voice-only stem 0.03-0.09 s after that (the clips' own lead-in).
   Captions: out/e05_full.srt, 102 cues, word for word the narration (asserted); each scene's first cue at the planned voice start (0.03-0.09 s
   before the measured onset); last cue = the AI disclosure line word for word, 7:21.77-7:33.77 (the whole 12 s end card).
+
+## Shorts A, B, C video build (Tue 15 Dec 2026): Short C £14.18 block centred; video build BLOCKED on narration
+- Existing Short videos: none. Branch ep5 holds only the 15 Shorts stills (shorts/stills/), the sheet and build/shorts_frames.py; no Short mp4, voice
+  clip, captions or render script; the hub notes record none either. Nothing to reuse beyond the stills build.
+- Darran (15 Dec 09:00, "go for your recommendation"): Short C's £14.18 block ("10 YEARS LATER" tag, "WHAT IT BUYS, IN TODAY'S MONEY", £14.18, "at 3.5% a year")
+  is centred on x 540 like A and B. Measured centres: tag 535, line 535.5 (x 276-795), £14.18 535 (x 311-759), note 538. Coins now land at
+  (825, 1165), 110 px (box x 779-863, y 1106-1220): 40.2 px from the nearest text at 1.5 s, 43.5 px at 3.0 s; 47.9 px from the label card.
+  Coins slide 1.0-1.25 s (was 1.0-1.5 s) and the "10 YEARS LATER" tag pops at 1.1 s (was 1.0 s) so the slide never crosses text.
+  Fit check Short C 0-3 s every 0.01 s (301 samples): 0 problems (before: transient problems at 1.05-1.1 s). Text x range 165-855 (safe area 110-870).
+  Changed stills: shortC_t1.5s, shortC_t3.0s (+ the sheet). A, B and all other C stills byte-identical. Largest empty band C: 124/124/48/48 px.
+- BLOCKED: the Shorts' scripted spoken lines (Script tab section 5 hook lines, bridges, endings) are not in any existing voice clip, and the middle
+  of each Short is not written out (endings start with "..."). Building from the long-video clips alone would reword the script. Needs Darran's
+  decision (new voicing, about 6 Runway credits) and the Script writer's full Short narration. No paid generation made; no Short rendered.
