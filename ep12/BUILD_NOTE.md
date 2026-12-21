@@ -71,3 +71,11 @@ Runway: 5 speech generations (Eleven v4, 2+2+4+5+3 = about 16 credits by the pub
 4. Scene 3: the note "same 4.9% rate, same £400 fee" is written when "four point nine per cent" is spoken; its arrow joins once 7.7% lands.
 5. Hook: the scene plan gives no headline for the hook, so none is drawn; the token keeps "4.9% / THE RATE ON THE ADVERT" top left after the transform.
 6. Pictures with no scripted text, for pacing: coins (scenes 4 and 5), calendar (scene 6, "less time to spread it over"). Scene 4 and 6 name no picture in the scene plan.
+
+## Opening render (Mon 21 Dec 2026, evening, coordinator GO after QA round 1 FIX 1): ep12/out/e12_opening.mp4
+- Render: build/render.py all (reuses audio/s01-s06; no new paid generation). H.264 veryfast crf 19, 1920x1080 30 fps yuv420p, AAC 192k 48 kHz; 182.53 s (0:00-3:02.53, scenes 1-6), 79.1 MB.
+- Review copy for Darran: out/e12_opening_review.mp4 (crf 32, preset slow, tune animation, AAC 96k), 11.5 MB, 182.55 s.
+- Loudness -16.0 LUFS integrated, true peak -1.9 dBTP (two-pass linear loudnorm + limiter). 48 effects (pop 21, slide 9, marker 9, whoosh 6, ticks 1 trimmed to the count, chime 1, sting 1).
+- Render against the stills: 20 stills, 28-41 dB at the still times; re-measured at the nearest frame (one-frame seek offset) the low ones are 38-40 dB (same picture). Frame 0 disclaimer and logo regions 35.9 / 34.6 dB against still 01.
+- Captions: out/e12_opening.srt, 43 cues, word for word the narration (asserted), "per cent" as spoken; the last cue (scene 6 hold) is the AI disclosure line word for word.
+- Checksums: out/RENDER_SHA256SUMS. Full measured results: out/e12_opening_checks.json.
