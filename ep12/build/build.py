@@ -265,7 +265,17 @@ def cam_bill(L):
 ROWS5 = [("Loan A, 5.9%, no fee: monthly", g(FG.A60, 2)), ("Loan A: interest", g(FG.IA60)), ("Loan B, 4.9% + £400 fee: monthly", g(FG.B[60], 2)),
          ("Loan B: total cost", g(FG.COSTB)), ("Difference", g(FG.DIFF))]
 TOTAL5 = ("Loan B's true APR", FG.HOOK["result"]); FOOT5 = "Fee added to the loan, so £10,400 is borrowed"; SIDE5 = "higher than loan A all along"
-NEXT5 = "NEXT WEEK: what to sort first, second and third"
+NEXT5 = "NEXT WEEK: what to sort first, second and third"; NEXT5_LINES = ["NEXT WEEK:", "what to sort first, second and third"]
+assert " ".join(NEXT5_LINES) == NEXT5
+def tag2(base, d, lt, cx, cy, lns, size, t0, fill=CARD, fg=INK, padx=28, pady=18, dy=0.0):
+    """Two-line paper tag (the kit tag() is one line): pops in at t0. Records the card and each line for the fit check."""
+    u = clamp((lt - t0) / .42); appear(lt, t0, .42, "pop")
+    if u <= 0: return
+    e = .6 + .4 * back(u); ch = cap("o", size); gap = .45 * ch; tw_ = max(tw(l, size, "o") for l in lns)
+    w, h = (tw_ + 2 * padx) * e, (len(lns) * ch + (len(lns) - 1) * gap + 2 * pady) * e; cy = cy + dy; box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    paste(base, panel_sprite(int(w * S), int(h * S), fill, 57), X(box[0]) - PAD, X(box[1]) - PAD, min(1, u * 2)); rec("c", box, "tag2")
+    y = box[1] + pady * e
+    for l in lns: T(d, cx, y + ch * e / 2, l, size * e, "o", fg, "mm", min(1, u * 2), fill); y += (ch + gap) * e
 SX0, SX1 = 300, 1260; SPITCH = 40; SH5 = 150 + SPITCH * 2 * 5 + 78 + 122; SY0 = 545 - SH5 / 2; SY1 = SY0 + SH5
 def _L5(k): return SY0 + 150 + SPITCH * k
 SXL, SXR = SX0 + 62, SX1 - 56
@@ -302,7 +312,7 @@ def s_calc(base, d, lt, cam):
         T(d, SXL, SY1 - 44, FOOT5, 22, "r", MUTED, "lm", fa(lt, c("so you're really")), CARD)
     pic(base, lt, "coins", 1560, 470, 190, .6, rot=5, disc=("k", 118), scale=pulse(lt, [c("loan b four point nine"), c("work out loan")], .06, .7))
     lines(d, lt, 1560, 630, SIDE5, 50, c("higher than loan a"), 520, MUTED, PAPER, "ma")
-    tag(base, lt, 1585, 800, NEXT5, 26, c("next week's video"), CARD, INK, -2, "o", "pop", (18, 12))
+    tag2(base, d, lt, 1585, 805, NEXT5_LINES, 40, c("next week's video") + .9, dy=hop(lt, [c("what to sort first")], 10, .6))       # QA r1 FIX 1: capitals 24 px -> about 33 px (type 40)
     dev(c("work out loan"), c("ten thousand pounds each"), c("loan b four point nine"), c("so you're really"), c("one hundred and ninety five"), c("only about three"), c("and it isn't"), c("easy to miss"), c("what to sort first"), c("subscribe and"))
 def cam_calc(L):
     c = C("s05"); t_rows, t_total, t_hl = calc_times()

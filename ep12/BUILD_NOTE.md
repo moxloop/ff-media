@@ -55,6 +55,12 @@ Scene 5 ends at 2:30.44 (too short for "about 3 minutes"); scene 6 is the scene 
 | Glyphs | Every character on screen exists in its font (Oswald, Caveat, Anton, Inter). |
 | Not applicable at this stage | AI-voice disclosure (end card, description, captions: render and later stages); loudness (-16 LUFS / TP): no mix yet; captions; Shorts; thumbnails. |
 
+## QA round 2 of 2 hand-off (Mon 21 Dec 2026, evening): QA round 1 FIX 1
+Changed scene only: scene 5 (1:32.26-2:30.44), still 17 (2:26.94). Everything else unchanged (other 19 stills byte-identical to commit 193a94c).
+- FIX 1: the "NEXT WEEK: what to sort first, second and third" tag is now a two-line paper tag ("NEXT WEEK:" / "what to sort first, second and third"), type 24 -> 40 (Oswald), capitals 33.1 px high in frame (were about 21-24). It pops 0.9 s after "next week's video", once the camera has pulled back from the 6.6% push, and hops on "what to sort first".
+- Measured: fit check PASS (1,826 samples every 0.1 s); tag box x 1278-1894, y 749-870 at 2:26.94; text inside the tag 10.5 px settled (8.0 px smallest during its pop, rule 6); 26 px from the frame edge; 57 px below the side note; on-screen text check passes (62 strings, 0 extra; the tag text is the scripted string split over two lines); longest spell without a development in scene 5 still 5.5 s.
+- Darran (chat): E06 on Thu 31 Dec stands (scene 5 line and tag unchanged); the bar settle is acceptable as "appears whole"; hook with three figures and the ~7:20 runtime are fine as approved.
+
 ## Paid generations
 Runway: 5 speech generations (Eleven v4, 2+2+4+5+3 = about 16 credits by the published rate). E05's opening used 5 clips (about 15) plus 1 image. No image or video generation. vidIQ: none.
 
