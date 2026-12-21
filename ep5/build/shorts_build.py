@@ -625,8 +625,8 @@ def mix_audio():
     m = json.loads(e[e.rindex("{"):e.rindex("}") + 1])
     ln = (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
           f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-    fin = f"{sd}/final.wav"
-    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"{ln},aresample=192000,alimiter=limit=0.79:attack=1:release=60:level=false,aresample=48000", "-ar", "48000", fin])
+    fin = f"{sd}/final.wav"; LIM = .79 if WHICH in "AB" else .77     # C (21 Dec): ~0.2 dB more limiter headroom so the AAC true peak stays under -1.8
+    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"{ln},aresample=192000,alimiter=limit={LIM}:attack=1:release=60:level=false,aresample=48000", "-ar", "48000", fin])
     e = run(["ffmpeg", "-hide_banner", "-nostats", "-i", fin, "-filter_complex", "ebur128=peak=true", "-f", "null", "-"]).stderr; tail = e[e.rindex("Summary:"):]
     from collections import Counter
     return fin, dict(effects=len(ev), by_kind=dict(Counter(x[1] for x in ev)), voice_segment_LUFS_before=[round(x, 1) for x in lev], voice_level_LUFS=-20.0,

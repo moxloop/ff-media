@@ -329,3 +329,13 @@ QA stills round 1 failed all three (hub, 'Episode 05 production notes'). Whole l
   (-50 dB); captions word for word, disclosure last (45.68-49.68 s, end card), sentence cues 0.05 s before the voice, joins 0.000 s;
   first frames 0.0 / 1.0 / 3.0 s vs build 40.6 / 40.4 / 39.7 dB; render vs the 42 passed stills 38.9-41.3 dB; largest empty band 149 px
   (build boxes at every 1/30 s frame the render was drawn from; fit 0 problems).
+
+## Short C FINAL render (Mon 21 Dec 2026, GO after Darran approved B 12:50): QA round 1 of 1 final (render)
+- shorts/e05_shortC.mp4 (46.91 s), .srt (22 cues), e05_shortC_render_checks.json, render_frames/e05_shortC_render_t*.jpg. From the passed
+  round 2 stills build (90ccf17), no layout change; same method and encode as B; caption cues end at the next cue's start. Only audio
+  change: limiter ceiling 0.77 (A/B 0.79) so the AAC true peak stays under -1.8. A and B files untouched.
+- Measured on the mp4: -16.1 LUFS, true peak -2.2 dBTP; dwell on the mp4's audio 1.00 / 1.00 / 0.99 / 0.99 s (-50 dB); captions word for
+  word, disclosure last (42.91-46.91 s), joins 0.000 s, sentence cues 0.05 s before the voice; first frames vs build 40.8 / 40.7 / 39.6 dB;
+  render vs the 42 passed stills 38.7-40.8 dB; largest empty band 148 px by the build's boxes at every 1/30 s frame (fit 0) and
+  142 px (16.57 s) by a pixel scan of all 1407 decoded frames (y 290-1340, x 150-930; a row is content if > 6 pixels differ from the
+  row's median colour by > 90).

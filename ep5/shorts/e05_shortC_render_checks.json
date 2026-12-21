@@ -1,0 +1,85 @@
+{
+ "duration_s": 46.91,
+ "streams": [
+  "h264 1080x1920 30/1 ",
+  "aac x 0/0 48000"
+ ],
+ "loudness_LUFS": -16.1,
+ "true_peak_dBTP": -2.2,
+ "mp4_audio_lag_samples": 48,
+ "dwell_on_mp4_audio": [
+  {
+   "transition": "scene 1 -> scene 2",
+   "slide_start": 12.775,
+   "last_voice_50dB": 11.78,
+   "dwell_50dB": 0.995,
+   "last_voice_45dB": 11.74,
+   "dwell_45dB": 1.035
+  },
+  {
+   "transition": "scene 2 -> scene 3",
+   "slide_start": 21.775,
+   "last_voice_50dB": 20.78,
+   "dwell_50dB": 0.995,
+   "last_voice_45dB": 20.77,
+   "dwell_45dB": 1.005
+  },
+  {
+   "transition": "scene 3 -> scene 4",
+   "slide_start": 33.692,
+   "last_voice_50dB": 32.7,
+   "dwell_50dB": 0.992,
+   "last_voice_45dB": 32.66,
+   "dwell_45dB": 1.032
+  },
+  {
+   "transition": "scene 4 -> end card",
+   "slide_start": 42.506,
+   "last_voice_50dB": 41.52,
+   "dwell_50dB": 0.986,
+   "last_voice_45dB": 41.5,
+   "dwell_45dB": 1.006
+  }
+ ],
+ "srt_cues": 22,
+ "srt_text_matches": true,
+ "last_cue": [
+  42.91,
+  46.91,
+  true
+ ],
+ "srt_vs_build_cue_starts_max_diff_s": 0.0,
+ "sentence_first_cue_minus_voice_onset_s": [
+  -0.05,
+  -0.05,
+  -0.05,
+  -0.05,
+  -0.05,
+  -0.05,
+  -0.05,
+  -0.05,
+  -0.05,
+  -0.05
+ ],
+ "first_frames_render_vs_build_psnr_dB": {
+  "0.0": 40.8,
+  "1.0": 40.7,
+  "3.0": 39.6
+ },
+ "render_vs_39_passed_stills_psnr_dB": [
+  38.7,
+  40.8
+ ],
+ "largest_empty_band_px_every_frame": [
+  148,
+  1133,
+  0.27
+ ],
+ "fit_problems": 0,
+ "caption_joins_gap_s": 0.0,
+ "largest_empty_band_pixel_scan_px": [
+  142,
+  16.567
+ ],
+ "pixel_scan_frames": 1407
+}
