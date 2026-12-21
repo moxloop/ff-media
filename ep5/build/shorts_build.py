@@ -129,7 +129,9 @@ for i, s in enumerate(SEGS):
         t1 = OFF[i] + (s["words"][tok_start[k]][1] - s["a"] if k < len(raw) else s["b"] - s["a"]) - .02
         CAPROWS.append([round(max(0, t0 - .05), 3), round(t1, 3), " ".join(c)])
 for i in range(len(CAPROWS) - 1):
-    a_, b_ = CAPROWS[i], CAPROWS[i + 1]; a_[1] = min(max(a_[1], b_[0] - .02) if b_[0] - a_[1] < .5 else a_[1], b_[0] - .02)
+    a_, b_ = CAPROWS[i], CAPROWS[i + 1]
+    a_[1] = (b_[0] if b_[0] - a_[1] < .5 else min(a_[1], b_[0] - .02)) if WHICH != "A" else min(max(a_[1], b_[0] - .02) if b_[0] - a_[1] < .5 else a_[1], b_[0] - .02)
+    # B/C (21 Dec, from A's QA): a cue ends exactly where the next begins at a join, so the caption pill never blinks; A keeps its approved timing
 assert " ".join(r[2] for r in CAPROWS) == NARR[WHICH], "captions differ from the narration"
 for r in CAPROWS: assert _CF.getlength(r[2]) <= CAPW and not re.search(r"%", r[2]), r
 def caption_at(t):

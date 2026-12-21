@@ -320,3 +320,12 @@ QA stills round 1 failed all three (hub, 'Episode 05 production notes'). Whole l
   every sentence's first cue 0.05 s before its voice onset; frames 0.0/1.0/3.0 s vs the build 39.5-39.6 dB; render vs the 39 passed
   stills 35-40.5 dB (the two lower are stills timed between frames during a bar growth; the exact frames match the build at 39.8-39.9 dB);
   empty band: 135 px max by the build's boxes every 0.1 s (fit 0 problems); a pixel scan of the decoded frames finds no blank band over 18 px.
+
+## Short B FINAL render (Mon 21 Dec 2026, GO for B only; SHORTS-ONEFIRST-1): QA round 1 of 1 final (render)
+- shorts/e05_shortB.mp4 (49.68 s), .srt (24 cues), e05_shortB_render_checks.json, render_frames/e05_shortB_render_t{0.0,1.0,3.0}s.jpg. From the
+  passed round 2 stills build (90ccf17), no layout change; same encode and mix as A. Only change: B/C caption cues now end exactly at the
+  next cue's start at a join (gap < 0.5 s), so the pill never blinks (A keeps its approved timing). C not rendered or touched.
+- Measured on the mp4: -16.0 LUFS, true peak -1.8 dBTP (mix -2.0; AAC adds 0.2; limit -1.5); dwell on the mp4's audio 1.00 / 1.00 / 0.99 s
+  (-50 dB); captions word for word, disclosure last (45.68-49.68 s, end card), sentence cues 0.05 s before the voice, joins 0.000 s;
+  first frames 0.0 / 1.0 / 3.0 s vs build 40.6 / 40.4 / 39.7 dB; render vs the 42 passed stills 38.9-41.3 dB; largest empty band 149 px
+  (build boxes at every 1/30 s frame the render was drawn from; fit 0 problems).
