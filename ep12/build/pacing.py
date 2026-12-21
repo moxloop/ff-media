@@ -11,7 +11,7 @@ for sh in B.SHOTS:
     pts = [sh["start"]] + ev + [sh["end"]]; gaps = [(round(b - a, 2), a) for a, b in zip(pts, pts[1:])]; nev += len(ev)
     g = max(gaps); rows.append((sh["name"], round(sh["start"], 2), round(sh["end"], 2), len(ev), g[0], round(g[1], 2)))
 for r in rows: print("%-8s %7.2f-%7.2f  events %3d  longest gap %5.2f s from %.2f" % r)
-print("entrance/marker events in the opening:", nev)
+print("real on-screen changes:", nev)
 chars = set("".join(B.SCRIPT_SCREEN))
 for f in ["Oswald.ttf", "Caveat.ttf", "Anton-Regular.ttf"]:
     cm = TTFont(B.KIT + "/fonts/" + f).getBestCmap(); print(f, "missing:", sorted(c for c in chars if ord(c) not in cm and c != " "))

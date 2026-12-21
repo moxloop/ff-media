@@ -26,3 +26,16 @@ assert APRB[60] > RA * 100                                   # "higher than loan
 HOOK = dict(start="4.9%", result="6.6%", more=gbp(DIFF) + " MORE")
 assert HOOK["more"] == "£188 MORE"
 BARS = [("7 YEARS", APRB[84]), ("5 YEARS", APRB[60]), ("3 YEARS", APRB[36])]
+
+# ---- stage 2 (scenes 7 to 14), same sums as figures_check.py
+A = {n: lp(P, RA, n) for n in (36, 60, 84)}; IA = {n: A[n] * n - P for n in A}
+TERMS7 = [("3 YEARS", f"{gbp(A[36])} a month", f"{gbp(IA[36])}"), ("5 YEARS", f"{gbp(A[60])} a month", f"{gbp(IA[60])}"), ("7 YEARS", f"{gbp(A[84])} a month", f"{gbp(IA[84])}")]
+assert TERMS7 == [("3 YEARS", "£303 a month", "£911"), ("5 YEARS", "£192 a month", "£1,529"), ("7 YEARS", "£145 a month", "£2,169")]
+assert A[84] / A[36] < .5 and IA[84] / IA[36] > 2
+pm = A[60]; bal, nC, intrC = 10000.0, 0, 0.0
+while bal > 0.005:
+    nC += 1; i_ = bal * (0 if nC <= 12 else mr(0.24)); intrC += i_; bal = bal + i_ - min(pm, bal + i_)
+    if nC == 12: B12 = bal
+assert gbp(B12) == "£7,694" and nC == 84 and gbp(intrC) == "£6,116" and round(intrC / IA[60]) == 4 and gbp(P / 12) == "£833" and gbp(pm, 2) == "£192.15"
+R66, R99 = lp(P, .066, 60) * 60 - P, lp(P, .099, 60) * 60 - P
+assert round(R66, -2) == 1700 and round(R99, -2) == 2600 and round(R99 - R66, -2) == 900 and R99 - R66 < 900       # "about", "nearly"

@@ -52,8 +52,10 @@ def lines(d, lt, x, y, s, size, t0, maxw, fill=INK, on=PAPER, anchor="la", gap=.
     return len(ls)
 def bump(lt, t0, d=.7):
     u = (lt - t0) / d; return math.sin(math.pi * u) if 0 < u < 1 else 0.0
-def pulse(lt, ts, amp=.07, d=.7): return 1 + amp * sum(bump(lt, t, d) for t in ts)
-def hop(lt, ts, h=18, d=.6): return -h * sum(bump(lt, t, d) for t in ts)
+def pulse(lt, ts, amp=.07, d=.7):
+    dev(*ts); return 1 + amp * sum(bump(lt, t, d) for t in ts)
+def hop(lt, ts, h=18, d=.6):
+    dev(*ts); return -h * sum(bump(lt, t, d) for t in ts)
 def camseq(start, moves, L, drift=.012):
     ks = [start]
     for mv in moves:
@@ -144,7 +146,7 @@ def s_hook(base, d, lt, cam):
     u = clamp((lt - t_m) / .3); appear(lt, t_m, .3, "pop")
     if u > 0: T(d, 1570, 880, FG.HOOK["more"], 84 * (.7 + .3 * back(u)), "a", INK, "mm", min(1, u * 2))
     tag(base, lt, 1335, 430, "APR", 48, c("one number on loan"), INK, CREAM, 6, "o", "pop")
-    dev(c("four point nine"), c("here's how"))
+    dev(c("the gap"), t_lab)
 def cam_hook(L):
     c = C("s01"); t_sh, t_res, cnt = hook_times()
     return camseq((0, 960, 560, 1.06), [(t_sh - .1, 960, 570, 1.03, .5), (t_res, 960, 590, 1.07, .7), (c("the gap") - .1, 960, 545, 1.0, 1.0),
@@ -181,7 +183,7 @@ def s_seven(base, d, lt, cam):
     n = lines(d, lt, 1330, 372, NOTE3, 68, c("that four point nine"), 470, INK, PAPER, "la", .955)
     bx = FIG3_BOX(); rb = (max(250 + 44, bx[0] - 56), bx[1] - 44, min(1250 - 44, bx[2] + 56), bx[3] + 50)
     arrow(d, (1400, 372 + n * 65 + 34), (rb[2] + 34, (rb[1] + rb[3]) / 2 + 30), appear(lt, t7 + .9, .45, "marker"), INK, 6, -.25)
-    dev(c("three years"), c("instead of five"))
+    dev(c("that four point nine"))
 def cam_seven(L):
     c = C("s03")
     return camseq((0, 860, 470, 1.1), [(c("and take the same") + .1, 900, 540, 1.0, 1.1), (c("four point nine") - .2, 960, 560, 1.04, 1.0),
@@ -248,7 +250,7 @@ def s_bill(base, d, lt, cam):
     arrow(d, (150 + wn + 26, ny + 60 * (len(ls) - 1) + 44), (BX0 - 24, NET_Y - 6), appear(lt, t_n + .35, .5, "marker"), INK, 5, -.14)
     pic(base, lt, "coins", 430, 770, 170, .9, rot=-5, disc=("k", 100), sfx=None, scale=pulse(lt, [c("compare a loan")], .06, .7))
     tag(base, lt, 1380, 922 + hop(lt, [c("like a late payment")], 12, .6), TAG4, 34, c("what it leaves out"), GREYTAG, INK, -2, "o", "pop")
-    dev(t_l2, c("the regulator's rules"), c("like a late payment"), c("apr stands for"), c("annual percentage"), c("advert that mentions"), c("compare a loan"), c("price on the menu"), c("the bill with"))
+    dev(t_l2, t_n)
     # FOCUS 1 (script: the scene's one moment): the net line grows to the centre while the rest dims, then eases back
     u = ease((lt - f0 - .25) / .55) * (1 - ease((lt - f1) / .6)); appear(lt, f0 + .25, .55, "slide")
     if u > .001:
@@ -313,7 +315,7 @@ def s_calc(base, d, lt, cam):
     pic(base, lt, "coins", 1560, 470, 190, .6, rot=5, disc=("k", 118), scale=pulse(lt, [c("loan b four point nine"), c("work out loan")], .06, .7))
     lines(d, lt, 1560, 630, SIDE5, 50, c("higher than loan a"), 520, MUTED, PAPER, "ma")
     tag2(base, d, lt, 1585, 805, NEXT5_LINES, 40, c("next week's video") + .9, dy=hop(lt, [c("what to sort first")], 10, .6))       # QA r1 FIX 1: capitals 24 px -> about 33 px (type 40)
-    dev(c("work out loan"), c("ten thousand pounds each"), c("loan b four point nine"), c("so you're really"), c("one hundred and ninety five"), c("only about three"), c("and it isn't"), c("easy to miss"), c("what to sort first"), c("subscribe and"))
+    dev(c("ten thousand pounds each"), c("so you're really"), c("higher than loan a"))
 def cam_calc(L):
     c = C("s05"); t_rows, t_total, t_hl = calc_times()
     return camseq((0, 840, 520, 1.1), [(1.0, 960, 540, 1.0, 1.3), (c("loan b four point nine") - .3, 900, 560, 1.03, 1.2), (c("the monthly payments") - .2, 960, 540, 1.0, 1.0),
@@ -330,7 +332,7 @@ def bar_times():
 def s_bars(base, d, lt, cam):
     c = C("s06"); bt = bar_times(); t_card = c("on that four point nine") - .2
     deco(base, cam, "blobO", 1640, 760, .3); deco(base, cam, "dots", 160, 930, .15)
-    ps = [c("three different")]; dev(*ps, c("does more damage"), c("so aprs compare"))
+    ps = [c("three different")]; dev(*(t for t, _ in bt))
     head(d, lt, [("SAME FEE,", c("same four hundred") - .2, INK, None), ("SHORTER LOAN", c("shorter loan"), ORANGE, None)], 84)
     pic(base, lt, "calendar", 1640, 400, 190, c("shorter loan") + .3, rot=4, disc=("o", 118), scale=pulse(lt, [c("less time")], .07, .7), t1=c("a flat fee") - .4)
     a = panel(base, lt, GB6, t_card, CARD, seed=33, frm=(0, 46))
@@ -365,17 +367,229 @@ def cam_bars(L):
     return camseq((0, 700, 420, 1.1), [(.6, 960, 540, 1.0, 1.3), (c("on that four point nine") - .3, 920, 545, 1.03, 1.0), (bt[2][1] - .3, 930, 540, 1.04, .9),
                    (c("same rate"), 960, 540, 1.0, 1.0), (c("a flat fee") - .3, 1000, 545, 1.02, 1.0)], L, .01)
 
+# ======================================================================== STAGE 2 (Mon 21 Dec 2026, evening): scenes 7 to 14 (FF_PART=full)
+import charts, comparisons, endcards
+FULL = os.environ.get("FF_PART", "open") == "full"
+def gen_ring(box, lgap=40, rgap=40, top=None, bot=None):
+    """CIRCLE-1 ring round any figure box (as scene 3 and E05): 22 px translucent marker, open ends."""
+    x0, y0, x1, y1 = box; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; rxl, rxr = (x1 - x0) / 2 + lgap, (x1 - x0) / 2 + rgap
+    rt = cy - (top if top is not None else y0 - 40); rb = (bot if bot is not None else y1 + 30) - cy; pts = []
+    for i in range(2001):
+        u = i / 2000; a = math.radians(-55 - 340 * u); k = 1 + .045 * u + .012 * math.sin(3 * a + .7); c, s_ = math.cos(a), math.sin(a)
+        pts.append((cx + (rxl if c < 0 else rxr) * k * math.copysign(abs(c) ** .5, c), cy + (rb if s_ > 0 else rt) * (k if s_ < 0 else 1) * math.copysign(abs(s_) ** .5, s_) - 4 * u))
+    out = [pts[0]]; acc = 0.0
+    for p0, p1 in zip(pts, pts[1:]):
+        L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); t = 4 - acc
+        while t <= L: out.append((p0[0] + (p1[0] - p0[0]) * t / L, p0[1] + (p1[1] - p0[1]) * t / L)); t += 4
+        acc = (acc + L) % 4 if L < 4 - acc else L - (t - 4)
+    return out
+
+# ---- 7 blind spot one: three paper cards in a row (comparisons.split_screen layout); ring on £2,169
+CX7 = [400, 960, 1520]; Y70, Y71, CW7 = 340, 800, 480
+def fig7_box(i=2):
+    v = FG.TERMS7[i][2]; w = tw(v, 92, "a"); h = cap("a", 92); return (CX7[i] - w / 2, 640 - h / 2, CX7[i] + w / 2, 640 + h / 2)
+def s_terms(base, d, lt, cam):
+    c = C("s07"); cues = [("three years", "three hundred and three", "nine hundred and eleven"), ("five years", "one hundred and ninety two", "one thousand five hundred"),
+                          ("seven years", "one hundred and forty five", "two thousand one hundred")]
+    deco(base, cam, "blobO", 1500, 640, .3); deco(base, cam, "dots", 180, 920, .15)
+    head(d, lt, [("SAME APR,", .15, INK, None), ("THREE PRICES", .45, ORANGE, None)], 84 * pulse(lt, [c("identical apr")], .05, .8))
+    pic(base, lt, "calendar", 1660, 190, 140, c("blind spot"), rot=4, disc=("k", 90), scale=pulse(lt, [c("time"), c("three different terms")], .07, .7))
+    for i, ((term, month, interest), (q0, q1, q2)) in enumerate(zip(FG.TERMS7, cues)):
+        x0 = CX7[i] - CW7 / 2; t0 = c(q0) - .2; a = panel(base, lt, (x0, Y70, x0 + CW7, Y71), t0, CARD, seed=71 + i, frm=(0, 50))
+        if a <= .02: continue
+        hb = (x0 + 16, Y70 + 16, x0 + CW7 - 16, Y70 + 92); ah = fa(lt, t0 + .2, .25)
+        if ah > .02:
+            paste(base, panel_sprite(int((hb[2] - hb[0]) * S), int((hb[3] - hb[1]) * S), KRAFT, 31 + i, False, 0), X(hb[0]) - PAD, X(hb[1]) - PAD, ah); rec("c", hb, "header")
+            T(d, CX7[i], (hb[1] + hb[3]) / 2, term, 46, "o", INK, "mm", ah, KRAFT)
+        T(d, CX7[i], 500, month, 46 * pulse(lt, [c("less than half")], .1, .8), "o", INK, "mm", fa(lt, c(q1)), CARD, dy=10 * (1 - eout((lt - c(q1)) / .3))); appear(lt, c(q1), .3, "pop")
+        tq = c(q2); u = clamp((lt - tq) / .3); appear(lt, tq, .3, "pop")
+        if u > 0:
+            T(d, CX7[i], 640, interest, 92 * (.7 + .3 * back(u)) * (pulse(lt, [c("stretching a loan"), c("the whole loan dearer")], .05, .8) if i < 2 else 1), "a", (232, 112, 12) if i == 2 else INK, "mm", min(1, u * 2), CARD)
+            T(d, CX7[i], 738, "interest", 38, "o", MUTED, "mm", fa(lt, tq + .2), CARD)
+    hring(base, None, appear(lt, c("more than twice") + .1, .6, "marker"), path=gen_ring(fig7_box(), 34, 34, None, fig7_box()[3] + 22))
+    lines(d, lt, 960, 850, "low payment ≠ low cost", 62, c("a low monthly payment"), 1200, INK, PAPER, "ma")
+    dev(c("a low monthly payment"))
+def cam_terms(L):
+    c = C("s07")
+    return camseq((0, 900, 480, 1.08), [(1.0, 960, 540, 1.0, 1.3), (c("seven years") - .2, 1000, 545, 1.03, 1.0), (c("identical apr"), 960, 540, 1.0, 1.0),
+                   (c("more than twice") - .2, 1000, 545, 1.04, .9), (c("a low monthly payment") - .3, 960, 545, 1.0, 1.0)], L, .01)
+
+# ---- 8 blind spot two: charts.timeline_markers, then reveals.rolling_counter (the scene's moment)
+TITLE8 = [("0%,", INK), ("UNTIL IT ISN'T", ORANGE)]; LAB8 = "Example deal, paying £192.15 a month"
+def head8(d, lt, t0=.15, ps=()): head(d, lt, [(TITLE8[0][0], t0, INK, None), (TITLE8[1][0], t0 + .3, ORANGE, None)], 88 * pulse(lt, ps, .04, .8))
+def s_deal(base, d, lt, cam):
+    c = C("s08"); t_p = c("loan c is") - .3
+    head8(d, lt, ps=[c("change part way"), c("then twenty four"), c("now it's charged")])
+    tag(base, lt, 1440, 205 + hop(lt, [c("store cards")], 10, .6), "Christmas and January sales offers", 34, c("around christmas"), CARD, INK, 2, "o", "pop")
+    charts.timeline_markers(base, d, lt, cam, title="0%,", title_key="UNTIL IT ISN'T", key_role=None, ticks=tuple(str(k) for k in range(8)), unit="YEARS",
+                            markers=((0.0, "LOAN C", "k", "0% for 12 months"), (1 / 7, f"{g(FG.B12)} STILL OWED", "o", "now at 24%"), (1.0, "CLEARED", "m", "month 84")),
+                            span=None, label=LAB8, t_title=99, t_panel=t_p, t_track=t_p + .4, track_dur=1.0,
+                            t_markers=(c("loan c is") + .6, c("seven thousand six hundred"), c("from there it takes") - .3))
+    # span year 1 to year 7, drawn as the kit does but without its highlighter (the scene's one moment is the counter)
+    tx0, tx1, ty0, ty1 = 220, 1650, 690, 728; px = lambda q: tx0 + (tx1 - tx0) * q; t_s = c("from there it takes") + .2
+    t_g = c("and for a year")                                                       # the 0% year turns green as every payment clears debt
+    strip(base, lt, (px(0), ty0 - 5, px(1 / 7), ty1 + 5), t_g, charts.FILL["g"], .9, 20, "slide", rec=False)
+    if lt >= t_s:
+        xa, xb = px(1 / 7), px(1.0); strip(base, lt, (xa, ty0 - 5, xb, ty1 + 5), t_s, charts.FILL["o"], .5, 19, "slide", rec=False); by = ty1 + 88
+        stroke(d, [(xa, by - 16), (xa, by), (xb, by), (xb, by - 16)], appear(lt, t_s + .25, .4, "marker"), INK, 5, 21, .6)
+        T(d, (xa + xb) / 2, by + 44, "6 YEARS AT 24%", 66, "a", (232, 112, 12), "mm", fa(lt, t_s + .45), CARD)
+def cam_deal(L):
+    c = C("s08")
+    return camseq((0, 760, 420, 1.1), [(1.0, 960, 540, 1.0, 1.3), (c("seven thousand six hundred") - .3, 900, 560, 1.03, 1.0), (c("from there it takes") - .3, 980, 560, 1.02, 1.0)], L, .01)
+def s_cost(base, d, lt, cam):
+    c = C("s08"); t_r = c("six thousand one hundred and sixteen") + .3
+    head8(d, lt, -1, [c("nought per cent is only")])
+    reveals.rolling_counter(base, d, lt, cam, title=None, label="INTEREST ON LOAN C", figure=g(FG.intrC), sub=None, aside=None, role="o", panel_role="ink",
+                            size=190, t_panel=c("and costs") - .2, t_label=c("and costs"), t_roll=t_r, roll=.7, stagger=.25)
+    t4 = c("four times loan a"); T(d, 960, 795, "4× LOAN A", 60, "o", INK, "mm", fa(lt, t4), dy=14 * (1 - eout((lt - t4) / .3))); appear(lt, t4, .3, "pop")
+    note(d, lt, 960, 850, "or clear it in time: £833 a month", 50, c("here that would mean"), MUTED, anchor="ma")
+    T(d, 112, 950, LAB8, 24, "r", MUTED, a=1)
+    dev(c("here that would mean"))
+def cam_cost(L):
+    c = C("s08"); return camseq((c("and costs") - .5, 960, 545, 1.03), [(c("and costs") + .3, 960, 560, 1.0, 1.0), (c("four times") - .2, 960, 545, 1.02, 1.0), (c("here that would"), 960, 545, 1.0, 1.0)], L, .01)
+
+# ---- 9 question: paper card with a handwritten note
+Q9 = "If a loan advert could show only one number in big print, which should it be?"; Q9b = "And why? Tell us in the comments."
+TAGS9 = [("APR", "the apr"), ("MONTHLY PAYMENT", "the monthly payment"), ("TOTAL REPAYABLE", "or the total")]
+def s_question(base, d, lt, cam):
+    c = C("s09"); box = (300, 300, 1400, 840)
+    deco(base, cam, "blobO", 860, 560, .3)
+    a = panel(base, lt, box, .2, CARD, seed=33)
+    if a > .02:
+        n = lines(d, lt, 360, 350, Q9, 62, c("if a loan"), 980, INK, CARD)
+        ws = [tw(t, 36, "o") + 44 for t, _ in TAGS9]; gap = 30; x = 360; ty = 350 + n * 62 * .95 + 80
+        for (t, q), w in zip(TAGS9, ws):
+            tag(base, lt, x + w / 2, ty, t, 36, c(q), KRAFT if t != "APR" else CARD, INK, (-2, 1.5, -1)[TAGS9.index((t, q))], "o", "pop"); x += w + gap
+        lines(d, lt, 360, ty + 70, Q9b, 62, c("and why"), 980, (232, 112, 12), CARD)
+    pic(base, lt, "scale", 1640, 560, 220, .6, rot=4, disc=("k", 135), scale=pulse(lt, [c("which should it be")], .06, .7)); dev(c("if a loan"), c("and why"))
+def cam_question(L): return camseq((0, 930, 520, 1.05), [(1.0, 960, 540, 1.0, 1.2)], L, .02)
+
+# ---- 10 representative: example advert (FOCUS 2 on the small print), reveals.circled_figure (51%), comparisons.versus_card layout
+SMALL10 = "6.6% APR Representative"; AD10 = (1010, 300, 1690, 880)
+def head10(d, lt, t0=.15, ps=()): head(d, lt, [("ONE WORD:", t0, INK, None), ("REPRESENTATIVE", t0 + .3, ORANGE, None)], 84 * pulse(lt, ps, .04, .8))
+def focus2_times():
+    c = C("s10"); return c("you'll often see"), c("it means the lender") - 1.0
+def s_advert(base, d, lt, cam):
+    c = C("s10"); f0, f1 = focus2_times()
+    deco(base, cam, "blobO", 1350, 600, .3); deco(base, cam, "dots", 180, 920, .15)
+    head10(d, lt)
+    pic(base, lt, "bank", 560, 600, 280, .7, rot=-4, disc=("k", 175))
+    a = panel(base, lt, AD10, .45, CARD, seed=81, frm=(70, 0))
+    if a > .02:
+        T(d, AD10[0] + 50, AD10[1] + 70, "Personal loans", 86, "a", INK, "la", fa(lt, .75), CARD)
+        T(d, AD10[0] + 54, AD10[1] + 200, "Example lender", 30, "sb", MUTED, "la", fa(lt, .9), CARD)
+        for k in range(4): d.line([X(AD10[0] + 54), X(AD10[1] + 300 + 56 * k), X(AD10[2] - 60 - 90 * (k % 2)), X(AD10[1] + 300 + 56 * k)], fill=mix(CARD, LIGHT, a * .9), width=int(10 * S))
+        T(d, AD10[0] + 54, AD10[3] - 64, SMALL10, 24, "sb", INK, "lm", fa(lt, 1.0), CARD)
+    tag(base, lt, AD10[2] - 120, AD10[1] + 218, "EXAMPLE", 30, 1.1, INK, CREAM, -8, "o", "pop", (16, 10))
+    u = ease((lt - f0 - .2) / .5) * (1 - ease((lt - f1) / .6)); appear(lt, f0 + .2, .5, "slide")
+    if u > .001:
+        dim = Image.new("L", base.size, int(255 * .42 * u)); base.paste(INK, (0, 0, base.size[0], base.size[1]), dim)
+        if u > .02 and V.FIT is not None: V.FIT[:] = [it for it in V.FIT if it[0] == "z"]
+        sc = 1 + 1.6 * u; w = (tw(SMALL10, 24, "sb") + 60) * sc; h = 70 * sc; x0 = AD10[0] + 24; cy0 = AD10[3] - 64
+        cx = (x0 + w / (2 * sc) * 1) + (960 - (x0 + w / (2 * sc))) * u; cy = cy0 + (560 - cy0) * u; box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+        paste(base, panel_sprite(int(w * S), int(h * S), CARD, 95), X(box[0]) - PAD, X(box[1]) - PAD, 1); rec("c", box, "focus line")
+        T(d, cx, cy, SMALL10, 24 * sc, "sb", INK, "mm", 1, CARD)
+def cam_advert(L):
+    c = C("s10"); f0, f1 = focus2_times()
+    return camseq((0, 760, 460, 1.08), [(1.0, 960, 540, 1.0, 1.3), (f0, 960, 540, 1.0, .5)], L, .01)
+FIG10 = "51%"
+def FIG10_BOX():
+    fo = F("a", 230); w = fo.getlength(FIG10) / S; bb = fo.getbbox("H0"); return (750 - w / 2, 446 + bb[1] / S, 750 + w / 2, 446 + bb[3] / S)
+def s_51(base, d, lt, cam):
+    c = C("s10"); t5 = c("fifty one per cent")
+    head10(d, lt, -1, [c("lenders set each"), c("which is why two"), c("different offers")])
+    reveals.circled_figure(base, d, lt, cam, title=None, label="OF LOANS FROM THE ADVERT AT THIS APR OR LOWER", figure=FIG10, note_text="the rest can cost more",
+                           footer="UK advertising rule (FCA)", role="o", t_card=c("it means the lender") - .1, t_figure=t5 - .1, t_ring=99, t_note=c("the rest can cost"))
+    hring(base, FIG10_BOX(), appear(lt, t5 + .35, .6, "marker"))
+def cam_51(L):
+    c = C("s10"); return camseq((c("it means the lender") - .4, 860, 470, 1.08), [(c("it means the lender") + .1, 900, 540, 1.0, 1.1), (c("fifty one") - .2, 960, 560, 1.04, 1.0), (c("the rest can"), 960, 540, 1.0, 1.0)], L, .015)
+V10 = [("6.6% APR", f"about £{round(FG.R66, -2):,.0f} interest", GREYTAG, "about one thousand seven", "say an advert"), ("9.9% APR", f"about £{round(FG.R99, -2):,.0f} interest", ORANGE, "about two thousand six", "get offered nine")]
+assert [v[1] for v in V10] == ["about £1,700 interest", "about £2,600 interest"]
+TAG10 = f"nearly £{round(FG.R99 - FG.R66, -2):,.0f} more, same advert"; assert TAG10 == "nearly £900 more, same advert"
+def s_vs(base, d, lt, cam):
+    c = C("s10")
+    deco(base, cam, "blobO", 1460, 640, .3); deco(base, cam, "dots", 1740, 210, .15)
+    head10(d, lt, -1, [c("so the advertised")])
+    tag(base, lt, 960, 300, "£10,000 over 5 years", 36, c("ten thousand pounds over"), KRAFT, INK, -1.5, "o", "pop")
+    for i, (lab, val, fill, qv, q0) in enumerate(V10):
+        x0 = (150, 1090)[i]; box = (x0, 370, x0 + 680, 860); t0 = c(q0) - .2
+        a = panel(base, lt, box, t0, CARD, seed=91 + i, frm=((-70, 70)[i], 0))
+        if a <= .02: continue
+        hb = (x0 + 16, 386, x0 + 664, 462); ah = fa(lt, t0 + .2, .25)
+        if ah > .02: paste(base, panel_sprite(int((hb[2] - hb[0]) * S), int((hb[3] - hb[1]) * S), fill, 31, False, 0), X(hb[0]) - PAD, X(hb[1]) - PAD, ah); rec("c", hb, "header"); T(d, x0 + 340, 424, lab, 46, "o", INK, "mm", ah, fill)
+        tv = c(qv); u = clamp((lt - tv) / .3); appear(lt, tv, .3, "pop")
+        if u > 0: T(d, x0 + 340, 640, val, 58 * (.8 + .2 * back(u)) * pulse(lt, [c("personal quote")], .05, .8), "o", (232, 112, 12) if i else INK, "mm", min(1, u * 2), CARD)
+    t_vs = c("get offered nine") + .2; av = appear(lt, t_vs, .4, "pop")
+    if lt >= t_vs:
+        e = back((lt - t_vs) / .4); r = 70
+        if e > .05: rot_paste(base, panel_sprite(int(2 * r * S), int(2 * r * S), INK, 12, True), 960, 615, 0, e, min(1, av * 2)); rec("c", (960 - r, 615 - r, 960 + r, 615 + r), "vs"); T(d, 960, 615, "VS", 60 * e, "a", CREAM, "mm", min(1, av * 2), INK)
+    tag(base, lt, 1430, 925 + hop(lt, [c("a guide not a promise")], 10, .6), TAG10, 36, c("nearly nine hundred"), ORANGE, INK, 2, "o", "chime")
+def cam_vs(L):
+    c = C("s10"); return camseq((c("say an advert") - .4, 960, 540, 1.04), [(c("say an advert"), 960, 540, 1.0, 1.0), (c("nearly nine hundred") - .2, 1000, 560, 1.03, 1.0), (c("so the advertised"), 960, 545, 1.0, 1.0)], L, .01)
+
+# ---- 11 some honest limits: endcards.recap_cards (no blue)
+_ec_deco = endcards.deco
+def _deco_noblue(base, cam, kind, x, y, par=.25): return _ec_deco(base, cam, "blobK" if kind == "blobB" else kind, x, y, par)
+endcards.deco = _deco_noblue
+def s_limits(base, d, lt, cam):
+    c = C("s11")
+    head(d, lt, [("HONEST", .15, INK, None), ("LIMITS", .45, ORANGE, None)], 84 * pulse(lt, [c("real rates depend"), c("the sums slightly"), c("apr also assumes"), c("the sums change")], .04, .8))
+    endcards.recap_cards(base, d, lt, cam, headline="HONEST", key_word="LIMITS", hk=None,
+                         cards=(("Made-up loans", "RATES VARY", "o"), ("Fees up front, or paid off early", "SUMS SHIFT, LESSON STAYS", "k"), ("Cards, overdrafts, mortgages", "QUOTED DIFFERENTLY", "n")),
+                         limit_note=None, t_head=99, t_cards=(c("these loans are made up"), c("fees aren't always"), c("and cards overdrafts")))
+def cam_limits(L): return camseq((0, 700, 450, 1.1), [(1.3, 960, 540, 1.0, 1.2)], L, .01)
+
+# ---- 12 three numbers: endcards.recap_checklist
+NOTE12 = "Same 5 years: loan A wins on both"
+def s_three(base, d, lt, cam):
+    c = C("s12")
+    head(d, lt, [("THREE", .15, INK, None), ("NUMBERS", .45, ORANGE, None)], 84)
+    endcards.recap_checklist(base, d, lt, cam, headline="THREE", key_word="NUMBERS", hk=None,
+                             lines=(("The", "APR", "fees included", "k"), ("The", "total repayable", "the truest price tag", "o"), ("The", "term", "decides the other two", "k")),
+                             key_line=1, side_pic=None, t_head=99, t_sheet=.5, t_lines=(c("the apr to compare"), c("the total amount"), c("and the term")))
+    note(d, lt, 770, 918, NOTE12, 54, c("line up our two"), INK, anchor="ma")
+    pic(base, lt, "calculator", 1590, 610, 200, .8, rot=4, disc=("k", 124), scale=pulse(lt, [c("fees included"), c("in the paperwork"), c("quietly decides"), c("over the same five"), c("if two offers"), c("simply the shorter")], .07, .8))
+    dev(c("line up our two"))
+def cam_three(L):
+    c = C("s12"); return camseq((0, 930, 520, 1.04), [(1.3, 960, 540, 1.0, 1.2), (c("the total amount") - .2, 950, 555, 1.02, 1.2), (c("line up our two"), 960, 545, 1.0, 1.2)], L, .005)
+
+# ---- 13 in short: reveals.stamp
+def s_stamp(base, d, lt, cam):
+    c = C("s13"); t6 = c("six point six")
+    reveals.stamp(base, d, lt, cam, title=("READ THE RATE,", "THEN THE TOTAL"), label="4.9% + £400 FEE", figure=FG.HOOK["result"], word="TRUE APR", role="o",
+                  aside=None, t_title=99, t_card=c("the interest rate is") - .2, t_figure=c("a four point nine") + .4, t_stamp=t6 + .2)
+    head(d, lt, [("READ THE RATE,", .15, INK, None), ("THEN THE TOTAL", .45, ORANGE, None)], 84 * pulse(lt, [c("apr is the bill"), c("but even apr"), c("nought per cent only"), c("read the rate"), c("then read the total")], .04, .8))
+    note(d, lt, 356, 716, "£10,000 over 5 years, example", 46 * pulse(lt, [c("over seven years"), c("if the balance")], .06, .8), t6 + .9, MUTED, CARD); dev(t6 + .9, c("a four point nine") + .4)
+def cam_stamp(L):
+    c = C("s13"); return camseq((0, 860, 470, 1.08), [(1.2, 960, 540, 1.0, 1.2), (c("six point six") - .2, 985, 550, 1.03, .9), (c("but even apr"), 960, 545, 1.0, 1.2),
+                                                       (c("nought per cent"), 990, 560, 1.03, 1.2), (c("read the rate"), 960, 540, 1.0, 1.0)], L, .005)
+
+# ---- 14 end screen: endcards.end_card, disclosure word for word from the first frame of the card
+DISCLOSURE = "The narration is an AI-generated voice. General information only, not financial advice."
+def s_end(base, d, lt, cam):
+    l1, l2 = DISCLOSURE.split(". ", 1)
+    endcards.end_card(base, d, lt, cam, cta="Click the logo to subscribe", line1=l1 + ".", line2=l2, t_logo=-1, t_cta=-1, t_arrow=-1, t_lines=-1)
+def cam_end(L): return [(0, 960, 540, 1.0), (L, 960, 540, 1.0)]
+ENDC = 12.0
+
 # ---------------------------------------------------------------- timeline: scenes and shots
 def sdur(k): return LEAD + AUD[k] + HOLD
 SCENES = []; _t = 0.0
-for k, dur in [("s01", sdur("s01")), ("sting", STING)] + [(k, sdur(k)) for k in VOICED[1:]]:
+_SC = [("s01", sdur("s01")), ("sting", STING)] + [(k, sdur(k)) for k in VOICED[1:]]
+if FULL: _SC[-1] = ("s14", LEAD + AUD["s14"] + ENDC)
+for k, dur in _SC:
     SCENES.append(dict(k=k, start=_t, dur=dur)); _t += dur
 TOTAL = _t; SBY = {s["k"]: s for s in SCENES}
 R_ = LBL_RATES
 SHOTDEF = [("s01", s_hook, cam_hook, 0, (R_,), True), ("sting", s_sting, None, 0, (), False),
            ("s03", s_seven, cam_seven, 0, (R_,), True), ("s03", s_roadmap, cam_roadmap, ("first what", .45), (R_,), True),
            ("s04", s_bill, cam_bill, 0, (R_,), True), ("s05", s_calc, cam_calc, 0, (R_,), True), ("s06", s_bars, cam_bars, 0, (R_,), True)]
-OPENING_END = TOTAL
+if FULL:
+    SHOTDEF += [("s07", s_terms, cam_terms, 0, (R_,), True), ("s08", s_deal, cam_deal, 0, (R_,), True), ("s08", s_cost, cam_cost, ("six thousand one hundred and sixteen", .2), (R_,), True),
+                ("s09", s_question, cam_question, 0, (), True), ("s10", s_advert, cam_advert, 0, (R_,), True), ("s10", s_51, cam_51, ("it means the lender", -.3), (R_,), True),
+                ("s10", s_vs, cam_vs, ("say an advert", -.5), (R_,), True), ("s11", s_limits, cam_limits, 0, (), True), ("s12", s_three, cam_three, 0, (), True),
+                ("s13", s_stamp, cam_stamp, 0, (R_,), True), ("s14", s_end, cam_end, 0, (), False)]
+OPENING_END = SBY["s06"]["start"] + SBY["s06"]["dur"]
 SHOTS = []
 for k, fn, cf, off, labs, logo in SHOTDEF:
     sc = SBY[k]; o = off if isinstance(off, (int, float)) else Wt(k, off[0]) + off[1]
@@ -414,7 +628,7 @@ def frame(t, fit=False):
     if i + 1 < len(SHOTS) and t >= sh["end"] - TRD:                                     # paper slide: the next sheet slides over this one
         p = (t - (sh["end"] - TRD)) / TRD; nx = SHOTS[i + 1]
         a = render_shot(i, t); b = render_shot(i + 1, nx["start"])
-        out = TR.paper_slide(a, b, p, sh["dir"])
+        out = TR.page_turn(a, b, p) if nx["k"] == "s07" and nx["start"] == nx["scene_start"] else TR.paper_slide(a, b, p, sh["dir"])
         la = (1 - p) * (1.0 if sh["logo"] else 0) + p * (1.0 if nx["logo"] else 0)
         out = kit.finish(np.ascontiguousarray(out), la, None)
         e = ease(p); dx, dy = int(sh["dir"][0] * W * (1 - e)), int(sh["dir"][1] * H * (1 - e))
@@ -455,13 +669,26 @@ SCRIPT_SCREEN = ["4.9%", "THE RATE ON THE ADVERT", "6.6%", "WHAT IT REALLY COSTS
                  "Loan B, 4.9% + £400 fee: monthly", "£195.28", "Loan B: total cost", "£1,717", "Difference", "£188", "Loan B's true APR",
                  "Fee added to the loan, so £10,400 is borrowed", "higher than loan A all along", "NEXT WEEK: what to sort first, second and third",
                  "SAME FEE,", "SHORTER LOAN", "7 YEARS", "6.15%", "5 YEARS", "6.61%", "3 YEARS", "7.69%", "the headline rate", "a flat fee is a bigger slice of a shorter loan"]
+SCRIPT_SCREEN2 = ["SAME APR,", "THREE PRICES", "3 YEARS", "£303 a month", "£911 interest", "5 YEARS", "£192 a month", "£1,529 interest", "7 YEARS", "£145 a month", "£2,169 interest",
+                  "low payment ≠ low cost", "0%,", "UNTIL IT ISN'T", "Christmas and January sales offers", "0", "7", "YEARS", "LOAN C", "0% for 12 months", "£7,694 STILL OWED",
+                  "now at 24%", "CLEARED", "month 84", "6 YEARS AT 24%", "INTEREST ON LOAN C", "£6,116", "4× LOAN A", "or clear it in time: £833 a month",
+                  "Example deal, paying £192.15 a month", Q9, "APR", "MONTHLY PAYMENT", "TOTAL REPAYABLE", Q9b, "Personal loans", SMALL10, "EXAMPLE",
+                  "ONE WORD:", "REPRESENTATIVE", "OF LOANS FROM THE ADVERT AT THIS APR OR LOWER", "51%", "the rest can cost more", "UK advertising rule (FCA)",
+                  "6.6% APR", "about £1,700 interest", "9.9% APR", "about £2,600 interest", "nearly £900 more, same advert", "£10,000 over 5 years",
+                  "HONEST", "LIMITS", "Made-up loans", "RATES VARY", "Fees up front, or paid off early", "SUMS SHIFT, LESSON STAYS", "Cards, overdrafts, mortgages", "QUOTED DIFFERENTLY",
+                  "THREE", "NUMBERS", "The", "fees included", "total repayable", "the truest price tag", "term", "decides the other two", "Same 5 years: loan A wins on both",
+                  "READ THE RATE,", "THEN THE TOTAL", "4.9% + £400 FEE", "6.6%", "TRUE APR", "£10,000 over 5 years, example",
+                  "Click the logo to subscribe", "The narration is an AI-generated voice.", "General information only, not financial advice."]
+if FULL: SCRIPT_SCREEN = SCRIPT_SCREEN + SCRIPT_SCREEN2
+ADDED_TXT = {"Example lender", "VS", "Click", "the", "logo", "to", "subscribe", "The narration is an AI-generated voice.", "General information only, not financial advice.", "1", "2", "3", "4", "5", "6"}             # not in the scene plan: invented lender name (scene 10), kit's VS disc, card numbers, timeline ticks
 STING_TXT = {"Where your money is heading, drawn out."}
 def drawn_texts():
     out = {}
     for sh in SHOTS:
         V.FIT = []; base = Image.new("RGB", (CW, CH), PAPER); sh["fn"](base, ImageDraw.Draw(base), 9999.0, (960, 540, 1))
         out[sh["name"]] = [n for k_, b_, n in V.FIT if k_ == "t" and n and n.strip()]; V.FIT = None
-    for nm, fn, tt in (("hook_start", s_hook, 1.0), ("bill_focus", s_bill, sum(focus_times()) / 2)):
+    extra_t = [("hook_start", s_hook, 1.0), ("bill_focus", s_bill, sum(focus_times()) / 2)] + ([("advert_focus", s_advert, sum(focus2_times()) / 2)] if FULL else [])
+    for nm, fn, tt in extra_t:
         V.FIT = []; base = Image.new("RGB", (CW, CH), PAPER); fn(base, ImageDraw.Draw(base), tt, (960, 540, 1))
         out[nm] = [n for k_, b_, n in V.FIT if k_ == "t" and n]; V.FIT = None
     return out
@@ -474,7 +701,7 @@ def texts_report():
     for k, v in dt.items():
         for s in v:
             s2 = _nz(s)
-            if s2 in STING_TXT: continue
+            if s2 in STING_TXT or s2 in ADDED_TXT: continue
             if s2 not in plan: extra.append((k, s2))
     extra = [(k, s2) for k, s2 in extra if not any(s2 in _nz(x) and _nz(x) in plan for x in SCRIPT_SCREEN)]
     return missing, extra, sum(len(v) for v in dt.values())
@@ -507,6 +734,22 @@ def still_list():
             ("s05_rows_A", a("s05", "loan b four point nine", .3)), ("s05_rows_188", a("s05", "work out loan", -.3)), ("s05_6_6_push", round(s5 + th5 + 1.0, 2)),
             ("s05_next_week", a("s05", "subscribe and", .5)),
             ("s06_dashed_7y", a("s06", "over five years", -.2)), ("s06_orange_bar_7_69", round(s6 + bt[2][1] + .8, 2)), ("s06_tag_end", round(OPENING_END - .9, 2))]
+def still_list2():
+    """Stage 2 key frames (scenes 7 to 14): one per moment, the second focus, the end card at its start and end."""
+    a = lambda k, ph, d=0.0: round(SBY[k]["start"] + Wt(k, ph) + d, 2); f0, f1 = focus2_times()
+    return [("s07_cards", a("s07", "identical apr", .4)), ("s07_ring_2169", a("s07", "stretching a loan", .3)), ("s07_end", a("s07", "not the same thing", .8)),
+            ("s08_sales_tag", a("s08", "plenty of them", .3)), ("s08_7694", a("s08", "from there it takes", -.3)), ("s08_span_24", a("s08", "six thousand one hundred and sixteen", -.7)),
+            ("s08_counter_6116", a("s08", "nought per cent is only", -.2)), ("s08_833", round(SBY["s08"]["start"] + SBY["s08"]["dur"] - 1.0, 2)),
+            ("s09_question", round(SBY["s09"]["start"] + SBY["s09"]["dur"] - 1.0, 2)), ("s10_advert", a("s10", "you'll often see", -.1)), ("s10_FOCUS2", round(SBY["s10"]["start"] + (f0 + f1) / 2, 2)),
+            ("s10_ring_51", a("s10", "lenders set each", .6)), ("s10_versus", a("s10", "so the advertised", -.2)), ("s11_limits", round(SBY["s11"]["start"] + SBY["s11"]["dur"] - 1.0, 2)),
+            ("s12_three_numbers", round(SBY["s12"]["start"] + SBY["s12"]["dur"] - 1.0, 2)), ("s13_stamp", a("s13", "but even apr", .4)),
+            ("s14_end_card_start", round(SBY["s14"]["start"] + .5, 2)), ("s14_end_card_last", round(TOTAL - .2, 2))]
+def stills2():
+    sd = os.path.join(OUT, "stills_full"); os.makedirs(sd, exist_ok=True); rows = []
+    for j, (nm, t) in enumerate(still_list2()):
+        m, s = divmod(t, 60); fn = f"e12_full_{j + 21:02d}_{nm}_{int(m)}m{s:05.2f}s.jpg"
+        Image.fromarray(frame(t)).save(os.path.join(sd, fn), quality=93); rows.append((fn, t))
+    sheet([t for _, t in rows], os.path.join(OUT, "e12_full_stills_contact_sheet.jpg"), cols=3, w=640); return rows
 def stills():
     sd = os.path.join(OUT, "stills"); os.makedirs(sd, exist_ok=True); rows = []
     for j, (nm, t) in enumerate(still_list()):
@@ -525,5 +768,7 @@ if __name__ == "__main__":
         miss, extra, n = texts_report(); print("drawn strings:", n); print("missing from screen:", miss); print("drawn but not in the scene plan:", extra)
     elif mode == "cues": print(json.dumps(cues(), indent=1))
     elif mode == "ring": print(ring_clearance())
+    elif mode == "stills2":
+        for fn, t in stills2(): print(f"{t:8.2f}  {fn}")
     elif mode == "stills":
         for fn, t in stills(): print(f"{t:8.2f}  {fn}")

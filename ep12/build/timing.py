@@ -4,17 +4,19 @@ BD = os.path.dirname(os.path.abspath(__file__)); EP = os.path.dirname(BD); AUD_D
 SEG = os.path.join(BD, "seg"); os.makedirs(SEG, exist_ok=True)
 LEAD = .3
 NARR = json.load(open(os.path.join(BD, "narration.json")))
-VOICED = ["s01", "s03", "s04", "s05", "s06"]   # opening; scene 2 is the sting
+FULL = os.environ.get("FF_PART", "open") == "full"
+VOICED = ["s01", "s03", "s04", "s05", "s06"] + (["s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14"] if FULL else [])   # scene 2 is the sting; FF_PART=full adds 7-14
 TEXT = {k: NARR[str(int(k[1:]))]["text"] for k in VOICED}
-WC = {1: 59, 3: 61, 4: 136, 5: 159, 6: 86}
+WC = {1: 59, 3: 61, 4: 136, 5: 159, 6: 86, 7: 122, 8: 139, 9: 32, 10: 145, 11: 71, 12: 89, 13: 76, 14: 5}
 for k in VOICED: assert len(TEXT[k].split()) == WC[int(k[1:])], k
 assert sum(len(v["text"].split()) for n, v in NARR.items() if n != "2") == 1180 and not any(re.search(r"[0-9£%]", t) for t in TEXT.values())
 def _run(a): return subprocess.run(a, capture_output=True, text=True)
 def probe():
     p = os.path.join(SEG, "probe.json")
-    if os.path.exists(p): return json.load(open(p))
-    out = {}
+    out = json.load(open(p)) if os.path.exists(p) else {}
+    if all(k in out for k in VOICED): return out
     for k in VOICED:
+        if k in out: continue
         f = os.path.join(AUD_DIR, k + ".mp3"); d = float(_run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).stdout)
         e = _run(["ffmpeg", "-hide_banner", "-i", f, "-af", "silencedetect=noise=-38dB:d=0.18", "-f", "null", "-"]).stderr
         st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", e)]; en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", e)]

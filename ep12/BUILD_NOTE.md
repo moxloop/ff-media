@@ -79,3 +79,19 @@ Runway: 5 speech generations (Eleven v4, 2+2+4+5+3 = about 16 credits by the pub
 - Render against the stills: 20 stills, 28-41 dB at the still times; re-measured at the nearest frame (one-frame seek offset) the low ones are 38-40 dB (same picture). Frame 0 disclaimer and logo regions 35.9 / 34.6 dB against still 01.
 - Captions: out/e12_opening.srt, 43 cues, word for word the narration (asserted), "per cent" as spoken; the last cue (scene 6 hold) is the AI disclosure line word for word.
 - Checksums: out/RENDER_SHA256SUMS. Full measured results: out/e12_opening_checks.json.
+
+## CORRECTION, opening pacing (Mon 21 Dec 2026, evening)
+The pacing figures given earlier for the opening (longest spell 5.5 s; hook 2.9 s) were wrong: the count included spoken cues where nothing changes on screen.
+Recounted with real on-screen changes only (camera moves not counted): hook 5.3 s (from 0:15.33), sting 2.6, scene 3 3.5 and 3.8, **scene 4 8.2 s (0:48.26-0:56.49)**, scene 5 6.0 s (from 2:24.40), scene 6 5.7 s.
+Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (all 20 opening stills reproduce byte for byte). Proposed: add one small pulse in scene 4 with Darran's opening changes.
+
+## STAGE 2 STILLS, scenes 7 to 14 (FF_PART=full), ready for QA round 1 of 2; no full render
+- 18 stills (21-38) in out/stills_full/, sheet out/e12_full_stills_contact_sheet.jpg, sums out/STILLS_FULL_SHA256SUMS. Full runtime 7:21.61.
+- Figures: figures_check.py passes unchanged; figures.py asserts every stage 2 figure. Text: all scripted strings drawn; additions listed below.
+- Fit check PASS, 4,417 samples every 0.1 s over the full video. Smallest margins in build/measured_margins.json.
+- Pacing, real changes only: longest 5.85 s (scene 11); the end card is still by design.
+- Focus 2 of 2: 4:54.70-4:57.54 (small print). T5 GBP 6,116 roll 4:22.29; T6 question 4:36.34.
+- Moments: s07 ring; s08 counter roll; s10 focus and 51% ring (both scripted); s12 highlighter on key line 2; s13 stamp.
+- Text not in the scene plan: "Example lender" (invented lender), VS disc, card numbers, end card lines.
+- Choices: 0% year turns green on the timeline; span label and counter subline drawn without the kit's highlighter/underline (one moment per scene); page_turn into scene 7.
+- Voice: s07-s14, 8 clips, about 21 credits; none re-voiced. Episode total about 37. No images, video or vidIQ.
