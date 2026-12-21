@@ -9,7 +9,16 @@
   "s03": "a5f05222-8bf6-4116-92bf-c1841cd9a2dc",
   "s04": "863ff76e-41db-473b-93b4-48c1a297b1b4",
   "s05": "2d938530-e928-4711-8f9c-461710a17746",
-  "s06": "f72f24b2-abea-4ba2-a560-921c21c31539"
+  "s06": "f72f24b2-abea-4ba2-a560-921c21c31539",
+  "s07": "4619a5a4-a4fc-43e8-9165-9274c1d05ff9",
+  "s08": "7439fd31-e68e-46d3-a33a-6aadd5290bd2",
+  "s09": "c14e5657-e0c7-47dd-8ec7-ae887f5a11d7",
+  "s10": "45892410-c8ab-4ab2-88b5-85a3f156c013",
+  "s11": "66c278ac-9345-4ac0-8f13-b723532d45ba",
+  "s12": "cff4ab9f-684c-4c04-b17c-f42b6e1c218f",
+  "s13": "971bde52-bc35-4a20-b07d-fdadaf4cc4dc",
+  "s14": "6fee2db8-4e77-4d9b-8f90-a210cc2c6207"
  },
- "credits_estimate": "eleven_v4 5 credits per 1,000 characters, rounded up per call: s01 307 ch 2, s03 336 ch 2, s04 717 ch 4, s05 924 ch 5, s06 448 ch 3 = 16"
+ "credits_estimate": "eleven_v4 5 credits per 1,000 characters, rounded up per call: s01 307 ch 2, s03 336 ch 2, s04 717 ch 4, s05 924 ch 5, s06 448 ch 3 = 16",
+ "credits_estimate_stage2": "s07-s14, 21 Dec evening: 4+4+1+4+2+3+2+1 = 21"
 }

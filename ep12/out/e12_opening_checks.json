@@ -1,0 +1,42 @@
+{
+ "duration_s": 182.53,
+ "video": "h264 1920x1080 30/1 yuv420p",
+ "audio": "aac 48000 Hz 2 ch",
+ "loudness_LUFS": -16.0,
+ "true_peak_dBTP": -1.9,
+ "disclaimer_frame0_psnr": 35.9,
+ "logo_frame0_psnr": 34.6,
+ "stills_vs_render_psnr_dB": {
+  "s01_hook_t0": 40.7,
+  "s01_hook_t1": 40.9,
+  "s01_hook_t3": 41.1,
+  "s01_hook_6_6_swipe": 34.2,
+  "s01_hook_loans_188": 38.3,
+  "s01_hook_end_APR": 30.4,
+  "s02_sting": 39.7,
+  "s03_ring_7_7": 28.2,
+  "s03_roadmap": 38.7,
+  "s04_bill_lines": 40.3,
+  "s04_FOCUS1": 41.1,
+  "s04_note_tag": 39.7,
+  "s04_end": 39.7,
+  "s05_rows_A": 33.8,
+  "s05_rows_188": 40.2,
+  "s05_6_6_push": 39.2,
+  "s05_next_week": 39.2,
+  "s06_dashed_7y": 39.5,
+  "s06_orange_bar_7_69": 39.1,
+  "s06_tag_end": 39.2
+ },
+ "effects": 48,
+ "by_kind": {
+  "pop": 21,
+  "slide": 9,
+  "ticks": 1,
+  "marker": 9,
+  "whoosh": 6,
+  "sting": 1,
+  "chime": 1
+ },
+ "caption_cues": 43
+}
