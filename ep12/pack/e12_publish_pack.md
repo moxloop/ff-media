@@ -30,6 +30,6 @@ If a loan advert could show only one number in big print, which should it be: th
 
 ## Short A, Sat 26 Dec 2026 16:00 UK
 - Scheduled by hand in YouTube Studio, after Darran approves it in chat. Not through Metricool.
-- Title options: 4.9% Loan, Really 6.6% | Why a 4.9% Loan Costs 6.6%
+- Title (Darran's choice, 21 Dec 2026 21:20 UK): 4.9% Loan, Really 6.6%
 - Description: e12_shortA_description.txt. Related video: the E12 long video (set once it is public). Same synthetic-content, kids and language settings.
 - Short B Mon 28 Dec and Short C Wed 30 Dec, both 16:00 UK, wait for Short A's QA and review.

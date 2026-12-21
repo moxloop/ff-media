@@ -33,7 +33,7 @@ assert "A question for the comments. " + PIN == B.TEXT["s09"]
 TAGS = "apr vs interest rate, what is apr, apr explained, representative apr, loan fees, personal loan uk, 0% finance, total amount repayable, cost of borrowing, figures forward"; assert len(TAGS) < 500
 TITLES = [T1, "APR, Drawn Out: The Number Lenders Don't Headline", "The Lowest Rate Isn't the Cheapest Loan. Here's the Sum"]; assert all(len(t) <= 100 for t in TITLES)
 open(HERE + "/e12_description.txt", "w").write(desc); m = lambda x: f"{int(x)//60}:{x%60:04.1f}"; e = B.SBY["s14"]["start"]
-SA = f"""A loan advertised at 4.9% with a £400 fee added really costs 6.6% a year. Here's why the APR is the number to compare.
+SA = f"""4.9% Loan, Really 6.6%: a loan advertised at 4.9% with a £400 fee added really costs 6.6% a year. Here's why the APR is the number to compare.
 
 Example: £10,000 over 5 years. Example figures, not today's rates.
 Full video on the channel: {T1}
@@ -74,7 +74,7 @@ Paste e12_description.txt (it opens by restating the chosen title).
 
 ## Short A, Sat 26 Dec 2026 16:00 UK
 - Scheduled by hand in YouTube Studio, after Darran approves it in chat. Not through Metricool.
-- Title options: 4.9% Loan, Really 6.6% | Why a 4.9% Loan Costs 6.6%
+- Title (Darran's choice, 21 Dec 2026 21:20 UK): 4.9% Loan, Really 6.6%
 - Description: e12_shortA_description.txt. Related video: the E12 long video (set once it is public). Same synthetic-content, kids and language settings.
 - Short B Mon 28 Dec and Short C Wed 30 Dec, both 16:00 UK, wait for Short A's QA and review.
 """
