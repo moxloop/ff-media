@@ -350,7 +350,7 @@ def frame(t, fit=False, captions=True):
     nxt = starts[i + 1] if i + 1 < len(starts) else None
     if nxt is not None and t >= nxt - TR_:
         p = (t - (nxt - TR_)) / TR_; A_ = stage_at(i, t); B_ = stage_at(i + 1, nxt)
-        out = np.ascontiguousarray(TRN.paper_slide(A_, B_, p, (0, 1) if i % 2 == 0 else (1, 0))); items = [] if fit else None
+        out = np.ascontiguousarray(TRN.paper_slide(A_, B_, p, (0, 1))); items = [] if fit else None
     else:
         r = stage_at(i, t, fit); out, items = (r if fit else (r, None))
     out = kit.finish(out, 1.0, items); s = caption_at(t) if captions else None

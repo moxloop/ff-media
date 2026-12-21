@@ -116,3 +116,8 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 - Chapters corrected to 0:00, 0:23, 0:47, 1:32, 2:30, 3:02, 3:48, 4:36, 4:50, 5:41, 6:08, 6:40.
 - shorts/e12_shortA.mp4 (master, 6.6 MB) and e12_shortA_review.mp4 (2.3 MB), e12_shortA.srt (16 cues), render_frames/ (0, 1, 3 s), e12_shortA_render_checks.json. Rendered from the QA-passed stills with no layout change.
 - 1080x1920, 30 fps, 1,140 frames, 38.0 s; -16.0 LUFS, -1.9 dBTP; no black frames; all 37 stills match at 38.8 to 41.3 dB. No new credits.
+
+## Short A, QA final round 2 of 2 (Mon 21 Dec 2026, night): slides 2 and 4
+- All four slides now go up. Changed frames only: 16.60-16.97 s and 33.63-33.97 s; every other frame matches round 1 (41.9 dB or better) and the soundtrack is bit-identical (MD5). All 37 stills unchanged, byte for byte.
+- Changed frames, every 1/30 s: fit 0 problems, no caption during a slide. File: 38.0 s, -16.0 LUFS, -1.9 dBTP.
+- Voice text: the task record for c2cbc5dd holds 424 characters, identical to the script (80 words). "436" in voice_tasks.json was a wrong note, now corrected; nothing extra was sent.
