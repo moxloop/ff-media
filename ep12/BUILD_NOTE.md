@@ -1,0 +1,67 @@
+# E12 "APR, interest rate and the number lenders don't headline" — Producer build note, OPENING, STAGE 1 STILLS (Mon 21 Dec 2026)
+
+Status: opening stills built and self-checked; ready for QA (QA round 1 of 2 for the opening). No video rendered, no mix, nothing uploaded,
+nothing marked Approved. Built from hub tab "Script: E12 APR" (approved by Darran in chat Mon 21 Dec 2026, as written: 1,180 words).
+Scope: first three minutes only, stills first (same cheaper cycle as E05). Render only after QA passes the stills and the coordinator says go.
+
+## Where the cut ends
+Scenes 1 to 6. The cut ends at the end of scene 6 (the fee and the term) at **3:02.53** ("...loans of the same length." + 1.2 s hold).
+Scene 5 ends at 2:30.44 (too short for "about 3 minutes"); scene 6 is the scene end nearest 3:00.
+
+## Files (branch ep12, folder ep12/)
+- Stills: `out/stills/e12_open_NN_<scene>_<moment>_<m>m<ss.ss>s.jpg` (20 stills, 1920x1080, timestamp in the name) + `out/e12_open_stills_contact_sheet.jpg`; `out/SHA256SUMS`.
+- Build: `build/build.py` (cues | check | texts | ring | stills | preview), `build/timing.py` (word alignment), `build/figures.py` (on-screen figures, asserted),
+  `build/figures_check.py` (the script's, unchanged, extracted from the hub tab), `build/measure.py` (clearances), `build/pacing.py` (gaps between developments, glyph cover),
+  `build/narration.json` (all 14 scenes, voiced text, REFRESH marker removed), `build/script_scene_plan.txt`, `build/timeline.json`, `build/measured_margins.json`.
+- Kit: house-style kit at commit 8f07f90 (this branch was cut from house-style, so the kit is at ../house-style), imported unchanged.
+- Voice clips: `audio/s01.mp3, s03.mp3, s04.mp3, s05.mp3, s06.mp3` + `voice_tasks.json`, `SHA256SUMS`.
+- No new pictures: calculator, coins, calendar, scale from the kit's assets.
+
+## Stills (absolute time in the opening)
+| # | Still | Time |
+|---|---|---|
+| 01-03 | Hook sound-off frames: 4.9% + "THE RATE ON THE ADVERT" from frame 0 | 0.00, 1.00, 3.00 s |
+| 04 | Hook: 6.6% landed, highlighter, label, aside | 0:06.06 |
+| 05 | Hook: LOAN A / LOAN B tags, £188 MORE highlighted | 0:15.13 |
+| 06 | Hook: late APR tag | 0:18.45 |
+| 07 | Sting | 0:22.25 |
+| 08 | Scene 3: CIRCLE-1 ring on 7.7%, note and arrow | 0:30.17 |
+| 09 | Scene 3: roadmap, four picture cards, "A simple example, not advice." | 0:45.52 |
+| 10 | Scene 4: example bill, two lines | 0:59.74 |
+| 11 | Scene 4: FOCUS 1 (net line "THE BILL (APR) 6.6%") | 1:03.96 |
+| 12-13 | Scene 4: note + arrow, "Not in APR" tag; scene end | 1:24.23, 1:31.26 |
+| 14-15 | Scene 5: calc sheet rows | 1:47.26, 2:11.84 |
+| 16 | Scene 5: 6.6% highlighter, push to 1.12 | 2:18.33 |
+| 17 | Scene 5: NEXT WEEK tag | 2:26.94 |
+| 18-20 | Scene 6: dashed 4.9% line + first bar; orange 3-year bar; tag, end | 2:45.99, 2:51.27, 3:01.63 |
+
+## Producer self-check (measured; QA-1 list)
+| Check | Result |
+|---|---|
+| Figures | PASS. Script's `figures_check.py` re-run unchanged (python3 -I): "Episode 12 figures: all pass". `figures.py` recomputes and asserts every on-screen figure: 4.9%, 5.9%, £400, £10,000, £10,400, 6.6%, 7.7%, 6.15% / 6.61% / 7.69%, £192.15, £1,529, £195.28, £1,717, £188. |
+| On-screen text = scene plan | PASS. All 62 scripted strings (label included) for scenes 1-6 drawn word for word; 85 drawn strings, 0 not in the scene plan (sting tagline excepted). |
+| Narration = script | 5 clips voiced from narration.json (script tab text; the scene 5 REFRESH marker removed, line kept as written because E06 is still Thu 31 Dec per the Decisions log): 59 / 61 / 136 / 159 / 86 words = 501; all 14 scenes = 1,180 words as the script. No digits, £ or % in the narration (asserted). Durations 19.15 / 22.36 / 43.65 / 56.69 / 30.59 s. |
+| Voice | Alistair l30f87tf05uxyknGdDw6, Eleven v4, default settings (Runway task ids in audio/voice_tasks.json). Tone check against an Episode 01 clip NOT possible (no E01 audio on the hub or file host), as for E05 and E10. Same voice and settings as E05; reads at 2.91 words/s against E05's 2.82 (opening). |
+| Timings / cues | Scenes: s01 0:00-0:20.65, sting 0:20.65-0:23.25, s03 0:23.25-0:47.11, s04 0:47.11-1:32.26, s05 1:32.26-2:30.44, s06 2:30.44-3:02.53. T1 first evidence: 4.9% on screen at 0.00 s (spoken 1.2 s); 6.6% lands 4.68 s (spoken 4.23 s; scene plan about 4.6 s). T2 hook end 0:19.45 (plan ~0:26). T3 roadmap end 0:45.91 (~0:56). T4 first body payoff 6.6% on the calc sheet 2:16.63, highlighter 2:17.33 (~2:55). FOCUS 1 1:01.33-1:07.43. Scene 6 moment (orange bar) 2:50.47. The voice reads faster than the script's 145 wpm, so the full video will run about 7:20, not 8:45. |
+| Fit check | PASS: 1,826 samples every 0.1 s, camera applied. Slides are not sampled (as E05 and E10). |
+| Margins (min measured) | text inside card 10.6 px (rule 6); picture to text 54.0 px (20); picture to card it sits outside 67.5 px (40); text to frame edge 35.0 px; text to logo 24.6 px; text to disclaimer 53.5 px. No text on a picture; no card over the scene 6 chart. |
+| CIRCLE-1 ring (scene 3) | 22 px translucent orange marker, open ends (gap 37.1 px), 17.4 px clear of the 7.7% glyph ink, 76.0 px from the card label, inside the card; note arrow tip 24.4 px outside the ring. |
+| Logo option C | Kit hud(): on-dark lockup on an ink label, 1.5 deg tilt, tape, box x 44-332, y 26-124 on every shot; hidden on the sting (still 07). |
+| Disclaimer | "General information, not financial advice" from frame 0 (still 01) on every frame, box x 1367-1876, y 1006-1054. |
+| Labels (30 Nov rule) | "Example figures, not today's rates" bottom left on every shot of scenes 1, 3, 4, 5 and 6 (not on the sting). No pots or returns, so no "Illustration, not real returns". No year labels. |
+| Moments / focus | Hook exempt (transform, swipe on 6.6%, swipe on £188 MORE). One per body scene: s03 marker ring on 7.7%; s04 FOCUS 1 only (headline key word coloured, no highlighter); s05 highlighter on 6.6% + push to 1.12; s06 orange bar arrives whole with a chime. Focus count in the opening: 1 (scene 10 has the second). |
+| Pacing (longest spell without a development) | hook 2.9 s, roadmap 3.8, seven 3.6, bill 4.6, calc 5.5, bars 4.8 s (all <= 6 s; hook <= 3 s). 69 entrance/marker events. |
+| Wording | £ on screen, "pounds" in the narration; no ISA, SIPP or 401(k); no personal question to viewers; no real lender, document or advert (example bill stamped EXAMPLE, "Illustration only · not a real document"); no reference to the business name anywhere in ep12/. |
+| Glyphs | Every character on screen exists in its font (Oswald, Caveat, Anton, Inter). |
+| Not applicable at this stage | AI-voice disclosure (end card, description, captions: render and later stages); loudness (-16 LUFS / TP): no mix yet; captions; Shorts; thumbnails. |
+
+## Paid generations
+Runway: 5 speech generations (Eleven v4, 2+2+4+5+3 = about 16 credits by the published rate). E05's opening used 5 clips (about 15) plus 1 image. No image or video generation. vidIQ: none.
+
+## Interpretations for QA / Darran
+1. Cut length: scenes 1-6 (3:02.5); stopping after scene 5 would give only 2:30. Scene 6's clip had to be voiced now (about 3 credits), it is reused in the full video.
+2. Scene 6 "orange bar grows on 'seven point six nine'": the locked rule says bars appear whole and never grow from a stub, so the bar arrives whole (0.35 s settle from 90% scale, no stub) with a chime on the cue.
+3. Scene 4: the payslip component's highlighter on the headline key word is replaced by an orange key word (the focus is the scene's one moment), as E05 scene 6. Its ring note is drawn as a handwritten note with an arrow to the bill line, without a ring, so the scene keeps one moment.
+4. Scene 3: the note "same 4.9% rate, same £400 fee" is written when "four point nine per cent" is spoken; its arrow joins once 7.7% lands.
+5. Hook: the scene plan gives no headline for the hook, so none is drawn; the token keeps "4.9% / THE RATE ON THE ADVERT" top left after the transform.
+6. Pictures with no scripted text, for pacing: coins (scenes 4 and 5), calendar (scene 6, "less time to spread it over"). Scene 4 and 6 name no picture in the scene plan.

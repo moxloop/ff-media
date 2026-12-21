@@ -1,0 +1,59 @@
+{
+ "text_in_card": [
+  10.6,
+  [
+   6.6,
+   "THE RATE ON THE ADVERT",
+   ""
+  ]
+ ],
+ "pic_text": [
+  54.0,
+  [
+   141.6,
+   "coins",
+   "higher than loan A all along"
+  ]
+ ],
+ "pic_card_outside": [
+  67.5,
+  [
+   48.3,
+   "coins",
+   "label"
+  ]
+ ],
+ "text_frame_edge": [
+  35.0,
+  [
+   0.0,
+   "Example figures, not today's rates"
+  ]
+ ],
+ "text_logo": [
+  24.6,
+  [
+   61.0,
+   "PRICE"
+  ]
+ ],
+ "text_disclaimer": [
+  53.5,
+  [
+   84.4,
+   "Not in APR: late-payment fees"
+  ]
+ ],
+ "logo_box": [
+  44,
+  26,
+  332,
+  124
+ ],
+ "disclaimer_box": [
+  1367,
+  1006,
+  1876,
+  1054
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "voice_id": "l30f87tf05uxyknGdDw6",
+ "voice_name": "Alistair - Clear, Neutral and Informative",
+ "model": "eleven_v4",
+ "settings": "defaults",
+ "generated": "2026-12-21",
+ "tasks": {
+  "s01": "39219f01-cbcf-4d2e-a1a7-0c6860d2e2f2",
+  "s03": "a5f05222-8bf6-4116-92bf-c1841cd9a2dc",
+  "s04": "863ff76e-41db-473b-93b4-48c1a297b1b4",
+  "s05": "2d938530-e928-4711-8f9c-461710a17746",
+  "s06": "f72f24b2-abea-4ba2-a560-921c21c31539"
+ },
+ "credits_estimate": "eleven_v4 5 credits per 1,000 characters, rounded up per call: s01 307 ch 2, s03 336 ch 2, s04 717 ch 4, s05 924 ch 5, s06 448 ch 3 = 16"
+}

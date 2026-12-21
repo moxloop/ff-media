@@ -1,0 +1,75 @@
+{
+ "TOTAL": 182.53,
+ "cut_ends_after": "scene 6 (the fee and the term)",
+ "scenes": {
+  "s01": [
+   0.0,
+   20.65
+  ],
+  "sting": [
+   20.65,
+   23.25
+  ],
+  "s03": [
+   23.25,
+   47.11
+  ],
+  "s04": [
+   47.11,
+   92.26
+  ],
+  "s05": [
+   92.26,
+   150.44
+  ],
+  "s06": [
+   150.44,
+   182.53
+  ]
+ },
+ "shots": {
+  "hook": [
+   0.0,
+   20.65
+  ],
+  "sting": [
+   20.65,
+   23.25
+  ],
+  "seven": [
+   23.25,
+   31.02
+  ],
+  "roadmap": [
+   31.02,
+   47.11
+  ],
+  "bill": [
+   47.11,
+   92.26
+  ],
+  "calc": [
+   92.26,
+   150.44
+  ],
+  "bars": [
+   150.44,
+   182.53
+  ]
+ },
+ "T1_first_evidence_on_screen": 0.0,
+ "T1_spoken_four_point_nine": 1.2,
+ "hook_6_6_lands": 4.68,
+ "hook_6_6_spoken": 4.23,
+ "T2_hook_end": 19.45,
+ "T3_roadmap_end": 45.91,
+ "T4_first_body_payoff_6_6_calc_sheet": 136.63,
+ "T4_highlighter": 137.33,
+ "FOCUS1": [
+  61.33,
+  67.43
+ ],
+ "moment_s06_orange_bar": 170.47,
+ "voice_seconds": 172.43,
+ "words": 501
+}

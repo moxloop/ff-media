@@ -1,0 +1,110 @@
+3. Scene plan
+House style throughout (Video design standard, approved 16 Nov 2026). Hook gear for scene 1, body gear after. Logo Option C top-left on every scene except the sting and end card. Disclaimer strip “General information, not financial advice” from the first frame. Colour roles: orange = cost (fees, interest); green = the cheaper option once revealed; greys for context; blue not used. Loans keep their kraft tags "LOAN A", "LOAN B", "LOAN C" and the same tag colour all episode. Any loan document or advert on screen is a generic example with the EXAMPLE stamp and an invented lender, never a real one. Labels (30 Nov rule): "Example figures, not today’s rates" on the same beats as the rates in scenes 1, 3, 4, 5, 6, 7, 8, 10 and 13. One highlighted moment per body scene; the hook is exempt. Focus moments (item grows to centre, rest dims): exactly two, marked FOCUS; the Producer adds no others. Transitions: transitions.paper_slide, alternating; transitions.page_turn into scene 7 (the blind spots start).
+#
+ | Scene
+ | Component
+ | On screen (exact text in quotes)
+ | Moment or FOCUS
+ | About
+ | 
+1
+ | hook
+ | hooks.number_transform
+ | Start figure "4.9%", start label "THE RATE ON THE ADVERT" from frame one. Transforms to result "6.6%", result label "WHAT IT REALLY COSTS (APR)", aside "£400 fee added · £10,000 over 5 years". Then two small tags: "LOAN A · 5.9% · no fee" and "LOAN B · 4.9% + £400 fee", figure "£188 MORE" under loan B. Late tag "APR". Picture calculator. Label "Example figures, not today’s rates".
+ | Transform lands on "six point six" (about 4.6 s); highlighter on "£188 MORE" as spoken; 6.6% stays the dominant number
+ | 26 s
+ | 
+2
+ | sting
+ | Logo sting, unchanged
+ | Mark and wordmark only
+ | none
+ | 2.6 s
+ | 
+3
+ | what’s ahead
+ | reveals.circled_figure, then four picture cards (roadmap layout)
+ | Circled figure: label "SAME LOAN OVER 3 YEARS", figure "7.7%", note "same 4.9% rate, same £400 fee". Then title "APR, DRAWN OUT". Cards: calculator "Rate vs APR" / "what APR adds"; coins "Where £188 goes" / "two loans"; calendar "Two blind spots" / "time and changing deals"; scale "Three numbers" / "to line up". Line "A simple example, not advice."
+ | Marker ring on "7.7%" as spoken
+ | 27 s
+ | 
+4
+ | rate against APR
+ | evidence.payslip restyled as an example restaurant bill
+ | Headline "MENU PRICE" + key "OR THE BILL?". Title "EXAMPLE BILL", sub "Illustration". Lines: "Menu price (the interest rate) / 4.9%", "Service charge (the fees) / + £400". Net: "THE BILL (APR) / 6.6%". Small tag “Not in APR: late-payment fees”. Stamp "EXAMPLE", footer "Illustration only · not a real document". Ring note "same method for every lender".
+ | FOCUS on the net line "THE BILL (APR) 6.6%" (small line on a document, essential)
+ | 58 s
+ | 
+5
+ | the two loans
+ | evidence.calc_sheet (the episode's key figure)
+ | Title "FIGURES FORWARD CALCULATION", tagline "worked example", subtitle "£10,000 over 5 years". Rows: "Loan A, 5.9%, no fee: monthly / £192.15", "Loan A: interest / £1,529", "Loan B, 4.9% + £400 fee: monthly / £195.28", "Loan B: total cost / £1,717", “Difference / £188”. Total: "Loan B's true APR / 6.6%". Footnote "Fee added to the loan, so £10,400 is borrowed". Side picture coins, side note "higher than loan A all along". Then a small paper tag for the next-decision line: "NEXT WEEK: what to sort first, second and third".
+ | Highlighter on "6.6%" as spoken; calm push to 1.12
+ | 68 s
+ | 
+6
+ | the fee and the term
+ | Three whole bars on graph paper
+ | Title "SAME FEE," + key "SHORTER LOAN". Bars = loan B's APR: "7 YEARS" 6.15%; "5 YEARS" 6.61%; "3 YEARS" 7.69% orange. Dashed line at 4.9% labelled "the headline rate". Tag "a flat fee is a bigger slice of a shorter loan".
+ | Orange bar grows on “seven point six nine”
+ | 38 s
+ | 
+7
+ | blind spot one: time
+ | Three paper cards in a row (comparisons.split_screen layout)
+ | Headline "SAME APR," + key "THREE PRICES". Cards for loan A at 5.9%: "3 YEARS" / "£303 a month" / "£911 interest"; "5 YEARS" / "£192 a month" / "£1,529 interest"; "7 YEARS" / "£145 a month" / "£2,169 interest" (orange). Handwritten note "low payment ≠ low cost". Picture calendar.
+ | Marker ring on "£2,169"
+ | 52 s
+ | 
+8
+ | blind spot two: deals that change
+ | charts.timeline_markers then reveals.rolling_counter
+ | Title "0%," + key "UNTIL IT ISN'T". Small tag “Christmas and January sales offers”. Ticks "0" to "7", unit "YEARS". Markers: 0 "LOAN C" / "0% for 12 months"; 1 "£7,694 STILL OWED" / "now at 24%"; 7 "CLEARED" / "month 84". Span year 1 to year 7: "6 YEARS AT 24%", orange. Counter: label "INTEREST ON LOAN C", figure "£6,116", sub "4× LOAN A", aside "or clear it in time: £833 a month". Label "Example deal, paying £192.15 a month".
+ | Counter roll on the interest figure
+ | 60 s
+ | 
+9
+ | question
+ | Paper card with handwritten note
+ | "If a loan advert could show only one number in big print, which should it be?" Three tags "APR", “MONTHLY PAYMENT”, "TOTAL REPAYABLE". "And why? Tell us in the comments." Picture scale.
+ | none
+ | 15 s
+ | 
+10
+ | representative
+ | evidence.payslip restyled as an example advert, then reveals.circled_figure, then comparisons.versus_card
+ | Example advert: invented lender, headline “Personal loans”, small print "6.6% APR Representative", stamp "EXAMPLE". Circled figure: title "ONE WORD:" / "REPRESENTATIVE", label “OF LOANS FROM THE ADVERT AT THIS APR OR LOWER”, figure "51%", note "the rest can cost more", footer "UK advertising rule (FCA)". Versus card on "£10,000 over 5 years": "6.6% APR" / "about £1,700 interest" against "9.9% APR" / “about £2,600 interest”, tag “nearly £900 more, same advert”. Picture bank.
+ | FOCUS on the small print "6.6% APR Representative" (small, essential); ring on "51%"
+ | 62 s
+ | 
+11
+ | some honest limits
+ | endcards.recap_cards layout reused
+ | Headline "HONEST" + key "LIMITS". Cards: "Made-up loans" / "RATES VARY"; "Fees up front, or paid off early" / “SUMS SHIFT, LESSON STAYS”; "Cards, overdrafts, mortgages" / "QUOTED DIFFERENTLY".
+ | none
+ | 31 s
+ | 
+12
+ | three numbers
+ | endcards.recap_checklist layout reused
+ | Headline "THREE" + key "NUMBERS". Lines: "The" "APR" "fees included"; "The" "total repayable" "the truest price tag"; "The" "term" "decides the other two". Key line 2. Small note after the ticks: "Same 5 years: loan A wins on both". Side picture calculator.
+ | none
+ | 39 s
+ | 
+13
+ | in short
+ | reveals.stamp
+ | Title "READ THE RATE," / "THEN THE TOTAL". Label "4.9% + £400 FEE", figure "6.6%", stamp word "TRUE APR", orange, aside "£10,000 over 5 years, example".
+ | Stamp on "really costs six point six"
+ | 33 s
+ | 
+14
+ | end screen
+ | endcards.end_card for the last 12 s
+ | End card as standard, left half empty for the YouTube end screen.
+ | none
+ | 4 s + 12 s
+ | 
+Pictures. All existing: calculator, coins, calendar, scale, bank. No new pictures, no Runway credits.
+Hook opener rule. Release order: E05 (Thu 17 Dec, hooks.myth_vs_reality), E12 (Wed 23 Dec, hooks.number_transform), E06 (Thu 31 Dec). The 16 Nov E06 draft also opens on hooks.number_transform, so E06 must switch opener at its refresh (see Open questions).
+Planned cue times (the Producer reports the measured ones): T1 first evidence 0:00 (4.9% from frame one); T2 hook end about 0:26; T3 roadmap end about 0:56; T4 first body payoff (6.6% on the calc sheet) about 2:55; T5 second reveal (£6,116 counter) about 5:05; T6 question card about 5:20 (about 65% through).
