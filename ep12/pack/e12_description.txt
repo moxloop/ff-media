@@ -1,0 +1,28 @@
+APR vs Interest Rate: Why the 4.9% Loan Costs More Than the 5.9% One: a loan advertised at 4.9% with a £400 fee really costs 6.6% a year, and £188 more than a 5.9% loan with no fee. This video shows how APR catches the fee, the two things even APR can't see, and three numbers to line up on any loan offer.
+
+Example assumptions
+- All loans are invented examples: £10,000 borrowed over 5 years unless stated. They are not quotes or today's rates.
+- Loan A: 5.9%, no fee. Loan B: 4.9% with a £400 arrangement fee added to the loan. Loan C: 0% for 12 months, then 24%, paying £192.15 a month.
+- Rates are yearly effective rates, and the total repayable assumes no early repayment, missed payments or other fees.
+
+Sources
+- FCA policy statement PS26/24 on consumer credit promotions, November 2026 (the 51% representative APR threshold): https://www.fca.org.uk/publication/policy/ps26-24.pdf
+- FCA research note, 29 April 2026 (what APR and representative APR mean): https://www.fca.org.uk/publication/research-notes/navigating-disclosure-trade-off-balancing-flexibility-standardisation-cost-credit-information.pdf
+
+Chapters
+0:00 The 4.9% loan that costs 6.6%
+0:24 What APR shows, and what it misses
+0:48 Interest rate against APR
+1:33 Two loans side by side
+2:31 Same fee, shorter loan
+3:03 Blind spot one: time
+3:48 Blind spot two: deals that change
+4:37 A question for the comments
+4:50 What representative means
+5:41 Some honest limits
+6:08 Three numbers to line up
+6:41 In short
+
+The narration is an AI-generated voice. General information only, not financial advice.
+
+#APR #loans #ukmoney

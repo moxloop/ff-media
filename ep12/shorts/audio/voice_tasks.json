@@ -1,0 +1,10 @@
+{
+ "voice_id": "l30f87tf05uxyknGdDw6",
+ "voice_name": "Alistair - Clear, Neutral and Informative",
+ "model": "eleven_v4",
+ "settings": "defaults",
+ "tasks": {
+  "A_full": "c2cbc5dd-574d-4003-ba14-88821654b273"
+ },
+ "credits_estimate": "436 characters, 3 credits, one clip for the whole Short"
+}

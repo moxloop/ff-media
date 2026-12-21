@@ -102,3 +102,11 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 - Scene 7 ring: figure 17.6 px, line above 16.0, "interest" 26.0, open ends 32. Scene 12 key words ink on tint, 11.5 to 1.
 - out/e12_full.mp4 is stored as e12_full.mp4.part0-2: `cat e12_full.mp4.part? > e12_full.mp4`, check with e12_full.mp4.sha256. 7:21.61, -16.0 LUFS, -1.7 dBTP, 111 effects, 99 caption cues; disclosure cue covers the last 12 s.
 - Review copy: out/e12_full_review.mp4. No new credits.
+
+## Thumbnails, publish pack and Short A stills (Mon 21 Dec 2026, evening)
+- Thumbnails: pack/thumbs/ (thumbs.py; pictures drawn in code, 0 credits). A 6.6%, B GBP 6,116, C GBP 188. Darran's 14 Dec rule wants fresh pictures, so the script's calculator and calendar are not used. B's number is first on screen at 4:22, outside the 30-second rule; C was added as the compliant pounds option. Checks: pack/thumbs/thumb_checks.json.
+- Publish pack: pack/e12_publish_pack.md, e12_description.txt, e12_shortA_description.txt (pack.py rebuilds them).
+- Short A (Sat 26 Dec 16:00 UK, manual in YouTube Studio): shorts/stills/, sheet e12_shortA_sheet.jpg, measured checks e12_shortA_stills_checks.json; build/shorts_build.py (E05 code adapted). NOT rendered: stills first. 38.0 s including a 4 s end card.
+  Every frame (1,141 at 30 fps): fit check 0 problems; largest empty band 149 px (limit 150); picture to text 22.2 px, picture to outside card 40.8, text in card 7.2, text x 212-868 (safe 110-870); blocks within 2 px of 540 after scene 1 (scene 1 sway 535.0-544.4, accepted on E05); dwell before slides 1.01 / 0.99 / 0.83 / 1.00 s; planned mix -16.0 LUFS, -2.0 dBTP; longest spell without a change 4.25 s.
+  Text not in the script table: "+ Fee" is split from the amount; "£10,000 · 5 YEARS", "+ £400 FEE", "Interest rate" as section 5. The menu and bill pictures are drawn in code.
+- Credits: 3 (one voice clip). Episode total about 40.

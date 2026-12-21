@@ -1,0 +1,900 @@
+{
+ "short": "A",
+ "total_s": 38.0,
+ "end_card_s": 4.0,
+ "scenes_start": [
+  0.0,
+  7.414,
+  16.98,
+  21.481,
+  34.001
+ ],
+ "pacing_SHORTS4_planned": [
+  {
+   "transition": "scene 1 -> scene 2",
+   "last_word_end": 6.014,
+   "slide_start": 7.014,
+   "slide_end": 7.414,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 7.514
+  },
+  {
+   "transition": "scene 2 -> scene 3",
+   "last_word_end": 15.58,
+   "slide_start": 16.58,
+   "slide_end": 16.98,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 17.08
+  },
+  {
+   "transition": "scene 3 -> scene 4",
+   "last_word_end": 20.081,
+   "slide_start": 21.081,
+   "slide_end": 21.481,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 21.581
+  },
+  {
+   "transition": "scene 4 -> end card",
+   "last_word_end": 32.601,
+   "slide_start": 33.601,
+   "slide_end": 34.001,
+   "planned_dwell_s": 1.0,
+   "next_first_word": null
+  }
+ ],
+ "pacing_SHORTS4_measured": {
+  "rows": [
+   {
+    "transition": "scene 1 -> scene 2",
+    "slide_start": 7.014,
+    "voice_stem_last_sound_50dB": 6.0,
+    "voice_stem_dwell_50dB": 1.014,
+    "voice_stem_last_sound_45dB": 5.98,
+    "voice_stem_dwell_45dB": 1.034,
+    "mixed_track_last_sound_50dB": 6.0,
+    "mixed_track_dwell_50dB": 1.014,
+    "mixed_track_last_sound_45dB": 5.98,
+    "mixed_track_dwell_45dB": 1.034
+   },
+   {
+    "transition": "scene 2 -> scene 3",
+    "slide_start": 16.58,
+    "voice_stem_last_sound_50dB": 15.58,
+    "voice_stem_dwell_50dB": 1.0,
+    "voice_stem_last_sound_45dB": 15.57,
+    "voice_stem_dwell_45dB": 1.01,
+    "mixed_track_last_sound_50dB": 15.59,
+    "mixed_track_dwell_50dB": 0.99,
+    "mixed_track_last_sound_45dB": 15.58,
+    "mixed_track_dwell_45dB": 1.0
+   },
+   {
+    "transition": "scene 3 -> scene 4",
+    "slide_start": 21.081,
+    "voice_stem_last_sound_50dB": 20.08,
+    "voice_stem_dwell_50dB": 1.001,
+    "voice_stem_last_sound_45dB": 20.06,
+    "voice_stem_dwell_45dB": 1.021,
+    "mixed_track_last_sound_50dB": 20.25,
+    "mixed_track_dwell_50dB": 0.831,
+    "mixed_track_last_sound_45dB": 20.07,
+    "mixed_track_dwell_45dB": 1.011
+   },
+   {
+    "transition": "scene 4 -> end card",
+    "slide_start": 33.601,
+    "voice_stem_last_sound_50dB": 32.6,
+    "voice_stem_dwell_50dB": 1.001,
+    "voice_stem_last_sound_45dB": 32.58,
+    "voice_stem_dwell_45dB": 1.021,
+    "mixed_track_last_sound_50dB": 32.6,
+    "mixed_track_dwell_50dB": 1.001,
+    "mixed_track_last_sound_45dB": 32.58,
+    "mixed_track_dwell_45dB": 1.021
+   }
+  ],
+  "master_lag_samples": 48,
+  "premix_fit_residual": 0.0759,
+  "join_max_sample_step": 0.0002
+ },
+ "mix": {
+  "effects": 19,
+  "by_kind": {
+   "slide": 5,
+   "marker": 4,
+   "whoosh": 4,
+   "pop": 5,
+   "chime": 1
+  },
+  "voice_segment_LUFS_before": [
+   -20.1,
+   -19.3,
+   -19.3,
+   -20.8,
+   -19.6,
+   -19.2,
+   -20.2,
+   -19.1,
+   -18.7
+  ],
+  "voice_level_LUFS": -20.0,
+  "mix_loudness_LUFS": -16.0,
+  "mix_true_peak_dBTP": -2.0
+ },
+ "checks_every_0_1s": {
+  "samples": 380,
+  "problems": [],
+  "largest_empty_band_px": [
+   148,
+   1135,
+   19.5
+  ],
+  "band_inside_picture_moves_px": null,
+  "block_centres_after_scene1": {
+   "card": [
+    540.0,
+    540.0
+   ],
+   "loan": [
+    540.0,
+    540.0
+   ],
+   "text THE RATE": [
+    539.6,
+    539.6
+   ],
+   "text IS THE PRICE": [
+    540.4,
+    540.4
+   ],
+   "text Example figures, not today's rates": [
+    540.0,
+    540.0
+   ],
+   "text THE APR": [
+    540.4,
+    540.4
+   ],
+   "text IS THE BILL": [
+    539.6,
+    539.6
+   ],
+   "bill rows": [
+    540.0,
+    540.0
+   ],
+   "apr": [
+    540.0,
+    540.0
+   ],
+   "text RATE = MENU": [
+    539.6,
+    540.4
+   ],
+   "text APR = BILL": [
+    539.6,
+    540.4
+   ]
+  },
+  "blocks_off_540_by_more_than_2px": {},
+  "min_margins_px": {
+   "text_in_card": 7.2,
+   "text_x_range": [
+    212.0,
+    868.0
+   ],
+   "picture_to_text": 22.4,
+   "picture_to_card_outside": 40.8
+  },
+  "scene1_sway_block_centres": {
+   "card": [
+    535.0,
+    544.4
+   ],
+   "text TRUE YEARLY COST (APR)": [
+    535.0,
+    544.4
+   ],
+   "bar": [
+    535.0,
+    544.4
+   ],
+   "text Example figures, not today's rates": [
+    535.0,
+    544.4
+   ]
+  },
+  "scene1_sway_range_px": [
+   535.0,
+   544.4
+  ],
+  "unlisted_texts": []
+ },
+ "longest_spell_without_development_s": [
+  4.25,
+  29.75
+ ],
+ "stills": [
+  {
+   "still": "e12_shortA_t00.00s_f1_t0.0.jpg",
+   "t": 0.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text TRUE YEARLY COST (APR)": 540.0,
+    "bar": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t01.00s_f1_t1.0.jpg",
+   "t": 1.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 537.2,
+    "text TRUE YEARLY COST (APR)": 537.2,
+    "bar": 537.2,
+    "text Example figures, not today's rates": 537.2
+   }
+  },
+  {
+   "still": "e12_shortA_t01.50s_f1_t1.5.jpg",
+   "t": 1.5,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 536.1,
+    "text TRUE YEARLY COST (APR)": 536.1,
+    "bar": 536.1,
+    "text Example figures, not today's rates": 536.1
+   }
+  },
+  {
+   "still": "e12_shortA_t03.00s_f1_t3.0.jpg",
+   "t": 3.0,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 535.1,
+    "text TRUE YEARLY COST (APR)": 535.1,
+    "bar": 535.1,
+    "text Example figures, not today's rates": 535.1
+   }
+  },
+  {
+   "still": "e12_shortA_t04.00s_mid_04.0.jpg",
+   "t": 4.0,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 536.6,
+    "text TRUE YEARLY COST (APR)": 536.6,
+    "bar": 536.6,
+    "text Example figures, not today's rates": 536.6
+   }
+  },
+  {
+   "still": "e12_shortA_t04.81s_cue_6_6_highlighted.jpg",
+   "t": 4.81,
+   "fit_problems": 0,
+   "empty_band_px": 71,
+   "block_centres": {
+    "card": 538.7,
+    "text TRUE YEARLY COST (APR)": 538.7,
+    "bar": 538.7,
+    "text Example figures, not today's rates": 538.7
+   }
+  },
+  {
+   "still": "e12_shortA_t06.00s_mid_06.0.jpg",
+   "t": 6.0,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 542.2,
+    "text TRUE YEARLY COST (APR)": 542.2,
+    "bar": 542.2,
+    "text Example figures, not today's rates": 542.2
+   }
+  },
+  {
+   "still": "e12_shortA_t06.98s_slide1_before.jpg",
+   "t": 6.981,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 544.3,
+    "text TRUE YEARLY COST (APR)": 544.3,
+    "bar": 544.3,
+    "text Example figures, not today's rates": 544.3
+   }
+  },
+  {
+   "still": "e12_shortA_t07.45s_slide1_after.jpg",
+   "t": 7.447,
+   "fit_problems": 0,
+   "empty_band_px": 105,
+   "block_centres": {
+    "card": 540.0,
+    "loan": 540.0,
+    "text THE RATE": 539.6,
+    "text IS THE PRICE": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t08.00s_mid_08.0.jpg",
+   "t": 8.0,
+   "fit_problems": 0,
+   "empty_band_px": 105,
+   "block_centres": {
+    "card": 540.0,
+    "loan": 540.0,
+    "text THE RATE": 539.6,
+    "text IS THE PRICE": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t08.63s_cue_loan.jpg",
+   "t": 8.63,
+   "fit_problems": 0,
+   "empty_band_px": 105,
+   "block_centres": {
+    "card": 540.0,
+    "loan": 540.0,
+    "text THE RATE": 539.6,
+    "text IS THE PRICE": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t10.00s_mid_10.0.jpg",
+   "t": 10.0,
+   "fit_problems": 0,
+   "empty_band_px": 105,
+   "block_centres": {
+    "card": 540.0,
+    "loan": 540.0,
+    "text THE RATE": 539.6,
+    "text IS THE PRICE": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t11.76s_cue_400_FEE.jpg",
+   "t": 11.76,
+   "fit_problems": 0,
+   "empty_band_px": 119,
+   "block_centres": {
+    "card": 540.0,
+    "loan": 540.0,
+    "text THE RATE": 539.6,
+    "text IS THE PRICE": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t12.00s_mid_12.0.jpg",
+   "t": 12.0,
+   "fit_problems": 0,
+   "empty_band_px": 119,
+   "block_centres": {
+    "card": 540.0,
+    "loan": 540.0,
+    "text THE RATE": 539.6,
+    "text IS THE PRICE": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t14.00s_mid_14.0.jpg",
+   "t": 14.0,
+   "fit_problems": 0,
+   "empty_band_px": 119,
+   "block_centres": {
+    "card": 540.0,
+    "loan": 540.0,
+    "text THE RATE": 539.6,
+    "text IS THE PRICE": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t15.19s_cue_myth_crossed_out.jpg",
+   "t": 15.19,
+   "fit_problems": 0,
+   "empty_band_px": 119,
+   "block_centres": {
+    "card": 540.0,
+    "loan": 540.0,
+    "text THE RATE": 539.6,
+    "text IS THE PRICE": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t16.00s_mid_16.0.jpg",
+   "t": 16.0,
+   "fit_problems": 0,
+   "empty_band_px": 119,
+   "block_centres": {
+    "card": 540.0,
+    "loan": 540.0,
+    "text THE RATE": 539.6,
+    "text IS THE PRICE": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t16.55s_slide2_before.jpg",
+   "t": 16.547,
+   "fit_problems": 0,
+   "empty_band_px": 119,
+   "block_centres": {
+    "card": 540.0,
+    "loan": 540.0,
+    "text THE RATE": 539.6,
+    "text IS THE PRICE": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t17.01s_slide2_after.jpg",
+   "t": 17.013,
+   "fit_problems": 0,
+   "empty_band_px": 148,
+   "block_centres": {
+    "card": 540.0,
+    "text THE APR": 540.4,
+    "text IS THE BILL": 539.6,
+    "bill rows": 540.0,
+    "apr": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t18.00s_mid_18.0.jpg",
+   "t": 18.0,
+   "fit_problems": 0,
+   "empty_band_px": 148,
+   "block_centres": {
+    "card": 540.0,
+    "text THE APR": 540.4,
+    "text IS THE BILL": 539.6,
+    "bill rows": 540.0,
+    "apr": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t18.62s_cue_fee_row_fills_orange.jpg",
+   "t": 18.62,
+   "fit_problems": 0,
+   "empty_band_px": 148,
+   "block_centres": {
+    "card": 540.0,
+    "text THE APR": 540.4,
+    "text IS THE BILL": 539.6,
+    "bill rows": 540.0,
+    "apr": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t20.00s_mid_20.0.jpg",
+   "t": 20.0,
+   "fit_problems": 0,
+   "empty_band_px": 139,
+   "block_centres": {
+    "card": 540.0,
+    "text THE APR": 540.4,
+    "text IS THE BILL": 539.6,
+    "bill rows": 540.0,
+    "apr": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t20.22s_cue_APR_6_6.jpg",
+   "t": 20.22,
+   "fit_problems": 0,
+   "empty_band_px": 139,
+   "block_centres": {
+    "card": 540.0,
+    "text THE APR": 540.4,
+    "text IS THE BILL": 539.6,
+    "bill rows": 540.0,
+    "apr": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t21.05s_slide3_before.jpg",
+   "t": 21.048,
+   "fit_problems": 0,
+   "empty_band_px": 139,
+   "block_centres": {
+    "card": 540.0,
+    "text THE APR": 540.4,
+    "text IS THE BILL": 539.6,
+    "bill rows": 540.0,
+    "apr": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t21.51s_slide3_after.jpg",
+   "t": 21.514,
+   "fit_problems": 0,
+   "empty_band_px": 88,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t22.00s_mid_22.0.jpg",
+   "t": 22.0,
+   "fit_problems": 0,
+   "empty_band_px": 88,
+   "block_centres": {
+    "card": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t23.56s_cue_RATE_MENU.jpg",
+   "t": 23.56,
+   "fit_problems": 0,
+   "empty_band_px": 87,
+   "block_centres": {
+    "card": 540.0,
+    "text RATE = MENU": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t24.00s_mid_24.0.jpg",
+   "t": 24.0,
+   "fit_problems": 0,
+   "empty_band_px": 93,
+   "block_centres": {
+    "card": 540.0,
+    "text RATE = MENU": 540.4,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t25.10s_cue_APR_BILL.jpg",
+   "t": 25.1,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text RATE = MENU": 540.4,
+    "text APR = BILL": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t26.00s_mid_26.0.jpg",
+   "t": 26.0,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text RATE = MENU": 540.4,
+    "text APR = BILL": 539.6,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t28.00s_mid_28.0.jpg",
+   "t": 28.0,
+   "fit_problems": 0,
+   "empty_band_px": 92,
+   "block_centres": {
+    "card": 540.0,
+    "text RATE = MENU": 540.4,
+    "text APR = BILL": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t28.45s_cue_compare_APRs.jpg",
+   "t": 28.45,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text RATE = MENU": 540.4,
+    "text APR = BILL": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t30.00s_mid_30.0.jpg",
+   "t": 30.0,
+   "fit_problems": 0,
+   "empty_band_px": 95,
+   "block_centres": {
+    "card": 540.0,
+    "text RATE = MENU": 540.4,
+    "text APR = BILL": 539.6,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t32.00s_mid_32.0.jpg",
+   "t": 32.0,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text RATE = MENU": 540.4,
+    "text APR = BILL": 539.6,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t33.57s_slide4_before.jpg",
+   "t": 33.568,
+   "fit_problems": 0,
+   "empty_band_px": 80,
+   "block_centres": {
+    "card": 540.0,
+    "text RATE = MENU": 540.4,
+    "text APR = BILL": 539.6,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortA_t34.03s_slide4_after.jpg",
+   "t": 34.034,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  },
+  {
+   "still": "e12_shortA_t35.00s_endcard.jpg",
+   "t": 35.0,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  }
+ ],
+ "plan": {
+  "total_s": 38.0,
+  "end_card_s": 4.0,
+  "scenes_start": [
+   0.0,
+   7.414,
+   16.98,
+   21.481,
+   34.001
+  ],
+  "segments": [
+   {
+    "key": "A01",
+    "src": "0.00-4.97",
+    "at": 0.1,
+    "first_sound": 0.1,
+    "last_sound": 4.972,
+    "text": "A loan advertised at four point nine per cent can really cost six point six."
+   },
+   {
+    "key": "A02",
+    "src": "5.19-5.99",
+    "at": 5.322,
+    "first_sound": 5.372,
+    "last_sound": 6.014,
+    "text": "Here's why."
+   },
+   {
+    "key": "A03",
+    "src": "6.31-11.87",
+    "at": 7.464,
+    "first_sound": 7.514,
+    "last_sound": 12.924,
+    "text": "Borrow ten thousand pounds over five years, and the lender adds a four hundred pound fee to the loan."
+   },
+   {
+    "key": "A04",
+    "src": "12.11-14.41",
+    "at": 13.374,
+    "first_sound": 13.424,
+    "last_sound": 15.579,
+    "text": "The interest rate leaves that fee out."
+   },
+   {
+    "key": "A05",
+    "src": "14.58-17.73",
+    "at": 17.03,
+    "first_sound": 17.08,
+    "last_sound": 20.081,
+    "text": "The APR, the annual percentage rate, counts it."
+   },
+   {
+    "key": "A06",
+    "src": "17.97-20.49",
+    "at": 21.531,
+    "first_sound": 21.581,
+    "last_sound": 23.952,
+    "text": "So the interest rate is the price on the menu."
+   },
+   {
+    "key": "A07",
+    "src": "20.66-22.45",
+    "at": 24.302,
+    "first_sound": 24.352,
+    "last_sound": 25.989,
+    "text": "The APR is the bill."
+   },
+   {
+    "key": "A08",
+    "src": "22.69-25.50",
+    "at": 26.489,
+    "first_sound": 26.539,
+    "last_sound": 29.196,
+    "text": "To compare loans, compare the APRs."
+   },
+   {
+    "key": "A09",
+    "src": "25.70-28.71",
+    "at": 29.696,
+    "first_sound": 29.746,
+    "last_sound": 32.602,
+    "text": "The full video shows what even APR misses."
+   }
+  ],
+  "cues": [
+   [
+    "frame one",
+    0.0,
+    null
+   ],
+   [
+    "fee block lands (first change)",
+    1.0,
+    null
+   ],
+   [
+    "6.6% highlighted",
+    4.06,
+    4.06
+   ],
+   [
+    "loan",
+    7.88,
+    7.88
+   ],
+   [
+    "+ £400 FEE",
+    11.01,
+    11.01
+   ],
+   [
+    "myth crossed out",
+    14.44,
+    14.44
+   ],
+   [
+    "fee row fills orange",
+    17.87,
+    17.87
+   ],
+   [
+    "APR 6.6%",
+    19.47,
+    19.47
+   ],
+   [
+    "RATE = MENU",
+    22.81,
+    22.81
+   ],
+   [
+    "APR = BILL",
+    24.35,
+    24.35
+   ],
+   [
+    "compare APRs",
+    27.7,
+    27.7
+   ]
+  ],
+  "captions": [
+   [
+    0.05,
+    2.386,
+    "A loan advertised at four point nine"
+   ],
+   [
+    2.406,
+    5.312,
+    "per cent can really cost six point six."
+   ],
+   [
+    5.332,
+    6.094,
+    "Here's why."
+   ],
+   [
+    7.465,
+    9.144,
+    "Borrow ten thousand pounds over"
+   ],
+   [
+    9.164,
+    10.819,
+    "five years, and the lender adds"
+   ],
+   [
+    10.839,
+    13.362,
+    "a four hundred pound fee to the loan."
+   ],
+   [
+    13.382,
+    15.659,
+    "The interest rate leaves that fee out."
+   ],
+   [
+    17.037,
+    18.231,
+    "The APR, the annual"
+   ],
+   [
+    18.251,
+    20.161,
+    "percentage rate, counts it."
+   ],
+   [
+    21.536,
+    22.323,
+    "So the interest"
+   ],
+   [
+    22.343,
+    24.282,
+    "rate is the price on the menu."
+   ],
+   [
+    24.302,
+    26.469,
+    "The APR is the bill."
+   ],
+   [
+    26.489,
+    29.677,
+    "To compare loans, compare the APRs."
+   ],
+   [
+    29.697,
+    30.694,
+    "The full video"
+   ],
+   [
+    30.714,
+    32.682,
+    "shows what even APR misses."
+   ],
+   [
+    34.001,
+    38.0,
+    "The narration is an AI-generated voice. General information only, not financial advice."
+   ]
+  ],
+  "logo_box": [
+   110,
+   142,
+   368,
+   232
+  ]
+ }
+}
