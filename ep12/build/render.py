@@ -11,8 +11,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 SEG, OUT, KIT = B.SEG if hasattr(B, "SEG") else os.path.join(B.BD, "seg"), B.OUT, B.KIT
 os.makedirs(SEG, exist_ok=True)
-TOTAL, FPS = B.TOTAL, 30; NFR = round(TOTAL * FPS); NCH = 24; PFX = "r"          # opening
-MASTER = os.path.join(OUT, "e12_opening.mp4"); SRT = os.path.join(OUT, "e12_opening.srt"); REVIEW = os.path.join(OUT, "e12_opening_review.mp4")
+TOTAL, FPS = B.TOTAL, 30; NFR = round(TOTAL * FPS); NCH = 24; FULL = B.FULL; PFX = "f" if FULL else "r"; NM = "e12_full" if FULL else "e12_opening"
+MASTER = os.path.join(OUT, NM + ".mp4"); SRT = os.path.join(OUT, NM + ".srt"); REVIEW = os.path.join(OUT, NM + "_review.mp4")
 DISCLOSURE = "The narration is an AI-generated voice. General information only, not financial advice."
 def run(a): return subprocess.run(a, capture_output=True, text=True)
 def chunk(j):
@@ -93,7 +93,7 @@ def captions():
                 t0 = st + times[cur[0]]; t1 = st + (times[i + 1] if i + 1 < len(words) else AUD[k]) - .02
                 cues.append([t0, t1, txt]); cur = []
     for a, b_ in zip(cues, cues[1:]): a[1] = min(a[1], b_[0] - .02)
-    cues.append([max(cues[-1][1] + .02, TOTAL - 1.2), TOTAL, DISCLOSURE])          # opening: disclosure in the last cue (the end card comes with the full video)
+    cues.append([max(cues[-1][1] + .02, TOTAL - (12.0 if FULL else 1.2)), TOTAL, DISCLOSURE])          # opening: disclosure in the last cue (the end card comes with the full video)
     def two(t):
         if len(t) <= 42: return t
         best = min(range(1, len(t.split())), key=lambda n: abs(len(" ".join(t.split()[:n])) - len(t) / 2)); w = t.split()
@@ -111,10 +111,11 @@ def check():
     rep["loudness_LUFS"] = float(re.search(r"I:\s+(-?[0-9.]+) LUFS", tail).group(1)); rep["true_peak_dBTP"] = float(re.search(r"Peak:\s+(-?[0-9.]+) dBFS", tail).group(1))
     # every still against the same time in the render (PSNR, dB)
     ps = {}
-    for nm, t, sd in [(n, t, "stills") for n, t in B.still_list()]:
+    for nm, t, sd in [(n, t, "stills") for n, t in B.still_list()] + ([(n, t, "stills_full") for n, t in B.still_list2()] if FULL else []):
+        t = round(t * FPS) / FPS - .01 if t else 0.0                                    # nearest frame, sought 10 ms early so ffmpeg returns that frame
         f = [x for x in os.listdir(os.path.join(OUT, sd)) if f"_{nm}_" in x][0]
         raw = run_bytes(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", MASTER, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
-        fr = np.frombuffer(raw, np.uint8).reshape(B.H, B.W, 3).astype(np.float32); st = np.asarray(Image.open(os.path.join(OUT, sd, f)), np.float32)
+        fr = np.frombuffer(raw, np.uint8).reshape(B.H, B.W, 3).astype(np.float32); st = np.asarray(B.frame(round((t + .01) * FPS) / FPS if t else 0.0), np.float32)
         mse = ((fr - st) ** 2).mean(); ps[nm] = round(10 * math.log10(255 ** 2 / max(mse, 1e-9)), 1)
         if nm == "s01_hook_t0":
             hud = B.kit.hud(); db = hud[3]; lb = hud[2]
@@ -123,7 +124,7 @@ def check():
     rep["stills_vs_render_psnr_dB"] = ps
     rep.update(json.load(open(os.path.join(SEG, "sfx_count.json"))))
     n = sum(1 for l in open(SRT) if "-->" in l); rep["caption_cues"] = n
-    json.dump(rep, open(os.path.join(OUT, "e12_opening_checks.json"), "w"), indent=1); print(json.dumps(rep, indent=1))
+    json.dump(rep, open(os.path.join(OUT, NM + "_checks.json"), "w"), indent=1); print(json.dumps(rep, indent=1))
 def review():
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", MASTER, "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", "32", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", REVIEW])

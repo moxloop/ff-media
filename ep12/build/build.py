@@ -239,7 +239,7 @@ def _netcard(base, d, lt, cx, cy, sc, a_all=1.0):
 def s_bill(base, d, lt, cam):
     c = C("s04"); f0, f1 = focus_times(); t_l1, t_l2, t_net = c("an interest rate") + .2, c("adds the fees"), c("turns the lot")
     kline(d, lt, 110, 160, [("MENU PRICE", .15, INK, None)], 84 * pulse(lt, [c("price on the menu")], .05, .8), "a")
-    kline(d, lt, 110, 258, [("OR THE BILL?", .45, ORANGE, None)], 84 * pulse(lt, [c("the bill with")], .05, .8), "a")
+    kline(d, lt, 110, 258, [("OR THE BILL?", c("apr stands for"), ORANGE, None)], 84 * pulse(lt, [c("the bill with")], .05, .8), "a")
     evidence.payslip(base, d, lt, cam, headline="MENU PRICE", key_word="OR THE BILL?", hk=None, title="EXAMPLE BILL", sub="Illustration", lines=BILL_LINES, net=BILL_NET,
                      stamp="EXAMPLE", footer="Illustration only · not a real document", ring_line=None, ring_note=None, side_pic=None,
                      t_head=99, t_slip=.6, t_lines=[t_l1, t_l2], t_net=t_net)
@@ -250,7 +250,7 @@ def s_bill(base, d, lt, cam):
     arrow(d, (150 + wn + 26, ny + 60 * (len(ls) - 1) + 44), (BX0 - 24, NET_Y - 6), appear(lt, t_n + .35, .5, "marker"), INK, 5, -.14)
     pic(base, lt, "coins", 430, 770, 170, .9, rot=-5, disc=("k", 100), sfx=None, scale=pulse(lt, [c("compare a loan")], .06, .7))
     tag(base, lt, 1380, 922 + hop(lt, [c("like a late payment")], 12, .6), TAG4, 34, c("what it leaves out"), GREYTAG, INK, -2, "o", "pop")
-    dev(t_l2, t_n)
+    dev(t_l2, t_n, c("apr stands for"))
     # FOCUS 1 (script: the scene's one moment): the net line grows to the centre while the rest dims, then eases back
     u = ease((lt - f0 - .25) / .55) * (1 - ease((lt - f1) / .6)); appear(lt, f0 + .25, .55, "slide")
     if u > .001:
@@ -387,7 +387,16 @@ def gen_ring(box, lgap=40, rgap=40, top=None, bot=None):
 # ---- 7 blind spot one: three paper cards in a row (comparisons.split_screen layout); ring on £2,169
 CX7 = [400, 960, 1520]; Y70, Y71, CW7 = 340, 800, 480
 def fig7_box(i=2):
-    v = FG.TERMS7[i][2]; w = tw(v, 92, "a"); h = cap("a", 92); return (CX7[i] - w / 2, 640 - h / 2, CX7[i] + w / 2, 640 + h / 2)
+    v = FG.TERMS7[i][2]; w = tw(v, 92, "a"); h = cap("a", 92); return (CX7[i] - w / 2, 625 - h / 2, CX7[i] + w / 2, 625 + h / 2)
+def ring7(): b = fig7_box(); return gen_ring(b, 46, 40, b[1] - 34, b[3] + 44)[:-7]
+def ring7_clear():
+    """Smallest gap, stroke edge to ink: the figure (comma included), the monthly line above, 'interest' below."""
+    P_ = np.array(ring7()); out = {}
+    for nm, x, y, t, z, f in (("figure", CX7[2], 625, FG.TERMS7[2][2], 92, "a"), ("monthly", CX7[2], 500, FG.TERMS7[2][1], 46, "o"), ("interest", CX7[2], 757, "interest", 38, "o")):
+        im = Image.new("L", (1200, 500), 0); ImageDraw.Draw(im).text((600, 250), t, font=F(f, z), fill=255, anchor="mm")
+        ys, xs = np.nonzero(np.asarray(im) > 128); ink = np.stack([x + (xs - 600) / S, y + (ys - 250) / S], 1)[::4]
+        out[nm] = round(float(np.sqrt(((P_[::2, None] - ink[None]) ** 2).sum(-1)).min()) - RING_W / 2 * 1.12, 1)
+    out["open_gap"] = round(math.hypot(*(P_[0] - P_[-1])) - RING_W, 1); return out
 def s_terms(base, d, lt, cam):
     c = C("s07"); cues = [("three years", "three hundred and three", "nine hundred and eleven"), ("five years", "one hundred and ninety two", "one thousand five hundred"),
                           ("seven years", "one hundred and forty five", "two thousand one hundred")]
@@ -404,9 +413,9 @@ def s_terms(base, d, lt, cam):
         T(d, CX7[i], 500, month, 46 * pulse(lt, [c("less than half")], .1, .8), "o", INK, "mm", fa(lt, c(q1)), CARD, dy=10 * (1 - eout((lt - c(q1)) / .3))); appear(lt, c(q1), .3, "pop")
         tq = c(q2); u = clamp((lt - tq) / .3); appear(lt, tq, .3, "pop")
         if u > 0:
-            T(d, CX7[i], 640, interest, 92 * (.7 + .3 * back(u)) * (pulse(lt, [c("stretching a loan"), c("the whole loan dearer")], .05, .8) if i < 2 else 1), "a", (232, 112, 12) if i == 2 else INK, "mm", min(1, u * 2), CARD)
-            T(d, CX7[i], 738, "interest", 38, "o", MUTED, "mm", fa(lt, tq + .2), CARD)
-    hring(base, None, appear(lt, c("more than twice") + .1, .6, "marker"), path=gen_ring(fig7_box(), 34, 34, None, fig7_box()[3] + 22))
+            T(d, CX7[i], 625, interest, 92 * (.7 + .3 * back(u)) * (pulse(lt, [c("stretching a loan"), c("the whole loan dearer")], .05, .8) if i < 2 else 1), "a", (232, 112, 12) if i == 2 else INK, "mm", min(1, u * 2), CARD)
+            T(d, CX7[i], 757, "interest", 38, "o", MUTED, "mm", fa(lt, tq + .2), CARD)
+    hring(base, None, appear(lt, c("more than twice") + .1, .6, "marker"), path=ring7())
     lines(d, lt, 960, 850, "low payment ≠ low cost", 62, c("a low monthly payment"), 1200, INK, PAPER, "ma")
     dev(c("a low monthly payment"))
 def cam_terms(L):
@@ -544,9 +553,11 @@ NOTE12 = "Same 5 years: loan A wins on both"
 def s_three(base, d, lt, cam):
     c = C("s12")
     head(d, lt, [("THREE", .15, INK, None), ("NUMBERS", .45, ORANGE, None)], 84)
+    _o = endcards.ROLE["o"]; endcards.ROLE["o"] = INK                                 # dark word on the orange tint (QA fix)
     endcards.recap_checklist(base, d, lt, cam, headline="THREE", key_word="NUMBERS", hk=None,
                              lines=(("The", "APR", "fees included", "k"), ("The", "total repayable", "the truest price tag", "o"), ("The", "term", "decides the other two", "k")),
                              key_line=1, side_pic=None, t_head=99, t_sheet=.5, t_lines=(c("the apr to compare"), c("the total amount"), c("and the term")))
+    endcards.ROLE["o"] = _o
     note(d, lt, 770, 918, NOTE12, 54, c("line up our two"), INK, anchor="ma")
     pic(base, lt, "calculator", 1590, 610, 200, .8, rot=4, disc=("k", 124), scale=pulse(lt, [c("fees included"), c("in the paperwork"), c("quietly decides"), c("over the same five"), c("if two offers"), c("simply the shorter")], .07, .8))
     dev(c("line up our two"))

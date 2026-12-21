@@ -95,3 +95,10 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 - Text not in the scene plan: "Example lender" (invented lender), VS disc, card numbers, end card lines.
 - Choices: 0% year turns green on the timeline; span label and counter subline drawn without the kit's highlighter/underline (one moment per scene); page_turn into scene 7.
 - Voice: s07-s14, 8 clips, about 21 credits; none re-voiced. Episode total about 37. No images, video or vidIQ.
+
+## QA round 2 of 2 (scenes 7-14) and FULL RENDER (Mon 21 Dec 2026, evening)
+- Opening approved by Darran 20:12 UK. Only change since: "OR THE BILL?" lands at 0:52.00 on "APR stands for" (was 0:47.56). Frames differ only 0:47.6-0:52.3 (compared every 0.1 s).
+- Still open: scene 4 has a second still spell, 7.8 s, 1:07.96-1:15.77. Not changed (opening frozen).
+- Scene 7 ring: figure 17.6 px, line above 16.0, "interest" 26.0, open ends 32. Scene 12 key words ink on tint, 11.5 to 1.
+- out/e12_full.mp4 is stored as e12_full.mp4.part0-2: `cat e12_full.mp4.part? > e12_full.mp4`, check with e12_full.mp4.sha256. 7:21.61, -16.0 LUFS, -1.7 dBTP, 111 effects, 99 caption cues; disclosure cue covers the last 12 s.
+- Review copy: out/e12_full_review.mp4. No new credits.
