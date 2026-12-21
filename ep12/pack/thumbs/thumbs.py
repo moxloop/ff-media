@@ -71,5 +71,6 @@ pm = p.put(can); d = ImageDraw.Draw(can)
 text(d, (90, 100), "THE LOWER RATE", "a", 104, CREAM); big(can, (80, 232), "£188", 350); stamp(can, 410, 780, "COSTS MORE", 104); d = ImageDraw.Draw(can); text(d, (92, 926), "4.9% + £400 fee vs 5.9% and no fee,", "sb", 38, GREY); text(d, (92, 976), "£10,000 over 5 years (example)", "sb", 38, GREY); finish(can, pm, "C_bait")
 json.dump(REP, open(HERE+"/thumb_checks.json", "w"), indent=1, ensure_ascii=False); print(json.dumps(REP, ensure_ascii=False))
 o = Image.new("RGB", (1920, 1080), (70, 70, 70))
-for i, n in enumerate(("A_percent", "B_pounds", "C_bait")): o.paste(Image.open(f"{HERE}/e12_thumb_{n}.png").resize((950, 534)), ((i % 2)*970, (i//2)*546)); o.paste(Image.open(f"{HERE}/e12_thumb_{n}_250.png"), (990+(i % 3)*290, 650))
+import shutil; os.makedirs(HERE+"/not_used", exist_ok=True); [shutil.move(f"{HERE}/e12_thumb_B_pounds{x}.png", f"{HERE}/not_used/e12_thumb_B_pounds{x}.png") for x in ("", "_1280", "_250")]     # B dropped by Darran, 21 Dec
+for i, n in enumerate(("A_percent", "C_bait")): o.paste(Image.open(f"{HERE}/e12_thumb_{n}.png").resize((950, 534)), (i*970, 0))
 o.save("/tmp/thumbs.jpg")

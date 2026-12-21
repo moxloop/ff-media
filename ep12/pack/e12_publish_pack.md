@@ -5,18 +5,16 @@ Not approved. Nothing uploaded or scheduled.
 ## Long video, Wed 23 Dec 2026 16:00 UK
 - File: ep12/out/e12_full.mp4 (rejoin `cat e12_full.mp4.part? > e12_full.mp4`, check with e12_full.mp4.sha256), 7:21.6. Captions: ep12/out/e12_full.srt, English (United Kingdom).
 
-### Title options (Darran picks one)
-1. APR vs Interest Rate: Why the 4.9% Loan Costs More Than the 5.9% One (68 characters)
-2. APR, Drawn Out: The Number Lenders Don't Headline (49 characters)
-3. The Lowest Rate Isn't the Cheapest Loan. Here's the Sum (55 characters)
+### Title (Darran's choice, 21 Dec 2026: option 1)
+APR vs Interest Rate: Why the 4.9% Loan Costs More Than the 5.9% One (68 characters)
 
-### Thumbnails (pack/thumbs/, 1280x720; Darran picks)
-- A, e12_thumb_A_percent_1280.png: 6.6%, TRUE APR, iceberg. On screen at 0:04.7.
-- B, e12_thumb_B_pounds_1280.png: £6,116, INTEREST LATER, gift with a lit fuse. Scripted text, but £6,116 first appears at 4:22.3, so it breaks the rule that the number appears in the first 30 seconds.
-- C, e12_thumb_C_bait_1280.png: £188, COSTS MORE, baited hook. On screen at 0:12.9.
+### Thumbnails, Test & Compare (Darran's choice, 21 Dec 2026: A and C; B dropped)
+- A, thumbs/e12_thumb_A_percent_1280.png: 6.6%, TRUE APR, iceberg. On screen at 0:04.7.
+- C, thumbs/e12_thumb_C_bait_1280.png: £188, COSTS MORE, baited hook. On screen at 0:12.9.
+- Both are number-led, so the rule that the test compares different ideas is not fully met. That is Darran's choice.
 
 ### Description
-Paste e12_description.txt (it opens by restating title option 1; if another title is chosen, change the first words).
+Paste e12_description.txt (it opens by restating the chosen title).
 
 ### Tags
 apr vs interest rate, what is apr, apr explained, representative apr, loan fees, personal loan uk, 0% finance, total amount repayable, cost of borrowing, figures forward

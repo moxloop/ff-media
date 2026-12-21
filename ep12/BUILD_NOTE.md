@@ -100,7 +100,7 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 - Opening approved by Darran 20:12 UK. Only change since: "OR THE BILL?" lands at 0:52.00 on "APR stands for" (was 0:47.56). Frames differ only 0:47.6-0:52.3 (compared every 0.1 s).
 - Still open: scene 4 has a second still spell, 7.8 s, 1:07.96-1:15.77. Not changed (opening frozen).
 - Scene 7 ring: figure 17.6 px, line above 16.0, "interest" 26.0, open ends 32. Scene 12 key words ink on tint, 11.5 to 1.
-- out/e12_full.mp4 is stored as e12_full.mp4.part0-2: `cat e12_full.mp4.part? > e12_full.mp4`, check with e12_full.mp4.sha256. 7:21.61, -16.0 LUFS, -1.7 dBTP, 111 effects, 99 caption cues; disclosure cue covers the last 12 s.
+- out/e12_full.mp4 is stored as e12_full.mp4.part0 and part1: `cat e12_full.mp4.part? > e12_full.mp4`, check with e12_full.mp4.sha256. 7:21.61, -16.0 LUFS, -1.7 dBTP, 111 effects, 99 caption cues; disclosure cue covers the last 12 s.
 - Review copy: out/e12_full_review.mp4. No new credits.
 
 ## Thumbnails, publish pack and Short A stills (Mon 21 Dec 2026, evening)
@@ -110,3 +110,9 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
   Every frame (1,141 at 30 fps): fit check 0 problems; largest empty band 149 px (limit 150); picture to text 22.2 px, picture to outside card 40.8, text in card 7.2, text x 212-868 (safe 110-870); blocks within 2 px of 540 after scene 1 (scene 1 sway 535.0-544.4, accepted on E05); dwell before slides 1.01 / 0.99 / 0.83 / 1.00 s; planned mix -16.0 LUFS, -2.0 dBTP; longest spell without a change 4.25 s.
   Text not in the script table: "+ Fee" is split from the amount; "£10,000 · 5 YEARS", "+ £400 FEE", "Interest rate" as section 5. The menu and bill pictures are drawn in code.
 - Credits: 3 (one voice clip). Episode total about 40.
+
+## Short A render and pack fixes (Mon 21 Dec 2026, late evening)
+- Darran: thumbnails A and C (B moved to pack/thumbs/not_used/; A and C are both number-led, his choice); title option 1; Short A length 38.0 s accepted; menu picture kept for now, to judge on the render.
+- Chapters corrected to 0:00, 0:23, 0:47, 1:32, 2:30, 3:02, 3:48, 4:36, 4:50, 5:41, 6:08, 6:40.
+- shorts/e12_shortA.mp4 (master, 6.6 MB) and e12_shortA_review.mp4 (2.3 MB), e12_shortA.srt (16 cues), render_frames/ (0, 1, 3 s), e12_shortA_render_checks.json. Rendered from the QA-passed stills with no layout change.
+- 1080x1920, 30 fps, 1,140 frames, 38.0 s; -16.0 LUFS, -1.9 dBTP; no black frames; all 37 stills match at 38.8 to 41.3 dB. No new credits.

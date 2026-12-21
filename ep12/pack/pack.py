@@ -5,7 +5,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import build as B
 CH = [("s01", "The 4.9% loan that costs 6.6%"), ("s03", "What APR shows, and what it misses"), ("s04", "Interest rate against APR"), ("s05", "Two loans side by side"), ("s06", "Same fee, shorter loan"),
       ("s07", "Blind spot one: time"), ("s08", "Blind spot two: deals that change"), ("s09", "A question for the comments"), ("s10", "What representative means"), ("s11", "Some honest limits"), ("s12", "Three numbers to line up"), ("s13", "In short")]
-rows = [(int(B.SBY[k]["start"] + (.999 if k != "s01" else 0)), t) for k, t in CH]; assert rows[0][0] == 0 and all(b[0] - a[0] >= 10 for a, b in zip(rows, rows[1:]))
+rows = [(int(B.SBY[k]["start"] + .4), t) for k, t in CH]                    # nearest second, never more than 0.6 s before the scene
+assert [f"{s//60}:{s%60:02d}" for s, _ in rows] == ["0:00", "0:23", "0:47", "1:32", "2:30", "3:02", "3:48", "4:36", "4:50", "5:41", "6:08", "6:40"]; assert rows[0][0] == 0 and all(b[0] - a[0] >= 10 for a, b in zip(rows, rows[1:]))
 chap = "\n".join(f"{s//60}:{s%60:02d} {t}" for s, t in rows)
 DISC = B.DISCLOSURE; T1 = "APR vs Interest Rate: Why the 4.9% Loan Costs More Than the 5.9% One"
 desc = f"""{T1}: a loan advertised at 4.9% with a £400 fee really costs 6.6% a year, and £188 more than a 5.9% loan with no fee. This video shows how APR catches the fee, the two things even APR can't see, and three numbers to line up on any loan offer.
@@ -48,16 +49,16 @@ Not approved. Nothing uploaded or scheduled.
 ## Long video, Wed 23 Dec 2026 16:00 UK
 - File: ep12/out/e12_full.mp4 (rejoin `cat e12_full.mp4.part? > e12_full.mp4`, check with e12_full.mp4.sha256), 7:21.6. Captions: ep12/out/e12_full.srt, English (United Kingdom).
 
-### Title options (Darran picks one)
-{chr(10).join(f"{i+1}. {t} ({len(t)} characters)" for i, t in enumerate(TITLES))}
+### Title (Darran's choice, 21 Dec 2026: option 1)
+{T1} ({len(T1)} characters)
 
-### Thumbnails (pack/thumbs/, 1280x720; Darran picks)
-- A, e12_thumb_A_percent_1280.png: 6.6%, TRUE APR, iceberg. On screen at 0:04.7.
-- B, e12_thumb_B_pounds_1280.png: £6,116, INTEREST LATER, gift with a lit fuse. Scripted text, but £6,116 first appears at {m(B.SBY['s08']['start']+B.Wt('s08','six thousand one hundred')+.3)}, so it breaks the rule that the number appears in the first 30 seconds.
-- C, e12_thumb_C_bait_1280.png: £188, COSTS MORE, baited hook. On screen at 0:{B.Wt('s01','a hundred and eighty'):04.1f}.
+### Thumbnails, Test & Compare (Darran's choice, 21 Dec 2026: A and C; B dropped)
+- A, thumbs/e12_thumb_A_percent_1280.png: 6.6%, TRUE APR, iceberg. On screen at 0:04.7.
+- C, thumbs/e12_thumb_C_bait_1280.png: £188, COSTS MORE, baited hook. On screen at 0:{B.Wt('s01','a hundred and eighty'):04.1f}.
+- Both are number-led, so the rule that the test compares different ideas is not fully met. That is Darran's choice.
 
 ### Description
-Paste e12_description.txt (it opens by restating title option 1; if another title is chosen, change the first words).
+Paste e12_description.txt (it opens by restating the chosen title).
 
 ### Tags
 {TAGS}
