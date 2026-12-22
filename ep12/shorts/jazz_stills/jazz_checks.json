@@ -1,9 +1,6 @@
 {
  "samples": 1140,
- "fit_problems": [
-  "'Interest rate' closer than 20 px to the bank picture @17.0s",
-  "'+ Fee' closer than 20 px to the coins picture @17.0s"
- ],
+ "fit_problems": [],
  "largest_empty_band_px": [
   149,
   731,
@@ -12,7 +9,7 @@
  "blocks_off_centre": {},
  "min_margins_px": {
   "text_in_card": 7.2,
-  "picture_to_text": 16.0,
+  "picture_to_text": 22.0,
   "text_x_range": [
    212.0,
    868.0
@@ -37,7 +34,7 @@
   232
  ],
  "row_label_to_value_px": {
-  "Interest rate": 48.8,
-  "+ Fee": 235.8
+  "Interest rate": 42.8,
+  "+ Fee": 229.8
  }
 }

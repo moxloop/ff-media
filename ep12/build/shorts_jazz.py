@@ -48,7 +48,7 @@ def a3j(base, d, lt, cam):
         if q > .01: paper(base, bx, ORANGE, 71 + i, 1, .0 if q < 1 else .38, True, q)
         fill = mix(GREY, ORANGE, q); rec("g", bx, "row")
         dk_ = "k" if (i == 0 or q < .5) else "w"; pic(base, lt, pn, 262, y, 92, -2, (B.T_AFILL + .7,) if i else (), (dk_, 56), rot)
-        T(d, 334, y, l, 52, "o", INK, "lm", 1, fill); T(d, 866, y, v, 90 * (1 + (.08 * bump(lt, B.T_AFILL + .5, .8) if i else 0)), "a", INK, "rm", 1, fill)
+        T(d, 340, y, l, 52, "o", INK, "lm", 1, fill); T(d, 866, y, v, 90 * (1 + (.08 * bump(lt, B.T_AFILL + .5, .8) if i else 0)), "a", INK, "rm", 1, fill)
     for k, yy in enumerate((914, 926)): stroke(d, [(190, yy), (540, yy - 2), (890, yy + 1)], 1, INK, 5 - 2 * k, 9 + k, .8)
     rec("b", (186, 600, 894, 930), "bill rows"); z = 1 + .14 * ease((lt - B.T_ACNT) / .35); appear(lt, B.T_ACNT, .35, "chime"); w = tw("APR " + FG.HOOK["result"], 146, "a")
     hl(d, CX - w * 1.14 / 2 - 8, 1078 - 84, CX + w * 1.14 / 2 + 8, 1078 + 90, mix(CARD, HLC["o"], .95), appear(lt, B.T_ACNT + .25, .45, "marker"))
@@ -68,5 +68,6 @@ if __name__ == "__main__":
     B.BEATS[:] = NEW; c = B.checks(1 / 30); c["unlisted_texts"] = B.unlisted(c.pop("texts")); ev, mx = B.pacing()
     r = dict(samples=c["samples"], fit_problems=c["problems"], largest_empty_band_px=c["largest_empty_band_px"], blocks_off_centre=c["blocks_off_540_by_more_than_2px"], min_margins_px=c["min_margins_px"],
              scene1_sway=c["scene1_sway_range_px"], unlisted_texts=c["unlisted_texts"], longest_spell_s=mx, other_slides_identical=bool(same), stills_pairs=len(pick), logo=[round(x) for x in B.kit.hud()[2]])
-    r["row_label_to_value_px"] = {l: round((866 - tw(v, 90 * 1.08, "a")) - (334 + tw(l, 52, "o")), 1) for l, v in (("Interest rate", FG.HOOK["start"]), ("+ Fee", g(FG.FEE)))}; assert min(r["row_label_to_value_px"].values()) >= 40
+    r["row_label_to_value_px"] = {l: round((866 - tw(v, 90 * 1.08, "a")) - (340 + tw(l, 52, "o")), 1) for l, v in (("Interest rate", FG.HOOK["start"]), ("+ Fee", g(FG.FEE)))}; assert min(r["row_label_to_value_px"].values()) >= 40
+    assert not r["fit_problems"] and r["largest_empty_band_px"][0] <= 150 and not r["blocks_off_centre"] and not r["unlisted_texts"] and same, r
     json.dump(r, open(f"{OUT}/jazz_checks.json", "w"), indent=1); print(json.dumps(r))

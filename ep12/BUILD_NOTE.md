@@ -121,3 +121,7 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 - All four slides now go up. Changed frames only: 16.60-16.97 s and 33.63-33.97 s; every other frame matches round 1 (41.9 dB or better) and the soundtrack is bit-identical (MD5). All 37 stills unchanged, byte for byte.
 - Changed frames, every 1/30 s: fit 0 problems, no caption during a slide. File: 38.0 s, -16.0 LUFS, -1.9 dBTP.
 - Voice text: the task record for c2cbc5dd holds 424 characters, identical to the script (80 words). "436" in voice_tasks.json was a wrong note, now corrected; nothing extra was sent.
+
+## Short A, livelier boxes: stills for Darran (Tue 22 Dec 2026). No render, no credits
+- build/shorts_jazz.py overrides the hook slide and the bill slide only; shorts_build.py and the QA-passed render are untouched. Stills in shorts/jazz_stills/: compare_1_hook.jpg, compare_2_bill.jpg, 14 before/after pairs, jazz_checks.json.
+- Hook: textured paper blocks, printed stripes on the fee, bank and coins cut-outs; block sizes and scale unchanged. Bill: torn receipt, two paper slips with bank and coins, stripes on the fee, hand-drawn double total line. All words unchanged.
