@@ -158,3 +158,8 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 - B 40.41 s, 1,212 frames; C 41.68 s, 1,250 frames. Both -16.0 LUFS, -2.2 dBTP, no black frames, all four slides up, voice within 1 ms of the plan. Same picture and audio encode settings as Short A.
 - Every frame matches the drawn frame at 36.9 dB or better. All 81 stills match at 35.5 dB or better except B 23.12 s (32.0 dB), a still taken mid colour sweep, a fraction of a frame from the nearest video frame.
 - Waiting for QA on the renders, then Darran. The voice has been measured, not listened to.
+
+## Shorts B and C, sound-only re-mix after QA render round 1 (Tue 22 Dec 2026)
+- 12 pops the voice masked, or nearly, or that landed late, now carry a brighter layer: the same kit pop pitched up into 1 to 3 kHz, where the voice is weak. Every one of the 17 pops is now 5.8 dB or more above everything else playing in its best band over the first 60 ms. Across all bands together, many are still below the voice (down to -8.1 dB).
+- Fill pops moved to where QA measured the fill as finished: B 10.465 to 10.40 s, B 11.932 to 11.80 s, C 32.093 to 32.00 s. Other pop times unchanged.
+- build/shorts_bc_remix.py copies the picture streams (decoded MD5 identical), same voice clips and timing, .srt unchanged. -16.0 LUFS, -2.2 dBTP. Before and after per pop: shorts/e12_shortB_pop_checks.json, e12_shortC_pop_checks.json. No credits. Not listened to.

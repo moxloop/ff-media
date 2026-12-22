@@ -77,8 +77,8 @@
   -2.2
  ],
  "review_LUFS_dBTP": [
-  -16.1,
-  -2.1
+  -16.0,
+  -2.2
  ],
  "voice_vs_plan_offset_ms": 1.0,
  "dwell_mixed_s": [
@@ -86,5 +86,6 @@
   0.997,
   0.998,
   1.012
- ]
+ ],
+ "sound": "remixed after QA render round 1, see e12_shortC_pop_checks.json; picture stream unchanged"
 }

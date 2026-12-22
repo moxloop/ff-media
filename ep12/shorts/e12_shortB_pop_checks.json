@@ -1,0 +1,125 @@
+{
+ "short": "B",
+ "note": "pop level against everything else playing, first 60 ms, best of four bands",
+ "mix": {
+  "effects": 27,
+  "by_kind": {
+   "slide": 4,
+   "marker": 8,
+   "whoosh": 4,
+   "pop": 6,
+   "chime": 1,
+   "popb": 4
+  },
+  "voice_segment_LUFS_before": [
+   -20.2,
+   -19.1,
+   -19.5,
+   -19.9,
+   -20.2,
+   -19.8,
+   -19.2
+  ],
+  "voice_level_LUFS": -20.0,
+  "mix_loudness_LUFS": -16.0,
+  "mix_true_peak_dBTP": -2.3
+ },
+ "pops": [
+  {
+   "before": {
+    "at": 10.465,
+    "best_dB": -3.0,
+    "band": "100-300",
+    "level_1_3kHz_dB": -27.3,
+    "overall_dB": -5.2
+   },
+   "after": {
+    "at": 10.4,
+    "best_dB": 6.5,
+    "band": "1000-3000",
+    "level_1_3kHz_dB": 6.5,
+    "overall_dB": -3.1
+   }
+  },
+  {
+   "before": {
+    "at": 11.932,
+    "best_dB": -0.8,
+    "band": "100-300",
+    "level_1_3kHz_dB": -14.6,
+    "overall_dB": -5.5
+   },
+   "after": {
+    "at": 11.8,
+    "best_dB": 9.7,
+    "band": "1000-3000",
+    "level_1_3kHz_dB": 9.7,
+    "overall_dB": 0.4
+   }
+  },
+  {
+   "before": {
+    "at": 19.15,
+    "best_dB": -2.6,
+    "band": "100-300",
+    "level_1_3kHz_dB": -23.3,
+    "overall_dB": -6.2
+   },
+   "after": {
+    "at": 19.15,
+    "best_dB": 6.7,
+    "band": "1000-3000",
+    "level_1_3kHz_dB": 6.7,
+    "overall_dB": -4.5
+   }
+  },
+  {
+   "before": {
+    "at": 23.167,
+    "best_dB": 13.7,
+    "band": "300-1000",
+    "level_1_3kHz_dB": -6.1,
+    "overall_dB": -0.1
+   },
+   "after": {
+    "at": 23.167,
+    "best_dB": 13.9,
+    "band": "300-1000",
+    "level_1_3kHz_dB": -6.1,
+    "overall_dB": -0.1
+   }
+  },
+  {
+   "before": {
+    "at": 30.886,
+    "best_dB": 19.1,
+    "band": "100-300",
+    "level_1_3kHz_dB": -17.6,
+    "overall_dB": 9.8
+   },
+   "after": {
+    "at": 30.886,
+    "best_dB": 19.1,
+    "band": "100-300",
+    "level_1_3kHz_dB": -17.8,
+    "overall_dB": 9.7
+   }
+  },
+  {
+   "before": {
+    "at": 32.343,
+    "best_dB": -8.2,
+    "band": "100-300",
+    "level_1_3kHz_dB": -28.6,
+    "overall_dB": -10.8
+   },
+   "after": {
+    "at": 32.343,
+    "best_dB": 6.9,
+    "band": "1000-3000",
+    "level_1_3kHz_dB": 6.9,
+    "overall_dB": -6.5
+   }
+  }
+ ]
+}

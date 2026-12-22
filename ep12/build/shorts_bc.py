@@ -497,16 +497,24 @@ def _voice_inputs(layout="stereo"):
         ins += ["-ss", f"{s['a']:.3f}", "-to", f"{s['b']:.3f}", "-i", s["file"]]; ms = int(round(OFF[i] * 48000)); dl = f"adelay={ms}S" + ("" if layout == "mono" else f"|{ms}S") + ",aresample=async=1:first_pts=0"; L = s["b"] - s["a"]
         filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts={layout},volume={-20.0 - lev[i]:.2f}dB,afade=t=in:d=0.03,afade=t=out:st={L - .05:.3f}:d=0.05,{dl}[c{i}]"); lab.append(f"[c{i}]")
     return lev, ins, filt, lab
+# QA render round 1 (22 Dec): pops the voice masked get a bright layer; {cue: (new time or None, layer gain in dB)}. New times = the frame the fill looks finished.
+POP_FIX = {"B": {10.465: (10.40, 4.5), 11.932: (11.80, 0), 19.150: (None, 3), 32.343: (None, 8.5)},
+           "C": {2.118: (None, 0), 11.767: (None, 0), 17.533: (None, 0), 19.128: (None, 0), 29.115: (None, 5), 32.093: (32.00, 7), 32.940: (None, 3.5), 34.131: (None, 3.5)}}
 def mix_audio():
     hs = os.path.join(KIT_DIR, "sfx"); sd = WORK
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{hs}/whoosh.mp3", "-af", "atrim=0.08:0.62,asetpts=PTS-STARTPTS,atempo=1.9,highpass=f=2400,lowpass=f=9000,afade=t=in:d=0.03,afade=t=out:st=0.16:d=0.12,volume=1.6", f"{sd}/marker.wav"])
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{hs}/whoosh.mp3", "-af", "atempo=0.7,highpass=f=300,lowpass=f=1500,afade=t=in:d=0.08,afade=t=out:st=0.5:d=0.5,volume=1.2", f"{sd}/slide.wav"])
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{hs}/pop.mp3", "-af", "volume=21.5dB", "-ar", "48000", f"{sd}/pop.wav"])      # the kit pop peaks at -41.5 dBFS: raised to -20 so it is heard (as Short A)
-    src = lambda nm: f"{sd}/{nm}.wav" if nm in ("marker", "slide", "pop") else f"{hs}/{nm}.mp3"
-    ev = sfx_events(); ins, filt, lab = [], [], []
+    src = lambda nm: f"{sd}/{nm}.wav" if nm in ("marker", "slide", "pop", "popb") else f"{hs}/{nm}.mp3"
+    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{sd}/pop.wav", "-af", f"asetrate={48000 * 4.4:.0f},aresample=48000,highpass=f=800", "-ar", "48000", f"{sd}/popb.wav"])   # the same pop, pitched up into 1 to 3 kHz, where the voice is weak
+    ev = sfx_events(); ins, filt, lab = [], [], []; fix = {k: v for k, v in POP_FIX[WHICH].items()}
+    for j, (tt, nm, dd) in enumerate(list(ev)):
+        hit = [k for k in fix if nm == "pop" and abs(k - tt) < .02]
+        if hit: at, db = fix.pop(hit[0]); ev[j] = (at or tt, nm, dd); ev += [((at or tt), "popb", db)] if db is not None else []
+    assert not fix, fix
     for j, (tt, nm, dd) in enumerate(ev):
         ins += ["-i", src(nm)]; ms = int(max(0, tt) * 1000)
-        filt.append(f"[{j}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay={ms}|{ms},volume={VOL[nm]}[s{j}]"); lab.append(f"[s{j}]")
+        filt.append(f"[{j}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay={ms}|{ms},volume={VOL[nm] if nm != "popb" else 10 ** (dd / 20):.4f}[s{j}]"); lab.append(f"[s{j}]")
     filt.append("".join(lab) + f"amix=inputs={len(lab)}:normalize=0,apad=whole_dur={TOTAL:.2f}[out]"); open(f"{sd}/sfx_filter.txt", "w").write(";".join(filt))
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex_script", f"{sd}/sfx_filter.txt", "-map", "[out]", "-t", f"{TOTAL:.2f}", f"{sd}/sfx.wav"])
     lev, ins, filt, lab = _voice_inputs(); n = len(SEGS); ins += ["-stream_loop", "-1", "-i", f"{hs}/music.mp3", "-i", f"{sd}/sfx.wav"]
