@@ -163,3 +163,8 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 - 12 pops the voice masked, or nearly, or that landed late, now carry a brighter layer: the same kit pop pitched up into 1 to 3 kHz, where the voice is weak. Every one of the 17 pops is now 5.8 dB or more above everything else playing in its best band over the first 60 ms. Across all bands together, many are still below the voice (down to -8.1 dB).
 - Fill pops moved to where QA measured the fill as finished: B 10.465 to 10.40 s, B 11.932 to 11.80 s, C 32.093 to 32.00 s. Other pop times unchanged.
 - build/shorts_bc_remix.py copies the picture streams (decoded MD5 identical), same voice clips and timing, .srt unchanged. -16.0 LUFS, -2.2 dBTP. Before and after per pop: shorts/e12_shortB_pop_checks.json, e12_shortC_pop_checks.json. No credits. Not listened to.
+
+## Short B, one pop moved (Tue 22 Dec 2026, QA render round 2 of 2)
+- The pop on the orange 24% row moved from 11.80 to 11.87 s. Measured in the master: pop starts 11.871 s, 4 ms after the 11.867 s frame, the first with 90% of the orange drawn (92.6% by my pixel count; 88.7% the frame before).
+- Mix before encoding: every sample outside 11.80-12.35 s is identical. In both files only AAC packets 552-581 (11.76-12.40 s) are new; the other 1,866 are the previous bytes, spliced back in (a plain shorts_bc_remix.py write re-encodes them all). Decoders fill hiss with generated noise, so decoded samples elsewhere can differ slightly although the stored sound is the same.
+- Picture and .srt identical, voice offset 1.0 ms as before, 40.41 s, -16.0 LUFS, -2.2 dBTP (review -2.1). Short C untouched. Not listened to.

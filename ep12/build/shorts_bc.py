@@ -498,7 +498,7 @@ def _voice_inputs(layout="stereo"):
         filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts={layout},volume={-20.0 - lev[i]:.2f}dB,afade=t=in:d=0.03,afade=t=out:st={L - .05:.3f}:d=0.05,{dl}[c{i}]"); lab.append(f"[c{i}]")
     return lev, ins, filt, lab
 # QA render round 1 (22 Dec): pops the voice masked get a bright layer; {cue: (new time or None, layer gain in dB)}. New times = the frame the fill looks finished.
-POP_FIX = {"B": {10.465: (10.40, 4.5), 11.932: (11.80, 0), 19.150: (None, 3), 32.343: (None, 8.5)},
+POP_FIX = {"B": {10.465: (10.40, 4.5), 11.932: (11.87, 0), 19.150: (None, 3), 32.343: (None, 8.5)},
            "C": {2.118: (None, 0), 11.767: (None, 0), 17.533: (None, 0), 19.128: (None, 0), 29.115: (None, 5), 32.093: (32.00, 7), 32.940: (None, 3.5), 34.131: (None, 3.5)}}
 def mix_audio():
     hs = os.path.join(KIT_DIR, "sfx"); sd = WORK

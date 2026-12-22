@@ -50,11 +50,11 @@
     "overall_dB": -5.5
    },
    "after": {
-    "at": 11.8,
-    "best_dB": 9.7,
-    "band": "1000-3000",
-    "level_1_3kHz_dB": 9.7,
-    "overall_dB": 0.4
+    "at": 11.87,
+    "best_dB": 25.1,
+    "band": "100-300",
+    "level_1_3kHz_dB": 22.0,
+    "overall_dB": 11.0
    }
   },
   {
@@ -121,5 +121,11 @@
     "overall_dB": -6.5
    }
   }
- ]
+ ],
+ "orange_row_pop": {
+  "scheduled_s": 11.87,
+  "starts_in_master_s": 11.871,
+  "first_frame_90pct_orange_s": 11.867,
+  "lag_ms": 4
+ }
 }
