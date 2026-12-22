@@ -20,3 +20,7 @@ for fl in(5,10,25):
     b=3000;n=0
     while b>.01: i=b*m;b=b+i-min(b+i,max(fl,i+.01*b));n+=1
     show(f'"Can take decades": years at 1% + interest, £{fl} floor',round(n/12,1))
+print('MONEY SAVED, AS DRAWN (the buffer is month one of the tank, so its £1,500 moves in; it is never counted twice)')
+for mo in(8,23,24,38,44):
+    b=1500 if mo<=23 else 0; t=0 if mo<=23 else 1500+200*(mo-23)
+    show(f'Month {mo}: bucket / tank / total / months of essentials',(b,t,b+t,round((b+t)/1500,2)))
