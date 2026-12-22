@@ -1,6 +1,6 @@
 """E12 Short A, livelier boxes: STILLS ONLY for Darran to judge (22 Dec 2026). Overrides the hook slide and the bill slide of
 shorts_build.py at run time; that file, its stills and the QA-passed render are not touched. No render command here on purpose.
-House parts only: textured paper panels, torn receipt (evidence.payslip), cut-outs on discs, tape, marker strokes. Text word for word.
+Hook pictures 40 px clear of the block since QA round 1 (the approved stills in jazz_stills/ show them slightly larger). House parts only: textured paper panels, torn receipt (evidence.payslip), cut-outs on discs, tape, marker strokes. Text word for word.
 python3 shorts_jazz.py"""
 import os, sys, json
 os.environ.setdefault("FF_ORIENT", "v")
@@ -28,11 +28,11 @@ def a1j(base, d, lt, cam):
     y1, h, bw = 1212, 480, 400; hl_ = h * B.LOW / B.HIGH; hf = h - hl_; x0, x1 = CX - bw / 2, CX + bw / 2; ty = y1 - hl_      # same size, same scale, same flush join
     u = ease((lt - 1.0) / .35); appear(lt, 1.0, .35, "slide")
     paper(base, (x0, ty, x1, y1), GREY, 61); [d.line([X(x0 + 22), X(yy), X(x1 - 22), X(yy)], fill=mix(GREY, INK, .12), width=int(3 * S)) for yy in (ty + 34, ty + 46, y1 - 46, y1 - 34)]
-    T(d, CX, (ty + y1) / 2, FG.HOOK["start"], 150, "a", INK, "mm", 1, GREY); pic(base, lt, "bank", 236, 1108, 142, -2, (), ("k", 84), -5)
+    T(d, CX, (ty + y1) / 2, FG.HOOK["start"], 150, "a", INK, "mm", 1, GREY); pic(base, lt, "bank", 225, 1108, 124, -2, (), ("k", 73), -5)
     if u > 0:
         fx = 200 * (1 - u); paper(base, (x0 + fx, ty - hf, x1 + fx, ty), ORANGE, 62, min(1, u * 2), stripes=True); w = tw("£400 FEE", 80, "a")
         T(d, CX + fx, ty - hf / 2, "£400 FEE", 80, "a", INK, "mm", u, ORANGE)
-        if lt > 1.3: pic(base, lt, "coins", 838, ty - hf / 2 + 66, 132, 1.3, (), ("o", 80), 5)
+        if lt > 1.3: pic(base, lt, "coins", 856, ty - hf / 2 + 66, 114, 1.3, (), ("o", 69), 5)
         if u >= 1: d.line([X(x0), X(ty), X(x1), X(ty)], fill=INK, width=int(4 * S))
     d.rectangle([X(x0 + (200 * (1 - u) if 0 < u < 1 else 0)), X(ty - hf if u >= 1 else ty), X(x1), X(y1)], outline=INK, width=int(4 * S)) if u >= 1 or u <= 0 else d.rectangle([X(x0), X(ty), X(x1), X(y1)], outline=INK, width=int(4 * S))
     rec("g", (x0, ty - hf if u >= 1 else ty, x1, y1), "bar"); rec("b", (x0, ty, x1, y1), "bar"); SF.label(base, d, lt)

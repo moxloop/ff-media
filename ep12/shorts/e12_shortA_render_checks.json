@@ -1,8 +1,8 @@
 {
- "look": "shorts_jazz.py, approved by Darran 22 Dec 2026 09:12 UK",
+ "look": "shorts_jazz.py, approved by Darran 22 Dec 2026 09:12 UK; QA round 1 fixes added",
  "frames": 1140,
  "near_black_frames": 0,
- "changed_frame_count": 359,
+ "changed_frame_count": 218,
  "changed_frames": [
   {
    "frames": [
@@ -13,40 +13,58 @@
     0.0,
     7.233
    ]
-  },
-  {
-   "frames": [
-    501,
-    641
-   ],
-   "seconds": [
-    16.7,
-    21.367
-   ]
   }
  ],
  "unchanged_vs_previous_render_min_psnr_dB": [
-  47.2,
-  726
+  47.3,
+  320
  ],
  "sound_events_missing_or_new": [
   [],
-  [
-   [
-    1.3,
-    "pop",
-    0.4
-   ],
-   [
-    18.567657894736843,
-    "pop",
-    0.3
-   ]
-  ]
+  []
  ],
- "soundtrack_md5": "MD5=617aba8890c2888df2f262dea4a211c7",
- "soundtrack_identical_to_previous": true,
- "loudness": "Summary: Integrated loudness: I: -16.0 LUFS Threshold: -26.8 LUFS Loudness range: LRA: 4.7 LU Threshold: -36.7 LUFS LRA low: -19.9 LUFS LRA high: -15.1 LUFS True peak: Peak: -1.9 dBFS",
+ "audio": {
+  "mix": {
+   "effects": 21,
+   "by_kind": {
+    "slide": 5,
+    "pop (raised)": 2,
+    "marker": 4,
+    "whoosh": 4,
+    "pop": 5,
+    "chime": 1
+   },
+   "voice_segment_LUFS_before": [
+    -20.1,
+    -19.3,
+    -19.3,
+    -20.8,
+    -19.6,
+    -19.2,
+    -20.2,
+    -19.1,
+    -18.7
+   ],
+   "voice_level_LUFS": -20.0,
+   "mix_loudness_LUFS": -16.0,
+   "mix_true_peak_dBTP": -2.0
+  },
+  "level_change_dB": -0.009,
+  "seconds_where_sound_differs_above_minus35dB": [
+   1.3,
+   18.5,
+   18.6,
+   18.8
+  ],
+  "dwell_mixed_track_s": [
+   1.014,
+   0.99,
+   0.831,
+   1.001
+  ]
+ },
+ "hook_pictures_to_block_px": 41.2,
+ "loudness": "Summary: Integrated loudness: I: -16.0 LUFS Threshold: -26.8 LUFS Loudness range: LRA: 4.8 LU Threshold: -36.7 LUFS LRA low: -19.9 LUFS LRA high: -15.1 LUFS True peak: Peak: -2.0 dBFS",
  "samples": 1140,
  "fit_problems": [],
  "largest_empty_band_px": [
@@ -68,16 +86,16 @@
   29.75
  ],
  "stills_psnr_dB": {
-  "f1_t0.0": 40.7,
-  "f1_t1.0": 40.9,
-  "f1_t1.5": 38.9,
-  "f1_t3.0": 39.2,
+  "f1_t0.0": 40.8,
+  "f1_t1.0": 41.0,
+  "f1_t1.5": 39.0,
+  "f1_t3.0": 39.3,
   "mid_04.0": 38.9,
-  "cue_6_6_highlighted": 38.9,
+  "cue_6_6_highlighted": 39.0,
   "mid_06.0": 38.7,
   "slide1_before": 39.0,
   "slide1_after": 40.5,
-  "mid_08.0": 40.2,
+  "mid_08.0": 40.3,
   "cue_loan": 40.4,
   "mid_10.0": 40.4,
   "cue_400_FEE": 39.7,
@@ -106,6 +124,6 @@
   "slide4_after": 39.1,
   "endcard": 39.3
  },
- "stills_unchanged_byte_for_byte": 23,
+ "stills_unchanged_byte_for_byte": 29,
  "stills_total": 37
 }

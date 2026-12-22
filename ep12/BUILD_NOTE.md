@@ -135,3 +135,8 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 ## Thumbnail A, realistic iceberg (Tue 22 Dec 2026, morning)
 - Darran prefers A and asked for a more realistic iceberg; C is set aside. pack/thumbs/thumb_a_real.py + iceberg.py draw it in code (0 credits). Files: e12_thumb_A_real.png, _1280.png (upload), _250.png, compare_A_before_after.png, thumb_A_real_checks.json. The earlier A files are kept.
 - Words, number, stamp, logo and positions come from the same calls as before; only the picture and the soft glow behind it changed. Waiting for Darran.
+
+## Short A, QA round 1 fixes on the livelier boxes (Tue 22 Dec 2026)
+- Spacing: hook slide's bank and coins are about 13% smaller and moved outwards; never closer than 41.2 px to the 4.9%/£400 block on any frame (was about 20). Text and block unchanged. The approved stills in jazz_stills/ show them slightly larger.
+- Sound: pop at 1.30 s (coins) and 18.57 s (fee hop). The kit's pop.mp3 peaks at -41.5 dBFS, about 30 dB below the other effects, so at the usual setting it is inaudible; these two are raised to a -20 dBFS peak. The five earlier pops in this Short keep their approved, practically silent level. Applies to the kit file wherever it is used.
+- Changed frames against 5da4fa6: 0-217 only (0.00-7.23 s). Sound differs only around the two pops (overall level 0.009 dB); same voice clips and timing. -16.0 LUFS, -2.0 dBTP. 1,140 frames checked, 0 fit problems, no credits.
