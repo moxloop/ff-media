@@ -1,0 +1,28 @@
+import numpy as np,json,subprocess,re
+SR=48000;I=json.load(open('info.json'));N=int(I['DUR']*SR);W=json.loads(open('cues.js').read()[8:-1])
+def load(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
+v=np.zeros(N)
+for n,o in W['off'].items():
+    x=load(f'v{n}.mp3');i=int(o*SR);m=min(len(x),N-i);v[i:i+m]+=x[:m]
+s=np.zeros(N);rng=np.random.default_rng(1);T=lambda d:np.arange(int(d*SR))/SR
+def put(a,t,g):
+    i=int(max(t,0)*SR);n=min(len(a),N-i)
+    if n>0:s[i:i+n]+=a[:n]*g
+def clink():
+    t=T(.16);f=rng.uniform(2900,4300);return (np.sin(2*np.pi*f*t)+.6*np.sin(2*np.pi*f*1.51*t)+.35*np.sin(2*np.pi*f*2.27*t))*np.exp(-t*rng.uniform(32,50))*np.minimum(1,t/.001)
+def thud():
+    t=T(.25);return np.sin(2*np.pi*(80*t-28*t*t*3))*np.exp(-t*20)+.25*np.convolve(rng.normal(size=len(t)),np.ones(24)/24,'same')*np.exp(-t*60)*3
+def noise(d,k,e):
+    t=T(d);x=rng.normal(size=len(t));x=x-np.convolve(x,np.ones(k)/k,'same');return x*np.sin(np.pi*np.minimum(1,t/d))**e
+B={k:load(k+'.mp3') for k in('whoosh','pop','chime','sting')}
+for k in B:B[k]/=abs(B[k]).max()
+for t,k,g in I['EV']:
+    if k=='clink':put(clink(),t+rng.uniform(-.02,.02),.05*g)
+    elif k=='thud':put(thud(),t,.34*g)
+    elif k=='paper':put(noise(.16,14,1.5),t,.035*g)
+    elif k=='marker':put(noise(.32,8,.7),t,.03*g)
+    else:put(B[k],t,{'whoosh':.2,'pop':.2,'chime':.20,'sting':.5}[k]*g)
+m=load('music.mp3')[:N];m=m*np.minimum(1,np.arange(N)/SR/.3)*np.clip((N/SR-np.arange(N)/SR)/1.6,0,1)
+c=np.cumsum(np.r_[0,v**2]);w=12000;env=np.sqrt(np.maximum(0,(c[np.minimum(N,np.arange(N)+w//2)]-c[np.maximum(0,np.arange(N)-w//2)])/w))
+sg=np.ones(N);a,b=[int(q*SR) for q in W['sting']];sg[a:b]=.4;sg=np.convolve(np.pad(sg,2400,'edge'),np.ones(4801)/4801,'valid')
+(v*1.55+s+m*.105/(1+env*9)*sg).astype(np.float32).tofile('mix.f32')
