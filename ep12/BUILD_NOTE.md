@@ -152,3 +152,9 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 ## Shorts B and C, QA round 1 fix (Tue 22 Dec 2026)
 - Short C slide 2: "£911 INTEREST" moved from centre x 540 to x 622, in line with the two lines above (box 344.8-735.2 to 426.8-817.2; to the calendar 46.4 to 86.3 px). Nothing else moved. Changed stills: C 13.92, 14.00, 16.00, 17.48, 18.00, 19.88, 20.00, 21.19, 22.00, 22.15 s and the sheet; all other stills, B included, are byte-identical. 1,251 frames checked, 0 fit problems.
 - Draft titles and descriptions for B and C: pack/e12_shortB_description.txt, e12_shortC_description.txt and the hub. Not approved.
+
+## Shorts B and C rendered (Tue 22 Dec 2026)
+- Darran said to continue with the other Shorts (10:10 UK) after QA passed the stills. build/shorts_bc.py B|C render (FF_GO=1), then shorts_bc_verify.py. Upload masters shorts/e12_shortB.mp4 (6.8 MB), e12_shortC.mp4 (7.6 MB); review copies _review.mp4; .srt; _render_checks.json. No credits.
+- B 40.41 s, 1,212 frames; C 41.68 s, 1,250 frames. Both -16.0 LUFS, -2.2 dBTP, no black frames, all four slides up, voice within 1 ms of the plan. Same picture and audio encode settings as Short A.
+- Every frame matches the drawn frame at 36.9 dB or better. All 81 stills match at 35.5 dB or better except B 23.12 s (32.0 dB), a still taken mid colour sweep, a fraction of a frame from the nearest video frame.
+- Waiting for QA on the renders, then Darran. The voice has been measured, not listened to.

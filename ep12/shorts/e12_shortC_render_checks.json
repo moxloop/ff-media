@@ -1,0 +1,90 @@
+{
+ "short": "C",
+ "file": {
+  "programs": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "1250"
+   },
+   {
+    "codec_name": "aac",
+    "r_frame_rate": "0/0",
+    "nb_frames": "1955"
+   }
+  ],
+  "format": {
+   "duration": "41.680000"
+  }
+ },
+ "frames": 1250,
+ "near_black_frames": 0,
+ "frames_vs_drawn_min_psnr_dB": [
+  36.9,
+  1124
+ ],
+ "stills_vs_master_psnr_dB": {
+  "e12_shortC_t00.00s_f1_t0.0.jpg": 40.0,
+  "e12_shortC_t01.00s_f1_t1.0.jpg": 40.2,
+  "e12_shortC_t01.50s_f1_t1.5.jpg": 39.7,
+  "e12_shortC_t02.87s_cue_911.jpg": 39.6,
+  "e12_shortC_t03.00s_f1_t3.0.jpg": 39.6,
+  "e12_shortC_t04.00s_mid_04.0.jpg": 39.9,
+  "e12_shortC_t05.30s_cue_2_169_highlighted.jpg": 39.4,
+  "e12_shortC_t06.00s_mid_06.0.jpg": 39.4,
+  "e12_shortC_t08.00s_mid_08.0.jpg": 39.6,
+  "e12_shortC_t08.71s_slide1_before.jpg": 39.5,
+  "e12_shortC_t09.17s_slide1_after.jpg": 40.8,
+  "e12_shortC_t09.99s_cue_loan.jpg": 40.2,
+  "e12_shortC_t10.00s_mid_10.0.jpg": 40.2,
+  "e12_shortC_t12.00s_mid_12.0.jpg": 40.1,
+  "e12_shortC_t12.52s_cue_3_years.jpg": 40.1,
+  "e12_shortC_t13.92s_cue_911_interest.jpg": 40.3,
+  "e12_shortC_t14.00s_mid_14.0.jpg": 40.3,
+  "e12_shortC_t16.00s_mid_16.0.jpg": 40.3,
+  "e12_shortC_t17.48s_cue_7_years_orange.jpg": 35.5,
+  "e12_shortC_t18.00s_mid_18.0.jpg": 39.0,
+  "e12_shortC_t19.88s_cue_less_than_half.jpg": 38.7,
+  "e12_shortC_t20.00s_mid_20.0.jpg": 38.7,
+  "e12_shortC_t21.19s_cue_feels_cheaper.jpg": 38.6,
+  "e12_shortC_t22.00s_mid_22.0.jpg": 38.7,
+  "e12_shortC_t22.15s_slide2_before.jpg": 38.6,
+  "e12_shortC_t22.62s_slide2_after.jpg": 41.0,
+  "e12_shortC_t24.00s_mid_24.0.jpg": 41.0,
+  "e12_shortC_t24.74s_cue_7_year_interest_orange.jpg": 37.4,
+  "e12_shortC_t26.00s_mid_26.0.jpg": 39.8,
+  "e12_shortC_t26.03s_cue_more_than_doubles.jpg": 39.8,
+  "e12_shortC_t27.32s_slide3_before.jpg": 39.8,
+  "e12_shortC_t27.78s_slide3_after.jpg": 40.9,
+  "e12_shortC_t28.00s_mid_28.0.jpg": 41.0,
+  "e12_shortC_t29.86s_cue_not_lower_cost.jpg": 40.3,
+  "e12_shortC_t30.00s_mid_30.0.jpg": 40.3,
+  "e12_shortC_t32.00s_mid_32.0.jpg": 39.2,
+  "e12_shortC_t32.14s_cue_total_repayable.jpg": 39.3,
+  "e12_shortC_t34.00s_mid_34.0.jpg": 39.3,
+  "e12_shortC_t36.00s_mid_36.0.jpg": 39.3,
+  "e12_shortC_t37.25s_slide4_before.jpg": 39.4,
+  "e12_shortC_t37.72s_slide4_after.jpg": 39.7,
+  "e12_shortC_t38.68s_endcard.jpg": 39.7
+ },
+ "stills_min": 35.5,
+ "stills": 42,
+ "master_LUFS_dBTP": [
+  -16.0,
+  -2.2
+ ],
+ "review_LUFS_dBTP": [
+  -16.1,
+  -2.1
+ ],
+ "voice_vs_plan_offset_ms": 1.0,
+ "dwell_mixed_s": [
+  1.009,
+  0.997,
+  0.998,
+  1.012
+ ]
+}
