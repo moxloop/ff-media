@@ -4,7 +4,10 @@
  "model": "eleven_v4",
  "settings": "defaults",
  "tasks": {
-  "A_full": "c2cbc5dd-574d-4003-ba14-88821654b273"
+  "A_full": "c2cbc5dd-574d-4003-ba14-88821654b273",
+  "B_full": "85a20804-0005-469a-abfa-c0764bc47fd1",
+  "C_full": "01669a1e-a3d5-4ecf-8e4d-9ef7f837a79e"
  },
- "credits_estimate": "424 characters, 3 credits, one clip for the whole Short"
+ "credits_estimate": "424 characters, 3 credits, one clip for the whole Short",
+ "credits_estimate_B_C": "B 519 characters, 3 credits; C 514 characters, 3 credits; one clip each"
 }

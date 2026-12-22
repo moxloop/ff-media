@@ -140,3 +140,11 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 - Spacing: hook slide's bank and coins are about 13% smaller and moved outwards; never closer than 41.2 px to the 4.9%/£400 block on any frame (was about 20). Text and block unchanged. The approved stills in jazz_stills/ show them slightly larger.
 - Sound: pop at 1.30 s (coins) and 18.57 s (fee hop). The kit's pop.mp3 peaks at -41.5 dBFS, about 30 dB below the other effects, so at the usual setting it is inaudible; these two are raised to a -20 dBFS peak. The five earlier pops in this Short keep their approved, practically silent level. Applies to the kit file wherever it is used.
 - Changed frames against 5da4fa6: 0-217 only (0.00-7.23 s). Sound differs only around the two pops (overall level 0.009 dB); same voice clips and timing. -16.0 LUFS, -2.0 dBTP. 1,140 frames checked, 0 fit problems, no credits.
+
+## Shorts B and C, stills (Tue 22 Dec 2026). Not rendered
+- build/shorts_bc.py (Short A's code, which stays frozen, with the approved paper look); build/kitchen.py draws assets/kitchen.png (ray-marched in code, 0 credits). `python3 shorts_bc.py B|C stills`; render needs FF_GO=1.
+- Voice: B 519 characters, C 514 characters, one clip each, 6 credits. Script text word for word. The clips have not been listened to or transcribed.
+- B 40.4 s, C 41.7 s, including the 4 s end card. Every frame checked: 0 fit problems, bands 149 and 147 px at most (limit 150), pictures 42 px or more from blocks, dwell about 1.0 s before every slide, planned mix -16.0 LUFS, -2.3 dBTP.
+- Text split or added against the script table, all from the approved narration: B "£10,000 KITCHEN", "THEN 24%", "FOR 12 MONTHS", "£192 A MONTH", "£6,116 INTEREST" again on the timeline; C "£10,000 AT 5.9%", "£911 INTEREST", "TOTAL REPAYABLE".
+- Mix: B's first test mix ran 50 ms ahead of the picture (ffmpeg dropped the opening silence); fixed and checked against the voice stem. One fixed gain plus limiter replaces loudnorm. Pops raised to a -20 dBFS peak on B and C (Producer's suggestion, Darran not yet asked).
+- The not-equal sign on C's closing card is drawn bold: the font's own reads as "=" at phone size.

@@ -1,0 +1,935 @@
+{
+ "short": "C",
+ "total_s": 41.68,
+ "end_card_s": 4.0,
+ "scenes_start": [
+  0.0,
+  9.139,
+  22.587,
+  27.748,
+  37.682
+ ],
+ "pacing_SHORTS4_planned": [
+  {
+   "transition": "scene 1 -> scene 2",
+   "last_word_end": 7.739,
+   "slide_start": 8.739,
+   "slide_end": 9.139,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 9.239
+  },
+  {
+   "transition": "scene 2 -> scene 3",
+   "last_word_end": 21.187,
+   "slide_start": 22.187,
+   "slide_end": 22.587,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 22.687
+  },
+  {
+   "transition": "scene 3 -> scene 4",
+   "last_word_end": 26.348,
+   "slide_start": 27.348,
+   "slide_end": 27.748,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 27.848
+  },
+  {
+   "transition": "scene 4 -> end card",
+   "last_word_end": 36.282,
+   "slide_start": 37.282,
+   "slide_end": 37.682,
+   "planned_dwell_s": 1.0,
+   "next_first_word": null
+  }
+ ],
+ "pacing_SHORTS4_measured": {
+  "rows": [
+   {
+    "transition": "scene 1 -> scene 2",
+    "slide_start": 8.739,
+    "voice_stem_last_sound_50dB": 7.73,
+    "voice_stem_dwell_50dB": 1.009,
+    "voice_stem_last_sound_45dB": 7.71,
+    "voice_stem_dwell_45dB": 1.029,
+    "mixed_track_last_sound_50dB": 7.73,
+    "mixed_track_dwell_50dB": 1.009,
+    "mixed_track_last_sound_45dB": 7.72,
+    "mixed_track_dwell_45dB": 1.019
+   },
+   {
+    "transition": "scene 2 -> scene 3",
+    "slide_start": 22.187,
+    "voice_stem_last_sound_50dB": 21.19,
+    "voice_stem_dwell_50dB": 0.997,
+    "voice_stem_last_sound_45dB": 21.19,
+    "voice_stem_dwell_45dB": 0.997,
+    "mixed_track_last_sound_50dB": 21.19,
+    "mixed_track_dwell_50dB": 0.997,
+    "mixed_track_last_sound_45dB": 21.19,
+    "mixed_track_dwell_45dB": 0.997
+   },
+   {
+    "transition": "scene 3 -> scene 4",
+    "slide_start": 27.348,
+    "voice_stem_last_sound_50dB": 26.35,
+    "voice_stem_dwell_50dB": 0.998,
+    "voice_stem_last_sound_45dB": 26.34,
+    "voice_stem_dwell_45dB": 1.008,
+    "mixed_track_last_sound_50dB": 26.35,
+    "mixed_track_dwell_50dB": 0.998,
+    "mixed_track_last_sound_45dB": 26.34,
+    "mixed_track_dwell_45dB": 1.008
+   },
+   {
+    "transition": "scene 4 -> end card",
+    "slide_start": 37.282,
+    "voice_stem_last_sound_50dB": 36.27,
+    "voice_stem_dwell_50dB": 1.012,
+    "voice_stem_last_sound_45dB": 36.26,
+    "voice_stem_dwell_45dB": 1.022,
+    "mixed_track_last_sound_50dB": 36.27,
+    "mixed_track_dwell_50dB": 1.012,
+    "mixed_track_last_sound_45dB": 36.26,
+    "mixed_track_dwell_45dB": 1.022
+   }
+  ],
+  "master_lag_samples": 48,
+  "premix_fit_residual": 0.0594,
+  "join_max_sample_step": 0.02
+ },
+ "mix": {
+  "effects": 22,
+  "by_kind": {
+   "pop": 11,
+   "marker": 4,
+   "whoosh": 4,
+   "slide": 3
+  },
+  "voice_segment_LUFS_before": [
+   -18.9,
+   -19.6,
+   -20.1,
+   -20.1,
+   -23.1,
+   -20.0,
+   -19.0,
+   -20.4,
+   -19.1
+  ],
+  "voice_level_LUFS": -20.0,
+  "mix_loudness_LUFS": -16.0,
+  "mix_true_peak_dBTP": -2.3
+ },
+ "checks_every_0_1s": {
+  "samples": 1251,
+  "problems": [],
+  "largest_empty_band_px": [
+   147,
+   1136,
+   27.33
+  ],
+  "band_inside_picture_moves_px": null,
+  "block_centres_after_scene1": {
+   "card": [
+    540.0,
+    540.0
+   ],
+   "rows": [
+    540.0,
+    540.0
+   ],
+   "text Example figures, not today's rates": [
+    540.0,
+    540.0
+   ],
+   "text INTEREST, SAME LOAN, SAME RATE": [
+    539.6,
+    539.6
+   ],
+   "bars": [
+    540.0,
+    540.0
+   ],
+   "text LOWER PAYMENT": [
+    540.0,
+    540.0
+   ]
+  },
+  "blocks_off_540_by_more_than_2px": {},
+  "min_margins_px": {
+   "picture_to_block": 49.2,
+   "text_in_card": 7.2,
+   "picture_to_text": 29.6,
+   "text_x_range": [
+    210.0,
+    867.4
+   ],
+   "picture_to_card_outside": 48.8
+  },
+  "scene1_sway_block_centres": {
+   "card": [
+    535.0,
+    545.0
+   ],
+   "text INTEREST, SAME LOAN, SAME RATE": [
+    534.6,
+    544.6
+   ],
+   "bars": [
+    535.0,
+    545.0
+   ],
+   "text Example figures, not today's rates": [
+    535.0,
+    545.0
+   ]
+  },
+  "scene1_sway_range_px": [
+   534.6,
+   545.0
+  ],
+  "unlisted_texts": []
+ },
+ "longest_spell_without_development_s": [
+  4.59,
+  4.55
+ ],
+ "stills": [
+  {
+   "still": "e12_shortC_t00.00s_f1_t0.0.jpg",
+   "t": 0.0,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "text INTEREST, SAME LOAN, SAME RATE": 539.6,
+    "bars": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t01.00s_f1_t1.0.jpg",
+   "t": 1.0,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 537.2,
+    "text INTEREST, SAME LOAN, SAME RATE": 536.8,
+    "bars": 537.2,
+    "text Example figures, not today's rates": 537.2
+   }
+  },
+  {
+   "still": "e12_shortC_t01.50s_f1_t1.5.jpg",
+   "t": 1.5,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 536.1,
+    "text INTEREST, SAME LOAN, SAME RATE": 535.7,
+    "bars": 536.1,
+    "text Example figures, not today's rates": 536.1
+   }
+  },
+  {
+   "still": "e12_shortC_t02.87s_cue_911.jpg",
+   "t": 2.87,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 535.1,
+    "text INTEREST, SAME LOAN, SAME RATE": 534.7,
+    "bars": 535.1,
+    "text Example figures, not today's rates": 535.1
+   }
+  },
+  {
+   "still": "e12_shortC_t03.00s_f1_t3.0.jpg",
+   "t": 3.0,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 535.1,
+    "text INTEREST, SAME LOAN, SAME RATE": 534.7,
+    "bars": 535.1,
+    "text Example figures, not today's rates": 535.1
+   }
+  },
+  {
+   "still": "e12_shortC_t04.00s_mid_04.0.jpg",
+   "t": 4.0,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 536.6,
+    "text INTEREST, SAME LOAN, SAME RATE": 536.2,
+    "bars": 536.6,
+    "text Example figures, not today's rates": 536.6
+   }
+  },
+  {
+   "still": "e12_shortC_t05.30s_cue_2_169_highlighted.jpg",
+   "t": 5.3,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 540.2,
+    "text INTEREST, SAME LOAN, SAME RATE": 539.8,
+    "bars": 540.2,
+    "text Example figures, not today's rates": 540.2
+   }
+  },
+  {
+   "still": "e12_shortC_t06.00s_mid_06.0.jpg",
+   "t": 6.0,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 542.2,
+    "text INTEREST, SAME LOAN, SAME RATE": 541.8,
+    "bars": 542.2,
+    "text Example figures, not today's rates": 542.2
+   }
+  },
+  {
+   "still": "e12_shortC_t08.00s_mid_08.0.jpg",
+   "t": 8.0,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 545.0,
+    "text INTEREST, SAME LOAN, SAME RATE": 544.6,
+    "bars": 545.0,
+    "text Example figures, not today's rates": 545.0
+   }
+  },
+  {
+   "still": "e12_shortC_t08.71s_slide1_before.jpg",
+   "t": 8.706,
+   "fit_problems": 0,
+   "empty_band_px": 73,
+   "block_centres": {
+    "card": 544.4,
+    "text INTEREST, SAME LOAN, SAME RATE": 544.0,
+    "bars": 544.4,
+    "text Example figures, not today's rates": 544.4
+   }
+  },
+  {
+   "still": "e12_shortC_t09.17s_slide1_after.jpg",
+   "t": 9.172,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t09.99s_cue_loan.jpg",
+   "t": 9.99,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t10.00s_mid_10.0.jpg",
+   "t": 10.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t12.00s_mid_12.0.jpg",
+   "t": 12.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t12.52s_cue_3_years.jpg",
+   "t": 12.52,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t13.92s_cue_911_interest.jpg",
+   "t": 13.92,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t14.00s_mid_14.0.jpg",
+   "t": 14.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t16.00s_mid_16.0.jpg",
+   "t": 16.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t17.48s_cue_7_years_orange.jpg",
+   "t": 17.48,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t18.00s_mid_18.0.jpg",
+   "t": 18.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t19.88s_cue_less_than_half.jpg",
+   "t": 19.88,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t20.00s_mid_20.0.jpg",
+   "t": 20.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t21.19s_cue_feels_cheaper.jpg",
+   "t": 21.19,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t22.00s_mid_22.0.jpg",
+   "t": 22.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t22.15s_slide2_before.jpg",
+   "t": 22.154,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t22.62s_slide2_after.jpg",
+   "t": 22.62,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "text INTEREST, SAME LOAN, SAME RATE": 539.6,
+    "bars": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t24.00s_mid_24.0.jpg",
+   "t": 24.0,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "text INTEREST, SAME LOAN, SAME RATE": 539.6,
+    "bars": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t24.74s_cue_7_year_interest_orange.jpg",
+   "t": 24.74,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "text INTEREST, SAME LOAN, SAME RATE": 539.6,
+    "bars": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t26.00s_mid_26.0.jpg",
+   "t": 26.0,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "text INTEREST, SAME LOAN, SAME RATE": 539.6,
+    "bars": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t26.03s_cue_more_than_doubles.jpg",
+   "t": 26.03,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "text INTEREST, SAME LOAN, SAME RATE": 539.6,
+    "bars": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t27.32s_slide3_before.jpg",
+   "t": 27.315,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "text INTEREST, SAME LOAN, SAME RATE": 539.6,
+    "bars": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t27.78s_slide3_after.jpg",
+   "t": 27.781,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text LOWER PAYMENT": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t28.00s_mid_28.0.jpg",
+   "t": 28.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text LOWER PAYMENT": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t29.86s_cue_not_lower_cost.jpg",
+   "t": 29.86,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text LOWER PAYMENT": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t30.00s_mid_30.0.jpg",
+   "t": 30.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text LOWER PAYMENT": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t32.00s_mid_32.0.jpg",
+   "t": 32.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text LOWER PAYMENT": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t32.14s_cue_total_repayable.jpg",
+   "t": 32.14,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text LOWER PAYMENT": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t34.00s_mid_34.0.jpg",
+   "t": 34.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text LOWER PAYMENT": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t36.00s_mid_36.0.jpg",
+   "t": 36.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text LOWER PAYMENT": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t37.25s_slide4_before.jpg",
+   "t": 37.249,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text LOWER PAYMENT": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortC_t37.72s_slide4_after.jpg",
+   "t": 37.715,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  },
+  {
+   "still": "e12_shortC_t38.68s_endcard.jpg",
+   "t": 38.68,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  }
+ ],
+ "plan": {
+  "total_s": 41.68,
+  "end_card_s": 4.0,
+  "scenes_start": [
+   0.0,
+   9.139,
+   22.587,
+   27.748,
+   37.682
+  ],
+  "segments": [
+   {
+    "key": "C01",
+    "src": "0.00-6.69",
+    "at": 0.1,
+    "first_sound": 0.1,
+    "last_sound": 6.687,
+    "text": "Same loan, same rate: nine hundred and eleven pounds of interest, or two thousand, one hundred and sixty-nine."
+   },
+   {
+    "key": "C02",
+    "src": "6.97-7.77",
+    "at": 7.037,
+    "first_sound": 7.087,
+    "last_sound": 7.739,
+    "text": "Here's why."
+   },
+   {
+    "key": "C03",
+    "src": "8.02-14.08",
+    "at": 9.189,
+    "first_sound": 9.239,
+    "last_sound": 15.15,
+    "text": "Ten thousand pounds at five point nine per cent over three years costs nine hundred and eleven in interest."
+   },
+   {
+    "key": "C04",
+    "src": "14.25-18.71",
+    "at": 15.6,
+    "first_sound": 15.65,
+    "last_sound": 19.959,
+    "text": "Stretch the loan to seven years, and the monthly payment falls by more than half."
+   },
+   {
+    "key": "C05",
+    "src": "18.84-19.76",
+    "at": 20.359,
+    "first_sound": 20.409,
+    "last_sound": 21.187,
+    "text": "Feels cheaper."
+   },
+   {
+    "key": "C06",
+    "src": "19.95-23.76",
+    "at": 22.637,
+    "first_sound": 22.687,
+    "last_sound": 26.348,
+    "text": "But the interest runs four years longer, and more than doubles."
+   },
+   {
+    "key": "C07",
+    "src": "23.99-26.57",
+    "at": 27.798,
+    "first_sound": 27.848,
+    "last_sound": 30.283,
+    "text": "A lower payment is not a lower cost."
+   },
+   {
+    "key": "C08",
+    "src": "26.75-28.50",
+    "at": 30.733,
+    "first_sound": 30.783,
+    "last_sound": 32.379,
+    "text": "Check the total repayable."
+   },
+   {
+    "key": "C09",
+    "src": "28.75-32.25",
+    "at": 32.879,
+    "first_sound": 32.929,
+    "last_sound": 36.282,
+    "text": "The full video shows three numbers to line up on any loan."
+   }
+  ],
+  "cues": [
+   [
+    "frame one",
+    0.0,
+    null
+   ],
+   [
+    "term tags land (first change)",
+    1.0,
+    null
+   ],
+   [
+    "911",
+    2.12,
+    2.12
+   ],
+   [
+    "2,169 highlighted",
+    4.55,
+    4.55
+   ],
+   [
+    "loan",
+    9.24,
+    9.24
+   ],
+   [
+    "3 years",
+    11.77,
+    11.77
+   ],
+   [
+    "911 interest",
+    13.17,
+    2.12
+   ],
+   [
+    "7 years orange",
+    16.73,
+    16.73
+   ],
+   [
+    "less than half",
+    19.13,
+    19.13
+   ],
+   [
+    "feels cheaper",
+    20.44,
+    20.44
+   ],
+   [
+    "7-year interest orange",
+    23.99,
+    23.99
+   ],
+   [
+    "more than doubles",
+    25.28,
+    25.28
+   ],
+   [
+    "not lower cost",
+    29.11,
+    29.11
+   ],
+   [
+    "total repayable",
+    31.39,
+    31.39
+   ]
+  ],
+  "captions": [
+   [
+    0.05,
+    2.068,
+    "Same loan, same rate:"
+   ],
+   [
+    2.068,
+    3.694,
+    "nine hundred and eleven pounds"
+   ],
+   [
+    3.694,
+    5.175,
+    "of interest, or two thousand,"
+   ],
+   [
+    5.175,
+    7.046,
+    "one hundred and sixty-nine."
+   ],
+   [
+    7.046,
+    7.819,
+    "Here's why."
+   ],
+   [
+    9.19,
+    10.393,
+    "Ten thousand pounds at"
+   ],
+   [
+    10.393,
+    11.981,
+    "five point nine per cent over"
+   ],
+   [
+    11.981,
+    13.123,
+    "three years costs"
+   ],
+   [
+    13.123,
+    15.607,
+    "nine hundred and eleven in interest."
+   ],
+   [
+    15.607,
+    17.318,
+    "Stretch the loan to seven years,"
+   ],
+   [
+    17.318,
+    18.174,
+    "and the monthly"
+   ],
+   [
+    18.174,
+    20.385,
+    "payment falls by more than half."
+   ],
+   [
+    20.385,
+    21.267,
+    "Feels cheaper."
+   ],
+   [
+    22.638,
+    24.585,
+    "But the interest runs four years"
+   ],
+   [
+    24.585,
+    26.428,
+    "longer, and more than doubles."
+   ],
+   [
+    27.802,
+    30.733,
+    "A lower payment is not a lower cost."
+   ],
+   [
+    30.733,
+    32.89,
+    "Check the total repayable."
+   ],
+   [
+    32.89,
+    34.081,
+    "The full video shows"
+   ],
+   [
+    34.081,
+    36.361,
+    "three numbers to line up on any loan."
+   ],
+   [
+    37.682,
+    41.68,
+    "The narration is an AI-generated voice. General information only, not financial advice."
+   ]
+  ],
+  "logo_box": [
+   110,
+   142,
+   368,
+   232
+  ]
+ }
+}

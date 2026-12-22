@@ -1,0 +1,904 @@
+{
+ "short": "B",
+ "total_s": 40.41,
+ "end_card_s": 4.0,
+ "scenes_start": [
+  0.0,
+  6.599,
+  14.05,
+  28.109,
+  36.414
+ ],
+ "pacing_SHORTS4_planned": [
+  {
+   "transition": "scene 1 -> scene 2",
+   "last_word_end": 5.199,
+   "slide_start": 6.199,
+   "slide_end": 6.599,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 6.699
+  },
+  {
+   "transition": "scene 2 -> scene 3",
+   "last_word_end": 12.65,
+   "slide_start": 13.65,
+   "slide_end": 14.05,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 14.15
+  },
+  {
+   "transition": "scene 3 -> scene 4",
+   "last_word_end": 26.709,
+   "slide_start": 27.709,
+   "slide_end": 28.109,
+   "planned_dwell_s": 1.0,
+   "next_first_word": 28.209
+  },
+  {
+   "transition": "scene 4 -> end card",
+   "last_word_end": 35.014,
+   "slide_start": 36.014,
+   "slide_end": 36.414,
+   "planned_dwell_s": 1.0,
+   "next_first_word": null
+  }
+ ],
+ "pacing_SHORTS4_measured": {
+  "rows": [
+   {
+    "transition": "scene 1 -> scene 2",
+    "slide_start": 6.199,
+    "voice_stem_last_sound_50dB": 5.2,
+    "voice_stem_dwell_50dB": 0.999,
+    "voice_stem_last_sound_45dB": 5.18,
+    "voice_stem_dwell_45dB": 1.019,
+    "mixed_track_last_sound_50dB": 5.2,
+    "mixed_track_dwell_50dB": 0.999,
+    "mixed_track_last_sound_45dB": 5.19,
+    "mixed_track_dwell_45dB": 1.009
+   },
+   {
+    "transition": "scene 2 -> scene 3",
+    "slide_start": 13.65,
+    "voice_stem_last_sound_50dB": 12.65,
+    "voice_stem_dwell_50dB": 1.0,
+    "voice_stem_last_sound_45dB": 12.62,
+    "voice_stem_dwell_45dB": 1.03,
+    "mixed_track_last_sound_50dB": 12.65,
+    "mixed_track_dwell_50dB": 1.0,
+    "mixed_track_last_sound_45dB": 12.63,
+    "mixed_track_dwell_45dB": 1.02
+   },
+   {
+    "transition": "scene 3 -> scene 4",
+    "slide_start": 27.709,
+    "voice_stem_last_sound_50dB": 26.71,
+    "voice_stem_dwell_50dB": 0.999,
+    "voice_stem_last_sound_45dB": 26.71,
+    "voice_stem_dwell_45dB": 0.999,
+    "mixed_track_last_sound_50dB": 26.71,
+    "mixed_track_dwell_50dB": 0.999,
+    "mixed_track_last_sound_45dB": 26.71,
+    "mixed_track_dwell_45dB": 0.999
+   },
+   {
+    "transition": "scene 4 -> end card",
+    "slide_start": 36.014,
+    "voice_stem_last_sound_50dB": 35.01,
+    "voice_stem_dwell_50dB": 1.004,
+    "voice_stem_last_sound_45dB": 35.01,
+    "voice_stem_dwell_45dB": 1.004,
+    "mixed_track_last_sound_50dB": 35.02,
+    "mixed_track_dwell_50dB": 0.994,
+    "mixed_track_last_sound_45dB": 35.01,
+    "mixed_track_dwell_45dB": 1.004
+   }
+  ],
+  "master_lag_samples": 48,
+  "premix_fit_residual": 0.0628,
+  "join_max_sample_step": 0.0
+ },
+ "mix": {
+  "effects": 23,
+  "by_kind": {
+   "slide": 4,
+   "marker": 8,
+   "whoosh": 4,
+   "pop": 6,
+   "chime": 1
+  },
+  "voice_segment_LUFS_before": [
+   -20.2,
+   -19.1,
+   -19.5,
+   -19.9,
+   -20.2,
+   -19.8,
+   -19.2
+  ],
+  "voice_level_LUFS": -20.0,
+  "mix_loudness_LUFS": -16.0,
+  "mix_true_peak_dBTP": -2.3
+ },
+ "checks_every_0_1s": {
+  "samples": 1213,
+  "problems": [],
+  "largest_empty_band_px": [
+   149,
+   1134,
+   24.5
+  ],
+  "band_inside_picture_moves_px": null,
+  "block_centres_after_scene1": {
+   "card": [
+    540.0,
+    540.0
+   ],
+   "rows": [
+    540.0,
+    540.0
+   ],
+   "text Example figures, not today's rates": [
+    540.0,
+    540.0
+   ],
+   "text £192 A MONTH": [
+    539.6,
+    539.6
+   ],
+   "text 0% YEAR": [
+    539.6,
+    540.4
+   ],
+   "timeline": [
+    540.0,
+    540.0
+   ],
+   "text 0% = FREE": [
+    539.6,
+    539.6
+   ],
+   "text ONLY IF CLEARED": [
+    539.6,
+    539.6
+   ],
+   "text IN TIME": [
+    540.0,
+    540.0
+   ]
+  },
+  "blocks_off_540_by_more_than_2px": {},
+  "min_margins_px": {
+   "text_in_card": 7.2,
+   "picture_to_text": 24.8,
+   "text_x_range": [
+    208.6,
+    869.1
+   ],
+   "picture_to_card_outside": 130.0,
+   "picture_to_block": 42.0
+  },
+  "scene1_sway_block_centres": {
+   "card": [
+    535.0,
+    542.7
+   ],
+   "text AFTER A 0% DEAL ENDS": [
+    535.0,
+    542.7
+   ],
+   "text Example figures, not today's rates": [
+    535.0,
+    542.7
+   ]
+  },
+  "scene1_sway_range_px": [
+   535.0,
+   542.7
+  ],
+  "unlisted_texts": []
+ },
+ "longest_spell_without_development_s": [
+  4.31,
+  2.29
+ ],
+ "stills": [
+  {
+   "still": "e12_shortB_t00.00s_f1_t0.0.jpg",
+   "t": 0.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 540.0,
+    "text AFTER A 0% DEAL ENDS": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t01.00s_f1_t1.0.jpg",
+   "t": 1.0,
+   "fit_problems": 0,
+   "empty_band_px": 143,
+   "block_centres": {
+    "card": 537.2,
+    "text AFTER A 0% DEAL ENDS": 537.2,
+    "text Example figures, not today's rates": 537.2
+   }
+  },
+  {
+   "still": "e12_shortB_t01.50s_f1_t1.5.jpg",
+   "t": 1.5,
+   "fit_problems": 0,
+   "empty_band_px": 85,
+   "block_centres": {
+    "card": 536.1,
+    "text AFTER A 0% DEAL ENDS": 536.1,
+    "text Example figures, not today's rates": 536.1
+   }
+  },
+  {
+   "still": "e12_shortB_t03.00s_f1_t3.0.jpg",
+   "t": 3.0,
+   "fit_problems": 0,
+   "empty_band_px": 85,
+   "block_centres": {
+    "card": 535.1,
+    "text AFTER A 0% DEAL ENDS": 535.1,
+    "text Example figures, not today's rates": 535.1
+   }
+  },
+  {
+   "still": "e12_shortB_t03.04s_cue_6_116_highlighted.jpg",
+   "t": 3.04,
+   "fit_problems": 0,
+   "empty_band_px": 85,
+   "block_centres": {
+    "card": 535.2,
+    "text AFTER A 0% DEAL ENDS": 535.2,
+    "text Example figures, not today's rates": 535.2
+   }
+  },
+  {
+   "still": "e12_shortB_t04.00s_mid_04.0.jpg",
+   "t": 4.0,
+   "fit_problems": 0,
+   "empty_band_px": 85,
+   "block_centres": {
+    "card": 536.6,
+    "text AFTER A 0% DEAL ENDS": 536.6,
+    "text Example figures, not today's rates": 536.6
+   }
+  },
+  {
+   "still": "e12_shortB_t06.00s_mid_06.0.jpg",
+   "t": 6.0,
+   "fit_problems": 0,
+   "empty_band_px": 85,
+   "block_centres": {
+    "card": 542.2,
+    "text AFTER A 0% DEAL ENDS": 542.2,
+    "text Example figures, not today's rates": 542.2
+   }
+  },
+  {
+   "still": "e12_shortB_t06.17s_slide1_before.jpg",
+   "t": 6.166,
+   "fit_problems": 0,
+   "empty_band_px": 85,
+   "block_centres": {
+    "card": 542.6,
+    "text AFTER A 0% DEAL ENDS": 542.6,
+    "text Example figures, not today's rates": 542.6
+   }
+  },
+  {
+   "still": "e12_shortB_t06.63s_slide1_after.jpg",
+   "t": 6.632,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t07.57s_cue_kitchen.jpg",
+   "t": 7.57,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t08.00s_mid_08.0.jpg",
+   "t": 8.0,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t10.00s_mid_10.0.jpg",
+   "t": 10.0,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t10.47s_cue_0_row_green.jpg",
+   "t": 10.47,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t11.93s_cue_24_row_orange.jpg",
+   "t": 11.93,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t12.00s_mid_12.0.jpg",
+   "t": 12.0,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t13.62s_slide2_before.jpg",
+   "t": 13.617,
+   "fit_problems": 0,
+   "empty_band_px": 147,
+   "block_centres": {
+    "card": 540.0,
+    "rows": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t14.08s_slide2_after.jpg",
+   "t": 14.083,
+   "fit_problems": 0,
+   "empty_band_px": 149,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t15.53s_cue_192_a_month.jpg",
+   "t": 15.53,
+   "fit_problems": 0,
+   "empty_band_px": 149,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t16.00s_mid_16.0.jpg",
+   "t": 16.0,
+   "fit_problems": 0,
+   "empty_band_px": 149,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t17.27s_cue_0_year_ends.jpg",
+   "t": 17.27,
+   "fit_problems": 0,
+   "empty_band_px": 149,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.4,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t18.00s_mid_18.0.jpg",
+   "t": 18.0,
+   "fit_problems": 0,
+   "empty_band_px": 149,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t19.90s_cue_still_owed.jpg",
+   "t": 19.9,
+   "fit_problems": 0,
+   "empty_band_px": 149,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t20.00s_mid_20.0.jpg",
+   "t": 20.0,
+   "fit_problems": 0,
+   "empty_band_px": 149,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t22.00s_mid_22.0.jpg",
+   "t": 22.0,
+   "fit_problems": 0,
+   "empty_band_px": 149,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t23.12s_cue_six_years_orange.jpg",
+   "t": 23.12,
+   "fit_problems": 0,
+   "empty_band_px": 149,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t24.00s_mid_24.0.jpg",
+   "t": 24.0,
+   "fit_problems": 0,
+   "empty_band_px": 149,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t25.28s_cue_6_116_interest.jpg",
+   "t": 25.28,
+   "fit_problems": 0,
+   "empty_band_px": 49,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t26.00s_mid_26.0.jpg",
+   "t": 26.0,
+   "fit_problems": 0,
+   "empty_band_px": 49,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t27.68s_slide3_before.jpg",
+   "t": 27.676,
+   "fit_problems": 0,
+   "empty_band_px": 49,
+   "block_centres": {
+    "card": 540.0,
+    "text £192 A MONTH": 539.6,
+    "text 0% YEAR": 540.0,
+    "timeline": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t28.14s_slide3_after.jpg",
+   "t": 28.142,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text 0% = FREE": 539.6,
+    "text ONLY IF CLEARED": 539.6,
+    "text IN TIME": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t30.00s_mid_30.0.jpg",
+   "t": 30.0,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text 0% = FREE": 539.6,
+    "text ONLY IF CLEARED": 539.6,
+    "text IN TIME": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t30.04s_cue_only_free.jpg",
+   "t": 30.04,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text 0% = FREE": 539.6,
+    "text ONLY IF CLEARED": 539.6,
+    "text IN TIME": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t31.64s_cue_cleared_in_time.jpg",
+   "t": 31.64,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text 0% = FREE": 539.6,
+    "text ONLY IF CLEARED": 539.6,
+    "text IN TIME": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t32.00s_mid_32.0.jpg",
+   "t": 32.0,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text 0% = FREE": 539.6,
+    "text ONLY IF CLEARED": 539.6,
+    "text IN TIME": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t34.00s_mid_34.0.jpg",
+   "t": 34.0,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text 0% = FREE": 539.6,
+    "text ONLY IF CLEARED": 539.6,
+    "text IN TIME": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t35.98s_slide4_before.jpg",
+   "t": 35.981,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text 0% = FREE": 539.6,
+    "text ONLY IF CLEARED": 539.6,
+    "text IN TIME": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t36.00s_mid_36.0.jpg",
+   "t": 36.0,
+   "fit_problems": 0,
+   "empty_band_px": 142,
+   "block_centres": {
+    "card": 540.0,
+    "text 0% = FREE": 539.6,
+    "text ONLY IF CLEARED": 539.6,
+    "text IN TIME": 540.0,
+    "text Example figures, not today's rates": 540.0
+   }
+  },
+  {
+   "still": "e12_shortB_t36.45s_slide4_after.jpg",
+   "t": 36.447,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  },
+  {
+   "still": "e12_shortB_t37.41s_endcard.jpg",
+   "t": 37.41,
+   "fit_problems": 0,
+   "empty_band_px": null,
+   "block_centres": null
+  }
+ ],
+ "plan": {
+  "total_s": 40.41,
+  "end_card_s": 4.0,
+  "scenes_start": [
+   0.0,
+   6.599,
+   14.05,
+   28.109,
+   36.414
+  ],
+  "segments": [
+   {
+    "key": "B01",
+    "src": "0.00-4.25",
+    "at": 0.05,
+    "first_sound": 0.1,
+    "last_sound": 4.203,
+    "text": "A nought per cent deal can cost over six thousand pounds in interest."
+   },
+   {
+    "key": "B02",
+    "src": "4.41-5.16",
+    "at": 4.553,
+    "first_sound": 4.603,
+    "last_sound": 5.198,
+    "text": "Here's how."
+   },
+   {
+    "key": "B03",
+    "src": "5.52-11.62",
+    "at": 6.649,
+    "first_sound": 6.699,
+    "last_sound": 12.65,
+    "text": "A ten thousand pound kitchen in the January sales: nought per cent for a year, then twenty-four per cent."
+   },
+   {
+    "key": "B04",
+    "src": "11.84-17.61",
+    "at": 14.1,
+    "first_sound": 14.15,
+    "last_sound": 19.775,
+    "text": "Pay it off like a five-year loan, and when the free year ends, most of the ten thousand is still owed."
+   },
+   {
+    "key": "B05",
+    "src": "17.83-24.41",
+    "at": 20.225,
+    "first_sound": 20.275,
+    "last_sound": 26.709,
+    "text": "At twenty-four per cent, that takes six more years to clear, and about six thousand, one hundred pounds in interest."
+   },
+   {
+    "key": "B06",
+    "src": "24.68-28.41",
+    "at": 28.159,
+    "first_sound": 28.209,
+    "last_sound": 31.793,
+    "text": "Nought per cent is only free if the balance is cleared in time."
+   },
+   {
+    "key": "B07",
+    "src": "28.67-31.49",
+    "at": 32.293,
+    "first_sound": 32.343,
+    "last_sound": 35.014,
+    "text": "The full video shows what to check on any deal."
+   }
+  ],
+  "cues": [
+   [
+    "frame one",
+    0.0,
+    null
+   ],
+   [
+    "deal slip lands (first change)",
+    1.0,
+    null
+   ],
+   [
+    "6,116 highlighted",
+    2.29,
+    2.29
+   ],
+   [
+    "kitchen",
+    6.82,
+    6.82
+   ],
+   [
+    "0% row green",
+    9.72,
+    9.72
+   ],
+   [
+    "24% row orange",
+    11.18,
+    11.18
+   ],
+   [
+    "192 a month",
+    14.78,
+    14.78
+   ],
+   [
+    "0% year ends",
+    16.52,
+    16.52
+   ],
+   [
+    "still owed",
+    19.15,
+    19.15
+   ],
+   [
+    "six years orange",
+    22.37,
+    22.37
+   ],
+   [
+    "6,116 interest",
+    24.53,
+    24.53
+   ],
+   [
+    "only free",
+    29.29,
+    29.29
+   ],
+   [
+    "cleared in time",
+    30.89,
+    30.89
+   ]
+  ],
+  "captions": [
+   [
+    0.05,
+    2.243,
+    "A nought per cent deal can cost over"
+   ],
+   [
+    2.243,
+    4.569,
+    "six thousand pounds in interest."
+   ],
+   [
+    4.569,
+    5.278,
+    "Here's how."
+   ],
+   [
+    6.65,
+    8.178,
+    "A ten thousand pound kitchen"
+   ],
+   [
+    8.178,
+    10.387,
+    "in the January sales: nought per cent"
+   ],
+   [
+    10.387,
+    12.73,
+    "for a year, then twenty-four per cent."
+   ],
+   [
+    14.101,
+    15.969,
+    "Pay it off like a five-year loan,"
+   ],
+   [
+    15.969,
+    17.535,
+    "and when the free year ends,"
+   ],
+   [
+    17.535,
+    20.227,
+    "most of the ten thousand is still owed."
+   ],
+   [
+    20.227,
+    21.666,
+    "At twenty-four per cent,"
+   ],
+   [
+    21.666,
+    23.972,
+    "that takes six more years to clear,"
+   ],
+   [
+    23.972,
+    25.118,
+    "and about six thousand,"
+   ],
+   [
+    25.118,
+    26.79,
+    "one hundred pounds in interest."
+   ],
+   [
+    28.159,
+    29.524,
+    "Nought per cent is only"
+   ],
+   [
+    29.524,
+    32.293,
+    "free if the balance is cleared in time."
+   ],
+   [
+    32.293,
+    33.136,
+    "The full video"
+   ],
+   [
+    33.136,
+    35.094,
+    "shows what to check on any deal."
+   ],
+   [
+    36.414,
+    40.41,
+    "The narration is an AI-generated voice. General information only, not financial advice."
+   ]
+  ],
+  "logo_box": [
+   110,
+   142,
+   368,
+   232
+  ]
+ }
+}
