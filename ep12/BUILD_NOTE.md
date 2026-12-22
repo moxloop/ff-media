@@ -131,3 +131,7 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 - Changed frames: 0-217 (0.00-7.23 s) and 501-641 (16.70-21.37 s), 359 in all; every other frame draws identically (47.2 dB or better in the encoded file). 14 of 37 stills re-made, 23 byte-identical.
 - Soundtrack copied bit for bit from f387f02 (MD5 617aba8890c2888df2f262dea4a211c7), so the coins landing at 1.30 s and the fee picture's hop at 18.57 s have no pop of their own.
 - Every frame checked (1,140): fit 0 problems, empty band 149 px, -16.0 LUFS, -1.9 dBTP, 38.0 s. No credits. Waiting for QA, then Darran.
+
+## Thumbnail A, realistic iceberg (Tue 22 Dec 2026, morning)
+- Darran prefers A and asked for a more realistic iceberg; C is set aside. pack/thumbs/thumb_a_real.py + iceberg.py draw it in code (0 credits). Files: e12_thumb_A_real.png, _1280.png (upload), _250.png, compare_A_before_after.png, thumb_A_real_checks.json. The earlier A files are kept.
+- Words, number, stamp, logo and positions come from the same calls as before; only the picture and the soft glow behind it changed. Waiting for Darran.
