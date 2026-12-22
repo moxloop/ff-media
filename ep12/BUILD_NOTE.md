@@ -125,3 +125,9 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 ## Short A, livelier boxes: stills for Darran (Tue 22 Dec 2026). No render, no credits
 - build/shorts_jazz.py overrides the hook slide and the bill slide only; shorts_build.py and the QA-passed render are untouched. Stills in shorts/jazz_stills/: compare_1_hook.jpg, compare_2_bill.jpg, 14 before/after pairs, jazz_checks.json.
 - Hook: textured paper blocks, printed stripes on the fee, bank and coins cut-outs; block sizes and scale unchanged. Bill: torn receipt, two paper slips with bank and coins, stripes on the fee, hand-drawn double total line. All words unchanged.
+
+## Short A re-render with the livelier boxes (Tue 22 Dec 2026, morning)
+- Darran approved the new look for both slides (09:12 UK). build/shorts_jazz_render.py renders it; shorts_build.py unchanged. All four slides still go up.
+- Changed frames: 0-217 (0.00-7.23 s) and 501-641 (16.70-21.37 s), 359 in all; every other frame draws identically (47.2 dB or better in the encoded file). 14 of 37 stills re-made, 23 byte-identical.
+- Soundtrack copied bit for bit from f387f02 (MD5 617aba8890c2888df2f262dea4a211c7), so the coins landing at 1.30 s and the fee picture's hop at 18.57 s have no pop of their own.
+- Every frame checked (1,140): fit 0 problems, empty band 149 px, -16.0 LUFS, -1.9 dBTP, 38.0 s. No credits. Waiting for QA, then Darran.

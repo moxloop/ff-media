@@ -123,12 +123,12 @@
   "mix_true_peak_dBTP": -2.0
  },
  "checks_every_0_1s": {
-  "samples": 380,
+  "samples": 1140,
   "problems": [],
   "largest_empty_band_px": [
-   148,
-   1135,
-   19.5
+   149,
+   731,
+   24.13
   ],
   "band_inside_picture_moves_px": null,
   "block_centres_after_scene1": {
@@ -157,8 +157,8 @@
     540.4
    ],
    "text IS THE BILL": [
-    539.6,
-    539.6
+    540.0,
+    540.0
    ],
    "bill rows": [
     540.0,
@@ -180,11 +180,11 @@
   "blocks_off_540_by_more_than_2px": {},
   "min_margins_px": {
    "text_in_card": 7.2,
+   "picture_to_text": 22.0,
    "text_x_range": [
     212.0,
     868.0
    ],
-   "picture_to_text": 22.4,
    "picture_to_card_outside": 40.8
   },
   "scene1_sway_block_centres": {
@@ -446,11 +446,11 @@
    "still": "e12_shortA_t17.01s_slide2_after.jpg",
    "t": 17.013,
    "fit_problems": 0,
-   "empty_band_px": 148,
+   "empty_band_px": 142,
    "block_centres": {
     "card": 540.0,
     "text THE APR": 540.4,
-    "text IS THE BILL": 539.6,
+    "text IS THE BILL": 540.0,
     "bill rows": 540.0,
     "apr": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -460,11 +460,11 @@
    "still": "e12_shortA_t18.00s_mid_18.0.jpg",
    "t": 18.0,
    "fit_problems": 0,
-   "empty_band_px": 148,
+   "empty_band_px": 142,
    "block_centres": {
     "card": 540.0,
     "text THE APR": 540.4,
-    "text IS THE BILL": 539.6,
+    "text IS THE BILL": 540.0,
     "bill rows": 540.0,
     "apr": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -474,11 +474,11 @@
    "still": "e12_shortA_t18.62s_cue_fee_row_fills_orange.jpg",
    "t": 18.62,
    "fit_problems": 0,
-   "empty_band_px": 148,
+   "empty_band_px": 142,
    "block_centres": {
     "card": 540.0,
     "text THE APR": 540.4,
-    "text IS THE BILL": 539.6,
+    "text IS THE BILL": 540.0,
     "bill rows": 540.0,
     "apr": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -488,11 +488,11 @@
    "still": "e12_shortA_t20.00s_mid_20.0.jpg",
    "t": 20.0,
    "fit_problems": 0,
-   "empty_band_px": 139,
+   "empty_band_px": 133,
    "block_centres": {
     "card": 540.0,
     "text THE APR": 540.4,
-    "text IS THE BILL": 539.6,
+    "text IS THE BILL": 540.0,
     "bill rows": 540.0,
     "apr": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -502,11 +502,11 @@
    "still": "e12_shortA_t20.22s_cue_APR_6_6.jpg",
    "t": 20.22,
    "fit_problems": 0,
-   "empty_band_px": 139,
+   "empty_band_px": 133,
    "block_centres": {
     "card": 540.0,
     "text THE APR": 540.4,
-    "text IS THE BILL": 539.6,
+    "text IS THE BILL": 540.0,
     "bill rows": 540.0,
     "apr": 540.0,
     "text Example figures, not today's rates": 540.0
@@ -516,11 +516,11 @@
    "still": "e12_shortA_t21.05s_slide3_before.jpg",
    "t": 21.048,
    "fit_problems": 0,
-   "empty_band_px": 139,
+   "empty_band_px": 133,
    "block_centres": {
     "card": 540.0,
     "text THE APR": 540.4,
-    "text IS THE BILL": 539.6,
+    "text IS THE BILL": 540.0,
     "bill rows": 540.0,
     "apr": 540.0,
     "text Example figures, not today's rates": 540.0
