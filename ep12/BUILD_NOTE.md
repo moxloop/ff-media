@@ -148,3 +148,7 @@ Scene 4 is over the 6 s guide; scene 5 is on it. Drawing and render unchanged (a
 - Text split or added against the script table, all from the approved narration: B "£10,000 KITCHEN", "THEN 24%", "FOR 12 MONTHS", "£192 A MONTH", "£6,116 INTEREST" again on the timeline; C "£10,000 AT 5.9%", "£911 INTEREST", "TOTAL REPAYABLE".
 - Mix: B's first test mix ran 50 ms ahead of the picture (ffmpeg dropped the opening silence); fixed and checked against the voice stem. One fixed gain plus limiter replaces loudnorm. Pops raised to a -20 dBFS peak on B and C (Producer's suggestion, Darran not yet asked).
 - The not-equal sign on C's closing card is drawn bold: the font's own reads as "=" at phone size.
+
+## Shorts B and C, QA round 1 fix (Tue 22 Dec 2026)
+- Short C slide 2: "£911 INTEREST" moved from centre x 540 to x 622, in line with the two lines above (box 344.8-735.2 to 426.8-817.2; to the calendar 46.4 to 86.3 px). Nothing else moved. Changed stills: C 13.92, 14.00, 16.00, 17.48, 18.00, 19.88, 20.00, 21.19, 22.00, 22.15 s and the sheet; all other stills, B included, are byte-identical. 1,251 frames checked, 0 fit problems.
+- Draft titles and descriptions for B and C: pack/e12_shortB_description.txt, e12_shortC_description.txt and the hub. Not approved.

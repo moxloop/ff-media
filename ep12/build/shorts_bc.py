@@ -351,7 +351,7 @@ def c2(base, d, lt, cam):
         bx = (186, y0, 894, y0 + 326); f = slab(base, lt, bx, 71 + i, T_C7Y if i else None); pic(base, lt, "calendar", 284, y0 + 112, 116, -2, ((T_C7Y + .8,) if i else (T_C3Y,)), ("w" if i and ease((lt - T_C7Y) / .8) > .5 else "k", 70), 4)
         T(d, 622, y0 + 58, yr, 62 * (1 + .08 * bump(lt, T_C7Y if i else T_C3Y, .9)), "o", INK, "mm", 1, f); T(d, 622, y0 + 152, m + " A MONTH", fit(m + " A MONTH", 98, "a", 452) * (1 + .05 * bump(lt, T_CCHEAP, .9) if i else 1), "a", INK, "mm", 1, f)
         if i: tag(base, lt, CX, y0 + 262, "MONTHLY PAYMENT: LESS THAN HALF", 43, T_CHALF, CARD, INK, 0, "o", "pop", (20, 13)); underline(d, 400, 844, y0 + 204, appear(lt, T_CCHEAP, .45, "marker"), INK, 7)
-        elif lt >= T_CI3: a = max(.05, appear(lt, T_CI3, .3, "pop")); T(d, CX, y0 + 262, I3 + " INTEREST", 76, "a", INK, "mm", a, f)
+        elif lt >= T_CI3: a = max(.05, appear(lt, T_CI3, .3, "pop")); T(d, 622, y0 + 262, I3 + " INTEREST", 76, "a", INK, "mm", a, f)
     rec("b", (186, 464, 894, 1140), "rows"); SF.label(base, d, lt)
 def c3(base, d, lt, cam):
     """The interest side by side, bars to scale and whole from the first frame; the longer loan prints orange, then the winner tag."""
