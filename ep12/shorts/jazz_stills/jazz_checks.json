@@ -1,0 +1,43 @@
+{
+ "samples": 1140,
+ "fit_problems": [
+  "'Interest rate' closer than 20 px to the bank picture @17.0s",
+  "'+ Fee' closer than 20 px to the coins picture @17.0s"
+ ],
+ "largest_empty_band_px": [
+  149,
+  731,
+  24.13
+ ],
+ "blocks_off_centre": {},
+ "min_margins_px": {
+  "text_in_card": 7.2,
+  "picture_to_text": 16.0,
+  "text_x_range": [
+   212.0,
+   868.0
+  ],
+  "picture_to_card_outside": 40.8
+ },
+ "scene1_sway": [
+  535.0,
+  544.4
+ ],
+ "unlisted_texts": [],
+ "longest_spell_s": [
+  4.25,
+  29.75
+ ],
+ "other_slides_identical": true,
+ "stills_pairs": 14,
+ "logo": [
+  110,
+  142,
+  368,
+  232
+ ],
+ "row_label_to_value_px": {
+  "Interest rate": 48.8,
+  "+ Fee": 235.8
+ }
+}
