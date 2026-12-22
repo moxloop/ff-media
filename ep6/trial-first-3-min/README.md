@@ -1,6 +1,6 @@
 # Episode 6 "The Money Order": first 3 minutes, new style TRIAL (22 Dec 2026)
 
-Status: for Darran's review. Not approved, never published.
+Status: style approved by Darran 22 Dec 2026 ("brilliant"). It is the reference build for the Long video standard. Not published; the full episode still needs QA and his approval.
 
 To carry on with the full episode: keep these files, add the next scenes to `scenes.js` and re-render. Nothing here needs redoing.
 
