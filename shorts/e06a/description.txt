@@ -1,0 +1,17 @@
+£3,000 in savings and £3,000 owed on a credit card balance on a scale. After a year of interest, they don't: the savings have earned £80, the card has charged £678.
+
+Watch the full episode: https://youtu.be/t_btq_PRrtA
+
+Example assumptions
+- £3,000 in savings for a year at 2.68% earns about £80.
+- £3,000 owed on a card for a year at 25.09%, with the interest paid every month so the balance stays at £3,000, is charged about £678.
+- No new spending on the card. Savings tax is left out.
+
+Sources
+- Savings rate 2.68%: Moneyfacts average easy-access rate, start of December 2026: https://moneyfactscompare.co.uk/news/savings/fixed-savings-rates-at-highest-in-over-two-years/
+- Card rate 25.09%: Bank of England quoted rate for credit cards, series IUMCCTL, 30 November 2026: https://www.bankofengland.co.uk/boeapps/database/
+- The £80 and £678 are Figures Forward calculations.
+
+The narration is an AI-generated voice. General information only, not financial advice.
+
+#ukmoney #savings #debt
