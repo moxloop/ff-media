@@ -1,7 +1,7 @@
 # Sections 6 to 9: added pauses, word timings (cues2.js) and the full subtitle file. The approved opening keeps cues.js and its own subtitles as they are.
 import json,wave,re,subprocess,numpy as np
 from pocketsphinx import Decoder
-from narr2 import SEC
+from narr2 import SEC_RECORDED as SEC
 GAP={6:{'up.':.3,'scale.':.5,'interest.':.4,'debt.':.4,'cake.':2.6,'payments.':.5,'one.':1.4,'borrowed.':.6,'it.':1.1},
 7:{'thing.':.35,'card.':.15,'forty-nine.':.4,'before.':.3,'started.':.5,'it.':1.0,'see.':1.1,'clear.':.9,'go.':1.0,'months.':.6,'pounds.':.5,'less.':1.3,'payment.':.3,'shrinks.':.8},
 8:{'limits.':.4,'time.':.3,'more.':.5,'interest.':1.0,'in.':.5,'months.':.4,'debt?':.5,'yes.':.2,'ninety-six.':.9,'thirty-six.':1.2,'again.':.5,'help.':.9},

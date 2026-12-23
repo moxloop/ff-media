@@ -108,7 +108,7 @@ function sK(t){base(884,null,t);blob(330,330,300,'rgba(80,200,140,.36)',t);blob(
  title(t,TK+.25,['SAME CARD.','SAME FIRST PAYMENT.'],1290,108,82);title(t,Q7.never-.25,[['THIS ONE NEVER SHRINKS',HLG]],1290,332,96);LOG={sc:'K',a,b,nT:Math.min(57,Math.floor(nT)),nB:Math.min(341,Math.floor(nB))}}
 ev(TK,'whoosh');for(let t=TK+.35;t<Q7.only+.5;t+=.1)ev(t,'paper',.7);ev(Q7.pay2-.05,'pop',.6);ev(Q7.only+.15,'pop',.6);ev(Q7.diff,'marker',.8);ev(Q7.never-.2,'thud',.6);ev(Q7.this2-.05,'pop',.7);
 // ================= L  the slow end: two cakes =================
-const Q8={now:c8('now'),hon:c8('honest'),lim:c8('limits'),te:c8('twenty-eight'),slow:c8('slow'),nothing:c8('nothing'),time:c8('time'),many:c8('many'),more:c8('more'),at:c8('at'),plus:c8('plus'),two:c8('two'),half:c8('half'),thirteen:c8('thirteen'),months:c8('months'),two2:c8('two',2),ten:c8('ten'),int2:c8('interest',2),and:c8('and',4),uk:c8('uk'),step:c8('step'),test:c8('test'),et:c8('eighteen'),did:c8('did'),more2:c8('more',2),off:c8('off'),min:c8('minimum'),yes:c8('yes'),nine:c8('nine'),five:c8('thirty-five'),four:c8('four',2),ns:c8('ninety-six'),held:c8('held'),yes2:c8('yes',2),nine2:c8('nine',2),to:c8('twenty-one'),six:c8('six'),ts:c8('thirty-six'),so:c8('so'),writes:c8('writes'),writes2:c8('writes',2),again:c8('again'),after:c8('after'),three:c8('three'),offer:c8('offer'),clear:c8('clear'),sooner:c8('sooner'),other:c8('other'),if:c8('if'),hard:c8('hard'),free:c8('free'),adv:c8('advice'),avail:c8('available'),mh:c8('moneyhelper')};
+const Q8={now:c8('now'),hon:c8('honest'),lim:c8('limits'),te:c8('twenty-eight'),slow:c8('slow'),nothing:c8('nothing'),time:c8('time'),many:c8('many'),more:c8('more'),at:c8('at'),plus:c8('plus'),two:c8('two'),half:c8('half'),thirteen:c8('thirteen'),months:c8('months'),two2:c8('two',2),ten:c8('ten'),int2:c8('interest',2),and:c8('and',4),uk:c8('uk'),step:c8('step'),test:c8('test'),et:c8('eighteen'),did:c8('did'),more2:c8('more',2),off:c8('off'),min:c8('minimum'),yes:c8('yes'),nine:c8('nine'),five:c8('thirty-five'),four:c8('four',2),ns:c8('ninety-six'),held:c8('held'),yes2:c8('yes',2),nine2:c8('nine',2),to:c8('twenty-one'),six:c8('six'),ts:c8('thirty-six'),so:c8('on',3),writes:c8('writes'),writes2:c8('writes',2),again:c8('again'),after:c8('after'),three:c8('three'),offer:c8('offer'),clear:c8('clear'),sooner:c8('sooner'),other:c8('other'),if:c8('if'),hard:c8('hard'),free:c8('free'),adv:c8('advice'),avail:c8('available'),mh:c8('moneyhelper')};
 const TL_=W.s8[0],TM=c8('in',2)-.6,TN=Q8.so-.45,TO=Q8.if-.5;
 function sL(t){base(850,[480,560,400,WARM],t);blob(1440,560,400,'rgba(80,200,140,.36)',t,3);ground(850);let a=0,b=0;const nA=lin(t,[[Q8.te-.2,0],[Q8.slow+.3,28.99]]),nB=lin(t,[[Q8.two2-2.9,0],[Q8.months+.1,13.99]]);
  cam(t,TL_,TM+.6,()=>{const k=out(P(t,TL_+.3,.6));at(-(1-k)*900,0,()=>{a=cake(t,480,812,.68,28,nA,{sp:3})});
@@ -144,15 +144,15 @@ ev(TM,'whoosh');ev(Q8.uk-.15,'pop',.7);for(let i=0;i<18;i++)ev(mix(Q8.test,Q8.et
 for(const [a,b] of[[Q8.nine,Q8.five+.3],[Q8.four,Q8.ns+.3],[Q8.nine2,Q8.to+.3],[Q8.six,Q8.ts+.3]])for(let t=a;t<b;t+=.08)ev(t,'clink',.45);ev(Q8.min-.3,'whoosh',.5);ev(Q8.held-.1,'whoosh',.5);ev(Q8.yes,'thud',.8);ev(Q8.yes2,'thud',.8);
 // ================= N  the letters =================
 function sN(t){base(840,[960,500,450,WARM],t);cam(t,TN,TO+.6,()=>{
- [[380,'18','THE LENDER WRITES',Q8.writes-.3,-.03],[960,'27','AND WRITES AGAIN',Q8.writes2-.25,.02],[1540,'36','HAS TO OFFER A WAY OUT',Q8.three-.35,-.015]].forEach(([x,m,l,a,r],i)=>{const k=out(P(t,a,.55));if(k<=0)return;const f=(1-k)*-900,bob=4*Math.sin(t*1.6+i*1.3);
-  at(x,832+f+bob,()=>sprite('letter',0,0,430),r+.05*wob(t,a+.5,6,5));
+ [[380,'18','THE LENDER WRITES',Q8.so+.25,-.03],[960,'27','AND WRITES AGAIN',Q8.writes2-.25,.02],[1540,'36','HAS TO OFFER A WAY OUT',Q8.three-.35,-.015]].forEach(([x,m,l,a,r],i)=>{const k=out(P(t,a,.55));if(k<=0)return;const f=(1-k)*(i?2250-x:-x-330),bob=4*Math.sin(t*1.6+i*1.3);// in from the side, clear of the title
+  at(x+f,832+bob,()=>sprite('letter',0,0,430),r+.05*wob(t,a+.5,6,5));
   pop(t,a+.4,z=>at(x-190,420,()=>dayCard(0,0,'MONTH',m,.72),0,z));
   ptag(t,a+.5,x,906,540,96,[[l,i==2?52:56]],{r:r*.4,s:20+i,p:i==2?Q8.offer:0});
   if(i<2)arrow(x+245,600,x+320,600,P(t,[Q8.writes2-.2,Q8.three-.3][i],.3),ORG,0)});
  pop(t,Q8.clear-.1,k=>at(1610,560,()=>{pc(0,0,330,96,'#1F7A4F',71,7,4);txt('CLEAR IT SOONER',0,3,46,A,'#fff')},-.03,k));pop(t,Q8.other-.1,k=>at(1610,668,()=>{pc(0,0,330,84,CARD,72,7,4);txt('OR OTHER HELP',0,3,44,A,DGRN)},.02,k));
  });
- title(t,Q8.so,['IF NOTHING CHANGES'],1000,150,104);LOG={sc:'N'}}
-ev(TN,'whoosh');for(const q of[Q8.writes-.3,Q8.writes2-.25,Q8.three-.35]){ev(q,'whoosh',.6);ev(q+.45,'thud',.6);ev(q+.5,'paper',1.5)}ev(Q8.clear-.05,'pop',.7);ev(Q8.other-.05,'pop',.6);
+ title(t,Q8.so,['ON THE MINIMUM, IF NOTHING CHANGES'],1040,150,88);LOG={sc:'N'}}
+ev(TN,'whoosh');for(const q of[Q8.so+.25,Q8.writes2-.25,Q8.three-.35]){ev(q,'whoosh',.6);ev(q+.45,'thud',.6);ev(q+.5,'paper',1.5)}ev(Q8.clear-.05,'pop',.7);ev(Q8.other-.05,'pop',.6);
 // ================= O  the help line =================
 function sO(t){base(905,[540,560,450,'rgba(160,228,190,.55)'],t);const k=P(t,TO+.1,.35),rg=Math.sin(t*46)*.022*(Math.sin(t*3.1)>-.3?1:0);cam(t,TO,W.s8[1]+.5,()=>{if(k>0)sprite('phone',540,908,520*back(k),{r:rg});
  hand('if repayments are hard to meet',1400,270,64,P(t,Q8.hard-.5,.3));hand('for example through MoneyHelper',1400,700,64,P(t,Q8.avail+.6,.3))});title(t,Q8.free-.15,['FREE DEBT',['ADVICE',HLG]],1400,420,150);LOG={sc:'O'}}
@@ -195,7 +195,7 @@ function sEnd(t){X.drawImage(paper,0,0);const u=(t-TE)%3;at(1420,360,()=>{pc(0,0
 ev(TE,'whoosh',.6);
 // ================= running order for the rest =================
 const N25L=['Example: £3,000 at 25.09% a year, no new spending, at least £5.','Minimum = interest + 1% of what’s left, or interest + 2.5%.'],CMP=['Example: £3,000 at 25.09% a year, no new spending.','Left to shrink = interest + 1% of what’s left, at least £5.'];
-const RUN2=[[TG,sG,LN.a],[TH,sH,LN.a],[TI,sI,CMP],[TJ,sJ,CMP],[TK,sK,CMP],[TL_,sL,N25L],[TM,sM,['Example: £3,000 at 25.09% a year, no new spending.','The test: UK persistent debt rules.']],[TN,sN,['UK persistent debt rules, as explained by MoneyHelper.']],[TO,sO,['General information for the UK.']],[TP,sP,LN.a],[TQ,sQ,LN.a],[TR,sR,['Illustration only. Not a suggested amount.']],[TE,sEnd,null]];
+const RUN2=[[TG,sG,LN.a],[TH,sH,LN.a],[TI,sI,CMP],[TJ,sJ,CMP],[TK,sK,CMP],[TL_,sL,N25L],[TM,sM,['Example: £3,000 at 25.09% a year, no new spending.','Minimum = interest + 1% of what’s left, at least £5. Test: UK persistent debt rules.']],[TN,sN,['Example: the £3,000 card, paying only the minimum.','Source: FCA Handbook, CONC 6.7.']],[TO,sO,['General information for the UK.']],[TP,sP,LN.a],[TQ,sQ,LN.a],[TR,sR,['Illustration only. Not a suggested amount.']],[TE,sEnd,null]];
 function draw2(t){if(t<TG-1e-6)return draw(t);let i=RUN2.length-1;while(t<RUN2[i][0]-1e-6)i--;const [a,f,L]=RUN2[i],k=io(P(t,a,.5)),prev=i?RUN2[i-1]:[0,sF,LN.a];
  if(k<1){prev[1](t);if(!L){brand();note2(prev[2]);disc()}const ol=LOG;X.save();X.translate(1920*(1-k),0);X.save();X.shadowColor='#0007';X.shadowBlur=40;X.fillStyle='#000';X.fillRect(0,0,1920,1080);X.restore();X.beginPath();X.rect(0,0,1920,1080);X.clip();f(t);X.restore();LOG.prev=ol}else f(t);
  if(L){brand();if(i==0)note();else note2(k<.5&&i?prev[2]:L)}}
