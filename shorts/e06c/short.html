@@ -21,7 +21,8 @@ const lg=(x0,y0,x1,y1,st)=>{const g=X.createLinearGradient(x0,y0,x1,y1);st.forEa
 // a shape with a white cut-out edge, then its fill and grain
 function cut(path,fill,e=9){X.save();sh(16,8);path();X.lineJoin='round';X.lineWidth=e*2;X.strokeStyle=CARD;X.stroke();X.fillStyle=CARD;X.fill();X.restore();inner(path,fill)}
 function inner(path,fill){path();X.fillStyle=fill;X.fill();path();tex()}
-function brand(small=true){if(small){at(224,198,()=>{pc(0,0,228,62,INK,3);X.drawImage(logo,-98,-20,196,40)},-.026);at(330,166,()=>{X.fillStyle='#E9DFA8bb';X.fillRect(-38,-11,76,22)},.35)}pc(658,187,424,40,INK,4,5,3);txt('General information, not financial advice',658,188,20.5,I,'#fff','center',600)}
+function tag(){at(224,198,()=>{pc(0,0,228,62,INK,3);X.drawImage(logo,-98,-20,196,40)},-.026);at(330,166,()=>{X.fillStyle='#E9DFA8bb';X.fillRect(-38,-11,76,22)},.35)}
+function strip(){pc(658,187,424,40,INK,4,5,3);txt('General information, not financial advice',658,188,20.5,I,'#fff','center',600)}
 // a bundle of notes, same size each time
 function bundle(x,yb,lab,num,col,w=200,h=128){at(x,yb,()=>{const P=()=>{X.beginPath();X.roundRect(-w/2,-h,w,h,5)};cut(P,'#A9C7B2',7);const q=js(6);for(let y=-h+5;y<-2;y+=5){X.fillStyle=(y/5|0)%2?'#7FA68C':'#DDEADF';X.fillRect(-w/2+1+Math.abs(q())*4,y,w-3-Math.abs(q())*6,2.2)}X.fillStyle=lg(-w/2,0,w/2,0,['#1f3a2c33','#ffffff33','#1f3a2c44']);X.fillRect(-w/2,-h,w,h);
  pc(0,-h/2,w-34,h+4,CARD,lab.length,3,2);txt(lab,0,-h/2-35,29,O,col,'center',600);txt(num,0,-h/2+21,72,A,INK)})}
@@ -53,7 +54,7 @@ const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,k)=>a+(b-a)*k,P=(t,a,d)=>clamp((
 const back=k=>k<=0?0:k>=1?1:1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2),wob=(t,a,f,d)=>t<a?0:Math.sin((t-a)*f)*Math.exp(-(t-a)*d),pulse=(t,a,d=.7)=>Math.sin(P(t,a,d)*Math.PI);
 const alpha=(a,f)=>{if(a<=0)return;X.save();X.globalAlpha*=a;f();X.restore()};
 const cue=(w,n=1)=>{for(const q of W)if(q[0].toLowerCase().replace(/[^a-z'-]/g,'')===w&&--n===0)return q[1];throw 'cue '+w};
-const C={pay1:cue('payday'),yrs:cue('twenty-six'),pay:cue('pay'),emp:cue('employer'),two:cue('two',2),now:cue('now'),easy:cue('easy-access'),after:cue('after'),n199:cue('hundred',6)-.2,notq:cue('not'),short:cue('still'),grew:cue('savings',2),int:cue('interest'),match:cue('match',2),full:cue('full',2)-.15};
+const C={dbl:cue('double'),one:cue('one')-.08,oth:cue('the')-.05,pay1:cue('payday'),yrs:cue('twenty-six'),pay:cue('pay'),emp:cue('employer'),two:cue('two',2),now:cue('now'),easy:cue('easy-access'),after:cue('after'),n199:cue('hundred',6)-.2,notq:cue('not'),short:cue('still'),grew:cue('savings',2),int:cue('interest'),match:cue('match',2),full:cue('full',2)-.15};
 const VEND=W[W.length-1][2],LAST=[['The narration is an AI-generated voice.',VEND+.2,VEND+1.9],['General information only, not financial advice.',VEND+1.9,VEND+3.9]],DUR=Math.round((VEND+3.9)*30)/30;
 // ---- the years: calendar k lands at LT[k-1]; the savings total and the year change on the same frame
 const Y0=C.now+.9,Y1=C.after-.12,FL=.12,LT=[...Array(YRS)].map((_,i)=>Y0+(Y1-Y0)*i/(YRS-1)),JX=(q=>LT.map(()=>q()*20))(js(5));
@@ -74,8 +75,8 @@ function captions(t){for(const [s,a,b] of LAST)if(t>=a&&t<b){const w=meas(s,34,O
 let BG;function bake(){BG=document.createElement('canvas');BG.width=1080;BG.height=1920;const K=X;X=BG.getContext('2d',{alpha:false});X.drawImage(paper,0,0);X.beginPath();for(let i=0;i<=60;i++){const g=i/60*6.2832,r=1+.017*Math.sin(g*5)+.012*Math.sin(g*11);X.lineTo(CX+Math.cos(g)*r*446,850+Math.sin(g)*r*400)}X.fillStyle='rgba(168,205,232,.62)';X.fill();GP=null;cabinet();shelf();
  X=K;GP=null}
 function example(e1,e2,a){alpha(a,()=>{const z=33,w=Math.max(meas(e1,z,I,600),meas(e2,z,I,600))+30;pc(CX,1303,w,92,CARD,9,4,3);txt(e1,CX,1283,z,I,'#22242a','center',600);txt(e2,CX,1324,z,I,'#22242a','center',600)})}
-const EX=[['Example: £100, matched in full.','Locked in the pension. Can fall in value.'],['Example: 2.68% a year, interest left in.','Easy-access average, December 2026.']];
-function endCard(t){const e=t-C.full-.07,u=out(P(e,0,.5));if(u<=0)return;X.save();X.translate(0,(1-u)*1500);X.rotate((1-u)*.05);
+const EX0=['Examples: £100 with a full match;','savings at 2.68%, interest left in.'],EX=[['Example: £100, matched in full.','Locked in the pension. Can fall in value.'],['Example: 2.68% a year, interest left in.','Easy-access average, December 2026.']];
+function endCard(t){const e=t-C.full,u=out(P(e,0,.25));if(u<=0)return;X.save();X.globalAlpha=u;X.translate(CX,790);X.scale(.95+.05*u,.95+.05*u);X.translate(-CX,-790);
  pc(CX,790,660,1040,CARD,31,10);at(CX,272,()=>{X.fillStyle='#E9DFA8cc';X.fillRect(-80,-16,160,34)},-.04);
  at(CX,392,()=>{pc(0,0,540,134,INK,3);X.drawImage(logo,-230,-46.7,460,93.4)},-.014);
  txt('ONE ORDER FOR',CX,548,84);hl(CX,648,meas('SPARE MONEY',84)+30,86,'#FFBC68',out(P(e,.7,.4)));txt('SPARE MONEY',CX,650,84);
@@ -87,33 +88,37 @@ function endCard(t){const e=t-C.full-.07,u=out(P(e,0,.5));if(u<=0)return;X.save(
 const IM={bucket:im('s_bucket.png'),tank:im('s_tank.png'),tree:im('s_tree.png')};
 function pile(t){const n=year(t);for(let k=1;k<=n;k++)cal(CALX+JX[k-1],GY-(k-1)*TH-2,k,k==n?2:0);if(n<YRS&&t>LT[n]-FL){const e=(t-LT[n]+FL)/FL;alpha(clamp(e*3),()=>cal(CALX+JX[n]+(1-e)*30,GY-n*TH-2-(1-e*e)*95,n+1,1))}}
 function draw(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.drawImage(BG,0,0);
- if(t<C.full+.58){
- sticker('PENSION WITH A FULL MATCH',CX,560,40,1,-.012,CARD);
+ // everything but the background leaves before the end card arrives; the information strip never moves
+ const gone=P(t,C.full-.16,.15);strip();if(gone<1)alpha(1-gone,()=>{
+ // the opening: one £100 and an empty space beside it, then the same £100 goes to each shelf as the voice names it
+ const pIn=io(P(t,C.one,.45)),sIn=io(P(t,C.oth,.45)),HX=300,HS=1.55,lab=(k,l)=>k<.5?'START WITH':l;
+ const slot=1-P(t,C.one,.2);if(slot>0)alpha(slot,()=>at(700,GY-2,()=>{X.setLineDash([15,10]);X.lineWidth=5;X.strokeStyle=INK+'aa';X.beginPath();X.roundRect(-155,-198,310,198,10);X.fillStyle='#FBF8F066';X.fill();X.stroke();X.setLineDash([]);const k=back(P(t,C.dbl-.05,.35));if(k>0)at(0,-99,()=>txt('+£100',0,0,100,A,DGRN),0,k)}));
+ sticker('PENSION WITH A FULL MATCH',CX,560,40,back(P(t,C.one+.1,.35)),-.012,CARD);
  // top shelf
  const b=(q,a=.05)=>1+a*pulse(t,q,.6);
- at(226,SY-2,()=>bundle(0,0,'YOU PAY IN','£100',INK),0,b(C.pay));
- sticker('ONE PAYDAY',604,SY-76,74,(1+.12*pulse(t,C.pay1-.1,.6))*(1-P(t,C.emp-.1,.2)),-.03);
+ if(pIn>0)at(mix(HX,226,pIn),mix(GY-2,SY-2,pIn),()=>bundle(0,0,lab(pIn,'YOU PAY IN'),'£100',INK),0,mix(HS,1,pIn)*b(C.pay));
+ sticker('ONE PAYDAY',604,SY-76,74,back(P(t,C.pay1-.1,.35))*(1-P(t,C.emp-.1,.2)),-.03);
  const e=back(P(t,C.emp,.45));if(e>0){alpha(P(t,C.emp,.15),()=>{txt('+',353,SY-66,70);bundle(480+(1-e)*520,SY-2,'EMPLOYER','£100',BLU)})}
  if(t>C.match)at(480,SY-2,()=>bundle(0,0,'EMPLOYER','£100',BLU),0,b(C.match+.2,.09));
  const w=back(P(t,C.two-.08,.35));if(w>0){txt('=',609,SY-66,70);at(752,SY-92,()=>txt('£200',0,0,112,A,DGRN),0,w*b(C.match+.5));alpha(P(t,C.two+.1,.2),()=>txt(t<C.match-.05?'in the pension':'+£100 employer',752,SY-23,38,V,INK,'center',700))}
  // bottom shelf
  const n=year(t),done=P(t,C.now+.15,.2);
- at(226,GY-2,()=>bundle(0,0,'YOU SAVE','£100',INK),0,b(C.now+.2));
- sticker('26 YEARS',610,1070,92,(1+.12*pulse(t,C.yrs-.08,.6))*(1-P(t,C.now-.1,.2)),-.03);
- pile(t);sticker('EASY-ACCESS SAVINGS AT 2.68%',CX,846,40,1,.01,CARD);
+ at(mix(HX,226,sIn),GY-2,()=>bundle(0,0,lab(sIn,'YOU SAVE'),'£100',INK),0,mix(HS,1,sIn)*b(C.now+.2));
+ sticker('26 YEARS',610,1070,92,back(P(t,C.yrs-.08,.35))*(1-P(t,C.now-.1,.2)),-.03);
+ pile(t);sticker('EASY-ACCESS SAVINGS AT 2.68%',CX,846,40,back(P(t,C.oth+.1,.35)),.01,CARD);
  alpha(done,()=>{at(226,980,()=>txt('£'+POT(n),0,0,112,A,DGRN),0,b(C.n199,.12));txt(t>C.grew-.05?'+£99 interest':n<1?'at the start':n<2?'after 1 year':'after '+n+' years',226,1056,40,V,INK,'center',700)});
  sticker('£1 SHORT OF £200',CALX,GY-62,46,back(P(t,C.short,.35)),-.025);
  // assumptions
- const s1=P(t,C.now,.2),s2=P(t,C.match-.1,.2);example(...EX[t<C.now+.1||t>=C.match?0:1],1-pulse(t,C.now,.2)-pulse(t,C.match-.1,.2)*(t>5?1:0));
- brand();
+ const s1=P(t,C.now,.2),s2=P(t,C.match-.1,.2);example(...(t<C.pay?EX0:EX[t<C.now+.1||t>=C.match?0:1]),1-pulse(t,C.pay-.1,.2)-pulse(t,C.now,.2)-pulse(t,C.match-.1,.2)*(t>5?1:0));
+ tag();
  head(t,-1,C.pay-.05,'TWO WAYS TO','DOUBLE £100',{a2:-1,h2:.15,z:92});
  head(t,C.pay-.03,C.now-.05,'£100 + £100','FROM ONE PAYDAY',{h1:C.emp+.2,a2:C.two-.1,h2:C.two+.3});
  head(t,C.now-.03,C.after-.03,'EACH CALENDAR','IS ONE YEAR',{h2:C.now+.6});
  head(t,C.after,C.grew-.05,'26 YEARS LATER','NOT QUITE DOUBLE',{a2:C.notq-.05,h2:C.notq+.1});
- head(t,C.grew-.03,C.full+.5,'+£99 INTEREST','+£100 EMPLOYER',{z:88,h1:C.int-.1,a2:C.match-.05,h2:C.match+.4})}
- if(t>=C.full){endCard(t);if(t>=C.full+.58)brand(false)}
+ head(t,C.grew-.03,C.full+.5,'+£99 INTEREST','+£100 EMPLOYER',{z:88,h1:C.int-.1,a2:C.match-.05,h2:C.match+.4})});
+ if(t>=C.full)endCard(t)
  captions(t)}
-const EV=[['pop',C.pay1-.1,.9],['pop',C.yrs-.05,.9],['whoosh',C.emp,.9],['thud',C.emp+.25,.7],['chime',C.two,.8],['whoosh',C.now-.05,.6],['pop',C.n199+.2,.6],['sting',C.short,.6],['pop',C.int,.6],['pop',C.match+.3,.8],['whoosh',C.full,1],['pop',C.full+.95,.7],['chime',C.full+1.35,.5]];
+const EV=[['pop',C.dbl,.7],['whoosh',C.one,.7],['whoosh',C.oth,.7],['pop',C.pay1-.1,.9],['pop',C.yrs-.05,.9],['whoosh',C.emp,.9],['thud',C.emp+.25,.7],['chime',C.two,.8],['whoosh',C.now-.05,.6],['pop',C.n199+.2,.6],['sting',C.short,.6],['pop',C.int,.6],['pop',C.match+.3,.8],['whoosh',C.full,1],['pop',C.full+.95,.7],['chime',C.full+1.35,.5]];
 LT.forEach(q=>EV.push(['flap',q,1]));
 async function boot(){await Promise.all([paper,grain,logo,...Object.values(IM)].map(i=>i.decode()).concat(['400 20px Anton','500 20px Oswald','600 20px Oswald','700 20px Caveat','600 20px Inter'].map(f=>document.fonts.load(f))));bake();
  const box=CAPS.map(c=>c[2].reduce((a,q)=>a+meas(q[0],50,O,500)+13,-13)+44),lb=LAST.map(l=>meas(l[0],34,O,500)+44);
