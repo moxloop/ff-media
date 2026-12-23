@@ -1,4 +1,4 @@
-£3,000 in savings and £3,000 owed on a credit card balance on a scale. After a year of interest, they don't: the savings have earned £80, the card has charged £678.
+Put £3,000 of savings and £3,000 of card debt on a scale, and they balance. After a year of interest, they don't: the savings have earned £80 and the card has charged £678.
 
 Watch the full episode: https://youtu.be/t_btq_PRrtA
 
@@ -9,7 +9,7 @@ Example assumptions
 
 Sources
 - Savings rate 2.68%: Moneyfacts average easy-access rate, start of December 2026: https://moneyfactscompare.co.uk/news/savings/fixed-savings-rates-at-highest-in-over-two-years/
-- Card rate 25.09%: Bank of England quoted rate for credit cards, series IUMCCTL, 30 November 2026: https://www.bankofengland.co.uk/boeapps/database/
+- Card rate 25.09%: Bank of England quoted rate for credit cards, series IUMCCTL, 30 November 2026: https://www.bankofengland.co.uk/boeapps/database/fromshowcolumns.asp?Travel=NIxAZxSUx&FromSeries=1&ToSeries=50&DAT=RNG&FD=1&FM=Jan&FY=2021&TD=23&TM=Dec&TY=2026&FNY=Y&CSVF=TT&html.x=66&html.y=26&SeriesCodes=IUMCCTL&UsingCodes=Y&Filter=N&title=IUMCCTL&VPD=Y
 - The £80 and £678 are Figures Forward calculations.
 
 The narration is an AI-generated voice. General information only, not financial advice.
