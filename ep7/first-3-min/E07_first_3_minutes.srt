@@ -1,0 +1,217 @@
+1
+00:00:00,500 --> 00:00:02,870
+This heap is a credit card debt.
+
+2
+00:00:02,910 --> 00:00:06,810
+Three thousand pounds, with
+one coin for every pound.
+
+3
+00:00:06,870 --> 00:00:10,380
+The first minimum payment is
+eighty-six pounds forty-nine.
+
+4
+00:00:10,420 --> 00:00:12,080
+That's a good shovelful.
+
+5
+00:00:12,910 --> 00:00:16,460
+Now pay every minimum, on
+time, and nothing more.
+
+6
+00:00:16,900 --> 00:00:18,050
+Five years.
+
+7
+00:00:18,550 --> 00:00:19,390
+Ten.
+
+8
+00:00:19,970 --> 00:00:20,970
+Twenty.
+
+9
+00:00:21,580 --> 00:00:25,010
+It takes twenty-eight years
+and five months to clear.
+
+10
+00:00:25,870 --> 00:00:28,800
+That's the slow end, and
+many cards ask for more.
+
+11
+00:00:28,890 --> 00:00:31,080
+But why would it take so long at all?
+
+12
+00:00:31,690 --> 00:00:33,590
+The answer is in the shovel.
+
+13
+00:00:36,890 --> 00:00:39,170
+Here's how our example card works.
+
+14
+00:00:39,600 --> 00:00:43,110
+The rate is twenty-five point
+oh nine per cent a year,
+
+15
+00:00:43,160 --> 00:00:45,310
+the average quoted for a credit card.
+
+16
+00:00:45,350 --> 00:00:47,210
+Nothing new is spent on it.
+
+17
+00:00:47,620 --> 00:00:50,350
+And each month, it asks for two things.
+
+18
+00:00:50,770 --> 00:00:52,290
+That month's interest.
+
+19
+00:00:52,730 --> 00:00:55,110
+Plus one per cent of what's left.
+
+20
+00:00:55,410 --> 00:00:57,850
+But never less than five pounds.
+
+21
+00:00:58,490 --> 00:01:01,770
+On newer cards, that's about
+the lowest the rules allow.
+
+22
+00:01:02,670 --> 00:01:06,240
+So take that first payment,
+eighty-six pounds forty-nine,
+
+23
+00:01:06,280 --> 00:01:07,600
+and count it out.
+
+24
+00:01:08,270 --> 00:01:11,230
+Fifty-six pounds forty-nine is interest.
+
+25
+00:01:12,250 --> 00:01:15,780
+That's the price of owing the money
+for one month, and it doesn't shrink
+
+26
+00:01:15,820 --> 00:01:17,110
+the debt at all.
+
+27
+00:01:17,760 --> 00:01:19,520
+Which leaves thirty pounds.
+
+28
+00:01:20,520 --> 00:01:23,270
+That's the only part that
+makes the heap smaller.
+
+29
+00:01:23,920 --> 00:01:27,400
+One payment in, three thousand
+pounds has become two thousand,
+
+30
+00:01:27,440 --> 00:01:29,080
+nine hundred and seventy.
+
+31
+00:01:30,280 --> 00:01:31,860
+Keep going for a year.
+
+32
+00:01:32,720 --> 00:01:36,260
+Twelve payments, nine hundred
+and eighty-three pounds in all.
+
+33
+00:01:37,020 --> 00:01:40,320
+Six hundred and forty-two
+pounds of that is interest.
+
+34
+00:01:41,220 --> 00:01:44,880
+And the heap is just three hundred
+and forty-one pounds smaller.
+
+35
+00:01:46,580 --> 00:01:48,530
+Now, watch the shovel.
+
+36
+00:01:49,280 --> 00:01:51,920
+The minimum is worked
+out from what's left.
+
+37
+00:01:52,350 --> 00:01:55,680
+So as the heap shrinks, the
+payment shrinks with it.
+
+38
+00:01:57,330 --> 00:02:00,870
+After five years, it's down
+to forty-seven pounds eighty.
+
+39
+00:02:01,550 --> 00:02:03,630
+The shovel has become a scoop.
+
+40
+00:02:04,190 --> 00:02:06,880
+And a smaller scoop means a slower job.
+
+41
+00:02:07,510 --> 00:02:11,600
+It takes five years and nine months
+just to clear the first half.
+
+42
+00:02:13,240 --> 00:02:16,990
+After ten years, the payment
+is twenty-six pounds fifteen.
+
+43
+00:02:17,470 --> 00:02:19,480
+Now it's a serving spoon.
+
+44
+00:02:20,950 --> 00:02:24,830
+And by year twenty-five, it's five
+pounds, the least this card will
+
+45
+00:02:24,870 --> 00:02:25,620
+take.
+
+46
+00:02:26,170 --> 00:02:27,520
+That's a teaspoon.
+
+47
+00:02:28,510 --> 00:02:30,190
+Nobody missed a payment.
+
+48
+00:02:30,500 --> 00:02:34,320
+The card got exactly what it
+asked for, every single month.
+
+49
+00:02:34,830 --> 00:02:36,700
+It just kept asking for less.
+
