@@ -1,0 +1,37 @@
+Why a £3,000 credit card can take 28 years to clear when every minimum is paid, on time, drawn out coin by coin.
+The minimum is worked out from what's left, so as the debt shrinks, the payment shrinks too: £86.49 at the start, £5 by the end.
+
+28 years 5 months is the slow end, and it needs nothing to change in all that time. Many cards ask for more each month, and in the UK the lender has to step in along the way.
+
+Chapters
+0:00 Every minimum paid: 28 years
+0:36 How the example card works
+1:02 The first £86.49, counted
+1:30 The first year, added up
+1:46 From shovel to teaspoon
+2:39 All 341 payments in a row
+3:06 The interest: £5,433
+3:20 Same first payment, held
+4:18 The honest limits
+4:38 When a UK lender has to step in
+5:20 A question, and the short version
+5:44 Next time: the emergency fund
+
+Example assumptions
+- £3,000 owed at 25.09% a year, with no new spending, no fees and no missed payments. The rate never changes.
+- The minimum each month is that month's interest plus 1% of what's left, and at least £5. On cards agreed since April 2011, interest plus 1% is about the lowest the rules allow.
+- Paying only that minimum: 341 payments, 28 years 5 months, £5,433 of interest, £8,433 paid in all.
+- The same first payment, £86.49, held every month: 57 payments, 4 years 9 months, £1,909 of interest. This is a comparison, not a suggestion.
+- A minimum of interest plus 2.5%: 13 years 4 months and £2,210 of interest.
+- The UK test: did more go on interest and charges than came off the debt over 18 months? In the first 18 months, yes for both: £935 against £496 on the minimum, and £921 against £636 held. The lender's later letters, and the step after about three years, apply to the minimum only.
+
+Sources
+- Card rate 25.09%: Bank of England quoted rate for credit cards, series IUMCCTL, 30 November 2026: https://www.bankofengland.co.uk/boeapps/database/
+- Lowest minimum payment, the 18-month test and the lender's steps: FCA Handbook, CONC 6.7: https://handbook.fca.org.uk/handbook/conc6/conc6s7
+- All other figures are Figures Forward calculations from the example above.
+
+If repayments are hard to meet, free debt advice is available, for example through MoneyHelper: https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator
+
+The narration is an AI-generated voice. General information only, not financial advice.
+
+#ukmoney #creditcards #debt
