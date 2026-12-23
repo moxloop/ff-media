@@ -89,16 +89,17 @@ function bake(){BG=layer(false,()=>{X.drawImage(paper,0,0);X.beginPath();for(let
  BD=layer(true,boiler)}
 // words on the dial keep a rim of dial colour, so the needle never runs through them
 function halo(s,x,y,z,f,c,w=400){X.font=`${w} ${z}px ${f}`;X.textAlign='center';X.textBaseline='middle';X.lineJoin='round';X.lineWidth=13;X.strokeStyle='#efebe2';X.strokeText(s,x,y);txt(s,x,y,z,f,c,'center',w)}
-function face(v){
+function face(v,la){
  X.save();sh(22,12);X.beginPath();X.arc(DX,DY,R+22,0,7);X.fillStyle=lg(DX-R,DY-R,DX+R,DY+R,['#f7e3b0','#b98a3a','#f3d891','#8a6120']);X.fill();X.restore();X.beginPath();X.arc(DX,DY,R+22,0,7);tex();
  X.beginPath();X.arc(DX,DY,R,0,7);X.fillStyle=CARD;X.fill();X.beginPath();X.arc(DX,DY,R,0,7);tex();
  arc(0,MAXD,R-24,30,'#d9d5c8');if(v>0)arc(0,Math.min(v,REP),R-24,30,'#50C88C');if(v>REP)arc(REP,v,R-24,30,RED);
  for(let i=0;i<=20;i++){const g=ang(i*100),M=i%5===0;X.beginPath();X.moveTo(DX+Math.cos(g)*(R-9),DY+Math.sin(g)*(R-9));X.lineTo(DX+Math.cos(g)*(R-(M?52:39)),DY+Math.sin(g)*(R-(M?52:39)));X.lineWidth=M?6:3;X.strokeStyle=INK;X.stroke()}
- txt('£0',390,882,34,O,INK,'center',600);txt('£500',405,732,34,O,INK,'center',600);txt('£1,000',540,629,34,O,INK,'center',600);txt('£1,500',668,688,34,O,INK,'center',600);
+ 
  window.NEEDLE=v;at(DX,DY,()=>{X.save();sh(10,6);X.beginPath();X.moveTo(-52,-13);X.lineTo(R-34,-3.5);X.lineTo(R-34,3.5);X.lineTo(-52,13);X.closePath();X.fillStyle=v>REP?RED:INK;X.fill();X.restore()},ang(v));
  X.save();sh(8,4);X.beginPath();X.arc(DX,DY,27,0,7);X.fillStyle=INK;X.fill();X.restore();X.beginPath();X.arc(DX,DY,9,0,7);X.fillStyle='#d9b05a';X.fill();
+ halo('£0',390,882,34,O,INK,600);if(la>0)alpha(la,()=>{halo('£500',405,732,34,O,INK,600);halo('£1,000',540,629,34,O,INK,600);halo('£1,500',668,688,34,O,INK,600)});
  halo('paid in total',DX,DY+66,40,V,INK,700)}
-function panel(x,k,top,num,nk,sub,sk,col){if(k<=0)return;at(x,1140,()=>{pc(0,0,272,130,col,top.length,6,3);txt(top,0,-43,30,O,INK,'center',600);if(nk>0)at(0,4,()=>txt(num,0,0,num.length>9?44:50,A,INK),0,nk);alpha(sk,()=>txt(sub,0,47,26,I,INK,'center',600))},0,k)}
+function panel(x,k,top,num,nk,sub,sk,col){if(k<=0)return;at(x,1140,()=>{pc(0,0,272,130,col,top.length,6,3);txt(top,0,-43,30,O,INK,'center',600);if(nk>0)at(0,4,()=>txt(num,0,0,num.length>9?44:50,A,INK),0,nk);alpha(sk,()=>txt(sub,0,45,34,O,INK,'center',500))},0,k)}
 const EXA=[['Example: a £1,500 boiler repair,','not a typical price.'],['Example: £1,500 from savings.','Missed savings interest not shown.'],['Example: 25.09% a year, 12 monthly','payments, no fees or new spending.']];
 function draw(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.drawImage(BG,0,0);
  const LIT=C.there+.3,warm=io(P(t,LIT,1.2)),gone=P(t,C.end-.16,.15);strip();
@@ -108,16 +109,16 @@ function draw(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.drawImage(BG,0,0)
  const v=value(t),n=month(t),brk=1-P(t,C.pay-.25,.3),sx=(Math.sin(t*61)*5+Math.sin(t*37)*3)*brk+Math.sin((t-C.same)*40)*4*pulse(t,C.same,.45),rot=Math.sin(t*47)*.007*brk;
  // steam while the boiler is broken
  if(brk>0)for(let i=0;i<8;i++){const q=(t*.62+i/8)%1,d=i%2?1:-1;alpha(brk*Math.min(1,q*5)*(1-q),()=>puff(d<0?214-q*96:866+q*96,760-q*300-(i%3)*40,24+q*36,1))}
- at(540+sx,858,()=>{X.translate(-540,-858);X.drawImage(BD,0,0);face(v);
+ at(540+sx,858,()=>{X.translate(-540,-858);X.drawImage(BD,0,0);face(v,1-P(t,C.card-.38,.24)+P(t,C.mon+.1,.2));
   // the total, in the same frame as the needle
   const pop=1+.1*pulse(t,C.n1690,.6)+.08*pulse(t,C.there,.5);at(DX,DY+140,()=>halo(gbp(v),0,0,92,A,v>REP?RED:INK),0,pop);
   // flame window
   {const p=()=>{X.beginPath();X.roundRect(508,1084,64,112,30)};cut(p,'#1d2433',6);const f=back(P(t,LIT,.4))+.22*pulse(t,C.same,.7);if(f>0)flame(540+Math.sin(t*9)*1.6,1178,1.5*f*(1+.07*Math.sin(t*13)+.05*Math.sin(t*21)))}
   if(n<1)sticker('BOILER',286,546,35,1,-.03,CARD);else sticker('MONTH '+n,302,546,36,1+.1*pulse(t,ST[n-1],.2),-.03,CARD);
-  sticker('BROKEN',540,694,66,back(P(t,C.brk-.05,.3))*(1-P(t,C.pay-.2,.18)),-.07,RED,'#fff');
+  sticker('BROKEN',540,1138,66,back(P(t,C.brk-.05,.3))*(1-P(t,C.pay-.2,.18)),-.04,RED,'#fff');
   // the card lands on the dial while its terms are named, and leaves before the first payment
-  const cd=out(P(t,C.card-.1,.35)),off=io(P(t,C.mon-.2,.3));if(cd>0&&off<1)alpha(Math.min(1,cd*3)*(1-off),()=>at(540+off*50,676-(1-cd)*260-off*220,()=>{const p=()=>{X.beginPath();X.roundRect(-150,-94,300,188,18)};cut(p,lg(-150,-94,150,94,['#d4574a','#B5402F','#8f2d20']),7);X.fillStyle='#3a100b';X.fillRect(-150,-66,300,36);X.beginPath();X.roundRect(-126,-10,46,34,6);X.fillStyle='#e6c26a';X.fill();
-   sticker('25.09% A YEAR',44,6,38,back(P(t,C.rate,.35)),.03,CARD);sticker('OVER 12 MONTHS',36,66,36,back(P(t,C.over,.35)),.03,CARD)},-.05+(1-cd)*.2));
+  const cd=out(P(t,C.card-.1,.35)),off=io(P(t,C.mon-.2,.3));if(cd>0&&off<1)alpha(Math.min(1,cd*2)*(1-off),()=>at(540,672-(1-cd)*200,()=>{window.CARDBOX&&CARDBOX();const p=()=>{X.beginPath();X.roundRect(-150,-94,300,188,18)};cut(p,lg(-150,-94,150,94,['#d4574a','#B5402F','#8f2d20']),7);X.fillStyle='#3a100b';X.fillRect(-150,-66,300,36);X.beginPath();X.roundRect(-126,-10,46,34,6);X.fillStyle='#e6c26a';X.fill();
+   sticker('25.09% A YEAR',44,6,38,back(P(t,C.rate,.35)),.03,CARD);sticker('OVER 12 MONTHS',36,66,36,back(P(t,C.over,.35)),.03,CARD)},-.05+(1-cd)*.2,.92));
   // the tag that marks where the buffer payment stopped
   const g=back(P(t,C.there+.02,.32));if(g>0){const a=ang(REP);X.save();sh(8,4);X.translate(DX+Math.cos(a)*(R+6),DY+Math.sin(a)*(R+6));X.rotate(a);X.scale(g,g);X.beginPath();X.moveTo(-34,0);X.lineTo(14,-19);X.lineTo(14,19);X.closePath();X.fillStyle=DGRN;X.fill();X.restore();
    alpha(P(t,C.there+.15,.2),()=>{X.lineCap='round';X.lineWidth=7;X.strokeStyle=DGRN;X.beginPath();X.moveTo(838,572);X.quadraticCurveTo(858,640,DX+Math.cos(a)*(R+26),DY+Math.sin(a)*(R+26));X.stroke()});sticker('BUFFER STOPS HERE',726,548,35,g,.015,GRN)}
