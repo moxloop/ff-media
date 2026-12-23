@@ -1,0 +1,138 @@
+<!doctype html><meta charset=utf8><style>body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script src="cues.js"></script><script>
+// Figures Forward, Episode 6 Short B. One dial on a boiler counts the total paid for one £1,500 repair: from a savings buffer, then on a card.
+// Everything is a function of time: frame(t) draws any moment. Word timings come from cues.js.
+const cv=document.getElementById('c');let X=cv.getContext('2d',{alpha:false});
+const INK='#141B34',CARD='#FBF8F0',KRAFT='#CDB086',ORG='#FF8A1F',RED='#C63A2B',DGRN='#1F7A4F',GRN='#A0E4BE';
+const A='Anton',O='Oswald',V='Caveat',I='Inter',CX=540;
+const im=n=>{const i=new Image();i.src=n;return i},paper=im('paper.png'),grain=im('grain.png'),logo=im('logo.png');let GP;
+// figures, checked before anything is drawn
+const REP=1500,RATE=.2509,MR=Math.pow(1+RATE,1/12)-1,PAY=REP*MR/(1-Math.pow(1+MR,-12)),TOT=PAY*12,MAXD=2000;
+{let b=REP;for(let i=0;i<12;i++)b=b*(1+MR)-PAY;if(Math.abs(b)>1e-6||PAY.toFixed(2)!=='140.82'||Math.round(PAY)!==141||Math.round(TOT)!==1690||Math.round(140.82*12)!==1690||Math.round(TOT-REP)!==190||PAY*10>=REP||PAY*11<=REP)throw 'figures'}
+const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
+const js=s=>{let a=s*9301+49297;return()=>{a=(a*16807+11)%2147483647;return a/2147483647-.5}};
+function txt(s,x,y,z,f=A,c=INK,al='center',w=400){X.font=`${w} ${z}px ${f}`;X.textAlign=al;X.textBaseline='middle';X.fillStyle=c;X.fillText(s,x,y);return X.measureText(s).width}
+const meas=(s,z,f=A,w=400)=>{X.font=`${w} ${z}px ${f}`;return X.measureText(s).width};
+function poly(x,y,w,h,s,j=5){const q=js(s),P=[],n=Math.max(2,Math.round(w/70)),k=Math.max(1,Math.round(h/70));for(let i=0;i<n;i++)P.push([x-w/2+w*i/n,y-h/2+q()*j]);for(let i=0;i<k;i++)P.push([x+w/2+q()*j,y-h/2+h*i/k]);for(let i=0;i<n;i++)P.push([x+w/2-w*i/n,y+h/2+q()*j]);for(let i=0;i<k;i++)P.push([x-w/2+q()*j,y+h/2-h*i/k]);X.beginPath();P.forEach((p,i)=>i?X.lineTo(...p):X.moveTo(...p));X.closePath()}
+function sh(b=16,o=8,c='#2a1f1466'){X.shadowColor=c;X.shadowBlur=b;X.shadowOffsetX=o*.6;X.shadowOffsetY=o}
+function tex(){X.save();X.clip();X.globalCompositeOperation='multiply';GP=GP||X.createPattern(grain,'repeat');X.fillStyle=GP;X.fillRect(-3000,-3000,6000,6000);X.restore()}
+function pc(x,y,w,h,col,s=1,o=8,j=5){X.save();sh(o*2,o);poly(x,y,w,h,s,j);X.fillStyle=col;X.fill();X.restore();poly(x,y,w,h,s,j);tex()}
+const at=(x,y,f,r=0,s=1)=>{X.save();X.translate(x,y);X.rotate(r);if(s!==1)X.scale(s,s);f();X.restore()};
+function hl(x,y,w0,h,c,k=1){if(k<=0)return;x-=w0/2*(1-k);const w=w0*k;X.save();X.globalCompositeOperation='multiply';X.fillStyle=c;X.beginPath();X.moveTo(x-w/2,y-h/2+5);X.lineTo(x+w/2,y-h/2-3);X.lineTo(x+w/2+6,y+h/2-4);X.lineTo(x-w/2+5,y+h/2+4);X.fill();X.restore()}
+const lg=(x0,y0,x1,y1,st)=>{const g=X.createLinearGradient(x0,y0,x1,y1);st.forEach((c,i)=>g.addColorStop(i/(st.length-1),c));return g};
+// a shape with a white cut-out edge, then its fill and grain
+function cut(path,fill,e=9){X.save();sh(16,8);path();X.lineJoin='round';X.lineWidth=e*2;X.strokeStyle=CARD;X.stroke();X.fillStyle=CARD;X.fill();X.restore();inner(path,fill)}
+function inner(path,fill){path();X.fillStyle=fill;X.fill();path();tex()}
+function tag(){at(224,198,()=>{pc(0,0,228,62,INK,3);X.drawImage(logo,-98,-20,196,40)},-.026);at(330,166,()=>{X.fillStyle='#E9DFA8bb';X.fillRect(-38,-11,76,22)},.35)}
+function strip(){pc(658,187,424,40,INK,4,5,3);txt('General information, not financial advice',658,188,20.5,I,'#fff','center',600)}
+// ---- time helpers
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,k)=>a+(b-a)*k,P=(t,a,d)=>clamp((t-a)/d),out=k=>1-Math.pow(1-k,3),io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const back=k=>k<=0?0:k>=1?1:1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2),wob=(t,a,f,d)=>t<a?0:Math.sin((t-a)*f)*Math.exp(-(t-a)*d),pulse=(t,a,d=.7)=>Math.sin(P(t,a,d)*Math.PI);
+const alpha=(a,f)=>{if(a<=0)return;X.save();X.globalAlpha*=a;f();X.restore()};
+
+// a cue is the start of a phrase in the narration
+const nw=q=>q[0].toLowerCase().replace(/[^a-z'-]/g,''),Q=(p,off=0)=>{const a=p.split(' ');for(let i=0;i<W.length;i++)if(a.every((x,k)=>W[i+k]&&nw(W[i+k])===x))return W[i+off][1];throw 'cue '+p};
+const C={brk:Q('boiler breaks',1),rep:Q('fifteen hundred pounds'),pay:Q('pay it from'),buf:Q('savings buffer'),stop:Q('stops there'),there:Q('stops there',1),needs:Q('needs filling'),now:Q('now put'),card:Q('credit card'),n141:Q('a hundred and forty-one'),rate:Q('twenty-five'),over:Q('twelve months'),inc:Q('interest included'),mon:Q('month by month'),past:Q('past fifteen'),red:Q('the red',1),stops:Q('it stops at'),n1690:Q('sixteen hundred and ninety'),same:Q('same boiler'),n190:Q('about a hundred and ninety',2),more:Q('pounds more',1),allint:Q('all of it interest'),intr:Q('of it interest',2),end:Q('the full episode')-.15};
+const VEND=W[W.length-1][2],LAST=[['The narration is an AI-generated voice.',VEND+.2,VEND+1.9],['General information only, not financial advice.',VEND+1.9,VEND+3.9]],DUR=Math.round((VEND+3.9)*30)/30;
+// ---- the dial: one value drives the needle, the arc and the total. SW: the buffer payment. ST[n-1]: payment n starts; it takes MV seconds.
+const SW=[C.pay+.2,C.there],BACK=[C.now+.05,C.now+.5],MV=.17,ST=[...Array(12)].map((_,i)=>i<10?C.mon+.1+i*(C.past-.15-C.mon-.1)/9.6:i==10?C.past+.25:C.red-.12);
+const month=t=>ST.filter(q=>q<=t).length;
+function value(t){if(t<BACK[0])return REP*io(P(t,SW[0],SW[1]-SW[0]));if(t<ST[0])return REP*(1-io(P(t,BACK[0],BACK[1]-BACK[0])));const n=month(t);return PAY*(n-1+io(P(t,ST[n-1],MV)))}
+if(month(99)!==12||value(SW[1])!==REP||value(ST[0]-.01)!==0||Math.abs(value(99)-TOT)>1e-9)throw 'dial';
+for(let i=1;i<12;i++)if(ST[i]-ST[i-1]<MV+.02)throw 'payments overlap';
+const DX=540,DY=790,R=240,ang=v=>(135+270*v/MAXD)*Math.PI/180;
+function sticker(s,x,y,z,k,r=0,c=ORG,fg=INK,f=A,w=400){if(k<=0)return;at(x,y,()=>{pc(0,0,meas(s,z,f,w)+z*.8,z*1.36,c,s.length+3,6,3);txt(s,0,z*.03,z,f,fg,'center',w)},r,k)}
+// £ on screen, "pounds" in the voice: spoken amounts become one caption word
+const CW=[];{const F=[['fifteen hundred pounds','£1,500'],['fifteen hundred','£1,500'],['a hundred and forty-one pounds','£141'],['sixteen hundred and ninety','£1,690'],['a hundred and ninety pounds','£190'],['twenty-five','25']].map(f=>[f[0].split(' '),f[1]]);for(let i=0;i<W.length;){const f=F.find(f=>f[0].every((x,k)=>W[i+k]&&nw(W[i+k])===x));if(f){const z=W[i+f[0].length-1];CW.push([f[1]+(/[.,:]$/.exec(z[0])||[''])[0],W[i][1],z[2]]);i+=f[0].length}else CW.push(W[i++])}}
+const GR=[];{let g=[];for(const w of CW){if(g.length&&[...g,w].map(q=>q[0]).join(' ').length>30){GR.push(g);g=[]}g.push(w);if(/[.,:]$/.test(w[0])){GR.push(g);g=[]}}if(g.length)GR.push(g);for(let i=GR.length-1;i>0;i--)if(GR[i].length==1&&!/[.,:]$/.test(GR[i-1].at(-1)[0])&&GR[i-1].length>2)GR[i].unshift(GR[i-1].pop())}
+const CAPS=GR.map((g,i)=>[g[0][1]-.05,i+1<GR.length?Math.min(GR[i+1][0][1]-.05,g.at(-1)[2]+.6):g.at(-1)[2]+.15,g]);
+const capBox=[];
+function pill(W0){X.fillStyle='#22232A';X.beginPath();X.roundRect(CX-W0/2-22,1358,W0+44,74,12);X.fill()}
+function captions(t){for(const [s,a,b] of LAST)if(t>=a&&t<b){const w=meas(s,34,O,500);pill(w);txt(s,CX,1395,34,O,CARD,'center',500)}
+ const c=CAPS.find(c=>t>=c[0]&&t<c[1]);if(!c)return;const z=50,sp=13,g=c[2],w=g.map(q=>meas(q[0],z,O,500)),W0=w.reduce((a,b)=>a+b,0)+sp*(g.length-1);pill(W0);let x=CX-W0/2;g.forEach((q,i)=>{const on=t>=q[1]-.04&&t<(g[i+1]?g[i+1][1]-.04:q[2]+.3);txt(q[0],x,1395,z,O,on?'#FFB45E':CARD,'left',500);x+=w[i]+sp})}
+function pipe(x,y0,y1,w=34){const p=()=>{X.beginPath();X.rect(x-w/2,y0,w,y1-y0)};cut(p,lg(x-w/2,0,x+w/2,0,['#8a4a22','#f0b483','#c8763c','#7a3d1a']),6)}
+function collar(x,y,w=54,h=26){const p=()=>{X.beginPath();X.roundRect(x-w/2,y-h/2,w,h,5)};cut(p,lg(x-w/2,0,x+w/2,0,['#8a4a22','#f0b483','#a85c2c']),5)}
+function puff(x,y,r,a){X.save();X.globalAlpha=a;sh(12,5,'#2a1f1433');for(const[dx,dy,k]of[[0,0,1],[-.7,.25,.7],[.72,.2,.74],[.1,-.55,.7]]){X.beginPath();X.arc(x+dx*r,y+dy*r,r*k,0,7);X.fillStyle='#fff';X.fill()}X.restore();}
+function flame(x,y,k){for(const[s,c]of[[1,'#FF8A1F'],[.6,'#FFE58A']]){X.beginPath();X.moveTo(x,y-46*s*k);X.bezierCurveTo(x+26*s*k,y-20*s*k,x+20*s*k,y,x,y);X.bezierCurveTo(x-20*s*k,y,x-26*s*k,y-20*s*k,x,y-46*s*k);X.fillStyle=c;X.fill()}}
+function boiler(){const x=212,y=506,w=656,h=704;
+ 
+ const p=()=>{X.beginPath();X.roundRect(x,y,w,h,[38,38,20,20])};cut(p,lg(x,0,x+w,0,['#c9d6dd','#f4f8fa','#e9eff2','#b3c2cb']),10);
+ X.fillStyle='#8ea2ad66';X.fillRect(x+8,1062,w-16,4);X.fillStyle='#fff9';X.fillRect(x+8,1066,w-16,3);
+ for(const[a,b]of[[x+30,1030],[x+w-30,1030]]){X.beginPath();X.arc(a,b,9,0,7);X.fillStyle='#8ea2ad';X.fill();X.strokeStyle='#5d707b';X.lineWidth=3;X.beginPath();X.moveTo(a-6,b-3);X.lineTo(a+6,b+3);X.stroke()}
+}
+function arc(a,b,r,w,c){X.beginPath();X.arc(DX,DY,r,ang(a),ang(b));X.lineWidth=w;X.strokeStyle=c;X.lineCap='butt';X.stroke()}
+function example(e1,e2,a){alpha(a,()=>{const z=33,w=Math.max(meas(e1,z,I,600),meas(e2,z,I,600))+30;pc(CX,1303,w,92,CARD,9,4,3);txt(e1,CX,1283,z,I,'#22242a','center',600);txt(e2,CX,1324,z,I,'#22242a','center',600)})}
+function endCard(t){const e=t-C.end,u=out(P(e,0,.25));if(u<=0)return;X.save();X.globalAlpha=u;X.translate(CX,790);X.scale(.95+.05*u,.95+.05*u);X.translate(-CX,-790);
+ pc(CX,790,660,1040,CARD,31,10);at(CX,272,()=>{X.fillStyle='#E9DFA8cc';X.fillRect(-80,-16,160,34)},-.04);
+ at(CX,392,()=>{pc(0,0,540,134,INK,3);X.drawImage(logo,-230,-46.7,460,93.4)},-.014);
+ txt('ONE ORDER FOR',CX,548,84);hl(CX,648,meas('SPARE MONEY',84)+30,86,'#FFBC68',out(P(e,.7,.4)));txt('SPARE MONEY',CX,650,84);
+ sticker('WATCH THE FULL EPISODE',CX,768,46,back(P(e,.95,.35)),-.015);
+ const sp=(i,k,x,h,w,H)=>{const q=back(P(e,1.35+i*.42,.35));if(q>0)at(x,1090,()=>{const s=h/(H-48);X.save();sh(14,7);X.drawImage(IM[k],-w/2*s,-(H-24)*s,w*s,H*s);X.restore()},0,q)};
+ sp(0,'bucket',311,130,714,688);const q=back(P(e,1.77,.35));if(q>0)at(459,1042,()=>{X.save();sh(14,7);X.beginPath();X.roundRect(-70,-45,140,90,10);X.fillStyle=CARD;X.fill();X.restore();X.beginPath();X.roundRect(-64,-39,128,78,7);X.fillStyle='#B5402F';X.fill();tex();X.fillStyle='#3a100b';X.fillRect(-64,-28,128,15);txt('CARD',-54,22,20,O,'#fff','left',600)},-.06,q*.86);
+ sp(2,'tank',610,150,633,688);sp(3,'tree',768,185,639,848);X.fillStyle='#141B3422';X.fillRect(250,1092,580,4);
+ txt('The narration is an AI-generated voice.',CX,1184,25,I,INK,'center',600);txt('General information only, not financial advice.',CX,1224,25,I,INK,'center',600);X.restore()}
+const IM={bucket:im('s_bucket.png'),tank:im('s_tank.png'),tree:im('s_tree.png')};
+
+// ---- headline lines: [words, line, from, to, highlight at]
+const HD=[['BOILER REPAIR',0,-1,C.pay-.05,null],['£1,500',1,-1,C.pay-.05,C.rep],['PAID FROM A BUFFER',0,C.pay,C.now-.05,null],['STOPS AT £1,500',1,C.stop,C.now-.05,C.there],['SAME £1,500 REPAIR',0,C.now+.1,C.n190-.35,null],['ON A CARD',1,C.card,C.stops-.05,C.card+.15],['£1,690 ON A CARD',1,C.n1690-.1,C.n190-.35,C.n1690+.15],['£190 MORE',0,C.n190-.15,99,C.n190+.1],['ALL OF IT INTEREST',1,C.allint,99,C.intr-.1]];
+function heads(t){for(const[s,l,a,b,h]of HD){if(t<a||t>=b)continue;const k=a<0?1:out(P(t,a,.24)),e=P(t,b-.15,.15),y=[338,440][l],z=l?90:84;alpha(k*(1-e),()=>{if(h!=null)hl(CX,y-2,meas(s,z)+34,z,'#FFBC68',out(P(t,h,.35)));txt(s,CX,y+(1-k)*-22,z)})}}
+// ---- the radiator under the boiler: picture only, it fills the lower third
+const FLOOR=1772;
+function radiator(){const x0=184,w=712,y0=1494,h=236,n=12,fw=w/n;
+ for(const x of[250,830]){const p=()=>{X.beginPath();X.roundRect(x-20,1716,40,62,6)};cut(p,'#8ea2ad',6)}
+ const all=()=>{X.beginPath();X.roundRect(x0,y0,w,h,22)};cut(all,'#dfe5e6',9);
+ for(let i=0;i<n;i++){const x=x0+i*fw+3,p=()=>{X.beginPath();X.roundRect(x,y0+4,fw-6,h-8,20)};p();X.fillStyle=lg(x,0,x+fw-6,0,['#b9c6cb','#ffffff','#f1f3f0','#a9b8be']);X.fill();X.fillStyle='#7d929c55';X.beginPath();X.roundRect(x+fw/2-9,y0+44,12,h-88,6);X.fill()}
+ for(const y of[y0+24,y0+h-24]){X.fillStyle='#7d929c33';X.fillRect(x0+8,y-3,w-16,6)}all();tex()}
+let BG,BD;const layer=(alphaOn,f)=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const K=X;X=c.getContext('2d',{alpha:alphaOn});GP=null;f();X=K;GP=null;return c};
+function bake(){BG=layer(false,()=>{X.drawImage(paper,0,0);X.beginPath();for(let i=0;i<=60;i++){const g=i/60*6.2832,r=1+.017*Math.sin(g*5)+.012*Math.sin(g*11);X.lineTo(CX+Math.cos(g)*r*440,850+Math.sin(g)*r*440)}X.fillStyle='rgba(255,188,104,.55)';X.fill();
+  X.save();sh(22,-6);X.beginPath();const q=js(77);X.moveTo(-10,FLOOR);for(let x=-10;x<=1100;x+=27)X.lineTo(x,FLOOR+q()*9);X.lineTo(1100,1930);X.lineTo(-10,1930);X.closePath();X.fillStyle=KRAFT;X.fill();X.restore();tex();
+  for(const px of[330,540,750]){pipe(px,1190,1510);collar(px,1230);collar(px,1470)}radiator()});
+ BD=layer(true,boiler)}
+// words on the dial keep a rim of dial colour, so the needle never runs through them
+function halo(s,x,y,z,f,c,w=400){X.font=`${w} ${z}px ${f}`;X.textAlign='center';X.textBaseline='middle';X.lineJoin='round';X.lineWidth=13;X.strokeStyle='#efebe2';X.strokeText(s,x,y);txt(s,x,y,z,f,c,'center',w)}
+function face(v){
+ X.save();sh(22,12);X.beginPath();X.arc(DX,DY,R+22,0,7);X.fillStyle=lg(DX-R,DY-R,DX+R,DY+R,['#f7e3b0','#b98a3a','#f3d891','#8a6120']);X.fill();X.restore();X.beginPath();X.arc(DX,DY,R+22,0,7);tex();
+ X.beginPath();X.arc(DX,DY,R,0,7);X.fillStyle=CARD;X.fill();X.beginPath();X.arc(DX,DY,R,0,7);tex();
+ arc(0,MAXD,R-24,30,'#d9d5c8');if(v>0)arc(0,Math.min(v,REP),R-24,30,'#50C88C');if(v>REP)arc(REP,v,R-24,30,RED);
+ for(let i=0;i<=20;i++){const g=ang(i*100),M=i%5===0;X.beginPath();X.moveTo(DX+Math.cos(g)*(R-9),DY+Math.sin(g)*(R-9));X.lineTo(DX+Math.cos(g)*(R-(M?52:39)),DY+Math.sin(g)*(R-(M?52:39)));X.lineWidth=M?6:3;X.strokeStyle=INK;X.stroke()}
+ txt('£0',390,882,34,O,INK,'center',600);txt('£500',405,732,34,O,INK,'center',600);txt('£1,000',540,629,34,O,INK,'center',600);txt('£1,500',668,688,34,O,INK,'center',600);
+ window.NEEDLE=v;at(DX,DY,()=>{X.save();sh(10,6);X.beginPath();X.moveTo(-52,-13);X.lineTo(R-34,-3.5);X.lineTo(R-34,3.5);X.lineTo(-52,13);X.closePath();X.fillStyle=v>REP?RED:INK;X.fill();X.restore()},ang(v));
+ X.save();sh(8,4);X.beginPath();X.arc(DX,DY,27,0,7);X.fillStyle=INK;X.fill();X.restore();X.beginPath();X.arc(DX,DY,9,0,7);X.fillStyle='#d9b05a';X.fill();
+ halo('paid in total',DX,DY+66,40,V,INK,700)}
+function panel(x,k,top,num,nk,sub,sk,col){if(k<=0)return;at(x,1140,()=>{pc(0,0,272,130,col,top.length,6,3);txt(top,0,-43,30,O,INK,'center',600);if(nk>0)at(0,4,()=>txt(num,0,0,num.length>9?44:50,A,INK),0,nk);alpha(sk,()=>txt(sub,0,47,26,I,INK,'center',600))},0,k)}
+const EXA=[['Example: a £1,500 boiler repair,','not a typical price.'],['Example: £1,500 from savings.','Missed savings interest not shown.'],['Example: 25.09% a year, 12 monthly','payments, no fees or new spending.']];
+function draw(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.drawImage(BG,0,0);
+ const LIT=C.there+.3,warm=io(P(t,LIT,1.2)),gone=P(t,C.end-.16,.15);strip();
+ if(warm>0){alpha(warm*.42,()=>{X.globalCompositeOperation='multiply';X.beginPath();X.roundRect(184,1494,712,236,22);X.fillStyle='#ffb070';X.fill()});
+  for(let i=0;i<3;i++)alpha(warm*(.5+.4*Math.sin(t*4+i*1.6)),()=>{X.strokeStyle=ORG;X.lineWidth=9;X.lineCap='round';for(const d of[-1,1]){X.beginPath();for(let q=0;q<=20;q++){const y=1510+q*10.5,x=540+d*(396+i*36)+Math.sin(q*.6+t*4)*7;q?X.lineTo(x,y):X.moveTo(x,y)}X.stroke()}})}
+ if(gone<1)alpha(1-gone,()=>{
+ const v=value(t),n=month(t),brk=1-P(t,C.pay-.25,.3),sx=(Math.sin(t*61)*5+Math.sin(t*37)*3)*brk+Math.sin((t-C.same)*40)*4*pulse(t,C.same,.45),rot=Math.sin(t*47)*.007*brk;
+ // steam while the boiler is broken
+ if(brk>0)for(let i=0;i<8;i++){const q=(t*.62+i/8)%1,d=i%2?1:-1;alpha(brk*Math.min(1,q*5)*(1-q),()=>puff(d<0?214-q*96:866+q*96,760-q*300-(i%3)*40,24+q*36,1))}
+ at(540+sx,858,()=>{X.translate(-540,-858);X.drawImage(BD,0,0);face(v);
+  // the total, in the same frame as the needle
+  const pop=1+.1*pulse(t,C.n1690,.6)+.08*pulse(t,C.there,.5);at(DX,DY+140,()=>halo(gbp(v),0,0,92,A,v>REP?RED:INK),0,pop);
+  // flame window
+  {const p=()=>{X.beginPath();X.roundRect(508,1084,64,112,30)};cut(p,'#1d2433',6);const f=back(P(t,LIT,.4))+.22*pulse(t,C.same,.7);if(f>0)flame(540+Math.sin(t*9)*1.6,1178,1.5*f*(1+.07*Math.sin(t*13)+.05*Math.sin(t*21)))}
+  if(n<1)sticker('BOILER',286,546,35,1,-.03,CARD);else sticker('MONTH '+n,302,546,36,1+.1*pulse(t,ST[n-1],.2),-.03,CARD);
+  sticker('BROKEN',540,694,66,back(P(t,C.brk-.05,.3))*(1-P(t,C.pay-.2,.18)),-.07,RED,'#fff');
+  // the card lands on the dial while its terms are named, and leaves before the first payment
+  const cd=out(P(t,C.card-.1,.35)),off=io(P(t,C.mon-.2,.3));if(cd>0&&off<1)alpha(Math.min(1,cd*3)*(1-off),()=>at(540+off*50,676-(1-cd)*260-off*220,()=>{const p=()=>{X.beginPath();X.roundRect(-150,-94,300,188,18)};cut(p,lg(-150,-94,150,94,['#d4574a','#B5402F','#8f2d20']),7);X.fillStyle='#3a100b';X.fillRect(-150,-66,300,36);X.beginPath();X.roundRect(-126,-10,46,34,6);X.fillStyle='#e6c26a';X.fill();
+   sticker('25.09% A YEAR',44,6,38,back(P(t,C.rate,.35)),.03,CARD);sticker('OVER 12 MONTHS',36,66,36,back(P(t,C.over,.35)),.03,CARD)},-.05+(1-cd)*.2));
+  // the tag that marks where the buffer payment stopped
+  const g=back(P(t,C.there+.02,.32));if(g>0){const a=ang(REP);X.save();sh(8,4);X.translate(DX+Math.cos(a)*(R+6),DY+Math.sin(a)*(R+6));X.rotate(a);X.scale(g,g);X.beginPath();X.moveTo(-34,0);X.lineTo(14,-19);X.lineTo(14,19);X.closePath();X.fillStyle=DGRN;X.fill();X.restore();
+   alpha(P(t,C.there+.15,.2),()=>{X.lineCap='round';X.lineWidth=7;X.strokeStyle=DGRN;X.beginPath();X.moveTo(838,572);X.quadraticCurveTo(858,640,DX+Math.cos(a)*(R+26),DY+Math.sin(a)*(R+26));X.stroke()});sticker('BUFFER STOPS HERE',726,548,35,g,.015,GRN)}
+  panel(358,back(P(t,C.buf,.35)),'FROM A BUFFER','£1,500',back(P(t,C.there,.35)),'then needs refilling',P(t,C.needs-.05,.25)*1,GRN);
+  panel(722,back(P(t,C.card,.35)),'ON A CARD','12 × £140.82',back(P(t,C.n141,.35)),'interest included',P(t,C.inc,.25),'#FFBC68');
+  const u=back(P(t,C.n190,.35));if(u>0)at(786,900,()=>{pc(0,0,160,112,RED,8,6,3);txt('+£190',0,-17,56,A,'#fff');txt(t<C.intr-.05?'more':'interest',0,31,32,O,'#fff','center',600)},-.03,u*(1+.1*pulse(t,C.intr-.05,.6)));
+ },rot);
+ const i=t<C.pay-.05?0:t<C.now?1:2;example(...EXA[i],1);
+ tag();heads(t)});
+ if(t>=C.end)endCard(t);
+ captions(t)}
+const EV=[['hiss',0,1],['thud',.02,.6],['thud',C.brk,.9],['pop',C.rep,.8],['pop',C.buf,.8],['thud',C.there,1],['pop',C.there+.08,.6],['chime',C.there+.32,.8],['pop',C.needs,.5],['whoosh',BACK[0]-.05,.7],['pop',C.card,.8],['pop',C.rate,.7],['pop',C.over,.7],['whoosh',C.mon-.25,.5],['pop',C.n141,.8],['pop',C.inc,.4],['sting',ST[11]+MV,.7],['pop',C.n1690,.6],['pop',C.same,.4],['pop',C.n190,.9],['pop',C.intr-.05,.7],['whoosh',C.end,1],['pop',C.end+.95,.7],['chime',C.end+1.35,.5]];
+for(let q=SW[0]+.15;q<SW[1]-.05;q+=.13)EV.push(['tick',q,1]);ST.forEach((q,i)=>{EV.push(['tick',q+MV-.03,1.2]);if(i<11)EV.push(['thud',q+MV-.02,.3])});
+async function boot(){await Promise.all([paper,grain,logo,...Object.values(IM)].map(i=>i.decode()).concat(['400 20px Anton','500 20px Oswald','600 20px Oswald','700 20px Caveat','600 20px Inter'].map(f=>document.fonts.load(f))));bake();
+ const box=CAPS.map(c=>c[2].reduce((a,q)=>a+meas(q[0],50,O,500)+13,-13)+44),lb=LAST.map(l=>meas(l[0],34,O,500)+44);
+ return{DUR,C,EV:EV.sort((a,b)=>a[1]-b[1]),coins:SW,months:ST.map((q,i)=>[+q.toFixed(2),Math.round(PAY*(i+1))]),caps:CAPS.map(c=>[c[0],c[1],c[2].map(q=>q[0]).join(' ')]).concat(LAST.map(l=>[l[1],l[2],l[0]])),capX:[540-Math.max(...box,...lb)/2,540+Math.max(...box,...lb)/2]}}
+function frame(t){draw(t);return cv.toDataURL('image/jpeg',.93).slice(23)}
+</script>

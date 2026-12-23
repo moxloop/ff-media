@@ -1,0 +1,18 @@
+In this example, a £1,500 boiler repair paid from savings costs £1,500. The same repair on a credit card, paid back over 12 months, costs about £1,690. The extra £190 is all interest.
+
+Watch the full episode: https://youtu.be/t_btq_PRrtA
+
+Example assumptions
+- The £1,500 repair is an example, not a typical price.
+- Card: 25.09% a year, charged monthly, with 12 equal payments of £140.82. Each payment includes the interest. No fees and no new spending on the card. Total: £1,689.87.
+- The full episode has a separate example where £200 a month comes off the debt and the interest is paid on top. Here, the £141 a month already includes the interest.
+- Savings: using the buffer empties it by £1,500, so it then needs refilling. Putting back £125 a month for 12 months would also miss about £22 of interest at 2.68% a year. The video does not include that £22. Savings tax is left out.
+
+Sources
+- Card rate 25.09%: Bank of England quoted rate for credit cards, series IUMCCTL, 30 November 2026: https://www.bankofengland.co.uk/boeapps/database/fromshowcolumns.asp?Travel=NIxAZxSUx&FromSeries=1&ToSeries=50&DAT=RNG&FD=1&FM=Jan&FY=2021&TD=23&TM=Dec&TY=2026&FNY=Y&CSVF=TT&html.x=66&html.y=26&SeriesCodes=IUMCCTL&UsingCodes=Y&Filter=N&title=IUMCCTL&VPD=Y
+- Savings rate 2.68%: Moneyfacts average easy-access rate, start of December 2026: https://moneyfactscompare.co.uk/news/savings/fixed-savings-rates-at-highest-in-over-two-years/
+- The £140.82, £1,690, £190 and £22 are Figures Forward calculations.
+
+The narration is an AI-generated voice. General information only, not financial advice.
+
+#ukmoney #creditcard #savings
