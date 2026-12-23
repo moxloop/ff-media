@@ -15,7 +15,7 @@ Start of each big moment: 0:00 heap and shovel; 1:02 first £86.49 counted; 1:46
 Card rate re-checked on 23 Dec 2026 at the Bank of England (IUMCCTL): still 25.09%, 30 Nov 2026, the newest figure.
 
 ## Thumbnails and publish pack (23 Dec 2026, waiting for Darran, not approved)
-- Darran approved the finished video on 23 Dec 2026 (16:04 UK). `publish_pack.md`: titles, description, chapters, tags, pinned comment, settings and big moments. `thumbnails/`: A (cake, 28 years) and B (£86 to £5), 1280x720 for upload and 1920x1080 masters, `description.txt`, and the code; `python3 thumbs.py` redraws them from `first-3-min`. `SHA256SUMS` in `thumbnails/` covers these files.
+- Darran approved the finished video on 23 Dec 2026 (16:04 UK). `publish_pack.md`: titles, description, chapters, tags, pinned comment, settings and big moments. `thumbnails/`: C (heap towering over a teaspoon) and D (close-up teaspoon, heap behind), 1280x720 for upload and 1920x1080 masters, and `description.txt`; `python3 thumbs2.py` redraws them from `first-3-min` (about 90 s). A and B are NOT USED: Darran turned them down on 23 Dec 2026; they and their code are in `thumbnails/not-used/`. `SHA256SUMS` in `thumbnails/` covers these files.
 
 ## First part
 - `keys/`: the five approved key pictures and a contact sheet. Pictures 4 and 5 (341 payments, held payment) are for the next part.

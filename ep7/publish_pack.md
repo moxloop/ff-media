@@ -1,6 +1,6 @@
 # E07 publish pack (ready, waiting for Darran, 23 Dec 2026)
 
-Nothing here is approved. Nothing is uploaded or scheduled. Upload file: branch ep7, ep7/full-episode/E07_full_episode.mp4 (commit ca35f21) and the .srt beside it. Thumbnails: ep7/thumbnails, the two _1280.png files.
+Nothing here is approved. Nothing is uploaded or scheduled. Upload file: branch ep7, ep7/full-episode/E07_full_episode.mp4 (commit ca35f21) and the .srt beside it. Thumbnails: ep7/thumbnails, E07_thumbnail_C_1280.png and E07_thumbnail_D_1280.png.
 
 **Titles** (recommended: 1)
 
@@ -8,7 +8,7 @@ Nothing here is approved. Nothing is uploaded or scheduled. Upload file: branch 
 2. The Minimum Payment That Keeps Shrinking
 3. Same First Payment: 28 Years or Under 5
 
-**Thumbnails** (recommended: B, with A as the second in Test & Compare): A “28 YEARS” with a cake of 28 candles on the coin heap, “Paying only the minimum”, “And that’s the slow end”; B “£86 → £5”, a full shovel next to a teaspoon, “28 years to clear £3,000, at the slow end”. Both show the example’s assumptions. If A is used alone, title 2 suits it better, because A already says 28 years and £3,000.
+**Thumbnails** (new pair, waiting for Darran; recommended: C, with D as the second in Test & Compare): one idea, a teaspoon against a huge coin heap, with only “28 YEARS” as big text. C the heap towers over a small teaspoon in the foreground; D a close-up of a large teaspoon holding five coins, with the heap behind it. Both carry one small slip with the example’s assumptions, as the thumbnail rules require. A (cake) and B (£86 → £5) were turned down by Darran on 23 Dec 2026 and are not used.
 
 **Description**
 
