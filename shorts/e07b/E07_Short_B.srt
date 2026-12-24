@@ -1,0 +1,91 @@
+1
+00:00:00,300 --> 00:00:02,350
+A £3,000 sofa goes on a
+
+2
+00:00:02,350 --> 00:00:03,600
+credit card.
+
+3
+00:00:03,600 --> 00:00:05,470
+One sofa arrives.
+
+4
+00:00:05,470 --> 00:00:06,580
+In this example,
+
+5
+00:00:06,580 --> 00:00:07,880
+only the minimum is paid
+
+6
+00:00:07,880 --> 00:00:08,720
+each month,
+
+7
+00:00:08,720 --> 00:00:10,290
+and that minimum shrinks as
+
+8
+00:00:10,290 --> 00:00:11,610
+the debt shrinks.
+
+9
+00:00:11,610 --> 00:00:12,680
+So clearing it takes
+
+10
+00:00:12,680 --> 00:00:13,860
+twenty-eight years and
+
+11
+00:00:13,860 --> 00:00:15,160
+five months.
+
+12
+00:00:15,160 --> 00:00:15,980
+By then,
+
+13
+00:00:15,980 --> 00:00:17,370
+the interest has cost as much
+
+14
+00:00:17,370 --> 00:00:18,910
+as a second sofa.
+
+15
+00:00:18,910 --> 00:00:20,640
+And most of a third.
+
+16
+00:00:20,640 --> 00:00:24,220
+£5,433 of interest.
+
+17
+00:00:24,220 --> 00:00:27,270
+£8,433 in all.
+
+18
+00:00:27,270 --> 00:00:29,530
+Nearly three sofas paid for.
+
+19
+00:00:29,530 --> 00:00:31,270
+One sofa in the room.
+
+20
+00:00:31,270 --> 00:00:32,900
+The full episode shows why the
+
+21
+00:00:32,900 --> 00:00:34,530
+minimum takes so long.
+
+22
+00:00:34,580 --> 00:00:36,280
+The narration is an AI-generated voice.
+
+23
+00:00:36,280 --> 00:00:38,280
+General information only, not financial advice.
