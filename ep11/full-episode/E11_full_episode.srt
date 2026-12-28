@@ -1,460 +1,412 @@
 1
-00:00:00,500 --> 00:00:03,530
-A hundred people, and a gap in their pay.
+00:00:00,500 --> 00:00:03,710
+Picture a hundred people,
+and a gap in their pay.
 
 2
-00:00:03,990 --> 00:00:08,140
+00:00:03,750 --> 00:00:07,790
 The bridge across is three months
 long, and it's built from savings.
 
 3
-00:00:09,760 --> 00:00:12,010
-Forty-two of them stop short.
+00:00:08,580 --> 00:00:11,070
+But forty-two of them stop short.
 
 4
-00:00:13,170 --> 00:00:17,440
+00:00:11,450 --> 00:00:15,270
 That's how many UK adults, in every
-hundred, couldn't cover three months
+hundred, couldn't cover three
 
 5
-00:00:17,480 --> 00:00:20,840
-of living costs if their
+00:00:15,310 --> 00:00:18,840
+months of living costs if their
 household's main income stopped.
 
 6
-00:00:21,800 --> 00:00:24,190
-So how long does the bridge need to be?
+00:00:19,130 --> 00:00:21,720
+So, how long does the bridge need to be?
 
 7
-00:00:24,750 --> 00:00:26,810
-Too short has a price.
+00:00:21,940 --> 00:00:24,310
+Well, too short has a price.
 
 8
-00:00:27,150 --> 00:00:28,850
-And so does too long.
+00:00:24,350 --> 00:00:27,250
+But here's the twist: so does too long.
 
 9
-00:00:32,350 --> 00:00:34,240
-Start with one plank.
+00:00:30,750 --> 00:00:32,770
+Let's start with one plank.
 
 10
-00:00:34,710 --> 00:00:37,840
+00:00:32,930 --> 00:00:35,840
 One plank is one month of essential bills.
 
 11
-00:00:38,220 --> 00:00:39,910
-The rent or mortgage.
+00:00:35,980 --> 00:00:39,380
+That's the rent or mortgage,
+food, energy and water,
 
 12
-00:00:40,060 --> 00:00:41,060
-Food.
+00:00:39,420 --> 00:00:42,450
+travel, and the least that
+has to go out on debts.
 
 13
-00:00:41,200 --> 00:00:42,410
-Energy and water.
+00:00:42,730 --> 00:00:46,250
+In our example, it all adds up to £1,800.
 
 14
-00:00:42,770 --> 00:00:43,770
-Travel.
+00:00:46,640 --> 00:00:50,310
+So three planks? £5,400.
 
 15
-00:00:43,830 --> 00:00:46,280
-And the least that has to go out on debts.
+00:00:50,430 --> 00:00:55,480
+And six? £10,800. Now,
+that takes some building.
 
 16
-00:00:46,860 --> 00:00:49,810
-In our example, that's
-eighteen hundred pounds.
+00:00:55,520 --> 00:01:00,080
+Saving £200 a month, the first
+plank alone takes nine months.
 
 17
-00:00:50,720 --> 00:00:54,070
-Three planks come to five
-thousand, four hundred pounds.
-
-18
-00:00:54,610 --> 00:00:57,380
-Six come to ten thousand, eight hundred.
-
-19
-00:00:58,320 --> 00:01:02,470
-Saving two hundred pounds a month,
-the first plank takes nine months.
-
-20
-00:01:02,960 --> 00:01:05,730
+00:01:00,210 --> 00:01:02,880
 Three take two years and three months.
 
-21
-00:01:06,070 --> 00:01:08,750
-And six take four and a half years.
+18
+00:01:02,990 --> 00:01:05,700
+And six? Four and a half years.
 
-22
-00:01:09,830 --> 00:01:12,550
+19
+00:01:06,190 --> 00:01:08,900
 Three to six planks is a common guide.
 
-23
-00:01:12,930 --> 00:01:17,140
+20
+00:01:08,950 --> 00:01:13,760
 But it's a guide, not a rule, because
-nobody knows how wide the gap
+nobody knows how wide the gap will be.
 
-24
-00:01:17,180 --> 00:01:18,180
-will be.
+21
+00:01:14,910 --> 00:01:19,730
+Now, say the pay stops for three
+months, and there's just one plank.
 
-25
-00:01:19,110 --> 00:01:22,750
-Say the pay stops for three
-months, and there's one plank.
-
-26
-00:01:23,410 --> 00:01:25,090
+22
+00:01:20,010 --> 00:01:21,730
 It covers the first month.
 
+23
+00:01:21,920 --> 00:01:24,590
+After that? There's nothing underfoot.
+
+24
+00:01:24,800 --> 00:01:30,390
+£3,600 is missing. One way
+across is a credit card.
+
+25
+00:01:30,640 --> 00:01:36,430
+At the average quoted rate, paid back
+over a year, that's £338 a month.
+
+26
+00:01:36,890 --> 00:01:41,050
+By the end, £456 has gone on interest.
+
 27
-00:01:25,590 --> 00:01:27,950
-After that, there's nothing underfoot.
-
-28
-00:01:28,550 --> 00:01:31,460
-Three thousand, six
-hundred pounds is missing.
-
-29
-00:01:32,190 --> 00:01:34,480
-One way across is a credit card.
-
-30
-00:01:34,970 --> 00:01:37,840
-At the average quoted rate,
-paid back over a year,
-
-31
-00:01:37,880 --> 00:01:40,780
-that's three hundred and
-thirty-eight pounds a month.
-
-32
-00:01:41,740 --> 00:01:45,980
-By the end, four hundred and fifty-six
-pounds has gone on interest.
-
-33
-00:01:47,430 --> 00:01:50,050
+00:01:41,630 --> 00:01:44,280
 That's the price of a
 bridge that's too short.
 
-34
-00:01:50,550 --> 00:01:54,700
-And it arrives as a new monthly
+28
+00:01:44,430 --> 00:01:48,960
+And it arrives as a brand-new monthly
 bill, just as the pay comes back.
 
-35
-00:01:55,850 --> 00:01:58,500
+29
+00:01:50,190 --> 00:01:53,180
 So how wide can a gap get?
 
-36
-00:01:59,070 --> 00:02:02,090
-Here are a hundred
+30
+00:01:53,410 --> 00:01:56,770
+Well, here are a hundred
 unemployed people in the UK,
 
-37
-00:02:02,130 --> 00:02:04,460
-lined up by how long
-they'd been out of work,
+31
+00:01:56,810 --> 00:02:01,120
+lined up by how long they'd been out
+of work, between August and October.
 
-38
-00:02:04,500 --> 00:02:06,410
-between August and October.
-
-39
-00:02:07,570 --> 00:02:10,610
+32
+00:02:01,760 --> 00:02:04,770
 Fifty-five had been out
 for up to six months.
 
-40
-00:02:11,230 --> 00:02:13,470
+33
+00:02:05,050 --> 00:02:07,320
 Six planks would still be holding.
 
-41
-00:02:14,320 --> 00:02:17,260
+34
+00:02:07,660 --> 00:02:10,700
 Seventeen had been out
 for six months to a year.
 
-42
-00:02:17,990 --> 00:02:20,410
-And twenty-eight, for more than a year.
+35
+00:02:11,030 --> 00:02:13,600
+And twenty-eight? More than a year.
 
-43
-00:02:21,390 --> 00:02:23,390
+36
+00:02:13,950 --> 00:02:15,920
 Six planks doesn't reach them.
 
-44
-00:02:24,410 --> 00:02:27,250
-That's time so far, not a forecast.
+37
+00:02:16,310 --> 00:02:19,420
+Now, that's time so far, not a forecast.
 
-45
-00:02:27,600 --> 00:02:30,790
+38
+00:02:19,460 --> 00:02:22,650
 It can't tell anyone how long
 their own gap would last.
 
-46
-00:02:31,250 --> 00:02:34,560
+39
+00:02:22,720 --> 00:02:26,080
 But it does show why six
 isn't a magic number.
 
-47
-00:02:35,710 --> 00:02:39,250
-Savings aren't always the only
-thing holding the bridge up.
+40
+00:02:27,230 --> 00:02:30,880
+Savings aren't always the only thing
+holding the bridge up, though.
 
-48
-00:02:39,780 --> 00:02:42,250
+41
+00:02:31,190 --> 00:02:33,740
 Take New Style Jobseeker's Allowance.
 
+42
+00:02:34,010 --> 00:02:38,910
+For someone aged twenty-five
+or over, it's £95.55 a week.
+
+43
+00:02:39,110 --> 00:02:41,830
+That's about £414 a month.
+
+44
+00:02:42,200 --> 00:02:44,010
+And laid against our plank?
+
+45
+00:02:44,050 --> 00:02:46,250
+It covers a bit less than a quarter.
+
+46
+00:02:46,910 --> 00:02:49,860
+It lasts for up to six months,
+and it depends on National
+
+47
+00:02:49,900 --> 00:02:54,040
+Insurance paid in recent years,
+so many people won't qualify.
+
+48
+00:02:54,320 --> 00:02:58,530
+But for someone who does, three
+planks stretch to nearly four months.
+
 49
-00:02:42,800 --> 00:02:46,750
-For someone aged twenty-five or over,
-it's ninety-five pounds fifty-five
+00:03:00,260 --> 00:03:03,730
+Now let's flip it, and
+make the bridge too long.
 
 50
-00:02:46,790 --> 00:02:47,790
-a week.
-
-51
-00:02:48,090 --> 00:02:51,050
-That's about four hundred
-and fourteen pounds a month.
-
-52
-00:02:51,730 --> 00:02:55,290
-Laid against our plank, it covers
-a bit less than a quarter.
-
-53
-00:02:56,740 --> 00:03:00,290
-It lasts for up to six months, and
-it depends on National Insurance
-
-54
-00:03:00,330 --> 00:03:04,050
-paid in recent years, so
-many people won't qualify.
-
-55
-00:03:04,770 --> 00:03:08,750
-For someone who does, three planks
-stretch to nearly four months.
-
-56
-00:03:10,800 --> 00:03:12,860
-Now make the bridge too long.
-
-57
-00:03:13,540 --> 00:03:16,610
+00:03:04,090 --> 00:03:07,360
 The gap is three months,
 and there are six planks.
 
-58
-00:03:17,450 --> 00:03:20,300
-Three of them lie on the far bank, unused.
+51
+00:03:07,640 --> 00:03:10,880
+Three of them just lie
+on the far bank, unused.
 
-59
-00:03:20,650 --> 00:03:23,180
-That's five thousand, four hundred pounds.
+52
+00:03:11,040 --> 00:03:16,480
+That's £5,400. At the average
+easy-access savings rate,
 
-60
-00:03:24,050 --> 00:03:27,500
-At the average easy-access savings
-rate, it earns about a hundred and
+53
+00:03:16,520 --> 00:03:19,460
+it earns about £145 a year.
 
-61
-00:03:27,540 --> 00:03:29,320
-forty-five pounds a year.
+54
+00:03:19,930 --> 00:03:24,700
+But prices? They rose by 3.6%
+in the year to November.
 
-62
-00:03:30,390 --> 00:03:34,410
-But prices rose by three point six
-per cent in the year to November.
+55
+00:03:24,980 --> 00:03:28,500
+Just to keep up with
+that, it would need £194.
 
-63
-00:03:34,990 --> 00:03:38,500
-Just to keep up with that, it would
-need a hundred and ninety-four.
+56
+00:03:28,940 --> 00:03:33,540
+So about £50 of buying power
+quietly slips away in a year.
 
-64
-00:03:39,380 --> 00:03:43,310
-So about fifty pounds of buying
-power slips away in a year.
-
-65
-00:03:44,680 --> 00:03:47,870
+57
+00:03:34,260 --> 00:03:37,470
 If the gap runs longer,
 those planks get used.
 
-66
-00:03:48,370 --> 00:03:51,250
-If it doesn't, that's the
-price of being ready.
+58
+00:03:37,580 --> 00:03:40,570
+And if it doesn't? That's
+the price of being ready.
 
-67
-00:03:51,980 --> 00:03:54,280
-Put the two prices side by side.
+59
+00:03:40,900 --> 00:03:43,530
+Now put the two prices side by side.
 
-68
-00:03:54,810 --> 00:03:58,630
-Coming up two planks short cost
-four hundred and fifty-six pounds,
+60
+00:03:43,750 --> 00:03:48,410
+Coming up two planks
+short cost £456, once.
 
-69
-00:03:58,670 --> 00:03:59,670
-once.
-
-70
-00:04:00,550 --> 00:04:03,650
+61
+00:03:48,850 --> 00:03:52,790
 Keeping three spare costs
-about fifty pounds,
+about £50, every year.
 
-71
-00:04:03,690 --> 00:04:04,850
-every year.
-
-72
-00:04:06,900 --> 00:04:09,840
-So the same bills can
+62
+00:03:54,440 --> 00:03:57,890
+So the very same bills can
 need a different bridge.
 
-73
-00:04:10,450 --> 00:04:14,120
-Steady pay, with good sick
-pay, points to a shorter one.
+63
+00:03:58,230 --> 00:04:00,490
+Steady pay, with good sick pay?
 
-74
-00:04:14,870 --> 00:04:18,360
-Freelance or irregular pay
-points to a longer one.
+64
+00:04:00,530 --> 00:04:02,230
+That points to a shorter one.
 
-75
-00:04:19,120 --> 00:04:22,730
+65
+00:04:02,640 --> 00:04:04,920
+Freelance or irregular pay?
+
+66
+00:04:04,960 --> 00:04:06,770
+That points to a longer one.
+
+67
+00:04:07,200 --> 00:04:10,820
 With two people earning, one
 wage may still be coming in.
 
-76
-00:04:23,420 --> 00:04:26,360
+68
+00:04:11,180 --> 00:04:14,060
 With children, or anyone
 else relying on that pay,
 
-77
-00:04:26,400 --> 00:04:28,380
+69
+00:04:14,100 --> 00:04:16,080
 the bridge has more to carry.
 
-78
-00:04:29,110 --> 00:04:33,040
+70
+00:04:16,430 --> 00:04:18,250
 And cover that's already in place,
-like insurance or redundancy pay,
 
-79
-00:04:33,080 --> 00:04:35,080
+71
+00:04:18,290 --> 00:04:22,510
+like insurance or redundancy pay,
 can hold up part of the span.
 
-80
-00:04:36,530 --> 00:04:38,500
-Now the honest limits.
+72
+00:04:23,960 --> 00:04:26,190
+Now, the honest limits.
 
-81
-00:04:39,150 --> 00:04:43,080
-Eighteen hundred pounds is only
-our example, and rates move.
+73
+00:04:26,510 --> 00:04:30,540
+£1,800 is only our example,
+and rates do move.
 
-82
-00:04:43,660 --> 00:04:47,350
+74
+00:04:30,780 --> 00:04:36,100
 Universal Credit isn't counted here,
-and savings above six thousand
+and savings above £6,000 can reduce it.
 
-83
-00:04:47,390 --> 00:04:48,960
-pounds can reduce it.
-
-84
-00:04:49,560 --> 00:04:53,800
+75
+00:04:36,450 --> 00:04:40,560
 Pay can also stop because of
 illness, and sick pay varies a lot.
 
-85
-00:04:54,290 --> 00:04:58,070
-And for anyone already behind
-on rent, energy or council tax,
+76
+00:04:40,880 --> 00:04:43,140
+And for anyone already behind on rent,
 
-86
-00:04:58,110 --> 00:05:00,620
-those debts usually come first.
+77
+00:04:43,180 --> 00:04:47,220
+energy or council tax, those
+debts usually come first.
 
-87
-00:05:02,070 --> 00:05:03,580
-One for the comments.
+78
+00:04:48,670 --> 00:04:50,690
+Now, one for the comments.
 
-88
-00:05:04,150 --> 00:05:07,050
-Two imaginary people have the same bills.
+79
+00:04:50,900 --> 00:04:54,210
+Two imaginary people have
+exactly the same bills.
 
-89
-00:05:07,410 --> 00:05:08,680
-One is salaried.
+80
+00:04:54,330 --> 00:04:57,510
+One is salaried. One is freelance.
 
-90
-00:05:08,850 --> 00:05:10,190
-One is freelance.
-
-91
-00:05:10,640 --> 00:05:13,580
+81
+00:04:57,720 --> 00:05:00,630
 How many planks would you
 give each of them, and why?
 
-92
-00:05:15,180 --> 00:05:16,680
-So, in short.
+82
+00:05:01,540 --> 00:05:06,210
+So, in short. One plank is
+one month of essential bills.
 
-93
-00:05:17,100 --> 00:05:20,200
-One plank is one month of essential bills.
-
-94
-00:05:20,640 --> 00:05:23,650
+83
+00:05:06,390 --> 00:05:09,280
 Too short, and the gap gets
 filled with borrowing.
 
-95
-00:05:24,090 --> 00:05:27,570
+84
+00:05:09,480 --> 00:05:12,810
 Too long, and rising prices
 wear away the spare.
 
-96
-00:05:28,160 --> 00:05:30,480
+85
+00:05:13,070 --> 00:05:15,220
 Three to six is a common guide.
 
-97
-00:05:30,920 --> 00:05:33,970
-How long the gap could run, and
-what else holds the bridge up,
+86
+00:05:15,420 --> 00:05:16,850
+But how long the gap could run,
 
-98
-00:05:34,010 --> 00:05:35,280
-are what move it.
+87
+00:05:16,890 --> 00:05:19,990
+and what else holds the
+bridge up, are what move it.
 
-99
-00:05:36,480 --> 00:05:37,410
-Next time:
+88
+00:05:20,470 --> 00:05:24,670
+Next time: start investing at
+twenty-five, or at thirty-five?
 
-100
-00:05:37,450 --> 00:05:40,740
-start investing at twenty-five,
-or at thirty-five?
-
-101
-00:05:41,150 --> 00:05:44,830
+89
+00:05:24,800 --> 00:05:28,380
 Subscribe to see that ten-year
 head start, drawn out.
 
-102
-00:05:45,220 --> 00:05:47,400
+90
+00:05:28,470 --> 00:05:30,780
 Thanks for watching Figures Forward.
 

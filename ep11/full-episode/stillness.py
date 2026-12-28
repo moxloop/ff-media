@@ -9,4 +9,4 @@ for i,v in enumerate(list(m)+[True]):
     if not v and s is None:s=i
     if v and s is not None:r.append((round((i-s)/30,2),round(s/30,1)));s=None
 print(sorted(r,reverse=True)[:10])
-k=m[:10433];print('without end card',round(1-k.mean(),3))
+k=m[:9934];print('without end card',round(1-k.mean(),3))

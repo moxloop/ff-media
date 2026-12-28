@@ -3,16 +3,16 @@ import json,wave,re,subprocess,numpy as np
 from pocketsphinx import Decoder
 from narr import SEC
 # extra silence (s) after the word; 'word#2' = its second use
-GAP={1:{'pay.':.35,'savings.':1.7,'short.':1.1,'stopped.':.9,'be?':.5,'price.':.3},
-2:{'plank.':.35,'bills.':.4,'mortgage.':.25,'food.':.25,'water.':.25,'travel.':.25,'debts.':.5,'pounds.':.8,'pounds.#2':.6,'hundred.':.9,'months.':.5,'months.#2':.5,'years.':1.0,'guide.':.4},
-3:{'plank.':.7,'month.':.5,'underfoot.':.7,'missing.':.7,'card.':.6,'month.#2':1.0,'interest.':1.5,'short.':.5},
-4:{'get?':.5,'october.':1.0,'months.':.6,'holding.':.8,'year.':.7,'year.#2':.9,'them.':.8,'forecast.':.4,'last.':.5},
-5:{'up.':.5,'allowance.':.5,'week.':.5,'month.':.7,'quarter.':1.4,'qualify.':.7},
-6:{'long.':.6,'planks.':.8,'unused.':.4,'pounds.':.8,'year.':1.0,'november.':.5,'ninety-four.':.8,'year.#2':1.2,'used.':.5,'ready.':.7,'side.':.6,'once.':1.0},
-7:{'bridge.':.6,'one.':.7,'one.#2':.7,'in.':.7,'carry.':.7},
-8:{'limits.':.5,'move.':.6,'it.':.6,'lot.':.6},
-9:{'comments.':.4,'bills.':.4,'salaried.':.35,'freelance.':.4,'why?':1.4,'short.':.4,'bills.#2':.5,'borrowing.':.5,'spare.':.5,'guide.':.5,'it.':1.0,'thirty-five?':.4,'out.':.3}}
-PRE={1:.5,2:.55,3:.6,4:.6,5:.6,6:.6,7:.6,8:.6,9:.6};STING=2.6;ENDC=12;TAIL={1:.7,2:.9,3:.9,4:.9,5:1.8,6:1.8,7:1.2,8:1.2,9:.7};SR=48000
+GAP={1:{'savings.':.9,'short.':.45,'stopped.':.35,'be?':.2},
+2:{'plank.':.15,'bills.':.2,'debts.':.25,'pounds.':.45,'pounds.#2':.25,'hundred.':.45,'months.':.25,'months.#2':.25,'years.':.5,'guide.':.15},
+3:{'plank.':.3,'month.':.2,'underfoot.':.3,'missing.':.35,'card.':.3,'month.#2':.45,'interest.':.7,'short.':.2},
+4:{'get?':.25,'october.':.5,'months.':.3,'holding.':.35,'year.':.3,'year.#2':.4,'them.':.35,'forecast.':.15,'last.':.2},
+5:{'though.':.25,'allowance.':.25,'week.':.25,'month.':.3,'quarter.':.6,'qualify.':.35},
+6:{'long.':.3,'planks.':.35,'unused.':.2,'pounds.':.4,'year.':.5,'november.':.25,'ninety-four.':.4,'year.#2':.6,'used.':.25,'ready.':.35,'side.':.3,'once.':.5},
+7:{'bridge.':.3,'one.':.35,'one.#2':.35,'in.':.35,'carry.':.35},
+8:{'limits.':.25,'move.':.3,'it.':.3,'lot.':.3},
+9:{'comments.':.2,'bills.':.2,'salaried.':.15,'freelance.':.2,'why?':.8,'short.':.2,'bills.#2':.25,'borrowing.':.25,'spare.':.25,'guide.':.25,'it.':.5,'thirty-five?':.2,'out.':.15}}
+PRE={1:.5,2:.55,3:.6,4:.6,5:.6,6:.6,7:.6,8:.6,9:.6};STING=2.6;ENDC=12;TAIL={1:.7,2:.9,3:.9,4:.9,5:1.4,6:1.4,7:1.2,8:1.2,9:.7};SR=48000
 FIX={"jobseeker's":'JH AA B S IY K ER Z','underfoot':'AH N D ER F UH T','salaried':'S AE L ER IY D','freelance':'F R IY L AE N S'}
 t0=0;out={};off={};n9=lambda x:re.sub(r"[^a-z0-9.?,'-]",'',x.lower())
 for n,T in SEC.items():
@@ -43,13 +43,33 @@ for n,T in SEC.items():
     if n==1:out['sting']=[round(t0,3),round(t0+STING,3)];t0+=STING
 t0=np.ceil(t0*30)/30;out['end']=[round(t0,4),round(t0+ENDC,4)];out['off']=off;open('cues.js','w').write('const W='+json.dumps(out)+';');json.dump(out,open('cues_all.json','w'))
 def ts(t):return f'{int(t//3600):02}:{int(t//60)%60:02}:{int(t)%60:02},{int(round(t%1*1000))%1000:03}'
+FIG=[('three hundred and thirty-eight pounds','£338'),('four hundred and fifty-six pounds','£456'),('four hundred and fourteen pounds','£414'),('ninety-five pounds fifty-five','£95.55'),('a hundred and forty-five pounds','£145'),('a hundred and ninety-four','£194'),('five thousand, four hundred pounds','£5,400'),('three thousand, six hundred pounds','£3,600'),('ten thousand, eight hundred','£10,800'),('eighteen hundred pounds','£1,800'),('two hundred pounds','£200'),('six thousand pounds','£6,000'),('fifty pounds','£50'),('three point six per cent','3.6%')]
+def figures(L):
+    o=[];i=0
+    while i<len(L):
+        for p,q in FIG:
+            m=len(p.split());s=' '.join(x[0] for x in L[i:i+m]).lower()
+            if s.rstrip('.,?')==p:o.append([q+s[len(p):],L[i][1],L[i+m-1][2]]);i+=m;break
+        else:o.append(L[i]);i+=1
+    return o
+def fits(t):return len(t)<=42 or any(m.start()<=42 and len(t)-m.start()-1<=42 for m in re.finditer(' ',t))
 C=[]
 for n in SEC:
-    cur=[]
-    for wd in out[n]:
-        cur.append(wd);s=' '.join(q[0] for q in cur)
-        if re.search(r'[.?:]$',wd[0]) or (len(s)>44 and wd[0].endswith(',')) or len(s)>66:C.append(cur);cur=[]
-    if cur:C.append(cur)
+    L=figures(out[n]);S=[];cur=[]
+    for w_ in L:
+        cur.append(w_)
+        if re.search(r'[.?:]$',w_[0]):S.append(cur);cur=[]
+    i=0
+    while i<len(S): # very short sentences share a caption with the next one
+        if i+1<len(S) and len(' '.join(q[0] for q in S[i]))<22 and fits(' '.join(q[0] for q in S[i]+S[i+1])) and S[i+1][0][1]-S[i][-1][2]<1:S[i:i+2]=[S[i]+S[i+1]];continue
+        i+=1
+    for x in S:
+        while x:
+            t=' '.join(q[0] for q in x)
+            if fits(t) and len(t)<=76:C.append(x);break
+            # split at the comma nearest the middle, else at the space nearest the middle
+            best=min(range(1,len(x)),key=lambda k:(abs(len(' '.join(q[0] for q in x[:k]))-len(t)/2)+(0 if x[k-1][0].endswith(',') else 18)+(99 if not fits(' '.join(q[0] for q in x[:k])) else 0)))
+            C.append(x[:best]);x=x[best:]
 with open('E11_full_episode.srt','w') as f:
     for i,c in enumerate(C):
         s=' '.join(q[0] for q in c);e=c[-1][2]+.35

@@ -4,12 +4,18 @@ Status, 28 Dec 2026: full video, thumbnails and publish pack built and checked b
 
 Update, 28 Dec 2026, 11:48 UK: Darran approved the three Shorts. The full video is not approved: he wants a livelier voice. Samples and settings are in `voice-test/`.
 
+Second cut, 28 Dec 2026: at 11:58 UK Darran chose the tone of sample B with the extra words of sample C ("I prefer B, however, I do like the extra words in C. So can we take the tone and the warmth from B but with the flair from c?"). The whole video is re-voiced, re-timed and re-rendered. **Not approved, not yet through QA.** The first cut is commit 34fb98b.
+
+- Voice: `narr.py` (`TAGGED` = as sent, with delivery tags). Runway, Alistair, Eleven v4, stability 0.5, en, one call per section. `takes/`: raw takes; `_notused` ones drifted from sample B. `prep.sh` makes `v1`-`v9.mp3` and slows sections 3, 4, 6 and 7 by 2.5 to 5% (pitch kept) to B's pace. `compare_takes.py` measures takes against B (`pip install praat-parselmouth`).
+- Pauses added after sentences: 23 s in the whole video, down from 50 s.
+- Pictures: same scenes, moved to the new words. Changed: the Shorter and Longer labels leave before the next point, and the "too long" scene opens with its three planks landing.
+
 ## Full video: `full-episode/`
-- `E11_full_episode.mp4` / `.srt`: 5 min 59.8 s, 1920x1080, 30 fps, -16.0 LUFS, peak -1.8 dB. Longest still spell 3.3 s.
+- `E11_full_episode.mp4` / `.srt`: 5 min 43.1 s, 1920x1080, 30 fps, -16.0 LUFS, peak -1.8 dB. Longest still spell 3.1 s.
 - `narr.py`: the words as voiced. `v1`-`v9.mp3`: voice (Runway, Alistair, Eleven v4). `align.py`: pauses, word timings and subtitles.
 - `scenes.js`: every scene and the running order (`RUN`); `frame(t)` draws any moment; `film.html` loads it. `figs.py`, `figs2.py`: every figure, with checks.
-- `check.py`: 10 times a second, tests drawn counts against figures worked out separately, and all text against its card, the frame and other text. The only items it lists are the green post labels sliding up into the frame at 4:31 and 5:32, which is intended.
-- To rebuild: copy `build/` then `full-episode/` to /home/claude/e11, install the three fonts, add chime, music, pop, sting, ticks and whoosh mp3s from branch house-style (house-style/sfx/), `pip install pocketsphinx`, run `figs.py`, `figs2.py`, `align.py`, `shot.py OUT.jpg COLS WIDTH t1 t2 a:b:step` (stills, also writes info.json), `render.py 0 5000 mA.mp4` and `render.py 5000 10793 mB.mp4`, `audio.py`, `level.py`, then join the two parts with `final.f32` (stereo, 48 kHz) using ffmpeg concat. Keep the file under 100 MB.
+- `check.py`: 10 times a second, tests drawn counts against figures worked out separately, and all text against its card, the frame and other text. The only items it lists are the green post labels sliding up into the frame at 4:18 and 5:17, which is intended.
+- To rebuild: copy `build/` then `full-episode/` to /home/claude/e11, install the three fonts, add chime, music, pop, sting, ticks and whoosh mp3s from branch house-style (house-style/sfx/), `pip install pocketsphinx`, run `figs.py`, `figs2.py`, `prep.sh`, `align.py`, `shot.py OUT.jpg COLS WIDTH t1 t2 a:b:step` (stills, also writes info.json), `render.py 0 5100 mA.mp4` and `render.py 5100 10294 mB.mp4`, `audio.py`, `level.py`, then join the two parts with `final.f32` (stereo, 48 kHz) using ffmpeg concat. Keep the file under 100 MB.
 - `thumbnails/`: A, B and C (1280x720 to upload, 1920x1080 masters); `thumbs.py OUT BUILD_FOLDER` redraws them. `publish_pack.md`: titles, description, chapters, tags, pinned comment, settings, big moments.
 - Settled: the FCA's other 58 is 49 who could cover 3 months or more and 8 who didn't know (published bands are rounded). It is on screen at 0:14.
 

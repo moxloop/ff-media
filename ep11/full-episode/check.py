@@ -7,7 +7,9 @@ sticker=(s,x,y,z,k,r,c,g,f,w,p)=>{if(k>0){X.save();X.translate(x,y);TX.push(['st
 title=(t,a,l,x,y,z,c)=>{l.forEach((q,i)=>{const s=typeof q=='string'?q:q[0];if(t>=a+i*.12){X.save();X.translate(x,y+i*z*1.13);TX.push(['ttl',s,99,99,fr(meas(s,z)+z*.34,z)]);X.restore()}});pf(t,a,l,x,y,z,c)};
 hand=(s,x,y,z,k,r,c,al)=>{if(k>0){X.save();X.translate(x,y);TX.push(['hnd',s,99,99,fr(meas(s,z,V,700),z*.8)]);X.restore()}ph(s,x,y,z,k,r,c,al)};
 note2=L=>{TX.push(['note',L[0],99,99,[48,1066-16-34*L.length,48+Math.max(...L.map(s=>meas(s,26,I,600)))+50,1066]]);pn(L)}}'''
-CR=(1000,0,0,0)
+W=json.load(open('cues_all.json'))
+import re
+def cu(s,w,n=1):return [q[1] for q in W[str(s)] if re.sub("[^a-z'-]",'',q[0].lower())==w][n-1]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--allow-file-access-from-files']);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('file:///home/claude/e11/film.html');I=g.evaluate('boot2()');g.evaluate(JS);RUN=[r[0] for r in I['RUN']]
     L=[]
@@ -20,17 +22,17 @@ from collections import Counter;C=Counter()
 for l in L:
     s=l.get('sc');C[s]+=1;sl=any(0<=l['t']-r<.55 for r in RUN)
     if s=='A':T(l['l']+l['r']+l['tr']==100,l,'100 people')
-    if s=='A' and l['t']>12:T(l['l']==42 and l['r']==58,l,'42/58')
-    if s=='B1' and l['t']>47:T(l['c']==5,l,'five bills')
+    if s=='A' and l['t']>cu(1,'stop'):T(l['l']==42 and l['r']==58,l,'42/58')
+    if s=='B1' and l['t']>cu(2,'debts')+.4:T(l['c']==5,l,'five bills')
     if s=='B2':
-        for n,c,m in l['lg']:T(c<=n and m<=9*n,l,'planks')
-        if l['t']>72:T(l['lg']==[[1,1,9],[3,3,27],[6,6,54]],l,'months')
-    if s=='C':T(l['h']==l['n']<=456,l,'heap');T(l['t']<107 or l['h']==456,l,'456')
-    if s=='D':T(l['t']<120.5 or l['c']==[55,17,28],l,'100 out of work');T(l['t']<133 or l['n']==6,l,'6 planks')
+        for n,k_,m in l['lg']:T(k_<=n and m<=9*n,l,'planks')
+        if l['t']>cu(2,'years',2)+.4:T(l['lg']==[[1,1,9],[3,3,27],[6,6,54]],l,'months')
+    if s=='C':T(l['h']==l['n']<=456,l,'heap');T(l['t']<cu(3,'interest')+.7 or l['h']==456,l,'456')
+    if s=='D':T(l['t']<cu(4,'here')+1.4 or l['c']==[55,17,28],l,'100 out of work');T(l['t']<cu(4,'six',2)+.9 or l['n']==6,l,'6 planks')
     if s=='E':T(abs(l['j']-95.55*52/12/1800)<1e-4,l,'jsa scale')
     if s=='E2':T(3<=l['m']<=3.9,l,'stretch')
-    if s=='F':T(l['on']<=145 and l['off']<=49,l,'coins');T(l['t']<219 or (l['on'],l['off'])==(145,49),l,'145+49')
-    if s=='F2':T(l['a']==l['n']<=456 and l['b']==l['m']<=50,l,'two piles');T(l['t']<244.5 or (l['n'],l['m'])==(456,50),l,'456/50')
+    if s=='F':T(l['on']<=145 and l['off']<=49,l,'coins');T(l['t']<cu(6,'ninety-four')+.6 or (l['on'],l['off'])==(145,49),l,'145+49')
+    if s=='F2':T(l['a']==l['n']<=456 and l['b']==l['m']<=50,l,'two piles');T(l['t']<cu(6,'fifty',2)+.7 or (l['n'],l['m'])==(456,50),l,'456/50')
     if not sl:
         B=[]
         for k,x,dw,dh,f in l['tx']:

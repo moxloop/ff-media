@@ -1,9 +1,9 @@
 import numpy as np,json,subprocess,re
 SR=48000;I=json.load(open('info.json'));N=int(I['DUR']*SR);W=json.load(open('cues_all.json'))
 def load(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
-v=np.zeros(N)
+v=np.zeros(N);lv=lambda x:np.sqrt((x[abs(x)>.01]**2).mean());SECS=[np.fromfile(f'n{n}.f32',np.float32).astype(float) for n in W['off']];REF=np.median([lv(x) for x in SECS])  # every section at the same voice level
 for n,o in W['off'].items():
-    x=np.fromfile(f'n{n}.f32',np.float32).astype(float);i=int(o*SR);m=min(len(x),N-i);v[i:i+m]+=x[:m]
+    x=np.fromfile(f'n{n}.f32',np.float32).astype(float);x*=REF/lv(x);i=int(o*SR);m=min(len(x),N-i);v[i:i+m]+=x[:m]
 s=np.zeros(N);rng=np.random.default_rng(1);T=lambda d:np.arange(int(d*SR))/SR
 def put(a,t,g):
     i=int(max(t,0)*SR);n=min(len(a),N-i)
