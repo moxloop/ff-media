@@ -2,6 +2,8 @@
 
 Status, 28 Dec 2026: full video, thumbnails and publish pack built and checked by the video maker, ready for QA. Darran approved the idea and five key pictures (10:24 UK) and waived the separate first-3-minutes stop for this episode. He has not approved the first 3 minutes, the finished video or anything public. Planned: Thu 14 Jan 2027, 16:00 UK.
 
+Update, 28 Dec 2026, 11:48 UK: Darran approved the three Shorts. The full video is not approved: he wants a livelier voice. Samples and settings are in `voice-test/`.
+
 ## Full video: `full-episode/`
 - `E11_full_episode.mp4` / `.srt`: 5 min 59.8 s, 1920x1080, 30 fps, -16.0 LUFS, peak -1.8 dB. Longest still spell 3.3 s.
 - `narr.py`: the words as voiced. `v1`-`v9.mp3`: voice (Runway, Alistair, Eleven v4). `align.py`: pauses, word timings and subtitles.
