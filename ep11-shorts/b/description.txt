@@ -1,0 +1,18 @@
+Three months without pay is £5,400 of bills in this example. Savings cover one month. The other two, £3,600, go on a credit card. Paying it back over a year takes 12 payments of £338: £4,056 in all. Laid end to end, the payments run past what was borrowed. The extra £456 is interest, so two missing months cost about two and a quarter.
+
+Watch the full episode: [E11 LINK]
+
+Example assumptions
+- Essential bills of £1,800 a month, one month saved, and no other income, redundancy pay or benefits. An example, not a typical or suggested amount.
+- Card rate of 25.09% a year (monthly rate 1.2509^(1/12) less 1), repaid in 12 equal monthly payments, with no fees.
+- The sum starts when £3,600 is owed and the first payment is made one month later. Interest charged while pay is still stopped is left out and would add to the cost.
+- A different rate, or a longer or shorter time to repay, changes the total.
+- The planks, the card and the payments are drawn to scale: £456 is about a quarter of one month's bills.
+
+Sources
+- Card rate: Bank of England quoted household interest rates, credit cards (series IUMCCTL): https://www.bankofengland.co.uk/statistics
+- All other figures are Figures Forward calculations from the example above.
+
+The narration is an AI-generated voice. General information only, not financial advice.
+
+#ukmoney #emergencyfund #creditcard

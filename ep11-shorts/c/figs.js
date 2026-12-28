@@ -1,0 +1,1 @@
+const F={"g": [55, 17, 28], "past": 45},AMT=[[["fifty-five"], "55"], [["seventeen"], "17"], [["twenty-eight"], "28"], [["forty-five"], "45"]];
