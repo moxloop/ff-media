@@ -1,0 +1,1 @@
+const F2={"could": 49, "dk": 8, "gap": 50, "stretch": 3.9};
