@@ -69,15 +69,17 @@ function rolling(t){const a=age2(t),bx=bxOf(t),r=R(vs(a)),yAt=world(t,a,bx),sl=s
 function core(t,x,y,s,k){if(k<=0)return;const q=R(F.paid)*s*back(k);at(x,y,()=>{X.save();sh(12,4,'#10203088');X.beginPath();X.arc(0,0,q+5,0,7);X.fillStyle='#fff';X.fill();X.restore();X.beginPath();X.arc(0,0,q,0,7);X.fillStyle=ORG;X.fill();X.beginPath();X.arc(0,0,q,0,7);tex();if(k>.5){txt('£24,000',0,-10,52*s*back(k),A,INK);txt('paid in',0,34*s,27*s,I,INK,'center',600)}})}
 const LX=338,RX=712,RL=R(F.late)*S2,RT=RM*S2;
 function finale(t){const a=65,z=io(P(t,C.now-.1,.8)),land=C.top-.02;world(t,a,540);
+ // everything here clears as the end card comes in, so nothing is left half covered
+ alpha(1-P(t,C.full-.12,.2),()=>{
  const rl=io(P(t,C.now+.1,.95)),xl=mix(-220,LX,rl),xr=mix(1300,RX,rl),yB=G-RL;
  if(rl>0){shadow(xl,G+4,RL*.82);ball(xl,yB,RL,(xl-LX)/RL);shadow(xr,G+4,RL*.82);ball(xr,yB,RL,(xr-RX)/RL)}
  const pk=out(P(t,C.now+.45,.4));if(pk>0){alpha(pk,()=>{shadow(150,G+4,34,.2);shadow(524,G+4,34,.2);person(STAND,150,G+8+(1-pk)*30,236);person(PB,524,G+8+(1-pk)*30,236)})}
  // this ball lifts, waits, and drops on top
  const hy=G-2*RL-RT-70,ty=G-2*RL-RT+10,k=P(t,land-.3,.3),y=k>0?mix(hy,ty,k*k)-(t>land?9*Math.abs(Math.sin((t-land)*12))*Math.exp(-(t-land)*7):0):hy+5*Math.sin(t*3.2),x=mix(540,mix(525,LX,io(P(t,C.has-.1,Math.max(.2,land-.32-C.has+.1)))),z),yy=mix(G-RM,y,z),s=mix(1,S2,z);
  if(z<.5)shadow(540,G+4,RM*.8*(1-z*2),.28*(1-z*2));ball(x,yy,RM*s,mix(0,-.25,z));alpha(1-P(t,C.now-.1,.25),()=>{core(t,x,yy,1,1)});
- lab(x,yy,mix(260,196,z),mix(110,92,z),-.015,back(P(t,C.now+.1,.35))*(1+.07*pulse(t,C.hs,.8)),[['£138,752',-15,52,A,GOLD],['first 10 years',25,24,I,INK,600]],9);
+ lab(x,yy,mix(260,196,z),mix(110,124,z),-.015,back(P(t,C.now+.1,.35))*(1+.07*pulse(t,C.hs,.8)),[['£138,752',-28,52,A,GOLD],['from the first',14,24,I,INK,600],['10 years',42,24,I,INK,600]],9);
  const lk=back(P(t,C.same-.1,.35));for(const q of[LX,RX])lab(q,yB+6,206,92,.012,lk,[['SAME SAVINGS',-15,36,A,INK],['from 35 to 65',24,25,I,INK,600]],6);
- const sk=back(P(t,C.now+.8,.3));lab(276,G+74,300,62,-.012,sk,[['STARTED AT 25',2,40,A,INK]],4,'#FFBC68');lab(652,G+74,300,62,.012,sk,[['STARTED AT 35',2,40,A,INK]],8)}
+ const sk=back(P(t,C.now+.8,.3));lab(276,G+74,300,62,-.012,sk,[['STARTED AT 25',2,40,A,INK]],4,'#FFBC68');lab(652,G+74,300,62,.012,sk,[['STARTED AT 35',2,40,A,INK]],8)})}
 function endCard(t){const e=t-C.full,u=out(P(e,0,.25));if(u<=0)return;X.save();X.globalAlpha=u;X.translate(CX,790);X.scale(.95+.05*u,.95+.05*u);X.translate(-CX,-790);
  pc(CX,790,660,1040,CARD,31,10);at(CX,272,()=>{X.fillStyle='#E9DFA8cc';X.fillRect(-80,-16,160,34)},-.04);at(CX,392,()=>{pc(0,0,540,134,INK,3);X.drawImage(logo,-230,-46.7,460,93.4)},-.014);
  txt('STARTING AT 25',CX,548,80);hl(CX,646,meas('OR STARTING AT 35?',78)+22,86,'#FFBC68',out(P(e,.3,.35)));txt('OR STARTING AT 35?',CX,648,78);sticker('WATCH THE FULL EPISODE',CX,762,46,back(P(e,.6,.35)),-.015);
@@ -87,7 +89,7 @@ function draw(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.drawImage(BG,0,0)
  if(t<C.now-.1){const[x,y]=rolling(t);if(t>C.small-.1){core(t,x,y,1,P(t,C.small-.08,.4));lab(x,y-163,236,96,.012,back(P(t,C.rest,.35)),[['£114,752',-16,56,A,GRN],['growth',26,28,I,INK,600]],11)}}else finale(t);
  strip();if(gone<1)alpha(1-gone,()=>{example();tag();
  head(t,-1,RW[0]+.05,'HOW DOES £24,000','BECOME £138,752?',{z:92,a1:-1,a2:-1,h2:C.q138});
- board(t,a,P(t,RW[1]-.35,.25)*(1-P(t,C.now-.15,.2)));
+ board(t,a,P(t,RW[1],.2)*(1-P(t,C.now-.15,.2)));
  title(t,RW[1]-.35,C.at-.05,'£200 A MONTH, ROLLED IN',C.two);
  title(t,C.at-.02,C.but-.05,'NO MORE MONEY GOES IN',C.no);
  title(t,C.but-.02,C.big-.1,'IT KEEPS ON ROLLING',null,88);
