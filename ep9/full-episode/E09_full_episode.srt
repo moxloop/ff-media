@@ -1,0 +1,400 @@
+1
+00:00:00,500 --> 00:00:02,480
+Here are two piles of money.
+
+2
+00:00:02,520 --> 00:00:07,470
+The same £200 a month, and the same
+growth, both counted at sixty-five.
+
+3
+00:00:07,720 --> 00:00:11,340
+One is worth £305,000.
+
+4
+00:00:11,550 --> 00:00:17,090
+The other? £166,000. The only
+difference is the start.
+
+5
+00:00:17,130 --> 00:00:19,370
+Twenty-five, or thirty-five.
+
+6
+00:00:19,680 --> 00:00:23,960
+Now, starting early did mean
+paying in £24,000 more.
+
+7
+00:00:24,190 --> 00:00:27,520
+But the gap is nearly £139,000.
+
+8
+00:00:27,850 --> 00:00:29,920
+So where did all the rest come from?
+
+9
+00:00:33,420 --> 00:00:35,620
+Let's build them from the ground up.
+
+10
+00:00:35,880 --> 00:00:38,890
+Five payments of £200 make one bundle:
+
+11
+00:00:38,930 --> 00:00:40,420
+£1,000.
+
+12
+00:00:40,760 --> 00:00:44,230
+Two imaginary savers each invest
+that two hundred a month,
+
+13
+00:00:44,270 --> 00:00:45,840
+until they're sixty-five.
+
+14
+00:00:45,880 --> 00:00:49,880
+In our example, it grows
+by 5% a year, after fees.
+
+15
+00:00:49,990 --> 00:00:52,560
+That's an example, not a forecast.
+
+16
+00:00:52,780 --> 00:00:57,380
+So, off we go! At twenty-five,
+only one of them has started.
+
+17
+00:00:57,800 --> 00:01:03,200
+By thirty-five, she's paid in
+£24,000, and has about £31,000.
+
+18
+00:01:03,240 --> 00:01:05,560
+Nice, but hardly a fortune.
+
+19
+00:01:06,040 --> 00:01:10,680
+Now he joins in. From here on,
+they both pay in exactly the same.
+
+20
+00:01:10,840 --> 00:01:13,440
+So you'd expect the gap
+to stay the same too.
+
+21
+00:01:13,480 --> 00:01:17,940
+But watch. At forty-five, it's £51,000.
+
+22
+00:01:18,310 --> 00:01:21,030
+At fifty-five, £84,000.
+
+23
+00:01:21,430 --> 00:01:26,070
+And at sixty-five? Nearly £139,000.
+
+24
+00:01:27,290 --> 00:01:29,610
+So what's inside that gap?
+
+25
+00:01:29,930 --> 00:01:33,920
+Let's turn every bundle that came
+from her first ten years orange.
+
+26
+00:01:34,640 --> 00:01:36,230
+And lift them out.
+
+27
+00:01:37,090 --> 00:01:40,390
+What's left is 166 bundles.
+
+28
+00:01:40,740 --> 00:01:42,910
+The very same pile as his.
+
+29
+00:01:43,460 --> 00:01:46,440
+So the whole gap is just ten
+years of early payments,
+
+30
+00:01:46,480 --> 00:01:48,630
+and everything they grew into.
+
+31
+00:01:49,180 --> 00:01:51,160
+Twenty-four bundles went in.
+
+32
+00:01:51,520 --> 00:01:53,980
+By thirty-five, they were thirty-one.
+
+33
+00:01:54,270 --> 00:01:56,900
+Then, with nothing added, fifty-one.
+
+34
+00:01:57,290 --> 00:02:04,660
+Eighty-four. And 139. That's nearly
+six pounds back for every pound.
+
+35
+00:02:05,880 --> 00:02:07,850
+How does money do that?
+
+36
+00:02:08,040 --> 00:02:10,370
+Because growth earns growth.
+
+37
+00:02:10,680 --> 00:02:14,230
+In the first year, growth adds just £56.
+
+38
+00:02:14,480 --> 00:02:16,320
+A couple of handfuls of coins.
+
+39
+00:02:16,650 --> 00:02:20,900
+But it stays in the pot, so the next
+year there's a little more to grow.
+
+40
+00:02:21,120 --> 00:02:22,920
+And a little more after that.
+
+41
+00:02:23,470 --> 00:02:28,250
+By the fortieth year, growth adds £14,800.
+
+42
+00:02:28,350 --> 00:02:31,900
+In one year! It's the same 5%.
+
+43
+00:02:31,940 --> 00:02:34,340
+It's just working on a much bigger pile.
+
+44
+00:02:34,680 --> 00:02:36,090
+And here's the twist.
+
+45
+00:02:36,280 --> 00:02:38,760
+Start one year later, at twenty-six,
+
+46
+00:02:38,800 --> 00:02:41,890
+and it isn't that tiny first
+year that drops off the end.
+
+47
+00:02:42,080 --> 00:02:44,090
+It's the giant last one.
+
+48
+00:02:44,890 --> 00:02:48,510
+That's about £17,000 less at sixty-five.
+
+49
+00:02:49,760 --> 00:02:52,210
+Now, here's a strange race.
+
+50
+00:02:52,640 --> 00:02:55,750
+Say the early starter
+stops at thirty-five.
+
+51
+00:02:55,790 --> 00:02:59,110
+Ten years of payments,
+then nothing, ever again.
+
+52
+00:02:59,500 --> 00:03:02,920
+The late starter pays in
+for the full thirty years.
+
+53
+00:03:03,240 --> 00:03:06,700
+So that's twenty-four bundles
+in, against seventy-two.
+
+54
+00:03:06,820 --> 00:03:10,500
+Three times as much. And at sixty-five?
+
+55
+00:03:10,940 --> 00:03:17,700
+139, against 166. The thirty
+years of payments still win.
+
+56
+00:03:17,790 --> 00:03:21,610
+But three times the money in
+made a pile only a fifth bigger.
+
+57
+00:03:23,330 --> 00:03:25,810
+So what would it take to catch up?
+
+58
+00:03:26,250 --> 00:03:32,350
+To reach the same £305,000 from
+thirty-five, £200 a month won't do it.
+
+59
+00:03:32,610 --> 00:03:40,280
+It takes £367. That's £167 more,
+every month, for thirty years.
+
+60
+00:03:40,800 --> 00:03:44,490
+In total, the early
+starter pays in £96,000.
+
+61
+00:03:44,740 --> 00:03:47,870
+Catching up takes £132,000.
+
+62
+00:03:48,410 --> 00:03:51,480
+The money is doing the job
+that time did for her.
+
+63
+00:03:53,130 --> 00:03:56,510
+Of course, plenty of people
+can't start at twenty-five.
+
+64
+00:03:56,800 --> 00:04:00,910
+Rent, children and debts all come
+along, and that's nobody's fault.
+
+65
+00:04:01,360 --> 00:04:04,400
+But look what happens when
+we slide the start along.
+
+66
+00:04:04,740 --> 00:04:10,740
+Start at forty-five, and £48,000 paid
+in still grows to about £82,000.
+
+67
+00:04:11,340 --> 00:04:12,750
+And look at the orange.
+
+68
+00:04:12,970 --> 00:04:17,170
+Even here, the first ten years make
+more of the pile than the last ten.
+
+69
+00:04:17,810 --> 00:04:21,450
+So the fair comparison isn't with
+somebody else's twenty-five.
+
+70
+00:04:21,750 --> 00:04:25,650
+It's starting now, against
+starting later, at any age.
+
+71
+00:04:27,100 --> 00:04:29,290
+Now, the honest limits.
+
+72
+00:04:29,610 --> 00:04:32,340
+Real investments don't
+grow in a neat line.
+
+73
+00:04:32,530 --> 00:04:35,110
+They can fall, sometimes for years.
+
+74
+00:04:35,570 --> 00:04:37,980
+And 5% is only our example.
+
+75
+00:04:38,230 --> 00:04:42,080
+At 3%, the gap is about £69,000.
+
+76
+00:04:42,430 --> 00:04:48,450
+At seven, £281,000. The pattern
+holds, but the size doesn't.
+
+77
+00:04:48,920 --> 00:04:50,830
+These are future pounds, too.
+
+78
+00:04:51,160 --> 00:04:53,350
+If prices rise by 2% a year,
+
+79
+00:04:53,390 --> 00:04:59,580
+£305,000 in forty years buys
+about what £138,000 buys today.
+
+80
+00:05:00,390 --> 00:05:04,960
+And a cash buffer, and clearing
+expensive debts, usually come first.
+
+81
+00:05:06,410 --> 00:05:08,420
+Now, one for the comments.
+
+82
+00:05:08,640 --> 00:05:12,990
+Should schools teach this one chart,
+before anyone leaves at eighteen?
+
+83
+00:05:13,240 --> 00:05:15,190
+Yes or no, and why?
+
+84
+00:05:16,350 --> 00:05:21,830
+So, in short. The same £200 a
+month, started ten years apart.
+
+85
+00:05:22,050 --> 00:05:28,180
+£24,000 more went in. Nearly
+£139,000 more came out.
+
+86
+00:05:28,420 --> 00:05:32,220
+And that whole gap was the
+first ten years, left to grow.
+
+87
+00:05:32,740 --> 00:05:36,190
+Time is the one part nobody can buy back.
+
+88
+00:05:36,860 --> 00:05:40,480
+Next time: how does a pension
+pot turn into an income?
+
+89
+00:05:40,720 --> 00:05:43,180
+Subscribe to see that one drawn out.
+
+90
+00:05:43,310 --> 00:05:45,480
+Thanks for watching Figures Forward.
+
