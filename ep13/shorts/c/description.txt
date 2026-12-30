@@ -1,0 +1,16 @@
+One machine sells one box: a year of living. At 65 it takes 15 coins. Prices rise a little each year, and by 80 the same box takes nearly 22. That is why, in this example, a pension income of £15,000 a year has to grow to £21,724 just to buy the same things.
+
+Watch the full episode: [E13 LINK]
+
+Example assumptions
+- £15,000 a year at 65, before tax, rising with prices at an example 2.5% a year. That is 15 yearly rises by age 80.
+- £15,000 x 1.025 fifteen times = £21,724, which is £6,724 (about 45%) more.
+- The first rise adds £375. The fifteenth adds £530, because each rise is worked out on top of the last.
+- The coins are drawn to scale: 1 coin = £1,000. The last coin is only part used.
+- 2.5% is an example, not a forecast. Real prices rise faster in some years and slower in others.
+
+Source: all figures are Figures Forward calculations from the example above.
+
+The narration is an AI-generated voice. General information only, not financial advice.
+
+#ukmoney #pensions #inflation
