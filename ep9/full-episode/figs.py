@@ -10,6 +10,7 @@ e,l=Y[40],Y[30];gap=e-l;assert (round(e),round(l),round(gap))==(305204,166452,13
 alone=[loop(0,0,.05,0)]+[Y[10]*(1+.05/12)**(120*j) for j in range(4)];assert abs(alone[4]-gap)<1e-6   # the first ten years, left alone, ARE the gap
 assert [round(q) for q in alone[1:]]==[31056,51150,84245,138752] and [round(Y[10*j+10]-Y[10*j]) for j in range(4)]==[31056,51150,84245,138752]
 g=[Y[k]-Y[k-1]-2400 for k in range(1,41)];assert round(g[0])==56 and round(g[39])==14791 and round(Y[40]-Y[39])==17191
+assert round(g[39]/g[0])==265
 c=e/(pot(360)/200);assert round(c,2)==366.72 and round(c)==367 and round(360*c)==132018 and abs(loop(360,c)-e)<1e-6
 assert round(Y[20])==82207 and Y[20]-Y[10]>Y[10] and 1.19<l/gap<1.21 and 5.7<gap/24000<5.8
 g3=pot(480,200,.03)-pot(360,200,.03);g7=pot(480,200,.07)-pot(360,200,.07);assert (round(g3),round(g7))==(68665,280968)

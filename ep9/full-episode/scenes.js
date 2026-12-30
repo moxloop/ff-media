@@ -76,7 +76,7 @@ function sC(t){bg(t,[640,520,430,SKY],[1330,560,400,WARM]);ground(862);const c={
  ptag(t,q3.whole+.1,XR,418,500,132,[[comma(F.gap),76,A,ORT],['her first ten years, grown',28,I,FOOT]],{r:-.01,s:8,p:q3.grew});
  alpha(1-P(t,q3.whole-.4,.2),()=>stk(t,q3.very-.05,'THE SAME PILE',640,ly-60,48,{c:GRN}))});
  LOG={sc:'C',c,mv};
- if(t<q3.turn-.2)T1(t,W.s3[0]+.3,[['WHAT’S INSIDE THE GAP?',HLO]],104,1000,120);else if(t<q3.lift-.1){T1(t,q3.turn-.2,['ORANGE = MONEY FROM'],88);T1(t,q3.her-.1,[['HER FIRST TEN YEARS',HLO]],92,1000,214)}
+ if(t<q3.turn-.2)T1(t,W.s3[0]+.3,[['WHAT’S INSIDE THE GAP?',HLO]],104,1000,120);else if(t<q3.lift-.1){T1(t,q3.turn-.2,['ORANGE = MONEY FROM'],88);T1(t,q3.turn-.1,[['HER FIRST TEN YEARS',HLO]],92,1000,214)}
  else if(t<q3.left-.2)T1(t,q3.lift-.1,[['LIFT THEM OUT',HLO]],100,1000,92);else if(t<q3.whole-.2)T1(t,q3.left-.2,['TAKE THEM AWAY, AND',['BOTH PILES MATCH',HLG]],78,1000,92);else T1(t,q3.whole-.15,['THE WHOLE GAP IS',['TEN EARLY YEARS, GROWN',HLO]],90)}
 ev(W.s3[0],'whoosh');for(let i=0;i<14;i++)ev(q3.turn+i*(q3.or-q3.turn)/14,'tick',.6);ev(q3.or,'chime',.5);ev(q3.lift,'whoosh',.9);ev(q3.left+.1,'marker',.9);ev(q3.very,'pop',.7);ev(q3.whole+.15,'thud',1);ev(q3.whole+.2,'pop',.5);
 // ---- C2  the same 24 bundles, ten years at a time
@@ -94,9 +94,9 @@ ev(TC2,'whoosh');JA.forEach((a,i)=>{for(let x=a;x<JB[i];x+=.12)ev(x,'thud',.22);
 const q4=Q(4,{how:'how',bec:'because',gr:'growth',earns:'earns',gr2:['growth',2],in:'in',first:'first',year:'year',adds:'adds',fs:'fifty-six',coup:'couple',coins:'coins',but:'but',stays:'stays',pot:'pot',next:'next',little:'little',and:'and',little2:['little',2],by:'by',fort:'fortieth',adds2:['adds',2],fourt:'fourteen',one:['one',1],its:"it's",same:'same',five:'five',just:['just',2],much:'much',big:'bigger',and2:['and',2],twist:'twist',start:'start',one2:['one',2],late:'later',ts:'twenty-six',isnt:"isn't",tiny:'tiny',drops:'drops',its3:["it's",3],giant:'giant',last:'last',sev:'seventeen',less:'less',sf:'sixty-five'});
 const TD2=q4.stays-.5,TD3=q4.and2-.35;
 function sD1(t){bg(t,[600,560,430,WARM]);ground(900);let n=0;cam(t,W.s4[0],TD2+.5,()=>{const lift=8*Math.sin(t*1.6);
- pop(t,W.s4[0]+.35,k=>at(600,890+lift,()=>sprite('hands',0,0,620,{}),.006*Math.sin(t*1.3),k));
- n=Math.floor(lin(t,[[q4.adds-.1,0],[q4.fs+.55,56.01]]));if(n>0){heapC(600,745+lift,n,900,560,64);glints(t,600,745+lift,Math.max(n,20),900,560);if(n<56)for(let j=0;j<6;j++){const u=(t*2+j/6)%1;coin(600+(rnd(j+Math.floor(t*2+j/6)*13)()-.5)*120,mix(330,640,u*u),50,Math.floor(t*15+j)%8)}}
- if(t<q4.in-.1){const s=['£','GROWS','£','GROWS'];for(let j=0;j<5;j++){const a=t*.9+j*1.2566;at(1370+230*Math.cos(a),610+170*Math.sin(a),()=>X.drawImage(FACE.grn,-48,-48,96,96),.2*Math.sin(a),out(P(t,q4.bec+j*.1,.3)))}stk(t,q4.gr2-.1,'AND AROUND AGAIN',1370,610,46,{c:GRN})}
+ pop(t,W.s4[0]+.35,k=>at(600,905+lift,()=>sprite('hands',0,0,510,{}),.006*Math.sin(t*1.3),k));
+ n=Math.floor(lin(t,[[q4.adds-.1,0],[q4.fs+.55,56.01]]));if(n>0){heapC(600,788+lift,n,740,460,53);glints(t,600,788+lift,Math.max(n,20),740,460);if(n<56)for(let j=0;j<6;j++){const u=(t*2+j/6)%1;coin(600+(rnd(j+Math.floor(t*2+j/6)*13)()-.5)*120,mix(390,700,u*u),44,Math.floor(t*15+j)%8)}}
+ if(t<q4.in-.1){const s=['£','GROWS','£','GROWS'];for(let j=0;j<5;j++){const a=t*.9+j*1.2566;at(1390+330*Math.cos(a),610+185*Math.sin(a),()=>X.drawImage(FACE.grn,-48,-48,96,96),.2*Math.sin(a),out(P(t,q4.bec+j*.1,.3)))}stk(t,q4.gr2-.1,'AND AROUND AGAIN',1390,610,46,{c:GRN})}
  ptag(t,q4.first-.1,1390,480,620,110,[['£2,400 PAID IN',70]],{r:-.01});ptag(t,q4.fs-.2,1390,640,620,150,[['+ £'+n+' GROWTH',84,A,DGRN],['1 coin = £1',28,I,FOOT]],{r:.012,s:7,p:q4.coins})});
  LOG={sc:'D1',n};if(t<q4.in-.1){T1(t,W.s4[0]+.25,['HOW DOES MONEY DO THAT?'],100,1000,120);T1(t,q4.gr-.1,[['GROWTH EARNS GROWTH',HLG]],110,1000,244)}else T1(t,q4.in-.1,['YEAR 1:',['A COUPLE OF HANDFULS',HLG]],100,1000,130)}
 ev(W.s4[0],'whoosh');ev(W.s4[0]+.4,'pop',.5);ev(q4.bec,'whoosh',.5);ev(q4.gr2,'pop',.6);ev(q4.first,'pop',.5);for(let a=q4.adds;a<q4.fs+.5;a+=.05)ev(a,'clink',.6);ev(q4.fs,'pop',.6);
@@ -104,12 +104,12 @@ ev(W.s4[0],'whoosh');ev(W.s4[0]+.4,'pop',.5);ev(q4.bec,'whoosh',.5);ev(q4.gr2,'p
 const CX=i=>150+i*39.5,CB=850,GH=470/F.g[39]; // px per £
 const YA=i=>i==0?q4.stays-.1:i==1?q4.next-.1:i==2?q4.little2-.1:mix(q4.by-.35,q4.fourt-.15,Math.pow((i-3)/36,.8));
 function strip(x,w,y,h,c1,c2){if(h<.5)return;X.fillStyle='#0f121833';X.fillRect(x+5,y+4,w,h-2);X.fillStyle=c1;X.fillRect(x,y,w,h);if(h>10){X.fillStyle='#ffffff30';X.fillRect(x+3,y+3,5,h-3);X.fillStyle=c2;X.fillRect(x+w-5,y,5,h)}}
-function sD2(t){bg(t,[1450,520,420,'rgba(80,200,140,.34)']);ground(CB);let n=0;cam(t,TD2,TD3+.5,()=>{for(let i=0;i<40;i++){const k=back(P(t,YA(i),.25));if(k<=0)continue;n++;const h=F.g[i]*GH;strip(CX(i),33,CB-h*k-(i<3?0:0),h*k,'#2f9d63','#1F7A4F');if(h<10){X.fillStyle=DGRN;X.fillRect(CX(i),CB-Math.max(3,h),33,Math.max(3,h))}}
+function sD2(t){bg(t,[1450,520,420,'rgba(80,200,140,.34)']);ground(CB);let n=0;cam(t,TD2,TD3+.5,()=>{for(let i=0;i<40;i++){const k=back(P(t,YA(i),.25));if(k<=0)continue;n++;const h=F.g[i]*GH;strip(CX(i),33,CB-h*k,h*k,'#2f9d63','#1F7A4F');if(n>=40||t>q4.fourt){const g=1-Math.abs(i-(((t-q4.fourt)%2.2)/2.2*52-6))/4;if(g>0){X.fillStyle=`rgba(225,255,235,${.6*g})`;X.fillRect(CX(i),CB-h*k,33,h*k)}}if(h<10){X.fillStyle=DGRN;X.fillRect(CX(i),CB-Math.max(3,h),33,Math.max(3,h))}}
  const j=Math.max(0,n-1),v=F.g[j];
  if(n>0&&n<4){const x=CX(j)+16;for(let i=0;i<n;i++)ptag(t,YA(i),CX(i)+16+150+i*330,CB-190-i*0,300,84,[['YEAR '+(i+1)+': +£'+Math.round(F.g[i]),44,A,DGRN]],{r:i%2?.012:-.012,s:i+3});for(let i=0;i<n;i++)arrow(CX(i)+16+110+i*330,CB-142,CX(i)+18,CB-14,P(t,YA(i)+.15,.3),INK,0)}
  else{ptag(t,YA(0),320,CB-190,320,84,[['YEAR 1: +£56',46,A,DGRN]],{r:-.012,s:3});arrow(290,CB-142,CX(0)+18,CB-14,1,INK,0)}
  if(n>=4){const y=CB-v*GH,tx=Math.min(CX(j)-60,1430);tag(clamp(tx,480,1400),Math.max(332,y-20),430,84,[['YEAR '+n+': +'+comma(v),48,A,DGRN]],{r:.008,s:9})}
- stk(t,q4.its-.05,'THE SAME 5%',760,560,54,{c:INK,fg:'#fff',p:q4.five});
+ stk(t,q4.one-.1,'ABOUT 265 TIMES YEAR 1',732,634,44,{c:GRN,p:q4.one+.9});stk(t,q4.its-.05,'THE SAME 5%',760,560,54,{c:INK,fg:'#fff',p:q4.five});
  if(t>q4.much-.2){ptag(t,q4.much-.2,440,475,400,84,[['5% OF A SMALL PILE',42]],{r:-.01,s:5});ptag(t,q4.big-.1,945,440,400,84,[['5% OF A BIG PILE',46,A,DGRN]],{r:.01,s:6});}
  for(const [i,s] of[[0,'YEAR 1'],[9,'YEAR 10'],[19,'YEAR 20'],[29,'YEAR 30'],[39,'YEAR 40']])if(t>YA(i))stk(t,YA(i)+.05,s,CX(i)+17,900,30,{f:O,w:600})});
  LOG={sc:'D2',n,v:F.g[Math.max(0,n-1)]};if(t<q4.by-.2){T1(t,TD2+.25,['GROWTH ADDED EACH YEAR'],96,1000,120);hnd(t,TD2+.8,'it stays in the pot, so there’s more to grow',1000,226,56)}else T1(t,q4.by-.15,['YEAR 40 ADDS',[comma(F.g[39])+' ON ITS OWN',HLG]],96,960,112)}
@@ -131,11 +131,11 @@ const q5=Q(5,{now:'now',race:'race',say:'say',stops:'stops',tt:'thirty-five',ten
 function sE(t){bg(t,[640,520,430,WARM],[1330,560,400,SKY]);ground(862);const c={};const k=io(P(t,q5.sf-.2,q5.tn-q5.sf+.4)),e0=24*P(t,q5.race-.2,q5.years-q5.race),l0=72*P(t,q5.late-.1,q5.full-q5.late+1),g=k>0,e=g?mix(24,F.gap/1000,k):e0,l=g?mix(72,L30,k):l0,mv=(k>0&&k<1)||(e0<24&&e0>0)||(l0<72&&l0>0);cam(t,W.s5[0],W.s5[1]+.4,()=>{
  const fk=t>q5.fifth-.4;if(fk)alpha(P(t,q5.fifth-.4,.3),()=>gapBox(XL,GY,Math.round(F.gap/1000),NB,{t,c:BLT,fill:'rgba(23,138,253,.12)'}));
  const a=wall(XL,GY,e,{k:()=>'bo',fall:mv?8:0}),b=wall(XR,GY,l,{fall:mv?8:0});c.e=a.bo||0;c.l=b.bb||0;
- const age=k>0?mix(35,65,k):35;folk(t,aged(AF,k>0?age:35),235,GY+8,400);folk(t,aged(AM,k>0?age:35),1690,GY+8,400,{flip:true});
- if(k>0){for(const [x,n,s] of[[XL,24,'PAID IN'],[XR,72,'PAID IN']]){const y=GY-WR(n)*W70*ST-10;X.save();X.strokeStyle=INK;X.lineWidth=6;X.setLineDash([18,12]);X.beginPath();X.moveTo(x-300,y);X.lineTo(x+300,y);X.stroke();X.restore();stk(t,q5.sf,'PAID IN: '+comma(n*1000),x+(n==24?150:160),n==24?GY-22:y+30,25,{f:O,w:600})}}
+ const age=k>0?65:35;folk(t,aged(AF,k>0?age:35),235,GY+8,400);folk(t,aged(AM,k>0?age:35),1690,GY+8,400,{flip:true});
+ if(k>0){for(const [x,n,s] of[[XL,24,'PAID IN'],[XR,72,'PAID IN']]){const y=GY-WR(n)*W70*ST-10;X.save();X.strokeStyle=INK;X.lineWidth=6;X.setLineDash([18,12]);X.beginPath();X.moveTo(x-300,y);X.lineTo(x+300,y);X.stroke();X.restore();stk(t,q5.sf,'PAID IN: '+comma(n*1000),x,n==24?GY-22:y+34,31,{f:O,w:600})}}
  stk(t,q5.stops-.1,'STOPS AT 35',235,440,42,{c:ORG,r:-.03,p:q5.noth});stk(t,q5.pays-.1,'PAYS FOR 30 YEARS',1690,440,36,{c:'#96CAFF',r:.03});
- const f=(x,o,a0,v,i,col,s)=>ptag(t,a0,x,930,470,90,[[k>=1?comma(v):comma(Math.round(i)*1000)+(k>0?'':' PAID IN'),k>0?70:58,A,col]],{r:o,s,p:s==3?q5.tn:q5.ss});f(XL,-.012,q5.race,F.gap,e,ORT,3);f(XR,.012,q5.late,F.Y[30],l,BLT,5);
- if(k>0)at(955,430,()=>ageCard(0,0,Math.floor(mix(35,65,k)+1e-6),.7),0,1);
+ const f=(x,o,a0,v,i,col,s)=>ptag(t,a0,x,930,470,90,[[k>=1?comma(v):(k>0?'+ GROWTH':comma(Math.round(i)*1000)+' PAID IN'),k>0?70:58,A,col]],{r:o,s,p:s==3?q5.tn:q5.ss});f(XL,-.012,q5.race,F.gap,e,ORT,3);f(XR,.012,q5.late,F.Y[30],l,BLT,5);
+ if(k>0)pop(t,q5.sf-.2,z=>at(955,430,()=>ageCard(0,0,65,.7),0,z));
  if(t>q5.noth&&k<=0)hnd(t,q5.noth,'then £0 a month',XL,700,64,-.02,ORT)});
  LOG={sc:'E',c,k,e0,l0};
  if(t<q5.so-.1){T1(t,W.s5[0]+.25,['A STRANGE RACE'],104,1000,116);if(t>q5.stops)T1(t,q5.stops,[['10 YEARS OF PAYMENTS, OR 30?',HLO]],78,1000,222)}else if(t<q5.sf-.3)T1(t,q5.so-.1,['24 BUNDLES IN, AGAINST 72',['3 TIMES AS MUCH',HLO]],92);else if(t<q5.but-.1){T1(t,q5.sf-.3,['BOTH AT 65'],96,1000,112);if(t>q5.win-1.6)T1(t,q5.win-1.6,[['30 YEARS STILL WINS',HLG]],92,1000,218)}else T1(t,q5.but-.1,['3 TIMES THE MONEY IN,',['ONLY A FIFTH MORE OUT',HLO]],92)}
@@ -181,7 +181,7 @@ function sG2(t){bg(t,[1130,480,420,SKY]);ground(RB-6);const s0=SA(t),s=Math.roun
  else T1(t,q7.so-.05,[t<q7.now-.2?'THE FAIR COMPARISON':'STARTING NOW, OR LATER'],92,1000,104)}
 ev(TG2,'whoosh');for(let i=0;i<20;i++)ev(q7.slide+i*(q7.along+1-q7.slide)/20,'tick',.7);ev(q7.fe-1,'pop',.5);ev(q7.et,'chime',.5);ev(q7.or-.05,'pop',.7);ev(q7.last-.15,'pop',.6);for(let i=0;i<14;i++)ev(q7.tf2+i*.12,'tick',.6);for(let i=0;i<8;i++)ev(q7.now+.5+i*.13,'tick',.6);ev(q7.age,'chime',.5);
 // ================= H  the honest limits =================
-const q8=Q(8,{now:'now',hon:'honest',lim:'limits',real:'real',grow:'grow',neat:'neat',line:'line',fall:'fall',some:'sometimes',years:'years',and:'and',five:'five',only:'only',ex:'example',three:'three',sn:'sixty-nine',seven:'seven',eo:'eighty-one',pat:'pattern',size:'size',these:'these',fut:'future',if:'if',rise:'rise',two:['two',2],three2:['three',2],forty:'forty',buys:'buys',what:'what',te:'thirty-eight',today:'today',and2:['and',4],cash:'cash',buf:'buffer',exp:'expensive',debts:'debts',usu:'usually',first:'first'});
+const q8=Q(8,{now:'now',hon:'honest',lim:'limits',real:'real',grow:'grow',neat:'neat',line:'line',fall:'fall',some:'sometimes',years:'years',and:'and',five:'five',only:'only',ex:'example',three:'three',sn:'sixty-nine',seven:'seven',eo:'eighty-one',pat:'pattern',size:'size',these:'these',fut:'future',if:'if',rise:'rise',two:['two',2],three2:['three',2],forty:'forty',buys:'buys',what:'what',te:'thirty-eight',today:'today',and2:['and',5],cash:'cash',buf:'buffer',exp:'expensive',debts:'debts',usu:'usually',first:'first'});
 const TH2=q8.and-.4,TH3=q8.these-.4,TH4=q8.and2-.4;
 const WOB=(()=>{const r=rnd(17);r();let v=0;const L=[0];for(let i=1;i<=80;i++){let d=.021+(r()-.5)*.085;if(i>22&&i<30)d=-.05;if(i>52&&i<58)d=-.075;v=Math.max(0,v+d);L.push(v)}const m=L[80];return L.map(q=>q/m)})();
 function sH1(t){bg(t,[960,560,440,SKY]);const x0=330,x1=1590,yb=850,H=520;cam(t,W.s8[0],TH2+.5,()=>{pc(960,585,1420,640,CARD,14,14,5);X.strokeStyle='#0f121822';X.lineWidth=2;for(let i=1;i<6;i++){X.beginPath();X.moveTo(x0-40,yb-i*90);X.lineTo(x1+40,yb-i*90);X.stroke()}

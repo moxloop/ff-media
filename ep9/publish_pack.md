@@ -6,12 +6,13 @@ Nothing here is approved. Nothing is uploaded or scheduled. Upload file: branch 
 
 1. Start Investing at 25 or 35? The 10-Year Head Start, Drawn Out
 2. Start at 25 or Start at 35: the 10-Year Head Start in One Chart
-3. £24,000 More In, £138,752 More Out: What an Early Start Does
+3. What a 10-Year Head Start Could Be Worth: a £200-a-Month Example
 
-**Thumbnails** (two different ideas; recommended: A, with B as the second in Test & Compare)
+**Thumbnails** (three different ideas for Test & Compare; recommended: A)
 
 - A, the number: “10-YEAR HEAD START, £138,752 MORE AT 65”, the orange first ten years lifted off the pile.
 - B, the comparison: “SAME £200 A MONTH”, a tall pile “FROM 25” beside a short one “FROM 35”, drawn in proportion (11 rows to 6).
+- C, flat vector with no people: “START AT 25 OR 35?”, “£24,000 MORE IN”, “£138,752”, stamp “MORE OUT AT 65”, and an hourglass of coins.
 
 **Description**
 
@@ -51,7 +52,7 @@ The narration is an AI-generated voice. General information only, not financial 
 #ukmoney #investing #compoundgrowth
 ```
 
-**Tags:** start investing at 25 or 35, start investing early, compound growth, compound interest explained, investing for beginners uk, 200 a month investing, investing uk, figures forward
+**Tags:** start investing early, compound interest explained, 25 or 35 investing, investing uk, figures forward
 
 **Pinned comment:** Should schools teach this one chart before anyone leaves at 18? Yes or no, and why?
 
@@ -59,4 +60,4 @@ The narration is an AI-generated voice. General information only, not financial 
 
 **Big moments for the Analyst:** 0:21 the £24,000 fills only part of the gap; 1:35 the first ten years lifted out; 1:49 24 bundles become 139; 2:13 56 coins in two hands; 2:23 forty years of growth to scale; 2:42 the last year drops off; 3:09 139 against 166; 3:33 £367 counted in notes; 4:01 the start slides to 45; 4:27 honest limits; 5:06 comment question; 5:46 end card.
 
-**Check before upload:** the next-video line promises how a pension pot turns into an income (E13), so that has to be the next long video, Thu 28 Jan.
+**Check before upload:** the next-video line promises how a pension pot turns into an income (E13). E13 is proposed for Thu 4 Feb 2027, and no long video is planned for Thu 28 Jan, so E13 has to be the next long video.

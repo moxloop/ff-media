@@ -35,6 +35,7 @@ for l in L:
     if s=='D2' and t>cu(4,'fourteen')+.3:T(l['n']==40 and round(l['v'])==round(Y[40]-Y[39]-2400),l,'40 years')
     if s=='E' and cu(5,'full')+1<t<cu(5,'sixty-five')-.3:T((c['e'],c['l'])==(24,72),l,'24/72')
     if s=='E' and l['k']>=1:T((c['e'],c['l'])==(139,166),l,'139/166')
+    if s=='H4':T(t>cu(8,'thirty-eight')+1.5,l,'jar scene too early')
     if s=='F' and t>cu(6,'sixty-seven')+2:T((l['a'],l['b'])==(10,20),l,'notes')
     if s=='F2' and t>cu(6,'thirty-two')+.6:T((l['a'],l['b'])==(96,132),l,'96/132')
     if s=='G2':y=65-l['s'];T(c['b']==round(Y[y-10]/1000) and c['b']+c['o']==round(Y[y]/1000),l,'start age pile')
