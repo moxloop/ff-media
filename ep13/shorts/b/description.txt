@@ -1,0 +1,17 @@
+Two £250,000 pension pots pay the same income and take the same two bad years: down 20%, then down 10%. In this example, the pot hit at 65 runs out at 78. The pot hit at 80 runs out at 84. With no bad years, it would be 85. The candles show the money left, and the pieces knocked off show what each fall took.
+
+Watch the full episode: [E13 LINK]
+
+Example assumptions
+- £250,000 at 65. £15,000 taken at the start of each year, rising 2.5% a year, before tax.
+- Growth of 5% a year after fees, except the two bad years. An example, not a forecast. Investments can fall as well as rise.
+- “Runs out at 78” means 78 is the first age the pot can't pay the full year's income.
+- Bad years at 65 and 66: the falls take £64,262. Bad years at 80 and 81: the falls take £25,972, because the pot is down to £122,435 by then.
+- Left out: tax, tax-free cash, the State Pension and any other income.
+- Candle heights and the pieces knocked off are drawn to scale.
+
+All figures are Figures Forward calculations from the example above.
+
+The narration is an AI-generated voice. General information only, not financial advice.
+
+#ukmoney #pensions #retirement
