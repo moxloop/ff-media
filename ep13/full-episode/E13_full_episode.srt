@@ -1,0 +1,528 @@
+1
+00:00:00,500 --> 00:00:05,170
+Here's a pension pot.
+£250,000, at sixty-five.
+
+2
+00:00:05,470 --> 00:00:07,880
+And here's its job: to pay an income,
+
+3
+00:00:07,920 --> 00:00:10,450
+every year, for as long as it's needed.
+
+4
+00:00:10,760 --> 00:00:14,160
+Take £15,000 a year, rising with prices,
+
+5
+00:00:14,200 --> 00:00:17,550
+and in our example the pot
+runs out at eighty-five.
+
+6
+00:00:17,920 --> 00:00:20,540
+Take £20,000? Seventy-nine.
+
+7
+00:00:20,780 --> 00:00:23,660
+Take £12,500, and it's ninety-one.
+
+8
+00:00:23,990 --> 00:00:26,340
+Same pot, twelve years apart.
+
+9
+00:00:26,740 --> 00:00:29,350
+So how does a pot turn into an income?
+
+10
+00:00:29,440 --> 00:00:31,840
+And what decides how long it lasts?
+
+11
+00:00:35,390 --> 00:00:37,170
+There are two main routes.
+
+12
+00:00:37,460 --> 00:00:41,830
+Route one: swap the pot for a
+guaranteed income, for life.
+
+13
+00:00:42,070 --> 00:00:43,890
+That's called an annuity.
+
+14
+00:00:44,230 --> 00:00:45,810
+You hand the money to an insurer,
+
+15
+00:00:45,850 --> 00:00:48,760
+and it pays you every year,
+however long you live.
+
+16
+00:00:49,060 --> 00:00:50,190
+It's certain.
+
+17
+00:00:50,230 --> 00:00:53,150
+But once it's bought, it
+usually can't be changed,
+
+18
+00:00:53,190 --> 00:00:55,770
+and it normally leaves less to pass on.
+
+19
+00:00:56,390 --> 00:01:00,530
+Route two: leave the pot invested,
+and draw an income from it.
+
+20
+00:01:00,620 --> 00:01:02,400
+That's called drawdown.
+
+21
+00:01:02,680 --> 00:01:05,940
+It's flexible, and anything
+left over can be passed on.
+
+22
+00:01:06,210 --> 00:01:08,080
+But nothing is guaranteed.
+
+23
+00:01:08,120 --> 00:01:10,210
+If it runs out, it's out.
+
+24
+00:01:10,690 --> 00:01:12,620
+Plenty of people mix the two.
+
+25
+00:01:12,840 --> 00:01:15,840
+And usually, as much as a
+quarter can come out tax-free,
+
+26
+00:01:15,880 --> 00:01:18,860
+within a cap, with the
+rest taxed as income.
+
+27
+00:01:19,300 --> 00:01:21,650
+Our example leaves the pot whole.
+
+28
+00:01:21,870 --> 00:01:25,410
+Take cash out first, and the same
+income would run out sooner.
+
+29
+00:01:26,560 --> 00:01:29,870
+So let's follow drawdown,
+one year at a time.
+
+30
+00:01:30,170 --> 00:01:34,350
+Here are 250 coins, each worth £1,000.
+
+31
+00:01:34,650 --> 00:01:36,980
+On day one, fifteen come out.
+
+32
+00:01:37,280 --> 00:01:39,140
+That's the first year's income.
+
+33
+00:01:39,370 --> 00:01:44,650
+The rest stays invested, and in our
+example it grows by 5%, after fees.
+
+34
+00:01:44,930 --> 00:01:46,900
+That's about twelve coins back.
+
+35
+00:01:47,240 --> 00:01:48,950
+Fifteen out, twelve in.
+
+36
+00:01:48,990 --> 00:01:52,710
+Not bad! But prices don't stand still.
+
+37
+00:01:52,820 --> 00:01:56,370
+So each year, the income goes up by 2.5%.
+
+38
+00:01:56,630 --> 00:02:02,480
+By eighty, it takes nearly £22,000 to
+buy what £15,000 bought at the start.
+
+39
+00:02:03,050 --> 00:02:06,580
+More comes out every year,
+and less is left to grow.
+
+40
+00:02:06,930 --> 00:02:08,790
+The pot shrinks slowly.
+
+41
+00:02:09,170 --> 00:02:10,560
+Then quickly.
+
+42
+00:02:10,990 --> 00:02:14,120
+And at eighty-five, there
+are twenty-four coins left,
+
+43
+00:02:14,160 --> 00:02:16,510
+and the year needs nearly twenty-five.
+
+44
+00:02:16,810 --> 00:02:21,030
+So close! But that's where
+the full income stops.
+
+45
+00:02:22,580 --> 00:02:24,510
+Now let's change the growth.
+
+46
+00:02:24,770 --> 00:02:28,170
+Our £15,000 a year is 6% of the pot.
+
+47
+00:02:28,450 --> 00:02:32,500
+If the pot grows by 5%, it
+runs out at eighty-five.
+
+48
+00:02:32,840 --> 00:02:37,480
+At 3%, eighty-two. At seven, ninety-three.
+
+49
+00:02:38,100 --> 00:02:41,220
+Now the lower income, £12,500.
+
+50
+00:02:41,380 --> 00:02:45,760
+That's eighty-five, ninety-one,
+or still paying past a hundred.
+
+51
+00:02:46,240 --> 00:02:48,310
+And the higher one, £20,000?
+
+52
+00:02:48,410 --> 00:02:51,740
+Seventy-seven, seventy-nine,
+or eighty-two.
+
+53
+00:02:52,440 --> 00:02:53,890
+Now look closely.
+
+54
+00:02:54,170 --> 00:02:56,450
+The biggest income, with the best growth,
+
+55
+00:02:56,490 --> 00:02:59,910
+still runs out before the
+smallest income with the worst.
+
+56
+00:03:00,600 --> 00:03:02,740
+In this example, how much comes out
+
+57
+00:03:02,780 --> 00:03:05,930
+matters even more than how fast it grows.
+
+58
+00:03:07,380 --> 00:03:10,060
+But how long does the money need to last?
+
+59
+00:03:10,510 --> 00:03:13,230
+At sixty-five, a man in the UK can expect
+
+60
+00:03:13,270 --> 00:03:15,980
+to live to about eighty-five, on average.
+
+61
+00:03:16,410 --> 00:03:18,660
+A woman, to nearly eighty-eight.
+
+62
+00:03:19,120 --> 00:03:21,070
+And those are only averages.
+
+63
+00:03:21,250 --> 00:03:23,560
+Many people live well beyond them.
+
+64
+00:03:24,070 --> 00:03:28,500
+So a plan that stops at eighty-five
+could stop with years still to go.
+
+65
+00:03:29,000 --> 00:03:30,480
+It's like packing for a trip,
+
+66
+00:03:30,520 --> 00:03:33,620
+without knowing if it's
+two weeks, or two months.
+
+67
+00:03:34,980 --> 00:03:37,610
+Now, the risk with the awkward name:
+
+68
+00:03:37,670 --> 00:03:42,760
+sequence risk. It just means
+bad years, at a bad time.
+
+69
+00:03:43,270 --> 00:03:45,030
+Here's our steady pot again.
+
+70
+00:03:45,260 --> 00:03:48,280
+Now give it two bad years,
+right at the start.
+
+71
+00:03:48,560 --> 00:03:52,210
+Down 20%. Then down ten.
+
+72
+00:03:52,740 --> 00:03:56,380
+After that, it's back to
+5%, every single year.
+
+73
+00:03:56,780 --> 00:03:59,650
+When does it run out? Seventy-eight.
+
+74
+00:03:59,860 --> 00:04:01,490
+Seven years sooner!
+
+75
+00:04:02,210 --> 00:04:06,340
+Now take those same two bad years,
+and slide them along to eighty.
+
+76
+00:04:06,700 --> 00:04:09,380
+This time, it runs out at eighty-four.
+
+77
+00:04:09,610 --> 00:04:14,240
+Just one year sooner. Same
+falls, different timing.
+
+78
+00:04:14,570 --> 00:04:15,970
+So why the gap?
+
+79
+00:04:16,400 --> 00:04:21,040
+At sixty-five, the falls hit a full
+pot, while the income keeps coming out.
+
+80
+00:04:21,340 --> 00:04:26,930
+Two years in, there's £155,000
+left, instead of £243,000.
+
+81
+00:04:27,480 --> 00:04:30,670
+And coins that have already
+been spent can't grow back.
+
+82
+00:04:31,090 --> 00:04:34,520
+By eighty, most of the income
+has already been paid.
+
+83
+00:04:36,070 --> 00:04:38,920
+That's why some plans
+build in a bit of give.
+
+84
+00:04:39,270 --> 00:04:41,970
+Taking a little less, after a bad year.
+
+85
+00:04:42,360 --> 00:04:44,810
+Or keeping a year or
+two of income in cash,
+
+86
+00:04:44,850 --> 00:04:47,320
+so nothing has to be sold while it's down.
+
+87
+00:04:47,770 --> 00:04:53,210
+Or starting lower. £10,000
+a year is 4% of our pot.
+
+88
+00:04:53,460 --> 00:04:57,200
+Even at 3% growth, that doesn't
+run out until ninety-one.
+
+89
+00:04:58,650 --> 00:05:00,560
+So here's the real trade.
+
+90
+00:05:00,970 --> 00:05:03,200
+There are two things nobody knows:
+
+91
+00:05:03,240 --> 00:05:06,440
+what the markets will do,
+and how long we'll live.
+
+92
+00:05:06,880 --> 00:05:09,820
+An annuity hands both of
+those to the insurer.
+
+93
+00:05:10,180 --> 00:05:12,370
+The price is flexibility.
+
+94
+00:05:12,820 --> 00:05:16,880
+Drawdown keeps the flexibility,
+but it keeps both unknowns too.
+
+95
+00:05:17,370 --> 00:05:18,820
+Neither one is better.
+
+96
+00:05:19,030 --> 00:05:20,760
+They answer different worries.
+
+97
+00:05:20,960 --> 00:05:23,160
+Running out, or missing out.
+
+98
+00:05:24,510 --> 00:05:26,750
+Now, the honest limits.
+
+99
+00:05:27,040 --> 00:05:30,240
+This is a simple example, not a forecast.
+
+100
+00:05:30,580 --> 00:05:34,140
+Real growth is never this
+steady, and neither are prices.
+
+101
+00:05:34,530 --> 00:05:38,090
+We've left out tax, any other
+income, and the state pension,
+
+102
+00:05:38,130 --> 00:05:42,060
+which starts at around sixty-seven
+for someone who's sixty-five now.
+
+103
+00:05:42,360 --> 00:05:44,260
+All of those change the picture.
+
+104
+00:05:44,800 --> 00:05:47,900
+And it's a big decision,
+that can be hard to undo.
+
+105
+00:05:48,330 --> 00:05:50,590
+In the UK, there's free, impartial,
+
+106
+00:05:50,630 --> 00:05:53,240
+government-backed guidance on the options.
+
+107
+00:05:54,590 --> 00:05:56,600
+Now, one for the comments.
+
+108
+00:05:56,820 --> 00:05:59,260
+Should pension providers
+have to show how long
+
+109
+00:05:59,300 --> 00:06:02,210
+a pot would last, at
+the income being taken?
+
+110
+00:06:02,560 --> 00:06:04,610
+Yes or no, and why?
+
+111
+00:06:05,700 --> 00:06:11,440
+So, in short. A pot isn't an income,
+and three numbers tell the story.
+
+112
+00:06:11,760 --> 00:06:15,590
+The size of the pot. The
+income, as a percentage of it.
+
+113
+00:06:15,780 --> 00:06:17,700
+And the age it has to reach.
+
+114
+00:06:18,380 --> 00:06:22,370
+£15,000 a year from our pot
+ran out at eighty-five.
+
+115
+00:06:22,620 --> 00:06:25,740
+Two bad years at the start
+made that seventy-eight.
+
+116
+00:06:26,240 --> 00:06:28,760
+So the question isn't only how much.
+
+117
+00:06:28,960 --> 00:06:30,310
+It's how long.
+
+118
+00:06:31,060 --> 00:06:33,490
+Next time: rent, or buy?
+
+119
+00:06:33,880 --> 00:06:36,330
+Subscribe to see that one drawn out.
+
+120
+00:06:36,450 --> 00:06:38,750
+Thanks for watching Figures Forward.
+
