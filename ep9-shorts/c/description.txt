@@ -1,0 +1,16 @@
+Forty stacks of coins on a table. Each stack is what one year adds to a pot at £200 a month. Start one year later and every stack moves along, but age 65 stays put, so the last and biggest stack falls off: £17,191 less at 65.
+
+Watch the full episode: [E09 LINK]
+
+Example assumptions
+- £200 paid in at the end of each month until 65, growing at an example 5% a year after fees, added monthly. No tax, tax relief or employer payments. Figures are rounded to the nearest pound.
+- From 25: £96,000 paid in, £305,204 at 65. From 26: £93,600 paid in, £288,013 at 65. That is £2,400 less paid in and £17,191 less in the pot.
+- The first year adds £2,456: 12 payments of £200 plus £56 of growth. The 40th year adds £17,191, most of it growth on what was already there.
+- The stacks are drawn to scale: 1 coin = £200.
+- 5% is an example, not a forecast. Investments can fall as well as rise, and real growth is not this smooth. The figures are not adjusted for inflation, so £17,191 at 65 would buy less than it does today.
+
+Source: all figures are Figures Forward calculations from the example above.
+
+The narration is an AI-generated voice. General information only, not financial advice.
+
+#ukmoney #investing #compoundgrowth

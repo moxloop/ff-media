@@ -1,0 +1,1 @@
+In this example the first year adds £2,456 and the 40th adds £17,191. Starting at 26 instead of 25 still includes a first year, but there is no 40th before 65. The full episode compares starting at 25 with starting at 35: [E09 LINK]

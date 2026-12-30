@@ -1,0 +1,95 @@
+1
+00:00:00,300 --> 00:00:01,970
+Start one year later,
+
+2
+00:00:01,970 --> 00:00:03,230
+and in this example,
+
+3
+00:00:03,230 --> 00:00:08,050
+there's £17,191 less at 65.
+
+4
+00:00:08,050 --> 00:00:09,060
+Here's why.
+
+5
+00:00:09,060 --> 00:00:12,080
+£200 a month goes in from 25.
+
+6
+00:00:12,080 --> 00:00:13,440
+Each stack is what one
+
+7
+00:00:13,440 --> 00:00:14,580
+year adds.
+
+8
+00:00:14,580 --> 00:00:15,990
+They get bigger as growth
+
+9
+00:00:15,990 --> 00:00:17,360
+earns growth.
+
+10
+00:00:17,360 --> 00:00:19,320
+Now start at 26.
+
+11
+00:00:19,320 --> 00:00:20,580
+Every stack moves along
+
+12
+00:00:20,580 --> 00:00:21,430
+one year,
+
+13
+00:00:21,430 --> 00:00:23,590
+but 65 stays put.
+
+14
+00:00:23,590 --> 00:00:25,180
+The stack that falls off isn't
+
+15
+00:00:25,180 --> 00:00:26,680
+the small one at the start.
+
+16
+00:00:26,680 --> 00:00:27,780
+It's the biggest one,
+
+17
+00:00:27,780 --> 00:00:28,840
+at the end.
+
+18
+00:00:28,840 --> 00:00:30,480
+So a late start doesn't lose
+
+19
+00:00:30,480 --> 00:00:31,610
+the first year.
+
+20
+00:00:31,610 --> 00:00:33,320
+It loses the last.
+
+21
+00:00:33,320 --> 00:00:34,940
+The full episode shows what 10
+
+22
+00:00:34,940 --> 00:00:35,940
+years can do.
+
+23
+00:00:35,990 --> 00:00:37,690
+The narration is an AI-generated voice.
+
+24
+00:00:37,690 --> 00:00:39,690
+General information only, not financial advice.
