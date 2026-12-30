@@ -51,8 +51,8 @@ function world(t,s,k0){
  heap(s.tau);
  if(s.hand>-280)at(TX+off+s.hand,TY+4,()=>{X.save();sh(10,5);X.drawImage(S.hand,-262,-203,272,203);X.restore()})}
 function lab(x,y,w,h,r,k,L,seed=5,col=CARD){if(k<=0)return;at(x,y,()=>{pc(0,0,w,h,col,seed,7,4);for(const[s,yy,z,f,c,wt]of L)txt(s,0,yy,z,f,c,'center',wt||400)},r,k)}
-const EX=['Example: £200 a month until 65. 1 coin = £200.','5% a year after fees, added monthly. Not a forecast.'];
-function example(){pc(CX,1298,652,84,CARD,9,4,3);EX.forEach((s,i)=>txt(s,CX,1281+i*35,25,I,'#22242a','center',600))}
+const EX=['Example, not a forecast: £200 a month until 65.','5% a year after fees, added monthly.','1 coin = £200. Investments can fall.'];
+function example(){pc(CX,1299,652,98,CARD,9,4,3);EX.forEach((s,i)=>txt(s,CX,1270+i*29.5,24.5,I,'#22242a','center',600))}
 const fm=n=>'£'+Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,',');
 function endCard(t){const e=t-C.full,u=out(P(e,0,.25));if(u<=0)return;X.save();X.globalAlpha=u;X.translate(CX,790);X.scale(.95+.05*u,.95+.05*u);X.translate(-CX,-790);
  pc(CX,790,660,1040,CARD,31,10);at(CX,272,()=>{X.fillStyle='#E9DFA8cc';X.fillRect(-80,-16,160,34)},-.04);
@@ -65,21 +65,23 @@ function draw(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.drawImage(BG,0,0)
  const s=state(t),c=cam(t),sx=x=>c.sx+(x-c.fx)*c.z,sy=y=>c.sy+(y-c.fy)*c.z,gone=P(t,C.full-.16,.15),pu=(q,a=.07)=>1+a*pulse(t,q,.6);
  X.save();X.translate(c.sx,c.sy);X.scale(c.z,c.z);X.translate(-c.fx,-c.fy);world(t,s,c.k>0);X.restore();
  strip();if(gone<1)alpha(1-gone,()=>{
- const hook=t<REW+.2,fell=s.tau>.9,main=t>=C.now,late=hook?s.p>.6:main&&s.p>.3;
+ const hook=t<REW+.2,fell=s.tau>.9,main=t>=C.now,late=s.p>.3;
  // age tags on the table edge
  lab(mix(192,sx(TX+SW/2),c.k),sy(TY+17),158,44,0,1*pu(C.s26,.12),[[late?'start at 26':'start at 25',1,27,I,late?D:INK,700]],6);
  // the pot
  let nn=N;if(!hook&&!main){nn=1;while(nn<N&&grow(nn,t)>.5)nn++}const v=fell?F.late:nn===N?F.early:F.add.slice(0,nn).reduce((a,q)=>a+q);
  const kk=hook?1-P(t,REW,.2):back(P(t,TB+.2,.3));
- if(kk>0)lab(296,670,330,196,-.015,kk*(main?pu(FALL+.9):1),[['pot at '+(25+nn),-66,30,I,INK,600],[fm(v),4,82,A,fell?D:INK],[fell?'£2,400 less paid in':'£200 a month',70,27,I,INK,600]],8);
+ const show=fell?back(P(s.tau,.9,.3)):1-P(s.p,.1,.16);   // the start-at-25 pot leaves before the tag says 26; the start-at-26 pot arrives when the stack has landed
+ if(kk>0&&show>0)lab(296,670,330,196,-.015,kk*show,[['pot at '+(25+nn),-66,30,I,INK,600],[fm(v),4,82,A,fell?D:INK],[fell?'£2,400 less paid in':'£200 a month',70,27,I,INK,600]],8);
  // zoomed in on year 1
  const yk=back(P(t,C.each-.05,.3))*(1-P(t,C.big-.3,.2));if(yk>0)lab(630,930,450,190,.012,yk,[['YEAR 1 ADDS £2,456',-46,54,A,INK],['12 payments of £200',18,30,I,INK,600],['+ £56 of growth',60,30,I,DGRN,600]],5);
  // first and last stack
  const fx=TX+SW/2+s.p*SW+78,sm=t>=C.small-.1;
  const fk=main&&t<C.so+9?back(P(t,C.isnt+.15,.3)):0;
  lab(fx+20,924,222,sm?108:74,-.02,fk*pu(C.small),sm?[['first year £2,456',-23,24.5,I,INK,700],['STILL HERE',20,42,A,DGRN]]:[['first year £2,456',0,24.5,I,INK,700]],4);
- const lk=hook?1-P(t,REW,.2):back(P(t,TB+39*.047,.3)),dn=s.tau>0?io(P(s.tau,.1,.75)):0;
- lab(mix(712,722,dn),mix(560,1158,dn),mix(262,270,dn),94,mix(.015,-.015,dn),lk*pu(C.biggest,.13)*pu(C.last,.13),[[fell?'gone: the last year':'the last year adds',-25,25,I,INK,600],['£17,191',17,48,A,D]],9);
+ const lk=hook?1-P(t,REW,.2):back(P(t,TB+39*.047,.3)),up=1-P(s.tau,-.1,.2);
+ if(up>0)alpha(up,()=>lab(712,560,262,94,.015,lk,[['the last year adds',-25,25,I,INK,600],['£17,191',17,48,A,D]],9));
+ if(s.tau>.8)lab(722,1163,270,94,-.015,lk*back(P(s.tau,.8,.3))*pu(C.biggest,.1)*pu(C.last,.1),[['gone: the last year',-25,25,I,INK,600],['£17,191',17,48,A,D]],9);
  if(c.k<.35)alpha(1-c.k/.35,()=>lab(800,TY+17,116,44,0,1*pu(C.s65,.2)*pu(C.s65+.5,.14),[['age 65',1,27,I,INK,700]],7));
  example();tag();
  head(t,-1,C.here-.1,'START 1 YEAR LATER:','£17,191 LESS AT 65',{z:88,a1:-1,a2:-1,h2:HK.e+.5});
