@@ -2,7 +2,7 @@
 import numpy as np,json,subprocess
 SR=48000;I=json.load(open('info.json'));N=int(I['DUR']*SR);PRE=.35
 def load(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
-v=np.zeros(N);x=load('voice.mp3');i=int(PRE*SR);n=min(len(x),N-i);v[i:i+n]=x[:n]
+v=np.zeros(N);x=load('voice.flac');i=int(PRE*SR);n=min(len(x),N-i);v[i:i+n]=x[:n]
 s=np.zeros(N);rng=np.random.default_rng(1);T=lambda d:np.arange(int(d*SR))/SR
 def put(a,t,g):
     i=int(max(t,0)*SR);n=min(len(a),N-i)

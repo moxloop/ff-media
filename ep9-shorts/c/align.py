@@ -1,9 +1,9 @@
-"""Word timings for the narration (voice.mp3 -> cues.js)."""
+"""Word timings for the narration (voice.flac -> cues.js)."""
 import json,wave,re,subprocess
 from pocketsphinx import Decoder
-T="""Start one year later, and in this example, there's seventeen thousand, one hundred and ninety-one pounds less at sixty-five. Here's why. Two hundred pounds a month goes in from twenty-five. Each stack is what one year adds. They get bigger as growth earns growth. Now start at twenty-six. Every stack moves along one year, but sixty-five stays put. The stack that falls off isn't the small one at the start. It's the biggest one, at the end. So a late start doesn't lose the first year. It loses the last. The full episode shows what ten years can do."""
+T="""Start saving one year later, and in this example, there's seventeen thousand, one hundred and ninety-one pounds less at sixty-five. Here's why. Two hundred pounds a month goes in from twenty-five. Each stack is what one year adds. They get bigger as growth earns growth. Now start at twenty-six. Every stack moves along one year, but sixty-five stays put. The stack that falls off isn't the small one at the start. It's the biggest one, at the end. So a late start doesn't lose the first year. It loses the last. The full episode shows what ten years can do."""
 PRE=.35   # silence before the voice
-subprocess.run(['ffmpeg','-v','error','-y','-i','voice.mp3','-ac','1','-ar','16000','v16.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','voice.flac','-ac','1','-ar','16000','v16.wav'],check=True)
 wf=wave.open('v16.wav');pcm=wf.readframes(wf.getnframes())
 w=T.split();toks=[];own=[]
 for i,x in enumerate(w):

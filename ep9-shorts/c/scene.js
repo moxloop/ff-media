@@ -24,10 +24,10 @@ function heap(tau){const k=clamp(tau/TIP),th=ANG*k*k;if(tau<=0)return false;
   if(s<T){const u=s/T,x=x0+(c.tx-x0)*u,y=y0+.5*G*s*s;at(x,y,()=>{X.scale(1,.25+.75*Math.abs(Math.sin(c.ph+s*c.sp)));X.drawImage(F1,-10,-10.5,20,21)},s*c.sp*.5);return}
   const b=(s-T)<.22?14*Math.sin((s-T)/.22*Math.PI):0;at(c.tx,c.ty-CO/2-b,()=>X.drawImage(E2,-9,-CO/2,18,CO),c.r)});return true}
 // ---- timing of the two pushes
-const HK={a:.1,c:.75,e:1.5},M={a:C.now,c:C.s26+.5};   // hook push; main push
+const HK={a:cue('saving')-.45,c:cue('one')-.02,e:cue('one')+.73},M={a:C.now,c:C.s26+.5};   // hook push; main push
 const REW=C.here-.05,CLR=REW+.75;
 function state(t){ // push 0..1, tau since the last stack left, hand x offset
- if(t<REW)return{p:io(P(t,HK.c,HK.e-HK.c)),tau:t-HK.e,hand:t<HK.c?mix(-190,0,out(P(t,HK.a,HK.c-HK.a))):t<2.2?0:mix(0,-300,io(P(t,2.2,.7)))};
+ if(t<REW)return{p:io(P(t,HK.c,HK.e-HK.c)),tau:t-HK.e,hand:t<HK.c?mix(-190,0,out(P(t,HK.a,HK.c-HK.a))):t<HK.e+.7?0:mix(0,-300,io(P(t,HK.e+.7,.7)))};
  if(t<C.now){const k=P(t,REW,.6);return{p:1-io(P(t,REW+.35,.3)),tau:mix(1.75,-.01,io(k)),hand:-400}}
  const go=C.falls-.1,p=.52*io(P(t,C.every,C.but-C.every))+.48*io(P(t,C.stk,go-C.stk));
  return{p,tau:t-go,hand:t<M.c?mix(-190,0,out(P(t,C.now+.1,.8))):t<C.isnt?0:mix(0,-300,io(P(t,C.isnt,.8)))}}
@@ -84,7 +84,7 @@ function draw(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.drawImage(BG,0,0)
  if(s.tau>.8)lab(722,1163,270,94,-.015,lk*back(P(s.tau,.8,.3))*pu(C.biggest,.1)*pu(C.last,.1),[['gone: the last year',-25,25,I,INK,600],['£17,191',17,48,A,D]],9);
  if(c.k<.35)alpha(1-c.k/.35,()=>lab(800,TY+17,116,44,0,1*pu(C.s65,.2)*pu(C.s65+.5,.14),[['age 65',1,27,I,INK,700]],7));
  example();tag();
- head(t,-1,C.here-.1,'START 1 YEAR LATER:','£17,191 LESS AT 65',{z:88,a1:-1,a2:-1,h2:HK.e+.5});
+ head(t,-1,C.here-.1,'START SAVING 1 YEAR LATER:','£17,191 LESS AT 65',{z:88,a1:-1,a2:-1,h2:HK.e+.5});
  head(t,C.here+.1,C.each-.1,'£200 A MONTH','GOES IN FROM 25',{z:88,a2:C.goes-.1,h2:C.goes+.4});
  head(t,C.each-.05,C.big-.2,'EACH STACK IS','WHAT 1 YEAR ADDS',{z:88,h2:C.adds-.5});
  head(t,C.big-.15,C.now-.1,'THE STACKS GET BIGGER','GROWTH EARNS GROWTH',{z:82,a2:C.earns-.6,h2:C.earns});

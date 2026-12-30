@@ -20,7 +20,7 @@ for t,L in R:
     for a in has('age 65'):
         for q in V:
             if q[0] in('£17,191','gone: the last year','the last year adds'):assert q[3]-q[5]*.6>a[3]+22 or q[3]+q[5]*.6<a[3]-22,('labels overlap',t,q)
-    assert not has('General information, not financial advice') or t>33 or has('1 coin = £200. Investments can fall.')
+    assert not has('General information, not financial advice') or t>33.9 or has('1 coin = £200. Investments can fall.')
     age=[int(q[0][7:]) for q in L if q[0].startswith('pot at ')]
     for q in L:
         for m in re.findall(r'£[\d,]*\d',q[0]):
