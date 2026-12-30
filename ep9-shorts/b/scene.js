@@ -54,7 +54,7 @@ function draw(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.drawImage(BG,0,0)
   clock(t);example();
   sticker('+£167 A MONTH',XR-74,888,40,t>=C.thats?back(P(t,C.thats+.1,.35)):0,-.03)});
  strip();if(gone<1)alpha(1-gone,()=>{tag();
- const Q1='START AT 35, NOT 25:',Q2='£367 A MONTH, NOT £200';
+ const Q1='START SAVING AT 35, NOT 25:',Q2='£367 A MONTH, NOT £200';
  head(t,-1,C.in-.1,Q1,Q2,{z:86,a1:-1,a2:-1,h2:.5});
  head(t,C.in-.05,C.one-.1,'WHAT IF BOTH PUT IN','£200 A MONTH?',{z:86,a2:C.both,h2:C.two});
  head(t,C.one-.05,C.by-.1,'ONE STARTS AT 25,','THE OTHER AT 35',{z:86,a2:C.other-.1,h2:C.t35});

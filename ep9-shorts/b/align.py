@@ -1,7 +1,7 @@
 """Word timings for the narration (voice.mp3 -> cues.js)."""
 import json,wave,re,subprocess
 from pocketsphinx import Decoder
-T="""Start ten years later, and matching the same pot takes nearly twice as much a month. In this example, both people put in two hundred pounds a month. One starts at twenty-five. The other, at thirty-five. By sixty-five, the early pot is about three hundred and five thousand pounds. The late one is just over halfway. So rewind to thirty-five, and try a bigger can. To finish level, it takes three hundred and sixty-seven pounds a month. That's a hundred and sixty-seven pounds extra, every month, for thirty years. That's the price of starting ten years later. The full episode puts both starts on one chart."""
+T="""Start saving ten years later, and matching the same pot takes nearly twice as much a month. In this example, both people put in two hundred pounds a month. One starts at twenty-five. The other, at thirty-five. By sixty-five, the early pot is about three hundred and five thousand pounds. The late one is just over halfway. So rewind to thirty-five, and try a bigger can. To finish level, it takes three hundred and sixty-seven pounds a month. That's a hundred and sixty-seven pounds extra, every month, for thirty years. That's the price of starting ten years later. The full episode puts both starts on one chart."""
 PRE=.35   # silence before the voice
 subprocess.run(['ffmpeg','-v','error','-y','-i','voice.mp3','-ac','1','-ar','16000','v16.wav'],check=True)
 wf=wave.open('v16.wav');pcm=wf.readframes(wf.getnframes())
