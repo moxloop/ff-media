@@ -10,7 +10,7 @@ Nothing here is approved. Nothing is uploaded or scheduled. Upload file: branch 
 
 **Thumbnails** (three different ideas for Test & Compare; recommended: A)
 
-- A, the number: “10-YEAR HEAD START, £138,752 MORE AT 65”, the orange first ten years lifted off the pile.
+- A, the number (chosen by Darran, 30 Dec 2026, with the context added at his request): “INVESTING £200 A MONTH” on a dark label, then “10-YEAR HEAD START, £138,752 MORE AT 65”, the orange first ten years lifted off the pile.
 - B, the comparison: “SAME £200 A MONTH”, a tall pile “FROM 25” beside a short one “FROM 35”, drawn in proportion (11 rows to 6).
 - C, flat vector with no people: “START AT 25 OR 35?”, “£24,000 MORE IN”, “£138,752”, stamp “MORE OUT AT 65”, and an hourglass of coins.
 

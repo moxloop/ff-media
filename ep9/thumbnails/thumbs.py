@@ -11,7 +11,7 @@ function mk(){const h=104,w=mark.width*h/mark.height;X.save();sh(16,6);X.fillSty
 // a tower of big bundles, 2 to a row, with a white paper edge
 function tower(x,yb,rows,k,w=236,r=0){at(x,yb,()=>{const h=w*ST;X.save();sh(50,24,'#0a0f14aa');X.fillStyle='#FFFDF6';X.fillRect(-w-14,-rows*h-w*(BR-ST)+4,2*w+28,rows*h+w*(BR-ST)+8);X.restore();X.filter='contrast(1.18) saturate(1.25)';for(let i=0;i<rows;i++)for(const c of[-1,0]){const j=JT[i*2+c+1+7][0]*7;X.drawImage(S[k(i)],4,4,732,305,c*w+j,-(i+1)*h-w*(BR-ST),w,w*BR)}X.filter='none'},r)}
 function A1(){X.drawImage(paper,0,0);blob(1440,560,620,'#59b6f0',2);ground(930);tower(1500,990,6,()=>'bb');tower(1476,990-6*236*ST-84,5,()=>'bo',236,-.045);cut('f25',1075,1010,700);
- at(355,130,()=>sticker('10-YEAR HEAD START',0,0,66,1,-.02,INK,'#fff'));big('£138,752',60,420,232,'#FF7A00');big('MORE AT 65',64,625,170);slip(['for paying in £24,000 more. Example:','£200 a month from 25, not 35, at 5% a','year after fees, added monthly'],66,680,32);mk()}
+ const L1='INVESTING £200 A MONTH',zz=90;at(56+(meas(L1,zz)+zz*.7)/2,106,()=>sticker(L1,0,0,zz,1,-.012,INK,'#fff',A,400,.35));big('10-YEAR HEAD START',64,295,103);big('£138,752',60,532,220,'#FF7A00');big('MORE AT 65',64,720,148);slip(['for paying in £24,000 more. Example:','from 25, not 35, until 65, at 5% a','year after fees, added monthly'],66,762,32);mk()}
 function B1(){X.drawImage(paper,0,0);blob(620,600,520,'#59b6f0',3);blob(1330,640,480,'#ff9c3d',4);ground(925);tower(680,945,11,()=>'bb',196);tower(1245,945,6,()=>'bb',196);cut('f25',255,985,630);cut('m35',1660,985,630,1);
  at(680,338,()=>sticker('FROM 25',0,0,76,1,-.02,GRN));at(1245,555,()=>sticker('FROM 35',0,0,84,1,.02,ORG));big('SAME £200 A MONTH',60,225,190);slip(['Example: until 65, 5% a year after fees, added monthly'],560,985,29);mk()}
 // C: flat vector, no people. Ink, orange glow, one hourglass of coins
@@ -32,6 +32,6 @@ function th(f){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;f();return cv.toDataU
 '''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--allow-file-access-from-files']);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('file:///home/claude/e09/film.html');g.evaluate('boot2()');g.add_script_tag(content=JS)
-    for n in 'ABC':
+    for n in (sys.argv[2] if len(sys.argv)>2 else 'ABC'):
         im=cv2.imdecode(np.frombuffer(base64.b64decode(g.evaluate(f'th({n}1)')),np.uint8),1);v=cv2.GaussianBlur(im,(0,0),1.2);im=cv2.addWeighted(im,1.3,v,-.3,0)
         cv2.imwrite(f'{O}/E09_thumbnail_{n}_master.png',im);cv2.imwrite(f'{O}/E09_thumbnail_{n}_1280.png',cv2.resize(im,(1280,720),interpolation=cv2.INTER_AREA))
