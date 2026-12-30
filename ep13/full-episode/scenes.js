@@ -32,7 +32,7 @@ function sB1(t){bg(t,[330,600,360,SKY],[1450,600,380,PALE]);ground(862);const c=
  if(t>q2.pays)for(let j=0;j<3;j++){const v=((t-q2.pays)*.42+j/3);if(v<1&&j>0&&(t-q2.pays)*.42<1-j/3&&0)continue;const w=v%1;if((t-q2.pays)*.42<j/3)continue;const vv=((t-q2.pays)*.42-j/3)%1;alpha(clamp(vv*8)*clamp((1-vv)*8),()=>stack(mix(1080,1500,vv),892,15,{d:62}))}
  at(1640,340,()=>ageCard(0,0,Math.floor(ag),.72),0,1+.06*pulse(t,q2.pays,.5));
  pop(t,q2.guar-.1,k=>at(1285,665,()=>{sprite('cert',0,0,320,{});txt('INCOME',0,-222,54,A,'#1f4d38');txt('FOR LIFE',0,-166,54,A,'#1f4d38')},-.01,k*(1+.05*pulse(t,q2.cert,.6))));
- stk(t,q2.changed-.5,'USUALLY CAN’T BE CHANGED',395,345,44,{c:CARD,fg:RED,r:-.012});stk(t,q2.less-.2,'LESS TO PASS ON',870,345,44,{c:CARD,fg:RED,r:.012})});
+ stk(t,q2.changed-.5,'USUALLY CAN’T BE CHANGED',378,345,43,{c:CARD,fg:RED,r:-.012});stk(t,q2.less-.6,'NORMALLY LESS TO PASS ON',872,345,36,{c:CARD,fg:RED,r:.012})});
  LOG={sc:'B1',c};if(t<q2.r1-.15)TC(t,W.s2[0]+.25,['TWO MAIN ROUTES'],116,140);else{TC(t,q2.r1-.15,['ROUTE 1: SWAP IT FOR A'],86,104,960);TC(t,q2.guar-.15,[['GUARANTEED INCOME = ANNUITY',HLG]],86,210,960)}}
 ev(W.s2[0],'whoosh',.5);ev(q2.r1,'thud',.7);ev(q2.guar,'paper',2);ev(q2.ann,'chime',.5);for(let i=0;i<20;i++)ev(q2.hand+.1+i*.075,'clink',.8);for(let i=0;i<9;i++)ev(q2.pays+i*.8,'thud',.25);ev(q2.cert,'pop',.6);ev(q2.changed-.45,'marker',.7);ev(q2.less-.15,'marker',.7);
 // ---- B2  route two: drawdown
@@ -77,11 +77,11 @@ function sC2(t){bg(t,[520,560,380,SKY],[1400,560,400,WARM]);ground(862);const c=
  ptag(t,TC2+.8,560,935,520,86,[['£15,000 AT 65',62]],{r:-.01});ptag(t,TC2+1,1370,935,560,86,[[comma(v)+' AT '+(65+y),62,A,ORT]],{r:.01,s:5,p:q3.tt+.5});
  at(960,430,()=>ageCard(0,0,65+y,.8),0,1+.05*pulse(t,q3.eighty,.5));stk(t,q3.nearly-.4,'SAME SHOPPING',540,430,46,{r:-.012});stk(t,q3.nearly-.2,'SAME SHOPPING',1370,430,46,{r:.012})});
  LOG={sc:'C2',c,y};TC(t,TC2+.2,['PRICES DON’T STAND STILL'],96,112,980);TC(t,q3.goes-.1,[['INCOME RISES 2.5% A YEAR',HLO]],92,222,980)}
-ev(TC2,'whoosh');for(let i=0;i<10;i++)ev(TC2+.4+i*.07,'clink',.6);for(let i=1;i<=15;i++)ev(mix(q3.so,q3.tt-.1,i/15),'tick',.7);ev(q3.tt+.5,'chime',.6);
+ev(TC2,'whoosh');for(let i=0;i<10;i++)ev(TC2+.4+i*.07,'clink',.6);for(let i=1;i<=15;i++)ev(mix(q3.so,q3.tt-.1,i/15),'tick',.35);ev(q3.tt+.5,'chime',.6);
 // ---- C3  the pot runs down
 const uC=t=>lin(t,[[q3.more-.1,0],[q3.shr,8],[q3.slow+.3,11],[q3.then-.05,11.6],[q3.quick+.5,17.4],[q3.ef-.15,20]]);
-function sC3(t){bg(t,[300,470,400,SKY],[1430,600,420,WARM]);ground(862);const u=uC(t),c={};cam(t,TC3,W.s3[1]+.4,()=>{Object.assign(c,mainPic(t,R15,u,{fly:t<q3.ef-.2}));flag(t,q3.ef-.15,85,'85',{h:640,p:q3.ef+.4});
- if(t<q3.ef-.1){const i=Math.min(19,Math.floor(u)),r=R15[i];at(1290,360,()=>ageCard(0,0,65+i,.74));ptag(t,TC3+.5,1060,560,420,130,[[comma(r.inc),70,A,ORT],['INCOME THIS YEAR',30,O,FOOT]],{r:-.01});ptag(t,TC3+.65,1530,560,420,130,[[comma(r.pot),70,A,BLT],['IN THE POT',30,O,FOOT]],{r:.01,s:4})}
+function sC3(t){bg(t,[300,470,400,SKY],[1430,600,420,WARM]);ground(862);const u=uC(t),c={};cam(t,TC3,W.s3[1]+.4,()=>{const yi=Math.min(19,Math.floor(u)),run_=t<q3.ef-.15,bl=run_?(t<q3.more-.1?250000:R15[yi].after):R15[20].pot;c.bal=bl;c.yi=yi;Object.assign(c,mainPic(t,R15,u,{fly:t<q3.ef-.2,bal:bl}));flag(t,q3.ef-.15,85,'85',{h:640,p:q3.ef+.4});
+ if(run_&&t>=q3.more-.1){const i=yi,r=R15[i];at(1290,360,()=>ageCard(0,0,65+i,.74));ptag(t,TC3+.5,1060,560,420,130,[[comma(r.inc),70,A,ORT],['INCOME THIS YEAR',30,O,FOOT]],{r:-.01});ptag(t,TC3+.65,1530,560,420,130,[[comma(r.after),70,A,BLT],['LEFT IN THE POT',30,O,FOOT]],{r:.01,s:4})}
  if(t>q3.tf-.3){c.a=stack(1420,650,24*P(t,q3.tf-.2,.8),{d:92,th:11.5});const m=Math.round(25*P(t,q3.needs-.1,.7));for(let i=0;i<m;i++){const y=650-92*.17-i*11.5;X.save();X.strokeStyle=i==24?RED:'#6b5535';X.lineWidth=i==24?6:3;if(i<24)X.setLineDash([7,5]);X.beginPath();X.ellipse(1700,y,40,13,0,0,7);if(i==24){X.fillStyle='#C63A2B55';X.fill()}X.stroke();X.restore()}c.b=m;
   ptag(t,q3.left-.3,1420,705,270,96,[['£24,075',54,A,BLT],['LEFT',25,O,FOOT]],{r:-.01,p:q3.left});ptag(t,q3.needs,1700,705,270,96,[['£24,579',54,A,ORT],['NEEDED',25,O,FOOT]],{r:.01,s:4,p:q3.tv});stk(t,q3.close-.15,'£504 SHORT',1560,312,46,{c:CARD,fg:RED,r:-.02})}});
  LOG={sc:'C3',c,u};if(t<q3.ef-.2){TT(t,TC3+.2,['MORE COMES OUT EACH YEAR,'],84);TT(t,q3.less-.1,[['LESS IS LEFT TO GROW',HLO]],84,210)}else if(t<q3.so2-.1)TT(t,q3.ef-.15,['AT 85, IT CAN’T PAY',['THE WHOLE YEAR',HLO]],88);else TT(t,q3.so2-.1,['SO CLOSE! BUT THE',['FULL INCOME STOPS',HLO]],88)}
@@ -143,8 +143,8 @@ function sF2(t){bg(t,[500,560,400,SKY],[1450,560,380,'rgba(90,120,150,.3)']);gro
  LOG={sc:'F2',c};if(t<q6.give-.1)TC(t,TF2+.2,['MONEY LEFT IN THE POT,',['AT EACH AGE',HLO]],84,102,1000);else if(t<q6.take-.1)TC(t,q6.give-.1,['TWO BAD YEARS,',['RIGHT AT THE START',HLO]],84,102,1000);else if(t<q6.same-.1)TC(t,q6.take-.1,['THE SAME TWO YEARS,',['MOVED TO 80',HLO]],84,102,1000);else TC(t,q6.same-.1,['SAME FALLS,',['DIFFERENT TIMING',HLO]],88,102,1000)}
 ev(TF2,'whoosh');for(let i=0;i<20;i++)ev(TF2+.25+i*.055,'tick',.5);ev(q6.two,'whoosh',.8);ev(q6.twen,'thud',1);ev(q6.ten,'thud',.9);for(let i=0;i<11;i++)ev(q6.after+i*.24,'tick',.6);ev(q6.se-.1,'pop',.9);ev(q6.seven,'marker',.9);ev(q6.slide,'whoosh',.8);for(let i=0;i<15;i++)ev(q6.slide+i*.09,'tick',.6);ev(q6.ef,'pop',.8);ev(q6.one,'chime',.6);
 // ---- F3  two pots, two years in
-function sF3(t){bg(t,[520,560,400,'rgba(90,120,150,.42)'],[1400,560,400,SKY]);ground(862);const c={};const u=lin(t,[[q6.falls,0],[q6.keeps+.6,1],[q6.in-.1,2]]),B=BADK[0],bl=left(B,u),sl=left(R15,u),paid=u<=0?0:u<1?15*clamp(u/.4):15+15*clamp((u-1)/.4);cam(t,TF3,TF4+.5,()=>{
- c.a=pot(t,600,885,1.02,K(bl),{lab:comma(u>=2?bl:K(bl)*1000),lw:270,lc:u>=2?RED:INK});c.b=pot(t,1420,885,1.02,K(sl),{lab:comma(u>=2?sl:K(sl)*1000),lw:270,lc:u>=2?BLT:INK});
+function sF3(t){bg(t,[520,560,400,'rgba(90,120,150,.42)'],[1400,560,400,SKY]);ground(862);const c={};const u=lin(t,[[q6.falls,0],[q6.keeps+.6,1],[q6.in-.1,2]]),B=BADK[0],stp=R=>{if(u<=0)return 250000;if(u>=2)return R[2].pot;const a=R[Math.floor(u)],f=u-Math.floor(u);return f<.55?a.after:a.end},bl=stp(B),sl=stp(R15),paid=u<=0?0:u<1?15:30;cam(t,TF3,TF4+.5,()=>{
+ c.a=pot(t,600,885,1.02,K(bl),{lab:comma(bl),lw:270,lc:u>=2?RED:INK});c.b=pot(t,1420,885,1.02,K(sl),{lab:comma(sl),lw:270,lc:u>=2?BLT:INK});
  const cx=mix(-300,470,out(P(t,q6.falls-.5,.8)));if(t>q6.falls-.5&&t<q6.two2+.4)alpha(1-P(t,q6.two2-.1,.4),()=>{sprite('cloud',cx,425,165,{})});
  at(1010,430,()=>ageCard(0,0,65+Math.floor(u+1e-6),.8),0,1+.05*pulse(t,q6.in-.1,.5));
  const sp=t>q6.coins-.1;c.s1=stack(270,890,paid,{d:96,set:sp?VAR.gy:CN});c.s2=stack(1770,890,paid,{d:96,set:sp?VAR.gy:CN});
@@ -156,7 +156,7 @@ ev(TF3,'whoosh');ev(q6.falls-.3,'whoosh',.7);ev(q6.hit,'thud',.8);for(let i=0;i<
 const PAID80=R15.slice(0,15).reduce((a,r)=>a+r.inc,0),PAIDALL=R15.filter(r=>r.paid).reduce((a,r)=>a+r.inc,0);
 function sF4(t){bg(t,[500,700,380,PALE],[300,470,360,SKY]);ground(862);const c={};cam(t,TF4,W.s6[1]+.4,()=>{Object.assign(c,mainPic(t,R15,lin(t,[[TF4+.1,0],[q6.most+.1,15]]),{fly:t<q6.most}));if(t>q6.most)for(let a=80;a<85;a++)alpha(.35*P(t,q6.most,.4),()=>stack(AX(a),BASE,K(R15[a-65].inc)));
  ptag(t,q6.most,1330,470,760,170,[[comma(PAID80)+' PAID OUT BY 80',74,A,DGRN],['of '+comma(PAIDALL)+' in all, on the steady plan',30,I,FOOT]],{r:-.008,p:q6.paid})});LOG={sc:'F4',c};TT(t,TF4+.15,['AT 80, MOST OF THE INCOME'],82);TT(t,q6.most-.1,[['HAS ALREADY BEEN PAID',HLG]],86,214)}
-ev(TF4,'whoosh');for(let i=0;i<15;i++)ev(TF4+.15+i*.075,'clink',.8);ev(q6.most,'pop',.8);ev(q6.paid,'chime',.5);
+ev(TF4-.1,'whoosh',.5);for(let i=0;i<15;i++)ev(TF4+.15+i*.075,'clink',.3);ev(q6.most,'pop',.8);ev(q6.paid,'chime',.5);
 // ================= G  building in some give =================
 const q7=Q(7,{build:'build',give:'give',taking:'taking',less:'less',after:'after',keep:'keeping',two:'two',cash:'cash',noth:'nothing',sold:'sold',or3:['or',3],start:'starting',lower:'lower',ten:'ten',four:'four',even:'even',three:'three',out:'out',no:'ninety-one'});
 const TG2=q7.ten-.4;
@@ -217,7 +217,7 @@ function sJ2(t){bg(t,[300,470,400,SKY],[1400,600,400,WARM]);ground(862);const c=
  const g=1-P(t,qa.fif-.3,.25);alpha(g,()=>{ptag(t,qa.size-.1,1000,430,470,120,[['1. THE POT',56],['£250,000 HERE',32,O,FOOT]],{r:-.012,c:BL});ptag(t,qa.inc3-.1,1540,430,560,120,[['2. INCOME, AS A %',56],['6% A YEAR HERE',32,O,FOOT]],{r:.01,s:4,c:HLO});ptag(t,qa.age-.1,1290,610,620,120,[['3. THE AGE TO REACH',56],['AVERAGES ARE ONLY A GUIDE',32,O,FOOT]],{r:-.006,s:6,c:HLG})});
  flag(t,qa.ef-.15,85,'85',{h:440,sub:'STEADY 5%',p:qa.ef+.3});flag(t,qa.se-.15,78,'78',{h:440,c:CARD,fg:RED,sub:'BAD START',p:qa.se+.3});});
  LOG={sc:'J2',c,u,bad};if(t<qa.three-.1)TT(t,TJ2+.2,['IN SHORT: A POT',['ISN’T AN INCOME',HLO]],92,108);else if(t<qa.fif-.1)TT(t,qa.three-.1,['THREE NUMBERS',['TELL THE STORY',HLO]],92,108);else if(t<qa.so2-.1)TT(t,qa.fif-.1,['£15,000 A YEAR',['FROM £250,000',HLO]],92,108);else{TT(t,qa.so2-.1,['NOT ONLY HOW MUCH.'],96,108);TT(t,qa.its-.1,[['HOW LONG?',HLO]],120,238)}}
-ev(TJ2,'whoosh');ev(qa.size,'pop',.6);ev(qa.inc3,'pop',.6);ev(qa.age,'pop',.6);for(let i=0;i<20;i++)ev(mix(qa.fif,qa.ef-.2,(i+.5)/20),'clink',.8);ev(qa.ef-.1,'pop',.8);for(let i=0;i<13;i++)ev(mix(qa.two,qa.se-.2,(i+.5)/13),'clink',.8);ev(qa.se-.1,'thud',.8);ev(qa.its,'chime',.6);
+ev(TJ2,'whoosh');ev(qa.size,'pop',.6);ev(qa.inc3,'pop',.6);ev(qa.age,'pop',.6);for(let i=0;i<20;i++)ev(mix(qa.fif,qa.ef-.6,(i+.5)/20),'clink',.45);ev(qa.ef-.15,'pop',.3);for(let i=0;i<13;i++)ev(mix(qa.two,qa.se-.2,(i+.5)/13),'clink',.8);ev(qa.se-.1,'thud',.8);ev(qa.its,'chime',.6);
 // ================= K  next time =================
 function sK(t){bg(t,[620,580,390,SKY],[1370,560,390,WARM]);ground(862);cam(t,TK,TZ+.4,()=>{pop(t,TK+.3,k=>at(560,890,()=>sprx('house',0,0,500,{}),0,k));pop(t,qa.buy-.2,k=>at(1370,860,()=>sprite('key',0,0,400,{r:.03*Math.sin(t*2)}),0,k));stk(t,qa.rent-.05,'RENT?',560,930,70,{c:BL,r:-.012});stk(t,qa.buy-.05,'OR BUY?',1370,930,70,{c:ORG,r:.012});
  if(t>qa.sub)for(let j=0;j<6;j++){const v=(t*.7+j/6)%1;alpha(Math.sin(v*Math.PI),()=>coin(mix(760,1180,v),690-150*Math.sin(v*Math.PI),52,Math.floor(t*10+j)%8))}

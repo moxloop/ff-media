@@ -4,13 +4,15 @@ Status, 30 Dec 2026: full video, subtitles, thumbnails and publish pack built an
 
 Main picture: a glass pot of 250 coins (1 coin = £1,000, counted) paying a stack of coins onto each age of a ruler, 65 to 100. A flag marks the first age the pot can't pay the full year.
 
+QA round 1 fixes, 30 Dec 2026 (first cut: commit 2e763f2): while the years run, the pot's label, its coins and the card at 2:03 now all show what is left after that year's income (72: £196,344), everywhere the pot runs down; the pots at 4:17 step between real balances; the chip at 0:53 reads “NORMALLY LESS TO PASS ON”; the voice is lifted 2 dB, with music and effects lowered, on “by eighty” (1:57, 4:31) and “eighty-five” (6:21). Words, timings and subtitles are unchanged.
+
 ## `full-episode/` (video and every build file)
 - `E13_full_episode.mp4` / `.srt`: 6 min 51.1 s, 1920x1080, 30 fps.
 - `narr.py`: the words as voiced (`TAGGED` = as sent). `v1`-`v10.mp3`: voice, Runway, Alistair, Eleven v4, stability 0.5, en, one take each. `align.py`: pauses, word timings (`cues.js`, `cues_all.json`) and subtitles.
 - `scenes.js`: every scene and the running order (`RUN`); `frame(t)` draws any moment; `film.html` loads it. `kit13.js`: pot, coin stacks, ruler, flags, and the drawdown sum. `lib.js`, `kit7.js`, `kit9.js`: older kit.
 - `figs.py`: every figure, worked out two ways, with checks. `check.py`: 10 times a second, drawn counts against figures and all text against its card, the frame and other text (the 2 faults it lists are labels passing during a slide between scenes).
 - `people13.png`, `sheet13.png`: the two bought pictures; `sprites.py` cuts and tints them into `s_*.png`. Glass, basket, hands, house and envelope pictures are from Episodes 6 to 9.
-- To rebuild: copy this folder to /home/claude/e13, install the three .ttf fonts, add chime, music, pop, sting, ticks and whoosh mp3s from branch house-style (house-style/sfx/), `pip install pocketsphinx`, then `figs.py`, `sprites.py`, `align.py`, `shot.py OUT.jpg COLS WIDTH t1 t2 a:b:step` (stills, writes info.json), `render.py 0 6167 mA.mp4`, `render.py 6167 12333 mB.mp4`, `audio.py`, `level.py`, `join.sh`. This cut was joined with `join_fix.sh` (two short passages drawn again). Keep the mp4 under 100 MB for the file host. `stillness.py`: still spells. `subs.py`: subtitles against the voice.
+- To rebuild: copy this folder to /home/claude/e13, install the three .ttf fonts, add chime, music, pop, sting, ticks and whoosh mp3s from branch house-style (house-style/sfx/), `pip install pocketsphinx`, then `figs.py`, `sprites.py`, `align.py`, `shot.py OUT.jpg COLS WIDTH t1 t2 a:b:step` (stills, writes info.json), `render.py 0 6167 mA.mp4`, `render.py 6167 12333 mB.mp4`, `audio.py`, `level.py`, `join.sh`. Keep the mp4 under 100 MB for the file host. `stillness.py`: still spells. `subs.py`: subtitles against the voice.
 
 ## Others
 - `keys/`: eight key pictures and a contact sheet. `thumbnails/`: A, B and C, 1280x720 to upload and 1920x1080 masters; `thumbs.py OUT` redraws them from the build folder. `publish_pack.md`.

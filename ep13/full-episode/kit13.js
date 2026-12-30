@@ -30,12 +30,13 @@ const FH={w65:1,w80:.97,w95:.89,h65:1,h80:.985,h95:.94};
 const who=(t,k,x,yb,h,o)=>folk(t,k,x,yb,h*FH[k],o);
 // money left in the pot after u years, smooth between birthdays
 const left=(R,u)=>{const i=Math.min(R.length-1,Math.floor(u)),a=R[i];if(!a.paid)return a.pot;const f=u-i;return f<.4?mix(a.pot,a.after,f/.4):mix(a.after,a.end,(f-.4)/.6)};
+const bal=(R,u)=>{const i=Math.min(R.length-1,Math.floor(u+1e-9)),a=R[i];return Math.abs(u-Math.round(u))<1e-6||!a.paid?a.pot:a.after};
 // the main picture: shelf, pot, person, ruler, one stack for every year paid. u = years done
 const PX=292,PY=660;
-function mainPic(t,R,u,o={}){let c={pot:0,st:[]};const n=K(left(R,Math.min(u,R.length-1)));
+function mainPic(t,R,u,o={}){let c={pot:0,st:[]};const B0=o.bal??bal(R,Math.min(u,R.length-1)),n=K(B0);
  // coins in the air, behind the pot and the shelf
  if(o.fly&&u<R.length-1&&u>0){const x1=AX(65+Math.floor(u));for(let j=0;j<7;j++){const q=(t*1.7+j/7)%1,x=mix(PX,x1,q),y=mix(225,BASE-70,q*q)-260*q*(1-q);coin(x,y,42,Math.floor(t*13+j*3)%8)}}
- if(!o.noshelf){plank(PY,30,-60,725);c.pot=pot(t,PX,PY+4,.9,n,{lab:o.lab===undefined?comma(n*1000):o.lab,lc:o.lc,green:o.green});if(o.who!==0)who(t,woman(65+Math.min(u,R.length-1)),612,PY+6,o.fh||360,{})}
+ if(!o.noshelf){plank(PY,30,-60,725);c.pot=pot(t,PX,PY+4,.9,n,{lab:o.lab===undefined?comma(B0):o.lab,lc:o.lc,green:o.green});if(o.who!==0)who(t,woman(65+Math.min(u,R.length-1)),612,PY+6,o.fh||360,{})}
  ruler();for(let a=65;a<=100;a++)ring(AX(a),BASE,46,o.rc||'#4d3a1e',o.rk===undefined?1:clamp(o.rk*36-(a-65)));
  const M=Math.min(R.length,Math.ceil(u-1e-6));for(let i=0;i<M;i++){if(!R[i].paid)break;const q=clamp((u-i)/.55),N=K(R[i].inc),set=o.set||CN;c.st[i]=stack(AX(65+i),BASE,Math.round(N*q),{set});}
  return c}

@@ -38,6 +38,10 @@ for l in L:
     if s=='C1' and t>cu(3,'not')+.8:TT(c['pot']==247,l,'247')
     if s=='C2' and t>cu(3,'twenty-two')+.2:TT((c['a'],c['b'])==(15,22),l,'15 and 22')
     if s=='C3' and t>cu(3,'needs')+1:TT((c['pot'],c['a'],c['b'],c['st'])==(24,24,25,inc(R[15])),l,'85: 24 of 25')
+    if s=='C3' and 'bal' in c:
+        want=R[15][20]['pot'] if t>=cu(3,'eighty-five')-.15 else 250000 if t<cu(3,'more')-.1 else R[15][c['yi']]['after']
+        TT(abs(c['bal']-want)<1e-6 and c['pot']==K(want),l,'pot agrees with card')
+        TT(all(x!='LEFT IN THE POT' for _,x,*r in l['tx']) and sum(x=='£{:,}'.format(int(want+.5)) for _,x,*r in l['tx'])>=(0 if t<cu(3,'more')+.4 or t>cu(3,'eighty-five')-.6 else 1),l,'card text')
     if s=='D' and cu(4,'hundred')<t<cu(4,'higher')-.2:TT(c[:2]==[36,28],l,'lanes')
     if s=='D' and cu(4,'eighty-two',2)+.4<t<cu(4,'look')-.4:TT(c==[36,28,17],l,'three lanes')
     if s=='E':TT(c['st']==inc(R[15]),l,'stacks to 84')
