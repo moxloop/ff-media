@@ -3,12 +3,12 @@
 Status: built, waiting for QA. Not approved, not scheduled, not published. Planned slot on the calendar: Wed 24 Feb 2027, 16:00 UK.
 
 ## Title
-A 1% Charge Adds 2+ Years to Every Doubling
+6% Growth, 1% Charge: 2+ Years Longer to Double
 
 ## Description
 Two jars, £10,000 in each, both growing 6% a year. One has a tap that lets a 1% charge drip out every year. The first doubles in about 12 years. The other takes about 14.4.
 
-After 30 years, the jar with no charge holds £57,435. The jar with the charge holds £43,219, about £14,200 less.
+After 30 years, the jar with no charge holds £57,435. The jar with the charge holds £43,219, about £14,000 less.
 
 Watch the full episode for the quick sum behind it: [E15 LINK]
 
@@ -33,7 +33,7 @@ rule of 72, investment fees explained, 1 percent fee, compound interest, how lon
 How it is worked out: £10,000 growing 6% a year, against the same money with a 1% yearly charge (so 5% a year). By the rule of 72 that is about 12 years to double, or about 14.4. It is an example, not a forecast. The full episode has the sum you can use on any yearly rate: [E15 LINK]
 
 ## Facebook Reel caption
-A 1% yearly charge sounds small. On money growing 6% a year, it adds over two years to every doubling: about 14.4 years instead of 12.
+A 1% yearly charge sounds small. On money growing 6% a year, it adds over two years to every doubling: about 14.4 years to double, not 12.
 
 After 30 years, £10,000 becomes £57,435 with no charge, or £43,219 with it.
 
