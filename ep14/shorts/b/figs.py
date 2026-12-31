@@ -29,5 +29,5 @@ for g,o in((.02,A),(0.,B)):
 c=lambda v:int(v/1000+.5)
 for o in(A[:4],B[:11]):
     for d in o:d['cb'],d['cr']=c(d['buy']),c(d['rent']);assert (d['cb']>d['cr'])==(d['buy']>d['rent']) and d['cb']!=d['cr']
-open('figs.js','w').write('const F='+json.dumps(dict(A=A[:4],B=B[:11]))+',AMT=[];')
+open('figs.js','w').write('const F='+json.dumps(dict(A=A[:4],B=B[:11],mid=be(M)))+',AMT=[];')
 for o in(A[:4],B[:11]):print(*[(d['y'],d['cb'],d['cr'],round(d['val'])) for d in o])

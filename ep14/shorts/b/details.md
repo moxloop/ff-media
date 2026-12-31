@@ -12,11 +12,11 @@ Watch the full episode: [E14 LINK]
 
 Example assumptions
 - First-time buyer, £25,000 deposit, £5,000 buying costs, £225,000 mortgage over 25 years at 6% throughout.
-- Buyer: sale price, less 2% selling costs, less the loan still owed. Upkeep is 1% of the home's value a year.
+- Buyer: sale price, less 2% selling costs, less the loan still owed. Upkeep is 1% of the home's value a year, so it rises with the price.
 - Renter: £1,300 a month, rising 3% a year. Keeps the £30,000 in savings at 4% and saves the difference every month the buyer pays more. Many people can't or don't.
 - Prices up 2% a year: £47,768 against £46,180 after year 3. Prices flat: £73,675 against £72,011 after year 10.
 - At 1.1% a year, the latest UK figure when this was made, it is year 5.
-- One coin is £1,000, rounded. How far a scale tilts is not to scale; which side is down is exact.
+- One coin is £1,000, rounded. The green coins are the lead. How far a scale tilts is not to scale; which side is down is exact.
 - Left out: tax on savings interest, insurance, leasehold charges and changes in the mortgage rate. An example, not a forecast. House prices can fall as well as rise.
 
 All results are Figures Forward calculations from the example above. UK house price figure: ONS, December 2026.

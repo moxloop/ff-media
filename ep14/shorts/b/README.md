@@ -9,3 +9,5 @@ Picture: the same house twice, each holding up a pair of scales. Buyer's money i
 - `sheet_raw.png`: new picture (Runway); `sprites.py` cuts it. `voice_raw.mp3`: Runway voice l30f87tf05uxyknGdDw6, Eleven v4, second script. `trim.py` shortens pauses and plays it 8% faster.
 
 To rebuild: install Anton, Oswald, Caveat and Inter, pip install pocketsphinx, then figs.py, sprites.py, trim.py, align.py, shot.py, check.py, srt.py, render.py 0 1281 p1.mp4, finish.sh.
+
+QA round 1 fixes, 31 Dec 2026: every coin is visible, with the lead in green and in pounds; year figures land as the voice says the year; number-only year markers; year 5 at +1.1% on screen; fuller example card; "same costs" removed; buyer's money labelled after selling costs. Voice and pictures unchanged.
