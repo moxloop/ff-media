@@ -13,14 +13,17 @@ with sync_playwright() as p:
     print(len(S),'frames: coins add up')
     R=g.evaluate("""()=>{const T=txt,o=[];let L=[];txt=function(s,x,y,z,f=A,c=INK,al='center',w=400){const k=T(s,x,y,z,f,c,al,w),m=X.getTransform(),l=al=='center'?x-k/2:al=='right'?x-k:x;L.push([String(s),m.a*l+m.c*y+m.e,m.a*(l+k)+m.c*y+m.e,m.b*x+m.d*y+m.f,X.globalAlpha,z*m.a]);return k};
      for(let f=0;f<Math.round(DUR*30);f++){L=[];draw(f/30);o.push([f/30,L])}return o}""")
-E={};nums=set();small=99
+BXL=797-71;E={};nums=set();small=99
 for t,L in R:
     for s,l,r_,y,a,z in L:
         if a<.2:continue
         nums|={q.rstrip(',') for q in re.findall(r'£[\d,]+',s)}
         for k,v,f in(('left',l,min),('right',r_,max),('top',y-z*.52 if y>280 else 999,min),('bottom',y+z*.6,max)):
             if k not in E or f(v,E[k][0])!=E[k][0]:E[k]=(round(v),s,round(t,2))
-fixed={'£30,000','£6,700','£5,000','£9,000','£5,600','£5,100','£10,100','£28,900','£35,600','£250,000','£1,300','£0','£25,000','£34,000','£4,000'}
+for t,L in R:   # a tag at a gate never reaches the PAID AT THE GATES card
+    for s,l,r_,y,a,z in L:
+        if s in('TO GET IN','TO GET OUT') and a>.05:assert (l+r_)/2+86<=BXL+3,(t,s,l,r_,a)
+fixed={'£30,000','£6,700','£5,000','£9,000','£5,600','£5,100','£10,100','£28,900','£35,600','£250,000','£1,300','£0','£25,000','£34,000','£4,000','£4,300','£1,300'}
 assert fixed<=nums,fixed-nums
 steps={f'£{round(l*1000):,}' for s in S for l in s[1:5]}|{f'£{k},000' for k in range(11)}
 assert nums-fixed<=steps,nums-fixed-steps

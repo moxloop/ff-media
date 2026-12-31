@@ -1,10 +1,10 @@
-"""Word timings, and pauses set to the picture: voice_raw.mp3 -> voice.wav, cues.js. Pauses over 0.32 s are shortened; GAP sets named ones."""
+"""Word timings, and pauses set to the picture: voice_edit.wav -> voice.wav, cues.js. Pauses over 0.32 s are shortened; GAP sets named ones."""
 import json,wave,re,subprocess,sys,numpy as np
 from pocketsphinx import Decoder
-T="""Same thirty thousand pounds. One year later, the renter is about six thousand seven hundred pounds ahead. Why? Watch the gates. To get in, the buyer pays five thousand pounds, for things like legal fees and a survey. The renter drives straight through. Now, one year in the same home. The buyer gains nine thousand. The renter saves five thousand six hundred. Then they both leave. To get out, the buyer pays five thousand one hundred more, to sell. That's ten thousand one hundred pounds, just to go in and out. So buying needs time to catch up. The full episode finds the year it does."""
+T="""Same thirty thousand pounds. One year later, the renter is about six thousand seven hundred pounds ahead. Why? Watch the gates. To get in, the buyer pays five thousand pounds, for things like legal fees and a survey. The renter drives straight through. Now, one year in the same home. The buyer gains nine thousand. The renter gains five thousand six hundred. Then they both leave. To get out, the buyer pays five thousand one hundred more, to sell. That's ten thousand one hundred pounds, just to go in and out. So buying needs time to catch up. The full episode finds the year it does."""
 PRE=.35;TEMPO=1.05;MAXP=.32;SR=48000
 GAP={'ahead.':.5,'Why?':.35,'survey.':.45,'through.':.55,'home.':.45,'hundred.':.45,'leave.':.5,'sell.':.5,'out.':.5,'up.':.45}   # silence left after the word (s)
-def load(r):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','voice_raw.mp3','-af',f'atempo={TEMPO}','-ac','1','-ar',str(r),'-f','s16le','-'],capture_output=True,check=True).stdout,np.int16)
+def load(r):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','voice_edit.wav','-af',f'atempo={TEMPO}','-ac','1','-ar',str(r),'-f','s16le','-'],capture_output=True,check=True).stdout,np.int16)
 a16=load(16000);x=load(SR).astype(float)/32768
 w=T.split();toks=[];own=[]
 for i,q in enumerate(w):

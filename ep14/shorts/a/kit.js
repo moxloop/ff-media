@@ -25,7 +25,7 @@ const alpha=(a,f)=>{if(a<=0)return;X.save();X.globalAlpha*=a;f();X.restore()};
 const cue=(w,n=1)=>{for(const q of W)if(q[0].toLowerCase().replace(/[^a-z'-]/g,'')===w&&--n===0)return q[1];throw 'cue '+w};
 const VEND=W[W.length-1][2],LAST=[['The narration is an AI-generated voice.',VEND+.2,VEND+1.9],['General information only, not financial advice.',VEND+1.9,VEND+3.9]],DUR=Math.round((VEND+3.9)*30)/30;
 // ---- headline
-function head(t,a,b,l1,l2,o={}){const e=P(t,b-.18,.18);if(t<a||e>=1)return;alpha(1-e,()=>{const z=Math.min(o.z||90,...[l1,l2||''].map(q=>652/(meas(q,100)/100+.36))),y=l2?346:398,one=(s,y,q,h)=>{const k=out(P(t,q,.26));if(k<=0)return;if(h!=null)hl(CX,y-2,meas(s,z)+z*.36,z,'#FFBC68',out(P(t,h,.35)));alpha(k,()=>txt(s,CX,y+(1-k)*20,z))};one(l1,y,o.a1??a,o.h1);if(l2)one(l2,y+103,o.a2??a+.1,o.h2)})}
+function head(t,a,b,l1,l2,o={}){const e=P(t,b-.18,.18);if(t<a||e>=1)return;alpha(1-e,()=>{const z=Math.min(o.z||90,...[l1,o.z2?'':l2||''].map(q=>652/(meas(q,100)/100+.36))),y=l2?346:398,one=(s,y,q,h)=>{const k=out(P(t,q,.26));if(k<=0)return;if(h!=null)hl(CX,y-2,meas(s,z)+z*.36,z,'#FFBC68',out(P(t,h,.35)));alpha(k,()=>txt(s,CX,y+(1-k)*20,z))};one(l1,y,o.a1??a,o.h1);if(l2)o.z2?alpha(out(P(t,o.a2,.26)),()=>txt(l2,CX,y+98,o.z2)):one(l2,y+103,o.a2??a+.1,o.h2)})}
 function sticker(s,x,y,z,k,r=0,c=ORG,fg=INK,f=A,w=400){if(k<=0)return;at(x,y,()=>{pc(0,0,meas(s,z,f,w)+z*.8,z*1.36,c,s.length+3,6,3);txt(s,0,z*.03,z,f,fg,'center',w)},r,k)}
 // ---- captions: short groups, broken at punctuation
 // £ on screen, "pounds" in the voice: spoken amounts become one caption word that lasts as long as the words it stands for
