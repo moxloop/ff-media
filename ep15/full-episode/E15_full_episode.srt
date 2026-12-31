@@ -1,0 +1,406 @@
+1
+00:00:00,500 --> 00:00:02,830
+Two things are about to double.
+
+2
+00:00:03,140 --> 00:00:06,090
+A basket of shopping that costs £100.
+
+3
+00:00:06,420 --> 00:00:12,760
+And £100 in savings. If today's rates
+carry on, which one gets there first?
+
+4
+00:00:13,200 --> 00:00:17,490
+It's the shopping! Prices
+double in about twenty years.
+
+5
+00:00:17,970 --> 00:00:21,930
+By then, the savings
+have only reached £170.
+
+6
+00:00:22,150 --> 00:00:24,330
+They need about twenty-seven years.
+
+7
+00:00:24,760 --> 00:00:27,630
+And you can work that out in
+your head, with just one number:
+
+8
+00:00:27,670 --> 00:00:30,530
+72. Let's see how.
+
+9
+00:00:34,280 --> 00:00:36,720
+It's called the rule of 72.
+
+10
+00:00:37,070 --> 00:00:39,430
+So let's take 72 blocks.
+
+11
+00:00:39,870 --> 00:00:41,690
+Now pick a yearly rate.
+
+12
+00:00:41,730 --> 00:00:47,620
+Say, 6%. Stack the blocks in sixes,
+and give each stack one year.
+
+13
+00:00:48,130 --> 00:00:52,880
+One year, two years, three, and keep
+going, until the blocks run out.
+
+14
+00:00:53,130 --> 00:00:58,880
+At year twelve. And that's roughly how
+long money takes to double, at 6%.
+
+15
+00:00:59,240 --> 00:01:02,250
+£10,000 becomes about £20,000.
+
+16
+00:01:02,750 --> 00:01:04,210
+Then it does it again.
+
+17
+00:01:04,460 --> 00:01:07,290
+Another twelve years: about £40,000.
+
+18
+00:01:07,700 --> 00:01:10,040
+And another twelve: about £80,000.
+
+19
+00:01:10,600 --> 00:01:12,320
+So that's the whole sum.
+
+20
+00:01:12,500 --> 00:01:16,430
+72, divided by the rate, gives
+you the years to double.
+
+21
+00:01:17,880 --> 00:01:22,440
+But how close is it? Let's check
+it against the exact answer.
+
+22
+00:01:22,880 --> 00:01:26,450
+At 3%, the rule says twenty-four years.
+
+23
+00:01:26,900 --> 00:01:30,420
+The exact answer is just under
+twenty-three and a half.
+
+24
+00:01:30,910 --> 00:01:34,410
+At six, it's twelve, against 11.9.
+
+25
+00:01:34,960 --> 00:01:37,900
+At nine, they're almost level, at eight.
+
+26
+00:01:38,390 --> 00:01:41,630
+And at twelve, it's six, against 6.1.
+
+27
+00:01:42,080 --> 00:01:44,870
+Not bad, for a sum with no calculator.
+
+28
+00:01:45,530 --> 00:01:50,930
+So why 72? The exact maths
+points closer to 69.
+
+29
+00:01:51,340 --> 00:01:54,060
+But 72 blocks share out neatly.
+
+30
+00:01:54,300 --> 00:01:59,340
+In twos, threes, fours, sixes,
+eights, nines, and twelves.
+
+31
+00:01:59,930 --> 00:02:03,290
+And people have used it for
+more than five hundred years.
+
+32
+00:02:03,520 --> 00:02:07,330
+It's in an Italian maths
+book, printed in 1494.
+
+33
+00:02:08,880 --> 00:02:10,710
+So let's put it to work.
+
+34
+00:02:10,920 --> 00:02:15,570
+First, a charge. Say an
+investment grows by 6% a year,
+
+35
+00:02:15,610 --> 00:02:17,330
+and a charge takes one.
+
+36
+00:02:17,740 --> 00:02:21,720
+That leaves five. 1% sounds tiny.
+
+37
+00:02:21,930 --> 00:02:26,650
+But stack the blocks in fives,
+and they stretch to 14.4 years.
+
+38
+00:02:27,050 --> 00:02:30,300
+That's more than two years
+longer, for every doubling.
+
+39
+00:02:30,900 --> 00:02:34,800
+Leave £10,000 for thirty
+years, and the gap grows.
+
+40
+00:02:35,130 --> 00:02:40,740
+About £57,000 at 6%.
+About £43,000 at five.
+
+41
+00:02:41,360 --> 00:02:43,680
+A charge can still be worth paying.
+
+42
+00:02:43,790 --> 00:02:46,280
+This just shows its size, in years.
+
+43
+00:02:47,860 --> 00:02:54,280
+Second, prices. UK prices rose
+by 3.6% in the year to November.
+
+44
+00:02:54,760 --> 00:02:58,480
+Stack the blocks at 3.6%,
+and they reach year twenty.
+
+45
+00:02:59,170 --> 00:03:02,020
+So what does that do to £1,000?
+
+46
+00:03:02,250 --> 00:03:04,810
+Today, it buys ten of our baskets.
+
+47
+00:03:05,300 --> 00:03:08,720
+In twenty years, at that
+rate, it buys about five.
+
+48
+00:03:09,280 --> 00:03:13,290
+It's still £1,000. It just
+buys about half as much.
+
+49
+00:03:13,910 --> 00:03:19,140
+And savings? The average
+easy-access rate is 2.68%.
+
+50
+00:03:19,420 --> 00:03:22,310
+Those blocks stretch to
+about year twenty-seven.
+
+51
+00:03:22,690 --> 00:03:24,690
+That's why the shopping won.
+
+52
+00:03:26,140 --> 00:03:28,080
+Third, debt.
+
+53
+00:03:28,450 --> 00:03:34,170
+On credit cards that are charging
+interest, the average rate is about 21.5%.
+
+54
+00:03:34,460 --> 00:03:38,280
+So the stacks shoot up, and
+the row gets very short.
+
+55
+00:03:38,670 --> 00:03:41,600
+The blocks run out in about
+three and a half years.
+
+56
+00:03:42,160 --> 00:03:45,030
+Take £1,000, with nothing paid back.
+
+57
+00:03:45,510 --> 00:03:48,420
+After three years, it's nearly £1,800.
+
+58
+00:03:48,820 --> 00:03:52,240
+By the end of year four,
+it's well past £2,000.
+
+59
+00:03:52,810 --> 00:03:57,130
+Real cards ask for a payment every
+month, so this is only a what-if.
+
+60
+00:03:57,270 --> 00:04:00,010
+But it shows how fast that rate runs.
+
+61
+00:04:01,460 --> 00:04:03,600
+The sum works backwards, too.
+
+62
+00:04:03,840 --> 00:04:07,780
+To double in ten years,
+it's 72 divided by 10.
+
+63
+00:04:08,130 --> 00:04:12,090
+So that needs about
+7.2%, every single year.
+
+64
+00:04:12,740 --> 00:04:14,790
+Now, let's try to break it.
+
+65
+00:04:15,180 --> 00:04:18,350
+At 72%, the rule says one year.
+
+66
+00:04:18,920 --> 00:04:24,420
+But add 72% to £10,000,
+and you get £17,200.
+
+67
+00:04:24,840 --> 00:04:30,610
+That's not double! So it's an estimate,
+and it works best at everyday rates.
+
+68
+00:04:32,240 --> 00:04:34,460
+Now, the honest limits.
+
+69
+00:04:34,850 --> 00:04:36,500
+Real rates move.
+
+70
+00:04:36,880 --> 00:04:40,740
+The Bank of England aims for
+inflation of 2%, and at that speed,
+
+71
+00:04:40,780 --> 00:04:43,890
+prices take about
+thirty-six years to double.
+
+72
+00:04:44,360 --> 00:04:46,210
+Savings rates vary, too.
+
+73
+00:04:46,440 --> 00:04:51,130
+In December, one-year fixed
+accounts averaged 4.59%.
+
+74
+00:04:51,380 --> 00:04:54,370
+By the rule, that's about sixteen years.
+
+75
+00:04:54,790 --> 00:04:56,300
+We've left out tax.
+
+76
+00:04:56,780 --> 00:05:01,910
+6% growth is an example, not a
+forecast, and investments can fall.
+
+77
+00:05:02,380 --> 00:05:05,320
+And the rule only fits
+a lump sum left alone.
+
+78
+00:05:05,520 --> 00:05:07,890
+Nothing added, nothing taken out.
+
+79
+00:05:09,540 --> 00:05:11,540
+Now, one for the comments.
+
+80
+00:05:11,770 --> 00:05:13,890
+Should every savings advert have to show
+
+81
+00:05:13,930 --> 00:05:16,410
+the years to double, not just the rate?
+
+82
+00:05:17,560 --> 00:05:19,140
+So, in short.
+
+83
+00:05:19,360 --> 00:05:23,680
+Divide 72 by a yearly percentage,
+and you get the years to double.
+
+84
+00:05:24,140 --> 00:05:28,600
+6%: twelve years. Prices, at 3.6%:
+
+85
+00:05:28,640 --> 00:05:32,270
+twenty. A card debt, at 21.5%:
+
+86
+00:05:32,310 --> 00:05:36,050
+under four. A percentage
+is hard to picture.
+
+87
+00:05:36,290 --> 00:05:38,450
+A number of years is easy.
+
+88
+00:05:39,100 --> 00:05:41,810
+Next time: spare money for the mortgage.
+
+89
+00:05:41,990 --> 00:05:44,790
+Pay it in all at once,
+or a bit each month?
+
+90
+00:05:45,160 --> 00:05:47,320
+Subscribe to see it drawn out.
+
+91
+00:05:47,540 --> 00:05:49,800
+Thanks for watching Figures Forward.
+

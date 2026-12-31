@@ -1,0 +1,16 @@
+// Coin heap, paper tags and flat coins, reused from Episode 7.
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB'),p2=n=>'£'+n.toFixed(2);
+const VAR={};
+function tint(name,col,mode,a){VAR[name]=CN.map(s=>{const c=document.createElement('canvas');c.width=c.height=120;const G=c.getContext('2d');G.drawImage(s,0,0);G.globalCompositeOperation=mode;G.globalAlpha=a;G.fillStyle=col;G.fillRect(0,0,120,120);G.globalAlpha=1;G.globalCompositeOperation='destination-in';G.drawImage(s,0,0);return c})}
+const cset=(set,x,y,d,v)=>X.drawImage(set[v],x-d*.6,y-d*.6,d*1.2,d*1.2);
+// ---- the heap: coin i sits on shell i^(1/3), so heap(n) is always the first n coins and the outer coins leave first
+const HP=[];function mkHeap(){const r=rnd(207);r();for(let i=0;i<3000;i++){const f=Math.cbrt((i+.5)/3000),h=1-Math.sqrt(r()),a=r()*6.2832,q=1-h,hh=h*(1-.12*h);HP.push({i,x:q*Math.cos(a)*f,z:q*Math.sin(a)*f,y:hh*f,v:Math.floor(r()*8),j:r()})}HP.sort((a,b)=>(a.z*.55-a.y*1.0)-(b.z*.55-b.y*1.0)||a.i-b.i)
+ HP.sort((a,b)=>a.z+a.y*.35-(b.z+b.y*.35))}
+let COUNT={};
+function heap(x,yb,n,R,H,d,key){let k=0;const D=R*.2;if(n>0){const f=Math.cbrt(n/3000);X.save();X.globalAlpha=.34;X.filter='blur(14px)';X.fillStyle='#2a1f14';X.beginPath();X.ellipse(x+14,yb+8,R*f*1.06,D*f*1.25+8,0,0,7);X.fill();X.restore()}
+ for(const c of HP){if(c.i>=n)continue;const px=x+c.x*R,py=yb+c.z*D-c.y*H;const s=c.x*.9+c.z*-.1-c.y*.5+(c.j-.5)*.5;cset(s>.33?VAR.dk2:s>.05?VAR.dk1:CN,px,py,d,c.v);k++}COUNT[key||'heap']=k}
+function ghost(x,yb,R,H){X.save();X.setLineDash([16,13]);X.lineWidth=5;X.strokeStyle='#8a775c';X.lineCap='round';X.lineJoin='round';const a=yb-H*.95;X.beginPath();X.moveTo(x-R*1.05,yb+2);X.lineTo(x-R*.12,a+22);X.quadraticCurveTo(x,a-14,x+R*.12,a+22);X.lineTo(x+R*1.05,yb+2);X.stroke();X.beginPath();X.ellipse(x,yb+2,R*1.05,R*.22,0,0,Math.PI);X.stroke();X.restore()}
+// torn paper tag with a string hole; lines = [text,size,font,colour]
+function tag(x,y,w,h,lines,o={}){at(x,y,()=>{pc(0,0,w,h,o.c||CARD,o.s||21,8,4);let yy=-h/2+(o.top||0);const tot=lines.reduce((a,l)=>a+l[1]*1.16,0);yy=-tot/2;for(const l of lines){if(l[4])hl(0,yy+l[1]*.58,meas(l[0],l[1],l[2]||A,l[2]==O||l[2]==I?600:400)+l[1]*.4,l[1]*1.02,1,l[4]);txt(l[0],0,yy+l[1]*(lines.length>1?.6:.665),l[1],l[2]||A,l[3]||INK,'center',l[2]==V?700:l[2]==O||l[2]==I?600:400);yy+=l[1]*1.16}},o.r||0)}
+const FACE={};
+function face(name,c1,c2,c3,t){const c=document.createElement('canvas');c.width=c.height=160;const G=c.getContext('2d');G.translate(80,80);const e=(y,r,f)=>{G.beginPath();G.arc(0,y,r,0,7);G.fillStyle=f;G.fill()};e(4,66,c3);e(0,66,c2);const g=G.createLinearGradient(-55,-55,55,55);g.addColorStop(0,'#ffe9a3');g.addColorStop(.5,'#f4b63c');g.addColorStop(1,'#cf861a');const g2=G.createLinearGradient(-55,-55,55,55);g2.addColorStop(0,'#fff');g2.addColorStop(1,c1);e(0,61,t?g2:g);G.beginPath();G.arc(0,0,49,0,7);G.lineWidth=3;G.strokeStyle=t?'#7d868d':'#a9690f';G.stroke();for(let i=0;i<40;i++){G.save();G.rotate(i/40*6.2832);G.fillStyle='#0002';G.fillRect(55,-1.5,6,3);G.restore()}G.font=`400 ${t?46:64}px Anton`;G.textAlign='center';G.textBaseline='middle';G.fillStyle='#fff7';G.fillText(t||'£',1.5,6.5);G.fillStyle=t?'#4b545b':'#94590c';G.fillText(t||'£',0,5);FACE[name]=c}
