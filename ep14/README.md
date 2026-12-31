@@ -2,8 +2,10 @@
 
 Status, 31 Dec 2026: full video, subtitles, two thumbnails and publish pack built and checked by the video maker, ready for QA. **Not approved, not published.** For E14 only, Darran waived the separate stops for the idea, key pictures and first 3 minutes (chat, 31 Dec 2026); the finished video still needs his approval. Proposed: Thu 11 Feb 2027, 16:00 UK. The Shorts are on branches ep14-short-a, -b and -c.
 
+QA round 1 fixes, 31 Dec 2026 (first cut: commit 679c765): the main picture has one scale for the whole film (`MS`, 3.7 px a coin), so a taller stack is always more money, with a close-up lens (13 px a coin) on small gaps. The savings tin is counted: 30 coins for £30,000, then 12 bundles of £358 (£4,296). The 6% label is clear of the dashed line. The card at 4:05 follows the dial. The headline at 0:00 reads £250,000. Thumbnail F mark 130 px high, 70 px margins. Voice, timings and subtitles unchanged.
+
 Point: buying is not ahead from day one; it wins after a break-even year, which depends on how long you stay and what prices do.
-Main picture: the same house twice, buyer orange on the left, renter blue on the right, each standing on the money that side would walk away with (1 coin = £1,000, counted). Whoever is higher is ahead.
+Main picture: the same house twice, buyer orange on the left, renter blue on the right, each standing on the money that side would walk away with (1 coin = £1,000, counted, one scale throughout). Whoever is higher is ahead.
 
 ## `full-episode/` (video and every build file)
 - `E14_full_episode.mp4` / `.srt`: 6 min 20.0 s, 1920x1080, 30 fps.

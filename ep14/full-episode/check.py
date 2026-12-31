@@ -28,6 +28,7 @@ for l in L:
     s=l.get('sc');C[s]+=1;t=l['t'];c=l.get('c') or {}
     if s=='E1' and 'm' in c:c=c['m']
     if 'lb' in c:
+        TT(abs(c['pb']-c['b']*3.7)<.01 and abs(c['pr']-c['r']*3.7)<.01,l,'one scale: height = coins')
         TT(c['b']==K(c['lb']) and c['r']==K(c['lr']),l,'coins agree with label')
         if c['set']:
             w=H[c['H']][c['y']];TT((c['lb'],c['lr'])==(round(w[0]),round(w[1])) and c['lead']==('b' if w[0]>w[1] else 'r'),l,'tower = figures')
@@ -35,6 +36,8 @@ for l in L:
     if s=='A' and t<4.5:TT(c.get('h')==250,l,'250 coins')
     if s=='B' and t>cu(2,"that's",2)+.2:TT((c['b'],c['r'])==(42,31),l,'drains 42 and 31')
     if s=='C1' and t>cu(3,'savings')+.3 and t<W['s3'][1]:TT((c['d'],c['f'],c['tin'],c['s0'],c['s1'])==(25,5,30,0,0),l,'30 = 25+5, 30')
+    if s=='C3':TT(c['tin']==c['n'],l,'tin = green months')
+    if s=='H3':TT(c['tin']==c['n'],l,'limits tin = green months')
     if s=='C2' and t>cu(3,'month')+.1:TT((c['m'],c['u'],c['r'],c.get('g'))==(29,4,26,7),l,'notes 29+4, 26, gap 7')
     if s=='E1' and t>cu(5,'pounds')+.2:TT((c['i'],c['l'])==(27,8),l,'27 and 8')
     if s=='E2' and t>cu(5,'five')+.6:TT((c['p'],c['g'])==(30,5),l,'lever 30 and 5')
