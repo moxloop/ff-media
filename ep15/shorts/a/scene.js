@@ -33,7 +33,7 @@ function balloon(j,t,y){const v=VAL[j](y),by=yOf(v),up=clamp((v-100)/8),sw=Math.
   at(0,ly,()=>{pc(0,0,176,126,CARD,21+j,6,4);txt(j?'SAVINGS':'SHOPPING',0,-42,29,A,j?BLU:'#A84400');txt('£'+shown(j,y),0,2,54);txt(j?'+2.68% a year':'+3.6% a year',0,44,22,I,INK,'center',600)},0,1+.13*q)},sw*.011*(.3+.7*up))}
 function yearTag(j,n,k){if(k<=0)return;sticker('YEAR '+n,BX[j],yOf(200)+58,46,k,j?.02:-.02,j?'#96CAFF':ORG)}
 function marks(t,y){const hide=1-P(t,REW[0],.2),hook=t<REW[1];if(hook){yearTag(0,20,t<REW[0]?back(P(t,KEY[2][0],.3)):hide);yearTag(1,27,t<REW[0]?back(P(t,KEY[4][0],.3)):hide)}else{yearTag(0,20,back(P(t,KEY[8][0],.3)));yearTag(1,27,back(P(t,KEY[10][0],.3)))}
- sticker('£'+(F.s27-F.j27)+' MORE',BX[0],yOf(230)+8,46,back(P(t,C.n260+.75,.3)),.02,CARD,RED)}
+ const k=back(P(t,C.n260+.75,.3));if(k>0)at(BX[0],yOf(230)+1,()=>{pc(0,0,232,106,CARD,17,6,4);txt('£'+(F.s27-F.j27)+' MORE',0,-20,46,A,RED);txt('THAN THE SAVINGS',0,29,28,A,INK)},.015,k)}
 function cal(t,y){const n=whole(y),p=1+.10*(pulse(t,C.y20,.5)+pulse(t,C.y27,.5));at(CXM,660,()=>{pc(0,0,128,148,CARD,6,8,3);pc(0,-52,128,44,ORG,8,0,2);txt('YEAR',0,-51,30);txt(String(n),0,24,84)},.012,p)}
 function man(t){const k=t>=C.so-.05?'mt':t>=C.dbl-.1&&t<C.y27-.5||t>=C.twenty&&t<C.ez?'mc':'mk',i=MAN[k];at(CXM,G0+4+Math.sin(t*2.1)*1,()=>{X.save();sh(9,6);pic(i,k=='mt'?212:218);X.restore()},Math.sin(t*1.7)*.008)}
 const EX=['Example: prices +3.6% a year (CPI, year to Nov 2026), savings','+2.68% (average easy access, Dec 2026), if both rates held.','Compounded yearly. 1 coin = £10, rounded down. Not a forecast.'];

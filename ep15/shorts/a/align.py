@@ -1,10 +1,10 @@
-"""Word timings, and pauses set to the picture: voice_raw.mp3 -> voice.wav, cues.js. Pauses over 0.32 s are shortened; GAP sets named ones."""
+"""Word timings, and pauses set to the picture: voice_edit.wav -> voice.wav, cues.js. Pauses over 0.32 s are shortened; GAP sets named ones."""
 import json,wave,re,subprocess,sys,numpy as np
 from pocketsphinx import Decoder
-T="""If today's rates held, prices would double in about twenty years. Easy-access savings would take about twenty-seven. Watch. This shopping costs a hundred pounds. This jar holds a hundred pounds. The shopping goes up three point six per cent a year. The jar grows two point six eight per cent. Year twenty. The shopping has doubled. The jar? A hundred and seventy pounds. Year twenty-seven. The jar doubles at last. But now the shopping costs two hundred and sixty. So the savings doubled, and buy less than at the start. The full episode has the quick sum behind it."""
+T="""If today's rates held, prices would double in about twenty years. Easy-access savings would take about twenty-seven. Watch. This shopping costs a hundred pounds. This jar holds a hundred pounds. The shopping goes up three point six per cent a year. The jar grows two point six eight per cent. Year twenty. The shopping has doubled. The jar? A hundred and seventy pounds. Year twenty-seven. The jar doubles at last. But now the shopping costs two hundred and sixty pounds. So the savings doubled, and buy less than at the start. The full episode has the quick sum behind it."""
 PRE=.35;TEMPO=1.05;MAXP=.32;SR=48000
-GAP={'twenty-seven.':.5,'Watch.':.6,'doubled.':.45,'jar?':.3,'last.':.45,'sixty.':.55,'start.':.5}   # silence left after the word (s)
-def load(r):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','voice_raw.mp3','-af',f'atempo={TEMPO}','-ac','1','-ar',str(r),'-f','s16le','-'],capture_output=True,check=True).stdout,np.int16)
+GAP={'twenty-seven.':.5,'Watch.':.6,'doubled.':.45,'jar?':.3,'last.':.45,'start.':.5}   # silence left after the word (s)
+def load(r):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','voice_edit.wav','-af',f'atempo={TEMPO}','-ac','1','-ar',str(r),'-f','s16le','-'],capture_output=True,check=True).stdout,np.int16)
 a16=load(16000);x=load(SR).astype(float)/32768
 w=T.split();toks=[];own=[]
 for i,q in enumerate(w):
@@ -31,7 +31,7 @@ for i,q in enumerate(w):
             if m-k>best[1]-best[0]:best=(k,m)
             k=m
         else:k+=1
-    s0,s1=lo+best[0]/16000,lo+best[1]/16000;gap=s1-s0;want=GAP.get(q)
+    s0,s1=lo+best[0]/16000,lo+best[1]/16000;gap=s1-s0;want=.55 if w[i-1:i+1]==['sixty','pounds.'] else GAP.get(q)
     if want is None:want=min(gap,MAXP)
     elif gap<.05:sys.exit('no silence after '+q)
     if abs(want-gap)<.02:continue
