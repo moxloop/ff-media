@@ -1,0 +1,26 @@
+# Episode 14 thumbnails A and B: 1920x1080 masters and 1280x720 uploads. Run from the build folder: python3 thumbs.py OUT
+import sys,base64,cv2,numpy as np
+from playwright.sync_api import sync_playwright
+O=sys.argv[1]
+JS='''
+function outl(name,w,h,e){return layer(['O',name,w,h,e].join(),w+4*e,h+4*e,()=>{const i=S[name],c=document.createElement('canvas');c.width=w+4*e;c.height=h+4*e;const G=c.getContext('2d');for(let k=0;k<40;k++){const a=k/40*6.2832;G.drawImage(i,2*e+Math.cos(a)*e,2*e+Math.sin(a)*e,w,h)}G.globalCompositeOperation='source-in';G.fillStyle='#FFFDF6';G.fillRect(0,0,c.width,c.height);X.drawImage(c,0,0)})}
+function cut(n,x,yb,h,flip){const [W0,H0,p]=SD[n],k=h/(H0-2*p),w=Math.round(W0*k),H=Math.round(H0*k),e=9;X.save();X.translate(x,yb+p*k);if(flip)X.scale(-1,1);X.save();sh(46,20,'#0a0f14aa');X.drawImage(outl(n,w,H,e),-w/2-2*e,-H-2*e);X.restore();X.filter='contrast(1.15) brightness(1.05)';X.drawImage(S[n],-w/2,-H,w,H);X.filter='none';X.restore()}
+function big(s,x,y,z,c=INK,al='left'){X.font='400 '+z+'px Anton';X.textAlign=al;X.textBaseline='alphabetic';X.lineJoin='round';X.save();sh(24,10,'#0a0f14aa');X.lineWidth=z*.085;X.strokeStyle='#FFFDF6';X.strokeText(s,x,y);X.restore();X.fillStyle=c;X.fillText(s,x,y)}
+function slip(L,x,y,z=30){const w=Math.max(...L.map(s=>meas(s,z,I,600)))+40,h=L.length*z*1.32+22;pc(x+w/2,y+h/2,w,h,CARD,7,6,3);L.forEach((s,i)=>txt(s,x+20,y+11+z*1.32*(i+.5),z,I,'#22252b','left',600))}
+function mk(){const h=104,w=mark.width*h/mark.height;X.save();sh(16,6);X.fillStyle='#FFFDF6';X.shadowColor='#0006';const c=document.createElement('canvas');c.width=w+40;c.height=h+40;const G=c.getContext('2d');for(let k=0;k<40;k++){const a=k/40*6.2832;G.drawImage(mark,20+Math.cos(a)*7,20+Math.sin(a)*7,w,h)}G.globalCompositeOperation='source-in';G.fillStyle='#FFFDF6';G.fillRect(0,0,999,999);X.drawImage(c,1920-56-w-20,24);X.restore();X.drawImage(mark,1920-56-w,44,w,h)}
+
+function hs(n,x,yb,h){const [W0,H0,p]=SD[n],k=h/(H0-2*p),w=Math.round(W0*k),H=Math.round(H0*k),e=8;X.save();X.translate(x,yb+p*k);X.save();sh(40,18,'#0a0f14aa');X.drawImage(outl(n,w,H,e),-w/2-2*e,-H-2*e);X.restore();X.filter='contrast(1.2) saturate(1.35) brightness(1.08)';X.drawImage(S[n],-w/2,-H,w,H);X.filter='none';X.restore()}
+function stamp(s,x,y,z,r,c){at(x,y,()=>{const w=meas(s,z)+z*.6,h=z*1.35;X.fillStyle='#FFFDF6f2';X.fillRect(-w/2,-h/2,w,h);X.lineWidth=z*.085;X.strokeStyle=c;X.strokeRect(-w/2,-h/2,w,h);txt(s,0,z*.04,z,A,c)},r)}
+function lab(s,x,y,z){at(x+(meas(s,z)+z*.7)/2,y,()=>sticker(s,0,0,z,1,-.012,INK,'#fff',A,400,.35))}
+function twr(x,n,set,h,z,yb=985){X.save();X.filter='contrast(1.1) saturate(1.25)';coins(x,yb,n,set,z);X.filter='none';X.restore();hs(h,x,topY(yb,n,z)+6,255*z)}
+// A: the two answers. Coins are the real year-3 amounts, 48 and 46
+function A1(){NOW=100;X.drawImage(paper,0,0);blob(1420,560,620,'#59b6f0',2);ground(925);twr(1210,48,'or','hb',1.12);twr(1580,46,'bl','hr',1.12);lab('£250,000 HOME: RENT OR BUY?',54,104,80);big('BUYER AHEAD',56,345,176);big('IN YEAR 3',56,620,268,'#FF7A00');stamp('…OR YEAR 10?!',420,760,122,-.045,'#0F4E8C');slip(['Example: 6% mortgage, £1,300 rent.','Prices up 2% a year, or flat'],60,890,33);mk()}
+// B: the surprise. Coins are the real year-1 amounts, 29 and 36
+function B1(){NOW=100;X.drawImage(paper,0,0);blob(1420,560,620,'#ff9c3d',3);ground(925);twr(1215,29,'or','hb',1.2);twr(1585,36,'bl','hr',1.2);penn(0,1625,topY(985,36,1.2)-255*1.2+8,1.75,'AHEAD');lab('RENT = MONEY DOWN THE DRAIN?',54,104,80);big('RENTER AHEAD BY',56,335,140);big('£6,693',50,630,300,'#FF7A00');stamp('AFTER 1 YEAR',400,770,122,-.045,'#0F4E8C');slip(['Example: £250,000 home, 6% mortgage,','£1,300 rent, prices up 2% a year'],60,900,33);mk()}
+function th(f){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;f();return cv.toDataURL('image/png').split(',')[1]}
+'''
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--allow-file-access-from-files']);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('file:///home/claude/e14/film.html');g.evaluate('boot2()');g.add_script_tag(content=JS)
+    for n in (sys.argv[2] if len(sys.argv)>2 else 'AB'):
+        im=cv2.imdecode(np.frombuffer(base64.b64decode(g.evaluate(f'th({n}1)')),np.uint8),1);v=cv2.GaussianBlur(im,(0,0),1.2);im=cv2.addWeighted(im,1.3,v,-.3,0)
+        cv2.imwrite(f'{O}/E14_thumbnail_{n}_master.png',im);cv2.imwrite(f'{O}/E14_thumbnail_{n}_1280.png',cv2.resize(im,(1280,720),interpolation=cv2.INTER_AREA))

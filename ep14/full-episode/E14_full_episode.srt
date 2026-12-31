@@ -1,0 +1,434 @@
+1
+00:00:00,500 --> 00:00:03,950
+Here's a house, worth £250,000.
+
+2
+00:00:04,110 --> 00:00:06,460
+And here are two ways to live in it.
+
+3
+00:00:06,660 --> 00:00:09,890
+One person buys it. One person rents it.
+
+4
+00:00:10,330 --> 00:00:12,420
+So who ends up with more money?
+
+5
+00:00:12,910 --> 00:00:17,130
+After one year, it's the
+renter, by nearly £7,000.
+
+6
+00:00:17,600 --> 00:00:20,240
+After two years? Still the renter.
+
+7
+00:00:20,670 --> 00:00:23,540
+After three, the buyer edges in front!
+
+8
+00:00:24,000 --> 00:00:27,750
+But if house prices stand
+still, that takes ten years.
+
+9
+00:00:28,220 --> 00:00:30,130
+So there's a break-even year.
+
+10
+00:00:30,310 --> 00:00:31,740
+Let's go and find it.
+
+11
+00:00:35,470 --> 00:00:38,650
+You'll have heard that rent
+is money down the drain.
+
+12
+00:00:38,960 --> 00:00:41,630
+And it's true, rent doesn't come back.
+
+13
+00:00:41,970 --> 00:00:46,910
+In year one of our example,
+that's £15,600, gone.
+
+14
+00:00:47,490 --> 00:00:50,980
+But look next door. The
+buyer has a drain too!
+
+15
+00:00:51,600 --> 00:00:56,150
+Mortgage interest: about
+£13,400 in the first year.
+
+16
+00:00:56,730 --> 00:00:58,780
+Upkeep, like boilers and gutters:
+
+17
+00:00:58,820 --> 00:01:02,280
+£2,500. And the fees to buy the place:
+
+18
+00:01:02,320 --> 00:01:08,300
+another £5,000. That's nearly
+£21,000, and none of it comes back.
+
+19
+00:01:08,820 --> 00:01:11,370
+So both sides pour money away.
+
+20
+00:01:11,560 --> 00:01:14,610
+And in year one, the
+buyer pours away more.
+
+21
+00:01:15,960 --> 00:01:18,080
+So let's make this a fair test.
+
+22
+00:01:18,270 --> 00:01:20,790
+Same house, and the same
+money to start with:
+
+23
+00:01:20,830 --> 00:01:25,530
+£30,000 each. The buyer
+is a first-time buyer.
+
+24
+00:01:25,790 --> 00:01:30,380
+£25,000 goes on the deposit, and
+£5,000 on the costs of buying.
+
+25
+00:01:30,800 --> 00:01:34,870
+The renter puts all £30,000
+into savings, at 4%.
+
+26
+00:01:35,490 --> 00:01:37,320
+Now, the monthly bills.
+
+27
+00:01:37,570 --> 00:01:40,920
+The mortgage is £1,450.
+
+28
+00:01:41,250 --> 00:01:46,250
+Add about £200 for upkeep,
+and owning costs £1,658.
+
+29
+00:01:46,610 --> 00:01:52,600
+The rent is £1,300. That's
+a gap of £358 a month.
+
+30
+00:01:52,930 --> 00:01:55,310
+And here's the bit most comparisons skip:
+
+31
+00:01:55,350 --> 00:01:59,190
+the renter saves it. Every single month.
+
+32
+00:02:00,740 --> 00:02:02,850
+Right, let's start the clock.
+
+33
+00:02:03,180 --> 00:02:06,930
+In our example, house
+prices rise by 2% a year.
+
+34
+00:02:07,420 --> 00:02:09,700
+And each year, we ask one thing:
+
+35
+00:02:09,740 --> 00:02:12,840
+if they both walked away
+today, who'd have more?
+
+36
+00:02:13,450 --> 00:02:17,320
+The buyer sells up, pays the selling
+costs, and clears the mortgage.
+
+37
+00:02:17,650 --> 00:02:20,050
+The renter just counts the savings.
+
+38
+00:02:20,650 --> 00:02:25,260
+Year one. The buyer walks
+away with about £29,000.
+
+39
+00:02:25,480 --> 00:02:27,930
+The renter, nearly £36,000.
+
+40
+00:02:28,390 --> 00:02:30,660
+Those buying costs still bite.
+
+41
+00:02:31,190 --> 00:02:34,760
+Year two. £38,000, against £41,000.
+
+42
+00:02:35,090 --> 00:02:38,460
+Ooh, closing in. Year three.
+
+43
+00:02:38,720 --> 00:02:41,840
+Nearly £48,000, against £46,000.
+
+44
+00:02:42,140 --> 00:02:45,660
+The buyer is ahead! That's
+the break-even year.
+
+45
+00:02:46,340 --> 00:02:49,180
+And by year ten, it isn't even close.
+
+46
+00:02:49,220 --> 00:02:53,080
+£127,000, against £74,000.
+
+47
+00:02:54,730 --> 00:02:57,320
+So how does the buyer catch up?
+
+48
+00:02:57,590 --> 00:03:03,170
+Two reasons. One: part of every mortgage
+payment clears some of the loan.
+
+49
+00:03:03,510 --> 00:03:06,390
+In the first year, that's about £4,000.
+
+50
+00:03:06,670 --> 00:03:08,970
+It's like a savings habit that's built in.
+
+51
+00:03:09,680 --> 00:03:14,200
+Two: leverage. The buyer put in £30,000,
+
+52
+00:03:14,240 --> 00:03:16,730
+but the price rise is on the whole house.
+
+53
+00:03:17,120 --> 00:03:22,400
+2% of £250,000 is £5,000,
+in a single year.
+
+54
+00:03:23,850 --> 00:03:28,160
+But here's the catch. A
+lever works both ways.
+
+55
+00:03:28,720 --> 00:03:30,760
+So let's turn just one dial:
+
+56
+00:03:30,800 --> 00:03:34,200
+house prices. Everything
+else stays the same.
+
+57
+00:03:34,550 --> 00:03:37,920
+Up 3% a year, and the
+break-even is year two.
+
+58
+00:03:38,490 --> 00:03:40,630
+Up 2%, year three.
+
+59
+00:03:41,230 --> 00:03:46,810
+Up 1.1%, which is what UK prices did
+over the past year, and it's year five.
+
+60
+00:03:47,470 --> 00:03:49,450
+And if prices stand still?
+
+61
+00:03:49,760 --> 00:03:53,620
+Year ten. If they fall by 2% a year?
+
+62
+00:03:53,980 --> 00:03:55,650
+Year seventeen.
+
+63
+00:03:56,430 --> 00:03:59,290
+Same house, same mortgage, same rent.
+
+64
+00:03:59,440 --> 00:04:01,150
+Only the prices changed.
+
+65
+00:04:01,520 --> 00:04:03,880
+And nobody knows what they'll do next.
+
+66
+00:04:05,400 --> 00:04:08,320
+Other things move it too, just not as far.
+
+67
+00:04:08,750 --> 00:04:11,060
+Put prices back to 2%.
+
+68
+00:04:11,490 --> 00:04:14,740
+With a mortgage rate of 5%, it's year two.
+
+69
+00:04:15,180 --> 00:04:21,630
+At seven, year five. If the rent were
+cheaper, at £1,200 a month, year four.
+
+70
+00:04:22,120 --> 00:04:26,660
+And if buying cost £8,000,
+instead of five, year four again.
+
+71
+00:04:27,450 --> 00:04:31,000
+So the useful question
+isn't only, rent or buy?
+
+72
+00:04:31,200 --> 00:04:33,300
+It's, for how many years?
+
+73
+00:04:33,890 --> 00:04:36,880
+In our example, for someone
+moving on after two years,
+
+74
+00:04:36,920 --> 00:04:38,690
+renting comes out ahead.
+
+75
+00:04:39,150 --> 00:04:43,960
+For someone staying ten, it's
+buying, by more than £50,000.
+
+76
+00:04:45,410 --> 00:04:47,630
+Now, the honest limits.
+
+77
+00:04:47,920 --> 00:04:51,190
+This is one made-up home,
+and real costs vary.
+
+78
+00:04:51,380 --> 00:04:54,330
+So do the taxes on buying, across the UK.
+
+79
+00:04:54,840 --> 00:04:58,140
+We held the mortgage rate
+at 6% all the way through.
+
+80
+00:04:58,360 --> 00:05:00,890
+Real deals end, and rates change.
+
+81
+00:05:01,310 --> 00:05:04,180
+We left out insurance, and tax on savings.
+
+82
+00:05:04,580 --> 00:05:07,960
+And we assumed the renter
+saves that gap, every month.
+
+83
+00:05:08,000 --> 00:05:10,580
+Plenty of people can't, or don't.
+
+84
+00:05:11,220 --> 00:05:13,480
+Some things don't have a price, either.
+
+85
+00:05:13,770 --> 00:05:17,730
+The freedom to move. The
+security of staying put.
+
+86
+00:05:18,210 --> 00:05:23,420
+And for many people, the biggest
+hurdle of all is that £25,000 deposit.
+
+87
+00:05:25,060 --> 00:05:27,040
+Now, one for the comments.
+
+88
+00:05:27,340 --> 00:05:31,370
+Is “rent is money down the
+drain” fair, or unfair?
+
+89
+00:05:31,760 --> 00:05:32,760
+And why?
+
+90
+00:05:33,740 --> 00:05:38,400
+So, in short. Renting and buying
+both pour some money away.
+
+91
+00:05:38,910 --> 00:05:42,780
+Buying starts behind, because
+getting in and out costs money.
+
+92
+00:05:43,310 --> 00:05:48,080
+In our example, it pulls ahead in
+year three if prices rise 2% a year,
+
+93
+00:05:48,120 --> 00:05:50,810
+and in year ten if they don't rise at all.
+
+94
+00:05:51,430 --> 00:05:54,970
+So the answer to rent or
+buy is a number of years.
+
+95
+00:05:55,690 --> 00:05:59,010
+Next time: how long does it
+take for money to double?
+
+96
+00:05:59,350 --> 00:06:02,620
+There's a neat trick for
+that, called the rule of 72.
+
+97
+00:06:02,970 --> 00:06:05,040
+Subscribe to see it drawn out.
+
+98
+00:06:05,270 --> 00:06:07,610
+Thanks for watching Figures Forward.
+
