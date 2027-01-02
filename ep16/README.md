@@ -1,6 +1,6 @@
 # Episode 16 "Overpaying a Mortgage: All at Once, or a Bit Each Month?"
 
-Status, 2 Jan 2027: brief approved by Darran (chat, 18:02 UK). Idea and key pictures made, **waiting for his yes**. No words, voice or video yet; nothing bought. Proposed: Thu 25 Feb 2027, 16:00 UK.
+Status, 2 Jan 2027: brief approved (18:02 UK) and idea and key pictures approved (19:28 UK) by Darran in chat. First 3 minutes built, **waiting for his yes**: see `first-3-min/` and carry on from there. Proposed: Thu 25 Feb 2027, 16:00 UK.
 
 Point: the sooner each pound reaches a mortgage, the more interest it saves.
 Main picture: a path of 300 paving stones to the front door, 1 stone = 1 monthly payment, 12 to a year. Overpayments lift stones off the end by the house, and it is changed each time it returns.
@@ -19,4 +19,4 @@ Running order (about 6 minutes):
 - House and woman cut-outs are from E14, jar from E15 (`s_bk.png` is not used yet). Install the three .ttf fonts first.
 
 Screen wording: the exact gap is £2,204, but the two rounded results differ by £2,205, so the screen says "about £2,200".
-Carry on: after his yes, write the words, get the voice, then build scenes.js on this kit.
+The files in this folder are the key-picture stage; `first-3-min/` has the newer kit, pictures and scenes.
