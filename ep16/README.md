@@ -1,6 +1,6 @@
 # Episode 16 "Overpaying a Mortgage: All at Once, or a Bit Each Month?"
 
-Status, 2 Jan 2027: brief approved (18:02 UK) and idea and key pictures approved (19:28 UK) by Darran in chat. First 3 minutes built, **waiting for his yes**: see `first-3-min/` and carry on from there. Proposed: Thu 25 Feb 2027, 16:00 UK.
+Status, 2 Jan 2027: brief (18:02 UK), idea and key pictures (19:28) and first 3 minutes (19:56) approved by Darran in chat. **Full video, subtitles, three thumbnails and publish pack built, awaiting QA.** Not approved, not published. Carry on from `full-episode/` (its README explains the files). `publish_pack.md`; `thumbnails/` (`thumbs.py OUT` redraws them from the build folder). Proposed: Thu 25 Feb 2027, 16:00 UK.
 
 Point: the sooner each pound reaches a mortgage, the more interest it saves.
 Main picture: a path of 300 paving stones to the front door, 1 stone = 1 monthly payment, 12 to a year. Overpayments lift stones off the end by the house, and it is changed each time it returns.
@@ -13,6 +13,8 @@ Running order (about 6 minutes):
 5. Fair check: count savings interest at 2.68% and the £2,200 gap shrinks to about £1,070 (the other way round, about £990).
 6. Catch 1: £25,000 against a £20,000 allowance, £150 example charge. Catch 2: shorter path (£14,108) or cheaper stones (£4,521).
 7. Honest limits, comment question, recap, subscribe line (E17), end card.
+
+The video as built runs 6 min 48.8 s.
 
 - `keys/`: six key pictures and a contact sheet (`keys.py OUT` redraws them, from any folder).
 - `keys.js`: the six pictures. `kit16.js`: stones, path, pennies, £1 coin, towers. `lib.js`: the Episode 6 kit, unchanged. `figs.py`: every figure, asserted.

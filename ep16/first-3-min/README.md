@@ -1,6 +1,6 @@
 # Episode 16, first 3 minutes (2 Jan 2027)
 
-Status: **built, waiting for Darran's approval.** Not published. Idea and key pictures approved by Darran in chat, 2 Jan 2027, 19:28 UK.
+Status: **approved by Darran in chat, 2 Jan 2027, 19:56 UK**, and now part of `../full-episode/`. Not published. Idea and key pictures approved by Darran in chat, 2 Jan 2027, 19:28 UK.
 
 - `E16_first_3_minutes.mp4` / `.srt`: 2 min 53.6 s, 1920x1080, 30 fps, -16.0 LUFS, peak -1.8 dBTP, longest still spell 2.0 s.
 - `narr.py`: the words as voiced (`TAGGED` = as sent). `v1`-`v4.mp3`: voice, Runway, Alistair, Eleven v4, stability 0.5, en, one take each. `align.py`: pauses, word timings, subtitles.
